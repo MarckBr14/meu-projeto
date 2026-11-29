@@ -10,6 +10,12 @@ export const finityApi = {
   users: (options) =>
     api.get("/api/usuarios", options),
 
+  createUser: (data, options) =>
+    api.post("/api/usuarios", data, options),
+
+  updateUser: (id, data, options) =>
+    api.put(`/api/usuarios/${id}`, data, options),
+
   // Categorias
   categories: (options) =>
     api.get("/api/categorias", options),
