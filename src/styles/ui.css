@@ -1,0 +1,931 @@
+
+/* =========================================
+   FINITY - COMPONENTES REUTILIZÁVEIS
+========================================= */
+
+
+/* =========================================
+   01. VARIÁVEIS DE ESTILO
+========================================= */
+
+:root {
+  --finity-primary: #4930c8;
+  --finity-primary-hover: #3c25ae;
+  --finity-primary-soft: #f3efff;
+
+  --finity-white: #ffffff;
+  --finity-background: #f7f6fc;
+
+  --finity-text: #252238;
+  --finity-secondary-text: #777487;
+  --finity-placeholder: #9693a5;
+
+  --finity-border: #e5e1ef;
+  --finity-divider: #eeedf3;
+
+  --finity-success: #219653;
+  --finity-success-soft: #e8f7ee;
+
+  --finity-error: #eb5757;
+  --finity-error-soft: #feecec;
+
+  --finity-warning: #d97706;
+  --finity-warning-soft: #fff4df;
+
+  --finity-info: #2563eb;
+  --finity-info-soft: #eaf2ff;
+
+  --finity-radius-sm: 6px;
+  --finity-radius-md: 8px;
+  --finity-radius-lg: 12px;
+  --finity-radius-xl: 16px;
+
+  --finity-transition: 0.2s ease;
+}
+
+
+/* =========================================
+   02. MODAL
+========================================= */
+
+.finity-modal {
+  box-sizing: border-box;
+  width: min(520px, calc(100% - 32px));
+  max-height: 90vh;
+  max-height: 90dvh;
+  margin: auto;
+  padding: 0;
+
+  border: none;
+  border-radius: var(--finity-radius-xl);
+
+  background: var(--finity-white);
+  color: var(--finity-text);
+
+  box-shadow: 0 24px 80px rgba(24, 19, 50, 0.18);
+
+  overflow: auto;
+}
+
+.finity-modal[open] {
+  animation: finity-modal-enter 0.2s ease-out;
+}
+
+.finity-modal::backdrop {
+  background: rgba(24, 19, 50, 0.45);
+  backdrop-filter: blur(3px);
+}
+
+.finity-modal-container {
+  width: 100%;
+}
+
+/* CABEÇALHO */
+
+.finity-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+
+  padding: 24px;
+  border-bottom: 1px solid var(--finity-divider);
+}
+
+.finity-modal-header h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--finity-text);
+}
+
+.finity-modal-header p {
+  margin: 6px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--finity-secondary-text);
+}
+
+/* BOTÃO FECHAR */
+
+.finity-modal-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  width: 32px;
+  height: 32px;
+  padding: 0;
+
+  border: none;
+  border-radius: var(--finity-radius-md);
+
+  background: transparent;
+  color: var(--finity-secondary-text);
+
+  cursor: pointer;
+  transition: var(--finity-transition);
+}
+
+.finity-modal-close:hover:not(:disabled) {
+  background: var(--finity-primary-soft);
+  color: var(--finity-primary);
+}
+
+.finity-modal-close:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* CONTEÚDO */
+
+.finity-modal-body {
+  padding: 24px;
+}
+
+/* RODAPÉ */
+
+.finity-modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  padding: 18px 24px;
+  border-top: 1px solid var(--finity-divider);
+}
+
+
+/* =========================================
+   03. FORMULÁRIOS REUTILIZÁVEIS
+========================================= */
+
+.finity-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.finity-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.finity-field label,
+.finity-field legend {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--finity-text);
+}
+
+.finity-field label span,
+.finity-field legend span {
+  color: var(--finity-error);
+}
+
+.finity-field label small {
+  color: var(--finity-secondary-text);
+  font-weight: 400;
+}
+
+/* CAMPOS */
+
+.finity-field input,
+.finity-field textarea,
+.finity-field select {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 12px 14px;
+
+  border: 1px solid var(--finity-border);
+  border-radius: var(--finity-radius-md);
+
+  background: var(--finity-white);
+  color: var(--finity-text);
+
+  font-family: inherit;
+  font-size: 14px;
+
+  outline: none;
+
+  transition:
+    border-color var(--finity-transition),
+    box-shadow var(--finity-transition);
+}
+
+.finity-field input:focus,
+.finity-field textarea:focus,
+.finity-field select:focus {
+  border-color: var(--finity-primary);
+  box-shadow: 0 0 0 3px rgba(73, 48, 200, 0.09);
+}
+
+.finity-field input::placeholder,
+.finity-field textarea::placeholder {
+  color: var(--finity-placeholder);
+}
+
+.finity-field textarea {
+  resize: vertical;
+  min-height: 90px;
+}
+
+.finity-field input:disabled,
+.finity-field textarea:disabled,
+.finity-field select:disabled {
+  background: var(--finity-background);
+  cursor: not-allowed;
+}
+
+/* TEXTOS AUXILIARES */
+
+.finity-field-hint,
+.finity-character-count {
+  color: var(--finity-secondary-text);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.finity-character-count {
+  text-align: right;
+}
+
+
+/* =========================================
+   04. SELEÇÃO DE TIPO
+========================================= */
+
+.finity-fieldset {
+  border: none;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+
+.finity-fieldset legend {
+  padding: 0;
+  margin-bottom: 8px;
+}
+
+.finity-type-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.finity-type-option {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  padding: 15px 12px;
+
+  border: 1px solid var(--finity-border);
+  border-radius: 10px;
+
+  background: var(--finity-white);
+  color: var(--finity-secondary-text);
+
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+
+  cursor: pointer;
+  transition: var(--finity-transition);
+}
+
+/* RECEITA */
+
+.finity-type-option.income svg {
+  color: var(--finity-success);
+}
+
+/* DESPESA */
+
+.finity-type-option.expense svg {
+  color: var(--finity-error);
+}
+
+/* ESTADOS */
+
+.finity-type-option:hover:not(:disabled) {
+  border-color: var(--finity-primary);
+  background: #faf9ff;
+}
+
+.finity-type-option.selected {
+  border-color: var(--finity-primary);
+  background: var(--finity-primary-soft);
+  color: var(--finity-primary);
+  font-weight: 600;
+}
+
+.finity-type-option:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+
+/* =========================================
+   05. BOTÕES
+========================================= */
+
+.finity-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  min-height: 40px;
+  padding: 10px 16px;
+
+  border: 1px solid transparent;
+  border-radius: var(--finity-radius-md);
+
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+
+  cursor: pointer;
+  transition: var(--finity-transition);
+}
+
+/* PRIMÁRIO */
+
+.finity-btn-primary {
+  background: var(--finity-primary);
+  color: var(--finity-white);
+}
+
+.finity-btn-primary:hover:not(:disabled) {
+  background: var(--finity-primary-hover);
+}
+
+/* SECUNDÁRIO */
+
+.finity-btn-secondary {
+  background: var(--finity-white);
+  border-color: var(--finity-border);
+  color: var(--finity-secondary-text);
+}
+
+.finity-btn-secondary:hover:not(:disabled) {
+  background: var(--finity-background);
+  color: var(--finity-text);
+}
+
+/* DESTRUTIVO */
+
+.finity-btn-danger {
+  background: #dc2626;
+  color: var(--finity-white);
+}
+
+.finity-btn-danger:hover:not(:disabled) {
+  background: #b91c1c;
+}
+
+/* DESABILITADO */
+
+.finity-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+
+/* =========================================
+   06. BOTÃO DE AÇÃO COM ÍCONE
+========================================= */
+
+.finity-icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 34px;
+  height: 34px;
+  padding: 0;
+
+  border: 1px solid var(--finity-border);
+  border-radius: var(--finity-radius-md);
+
+  background: var(--finity-white);
+  color: var(--finity-secondary-text);
+
+  cursor: pointer;
+  transition: var(--finity-transition);
+}
+
+.finity-icon-button:hover:not(:disabled) {
+  background: var(--finity-primary-soft);
+  border-color: #d9cffb;
+  color: var(--finity-primary);
+}
+
+.finity-icon-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+
+/* =========================================
+   07. MENSAGEM DE ERRO DO FORMULÁRIO
+========================================= */
+
+.finity-form-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+
+  padding: 12px;
+
+  border: 1px solid #f5c5c5;
+  border-radius: var(--finity-radius-md);
+
+  background: #fef2f2;
+  color: #b91c1c;
+
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.finity-form-error svg {
+  flex-shrink: 0;
+}
+
+
+/* =========================================
+   08. SWITCH
+========================================= */
+
+.finity-switch-field {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+
+  padding: 14px;
+
+  border: 1px solid var(--finity-border);
+  border-radius: 10px;
+
+  cursor: pointer;
+}
+
+.finity-switch-field strong {
+  display: block;
+  font-size: 13px;
+  color: var(--finity-text);
+}
+
+.finity-switch-field small {
+  display: block;
+  margin-top: 4px;
+  font-size: 11px;
+  color: var(--finity-secondary-text);
+}
+
+.finity-switch-field input {
+  position: absolute;
+  right: 14px;
+
+  width: 40px;
+  height: 22px;
+
+  opacity: 0;
+  cursor: pointer;
+}
+
+.finity-switch-track {
+  position: relative;
+  flex-shrink: 0;
+
+  width: 40px;
+  height: 22px;
+
+  border-radius: 20px;
+  background: #d1cddb;
+
+  pointer-events: none;
+  transition: background var(--finity-transition);
+}
+
+.finity-switch-track::after {
+  content: "";
+
+  position: absolute;
+  top: 3px;
+  left: 3px;
+
+  width: 16px;
+  height: 16px;
+
+  border-radius: 50%;
+  background: var(--finity-white);
+
+  transition: transform var(--finity-transition);
+}
+
+.finity-switch-field input:checked
+  + .finity-switch-track {
+  background: var(--finity-primary);
+}
+
+.finity-switch-field input:checked
+  + .finity-switch-track::after {
+  transform: translateX(18px);
+}
+
+.finity-switch-field input:focus-visible
+  + .finity-switch-track {
+  outline: 2px solid var(--finity-primary);
+  outline-offset: 3px;
+}
+
+.finity-switch-field input:disabled
+  + .finity-switch-track {
+  opacity: 0.6;
+}
+
+.finity-switch-field:has(input:disabled) {
+  cursor: not-allowed;
+}
+
+
+/* =========================================
+   09. EMPTY STATE
+========================================= */
+
+.finity-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  padding: 48px 24px;
+
+  text-align: center;
+  white-space: normal;
+}
+
+.finity-empty-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 64px;
+  height: 64px;
+  margin-bottom: 4px;
+
+  border-radius: 18px;
+
+  background: var(--finity-primary-soft);
+  color: var(--finity-primary);
+}
+
+.finity-empty-state h3 {
+  margin: 0;
+
+  color: var(--finity-text);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.finity-empty-state p {
+  max-width: 340px;
+  margin: 0 0 8px;
+
+  color: var(--finity-secondary-text);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+
+/* =========================================
+   10. TOAST NOTIFICATION
+========================================= */
+
+.finity-toast {
+  --toast-color: var(--finity-success);
+  --toast-soft: var(--finity-success-soft);
+
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  z-index: 9999;
+
+  box-sizing: border-box;
+
+  width: 320px;
+  max-width: calc(100vw - 32px);
+
+  background: var(--finity-white);
+
+  border: 1px solid var(--finity-border);
+  border-radius: var(--finity-radius-lg);
+
+  box-shadow:
+    0 8px 32px rgba(37, 34, 56, 0.12),
+    0 2px 6px rgba(37, 34, 56, 0.04);
+
+  overflow: hidden;
+
+  animation: finity-toast-in 0.3s ease-out both;
+}
+
+/* TIPO: SUCESSO */
+
+.finity-toast.success {
+  --toast-color: var(--finity-success);
+  --toast-soft: var(--finity-success-soft);
+}
+
+/* TIPO: ERRO */
+
+.finity-toast.error {
+  --toast-color: #dc2626;
+  --toast-soft: var(--finity-error-soft);
+}
+
+/* TIPO: ALERTA */
+
+.finity-toast.warning {
+  --toast-color: var(--finity-warning);
+  --toast-soft: var(--finity-warning-soft);
+}
+
+/* TIPO: INFORMAÇÃO */
+
+.finity-toast.info {
+  --toast-color: var(--finity-info);
+  --toast-soft: var(--finity-info-soft);
+}
+
+/* CONTEÚDO DO TOAST */
+
+.finity-toast-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 12px;
+}
+
+/* ÍCONE DE STATUS */
+
+.finity-toast-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  width: 34px;
+  height: 34px;
+
+  border-radius: 50%;
+
+  background: var(--toast-soft);
+  color: var(--toast-color);
+}
+
+/* TEXTOS */
+
+.finity-toast-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.finity-toast-text strong {
+  display: block;
+
+  color: var(--finity-text);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.finity-toast-text p {
+  margin: 4px 0 0;
+
+  color: var(--finity-secondary-text);
+  font-size: 12px;
+  line-height: 1.5;
+
+  overflow-wrap: anywhere;
+}
+
+/* BOTÃO FECHAR */
+
+.finity-toast-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  width: 26px;
+  height: 26px;
+  padding: 0;
+
+  border: none;
+  border-radius: var(--finity-radius-sm);
+
+  background: transparent;
+  color: var(--finity-placeholder);
+
+  cursor: pointer;
+  transition: var(--finity-transition);
+}
+
+.finity-toast-close:hover {
+  background: var(--finity-background);
+  color: var(--finity-text);
+}
+
+/* BARRA DE TEMPO */
+
+.finity-toast-progress {
+  width: 100%;
+  height: 3px;
+
+  background: var(--toast-soft);
+}
+
+.finity-toast-progress-bar {
+  width: 100%;
+  height: 100%;
+
+  background: var(--toast-color);
+
+  transform-origin: left;
+
+  animation:
+    finity-toast-countdown
+    var(--toast-duration, 4000ms)
+    linear forwards;
+}
+
+/* ESTADO DE FECHAMENTO */
+
+.finity-toast.closing {
+  pointer-events: none;
+  animation: finity-toast-out 0.25s ease-in both;
+}
+
+
+/* =========================================
+   11. LOADING
+========================================= */
+
+.finity-spin {
+  animation: finity-spin 0.8s linear infinite;
+}
+
+
+/* =========================================
+   12. ANIMAÇÕES
+========================================= */
+
+/* ENTRADA DO MODAL */
+
+@keyframes finity-modal-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ENTRADA DO TOAST */
+
+@keyframes finity-toast-in {
+  from {
+    opacity: 0;
+    transform: translateX(24px) scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+/* SAÍDA DO TOAST */
+
+@keyframes finity-toast-out {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  to {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+}
+
+/* CONTAGEM REGRESSIVA DO TOAST */
+
+@keyframes finity-toast-countdown {
+  from {
+    transform: scaleX(1);
+  }
+
+  to {
+    transform: scaleX(0);
+  }
+}
+
+/* LOADING */
+
+@keyframes finity-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+/* =========================================
+   13. ACESSIBILIDADE
+========================================= */
+
+.finity-modal-close:focus-visible,
+.finity-btn:focus-visible,
+.finity-type-option:focus-visible,
+.finity-icon-button:focus-visible,
+.finity-toast-close:focus-visible {
+  outline: 2px solid var(--finity-primary);
+  outline-offset: 2px;
+}
+
+/* REDUÇÃO DE MOVIMENTO */
+
+@media (prefers-reduced-motion: reduce) {
+  .finity-modal[open],
+  .finity-toast,
+  .finity-toast.closing,
+  .finity-toast-progress-bar,
+  .finity-spin {
+    animation: none;
+  }
+
+  .finity-modal-close,
+  .finity-field input,
+  .finity-field textarea,
+  .finity-field select,
+  .finity-type-option,
+  .finity-btn,
+  .finity-icon-button,
+  .finity-toast-close,
+  .finity-switch-track,
+  .finity-switch-track::after {
+    transition: none;
+  }
+}
+
+
+/* =========================================
+   14. RESPONSIVIDADE
+========================================= */
+
+@media (max-width: 480px) {
+
+  /* MODAL */
+
+  .finity-modal-header,
+  .finity-modal-body {
+    padding: 20px;
+  }
+
+  .finity-modal-footer {
+    padding: 16px 20px;
+  }
+
+  /* TOAST */
+
+  .finity-toast {
+    top: 16px;
+    right: 16px;
+    left: 16px;
+
+    width: auto;
+    max-width: none;
+  }
+
+  /* EMPTY STATE */
+
+  .finity-empty-state {
+    padding: 32px 16px;
+  }
+}
