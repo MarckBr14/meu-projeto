@@ -2,15 +2,15 @@
 import { api } from "./api";
 
 export const finityApi = {
-  // DASHBOARD
+  // Dashboard
   dashboard: (options) =>
     api.get("/api/dashboard", options),
 
-  // USUÁRIOS
+  // Usuários
   users: (options) =>
     api.get("/api/usuarios", options),
 
-  // CATEGORIAS
+  // Categorias
   categories: (options) =>
     api.get("/api/categorias", options),
 
@@ -20,36 +20,42 @@ export const finityApi = {
   updateCategory: (id, data, options) =>
     api.put(`/api/categorias/${id}`, data, options),
 
-  // CENTROS DE CUSTO
+  // Centros de custo
   costCenters: (options) =>
     api.get("/api/centros-custo", options),
 
-  // CONTAS A PAGAR
+  createCostCenter: (data, options) =>
+    api.post("/api/centros-custo", data, options),
+
+  updateCostCenter: (id, data, options) =>
+    api.put(`/api/centros-custo/${id}`, data, options),
+
+  // Contas a pagar
   payables: (options) =>
     api.get("/api/contas-pagar", options),
 
   payable: (id, options) =>
     api.get(`/api/contas-pagar/${id}`, options),
 
-  // CONTAS A RECEBER
+  // Contas a receber
   receivables: (options) =>
     api.get("/api/contas-receber", options),
 
   receivable: (id, options) =>
     api.get(`/api/contas-receber/${id}`, options),
 
-  // MOVIMENTAÇÕES
+  // Movimentações
   movements: (options) =>
     api.get("/api/movimentacoes", options),
 
   movement: (id, options) =>
     api.get(`/api/movimentacoes/${id}`, options),
 
-  // EMPRESAS
+  // Empresas
   companies: (options) =>
     api.get("/api/empresas", options),
 
-  // PERFIS
+  // Perfis
   profiles: (options) =>
     api.get("/api/perfis", options),
 };
