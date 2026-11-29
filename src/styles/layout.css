@@ -1,0 +1,260 @@
+.sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  width: 200px;
+  padding: 14px 11px;
+  background: #fff;
+  border-right: 1px solid #eeeeF3;
+}
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 34px;
+  margin: 0 3px 22px;
+  color: #11075d;
+  text-decoration: none;
+}
+
+.brand-mark {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border-radius: 7px;
+  background: #16075f;
+  color: white;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.brand-name {
+  font-family: monospace;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.sidebar-search {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 24px;
+  padding: 0 8px;
+  border: 1px solid #e4e4e9;
+  border-radius: 5px;
+  color: #a3a3ad;
+}
+
+.sidebar-search input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  color: #333;
+  font-size: 10px;
+}
+
+.sidebar-nav {
+  flex: 1;
+  overflow-y: auto;
+  padding-top: 20px;
+}
+
+.sidebar-group {
+  margin-bottom: 20px;
+}
+
+.sidebar-group h2 {
+  margin: 0 0 7px;
+  color: #aaaab2;
+  font-size: 8px;
+  font-weight: 500;
+}
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 31px;
+  margin-bottom: 5px;
+  padding: 0 8px;
+  border-radius: 5px;
+  color: #26252d;
+  font-family: monospace;
+  font-size: 11px;
+  text-decoration: none;
+}
+
+.sidebar-link:hover {
+  background: #f4f2ff;
+  color: #2510a5;
+}
+
+.sidebar-link.active {
+  background: linear-gradient(105deg, #21116f, #0d0634);
+  color: #fff;
+}
+
+.sidebar-logout {
+  flex: 0 0 auto;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.app-content {
+  min-height: 100vh;
+  margin-left: 200px;
+}
+
+@media (max-width: 700px) {
+  .sidebar {
+    width: 62px;
+    padding-inline: 8px;
+  }
+
+  .brand-name,
+  .sidebar-search,
+  .sidebar-group h2,
+  .sidebar-link span {
+    display: none;
+  }
+
+  .sidebar-brand {
+    justify-content: center;
+    margin-inline: 0;
+  }
+
+  .sidebar-link {
+    justify-content: center;
+    padding: 0;
+  }
+
+  .app-content {
+    margin-left: 62px;
+  }
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 52px;
+  padding: 0 14px;
+  background: rgba(255, 255, 255, 0.96);
+  border-bottom: 1px solid #f0f0f3;
+}
+
+.topbar-left,
+.history-buttons,
+.topbar-actions,
+.profile-button,
+.period-button {
+  display: flex;
+  align-items: center;
+}
+
+.topbar-left {
+  gap: 10px;
+  min-width: 0;
+}
+
+.history-buttons {
+  gap: 5px;
+}
+
+.history-buttons button,
+.icon-button {
+  display: grid;
+  width: 22px;
+  height: 22px;
+  place-items: center;
+  border: 1px solid #dedee5;
+  border-radius: 4px;
+  background: white;
+  color: #85858e;
+  cursor: pointer;
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #aaaab2;
+  font-size: 9px;
+}
+
+.breadcrumb strong {
+  color: #55545e;
+  font-weight: 500;
+}
+
+.topbar-actions {
+  gap: 12px;
+}
+
+.profile-button {
+  gap: 5px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #777680;
+  cursor: pointer;
+}
+
+.profile-avatar {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  border-radius: 50%;
+  background: #ded9ff;
+  color: #21116f;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.period-button {
+  gap: 7px;
+  min-height: 26px;
+  padding: 0 9px;
+  border: 1px solid #21116f;
+  border-radius: 5px;
+  background: white;
+  color: #21116f;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+@media (max-width: 520px) {
+  .topbar {
+    height: 46px;
+    padding-inline: 8px;
+  }
+
+  .history-buttons,
+  .breadcrumb span:first-child,
+  .notification-button,
+  .profile-button svg {
+    display: none;
+  }
+
+  .topbar-actions {
+    gap: 7px;
+  }
+
+  .period-button {
+    padding-inline: 6px;
+    font-size: 9px;
+  }
+}

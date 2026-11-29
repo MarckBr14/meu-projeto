@@ -1,0 +1,66 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap");
+
+:root {
+  font-family: "DM Sans", Arial, sans-serif;
+  color: #17171c;
+  background: #f6f7fb;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  --finity-purple: #2810c5;
+  --finity-dark-purple: #100747;
+  --finity-muted: #858592;
+  --finity-border: #e6e7ec;
+  --finity-surface: #ffffff;
+  --finity-background: #f6f7fb;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-width: 320px;
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--finity-background);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+}
+
+.app-layout {
+  min-height: 100vh;
+}
+
+.app-main {
+  min-height: calc(100vh - 52px);
+  padding: 24px 13px;
+  background: var(--finity-background);
+}
+
+@media (max-width: 700px) {
+  .app-main {
+    padding: 16px 10px;
+  }
+}
