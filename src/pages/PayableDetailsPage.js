@@ -1,6 +1,6 @@
+
 import {
   useCallback,
-  useMemo,
   useState,
   useRef,
 } from "react";
@@ -8,12 +8,10 @@ import {
 import {
   Link,
   useParams,
-  useNavigate,
 } from "react-router-dom";
 
 import {
   ArrowLeft,
-  Wallet,
   CalendarDays,
   CalendarClock,
   Building2,
@@ -21,17 +19,20 @@ import {
   FileText,
   Pencil,
   Printer,
-  Banknote,
   CheckCircle2,
-  Clock3,
   Ban,
   Info,
   SearchX,
+  History,
+  Hash,
+  Clock3,
 } from "lucide-react";
 
 import ApiFeedback from "../components/api/ApiFeedback";
 import PaymentModal from "../components/finance/PaymentModal";
 import PaymentHistory from "../components/finance/PaymentHistory";
+import PaymentTracker from "../components/finance/PaymentTracker";
+import Skeleton from "../components/ui/Skeleton";
 import Toast from "../components/ui/Toast";
 
 import useApiResource from "../hooks/useApiResource";
@@ -41,18 +42,62 @@ import { getSession } from "../services/auth";
 
 import {
   asArray,
-  formatCurrency,
   formatDate,
 } from "../utils/finance";
 
 import "../styles/forms.css";
 import "../styles/ui.css";
+import "../styles/financial-track.css";
 
 // ============================================
 // CONSTANTES
 // ============================================
 
 const PAYABLES_ROUTE = "/contas-a-pagar";
+
+const PAYABLE_STATUSES = {
+  paga: {
+    label: "Paga",
+    group: "Paga",
+    className: "complete",
+  },
+
+  quitada: {
+    label: "Paga",
+    group: "Paga",
+    className: "complete",
+  },
+
+  parcial: {
+    label: "Parcial",
+    group: "Parcial",
+    className: "pending",
+  },
+
+  vencida: {
+    label: "Vencida",
+    group: "Vencida",
+    className: "overdue",
+  },
+
+  pendente: {
+    label: "Pendente",
+    group: "Pendente",
+    className: "pending",
+  },
+
+  "a vencer": {
+    label: "A vencer",
+    group: "AVencer",
+    className: "pending",
+  },
+
+  cancelada: {
+    label: "Cancelada",
+    group: "Cancelada",
+    className: "cancelled",
+  },
+};
 
 // ============================================
 // FUNÇÕES AUXILIARES
@@ -70,12 +115,24 @@ function belongsToCompany(item, companyId) {
   return Number(item?.idEmpresa) === companyId;
 }
 
+function isValidAccount(account, id, companyId) {
+  return (
+    Boolean(account) &&
+    Number(account.id) === id &&
+    belongsToCompany(account, companyId)
+  );
+}
+
 function normalizeText(value) {
   return String(value ?? "")
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase()
     .trim();
+}
+
+function formatAccountId(id) {
+  return `#${String(id).padStart(5, "0")}`;
 }
 
 function formatDateTime(value) {
@@ -112,12 +169,8 @@ function getTodayKey() {
 }
 
 function getDateKey(value) {
-  if (!value) {
-    return "";
-  }
-
   return (
-    String(value).match(
+    String(value ?? "").match(
       /^\d{4}-\d{2}-\d{2}/
     )?.[0] || ""
   );
@@ -162,7 +215,7 @@ function getDaysUntilDue(value) {
 }
 
 // ============================================
-// VALORES FINANCEIROS
+// INFORMAÇÕES FINANCEIRAS
 // ============================================
 
 function getOptionalAmount(value) {
@@ -212,17 +265,6 @@ function getFinancialValues(account) {
   };
 }
 
-function formatOptionalCurrency(value) {
-  return value === null ||
-    value === undefined
-    ? "—"
-    : formatCurrency(value);
-}
-
-// ============================================
-// STATUS DA CONTA
-// ============================================
-
 function getPayableStatus(account) {
   const state = normalizeText(
     account.situacao
@@ -232,65 +274,29 @@ function getPayableStatus(account) {
     account.cancelada ||
     state === "cancelada"
   ) {
-    return {
-      label: "Cancelada",
-      className: "cancelled",
-      group: "Cancelada",
-    };
+    return PAYABLE_STATUSES.cancelada;
   }
 
-  switch (state) {
-    case "paga":
-    case "quitada":
-      return {
-        label: "Paga",
-        className: "complete",
-        group: "Paga",
-      };
+  return PAYABLE_STATUSES[state] ?? {
+    label:
+      account.situacao ||
+      "Não apurado",
 
-    case "parcial":
-      return {
-        label: "Parcial",
-        className: "pending",
-        group: "Parcial",
-      };
-
-    case "vencida":
-      return {
-        label: "Vencida",
-        className: "overdue",
-        group: "Vencida",
-      };
-
-    case "pendente":
-      return {
-        label: "Pendente",
-        className: "pending",
-        group: "Pendente",
-      };
-
-    case "a vencer":
-      return {
-        label: "A vencer",
-        className: "pending",
-        group: "AVencer",
-      };
-
-    default:
-      return {
-        label:
-          account.situacao ||
-          "Não apurado",
-
-        className: "unknown",
-        group: "NaoApurado",
-      };
-  }
+    group: "NaoApurado",
+    className: "unknown",
+  };
 }
 
 // ============================================
 // DISPONIBILIDADE DO PAGAMENTO
 // ============================================
+
+function paymentUnavailable(reason) {
+  return {
+    enabled: false,
+    reason,
+  };
+}
 
 function getPaymentAvailability({
   account,
@@ -298,34 +304,30 @@ function getPaymentAvailability({
   status,
 }) {
   if (!account || !financial || !status) {
-    return {
-      enabled: false,
-      reason: "Conta indisponível",
-    };
+    return paymentUnavailable(
+      "Conta indisponível"
+    );
   }
 
   if (
     account.cancelada ||
     status.group === "Cancelada"
   ) {
-    return {
-      enabled: false,
-      reason: "Conta cancelada",
-    };
+    return paymentUnavailable(
+      "Conta cancelada"
+    );
   }
 
   if (status.group === "Paga") {
-    return {
-      enabled: false,
-      reason: "Conta quitada",
-    };
+    return paymentUnavailable(
+      "Conta totalmente quitada"
+    );
   }
 
   if (status.group === "NaoApurado") {
-    return {
-      enabled: false,
-      reason: "Situação financeira não confirmada",
-    };
+    return paymentUnavailable(
+      "Situação financeira não confirmada"
+    );
   }
 
   const balance = toCents(
@@ -333,17 +335,15 @@ function getPaymentAvailability({
   );
 
   if (balance === null) {
-    return {
-      enabled: false,
-      reason: "Saldo pendente indisponível",
-    };
+    return paymentUnavailable(
+      "Saldo pendente indisponível"
+    );
   }
 
   if (balance <= 0) {
-    return {
-      enabled: false,
-      reason: "Conta sem saldo pendente",
-    };
+    return paymentUnavailable(
+      "Conta sem saldo pendente"
+    );
   }
 
   if (
@@ -351,19 +351,18 @@ function getPaymentAvailability({
       Number(account.idCategoria)
     )
   ) {
-    return {
-      enabled: false,
-      reason: "Categoria inválida",
-    };
+    return paymentUnavailable(
+      "Categoria inválida"
+    );
   }
 
   if (
-    typeof finityApi.registerPayment !== "function"
+    typeof finityApi.registerPayment !==
+    "function"
   ) {
-    return {
-      enabled: false,
-      reason: "Serviço de pagamento indisponível",
-    };
+    return paymentUnavailable(
+      "Serviço de pagamento indisponível"
+    );
   }
 
   return {
@@ -429,32 +428,25 @@ function validatePaymentPayload(
 // INFORMAÇÕES RELACIONADAS
 // ============================================
 
-function findCompanyItem(
+function getRelatedName(
   collection,
   id,
   companyId
 ) {
-  return asArray(collection).find(
-    (item) =>
-      belongsToCompany(item, companyId) &&
-      String(item.id) === String(id)
+  if (!isValidId(Number(id))) {
+    return "Não informado";
+  }
+
+  const item = asArray(collection).find(
+    (entry) =>
+      belongsToCompany(entry, companyId) &&
+      Number(entry.id) === Number(id)
   );
-}
 
-function getRelatedName(
-  item,
-  id,
-  fallback = "Não informado"
-) {
-  if (item?.nome) {
-    return item.nome;
-  }
-
-  if (isValidId(Number(id))) {
-    return `Registro #${id}`;
-  }
-
-  return fallback;
+  return (
+    item?.nome ||
+    `Registro #${id}`
+  );
 }
 
 // ============================================
@@ -535,10 +527,9 @@ async function loadPageData({
   );
 
   if (
-    !account ||
-    Number(account.id) !== id ||
-    !belongsToCompany(
+    !isValidAccount(
       account,
+      id,
       companyId
     )
   ) {
@@ -578,521 +569,464 @@ async function loadPageData({
       paymentHistory.paymentsError,
 
     partialData:
-      categories === null ||
-      centers === null,
+      !Array.isArray(categories) ||
+      !Array.isArray(centers),
   };
 }
 
 // ============================================
-// COMPONENTE: CABEÇALHO
+// CABEÇALHO
 // ============================================
 
-function PayableDetailsHeading() {
+function TrackHeading({
+  account,
+  status,
+  busy = false,
+  onPrint,
+}) {
+  const canEdit =
+    Boolean(account && status) &&
+    status.group !== "Cancelada" &&
+    !busy;
+
   return (
-    <div className="form-page-heading">
-      <div>
+    <header className="track-page-heading animate-slide-up">
+      <div className="track-heading-content">
+        <div className="track-eyebrow">
+          <CalendarClock size={15} />
+
+          Acompanhamento financeiro
+        </div>
+
         <h1>
-          Detalhes da Conta a Pagar
+          {account?.descricao ||
+            "Detalhes da conta a pagar"}
         </h1>
 
         <p>
-          Consulte as informações do
-          compromisso financeiro.
+          {account
+            ? `Conta a pagar ${formatAccountId(
+                account.id
+              )} · Acompanhe seu compromisso financeiro.`
+            : "Consulte os dados do compromisso financeiro."}
         </p>
       </div>
 
-      <div className="form-heading-actions">
-        <Link
-          className="secondary-action"
-          to={PAYABLES_ROUTE}
-        >
-          <ArrowLeft size={15} />
-          Voltar
-        </Link>
+      {account && (
+        <div className="track-heading-actions">
+          <button
+            type="button"
+            className="track-secondary-button"
+            onClick={onPrint}
+            disabled={busy}
+          >
+            <Printer size={17} />
+
+            Imprimir
+          </button>
+
+          {canEdit && (
+            <Link
+              className="track-secondary-button"
+              to={`${PAYABLES_ROUTE}/${account.id}/editar`}
+            >
+              <Pencil size={16} />
+
+              Editar conta
+            </Link>
+          )}
+        </div>
+      )}
+    </header>
+  );
+}
+
+// ============================================
+// CABEÇALHO DOS PAINÉIS
+// ============================================
+
+function PanelHeading({
+  icon: Icon,
+  title,
+  description,
+}) {
+  return (
+    <div className="track-panel-heading">
+      <div className="track-panel-icon">
+        <Icon size={20} />
+      </div>
+
+      <div>
+        <h2>{title}</h2>
+
+        {description && (
+          <p>{description}</p>
+        )}
       </div>
     </div>
   );
 }
 
 // ============================================
-// COMPONENTE: STATUS
-// ============================================
-
-function PayableStatus({ status }) {
-  return (
-    <span
-      className={`table-status ${status.className}`}
-    >
-      {status.label}
-    </span>
-  );
-}
-
-// ============================================
-// COMPONENTE: RESUMO PRINCIPAL
-// ============================================
-
-function PayableHero({
-  account,
-  status,
-  financial,
-  categoryName,
-  centerName,
-}) {
-  return (
-    <section className="form-card detail-hero payable-hero">
-      <div className="detail-type-icon expense">
-        <Wallet size={26} />
-      </div>
-
-      <div className="detail-hero-value">
-        <span>Valor original</span>
-
-        <strong>
-          {formatOptionalCurrency(
-            financial.originalAmount
-          )}
-        </strong>
-
-        <div className="detail-date">
-          <CalendarDays size={14} />
-
-          <span>
-            {formatDate(
-              account.dataVencimento
-            )}
-          </span>
-
-          <PayableStatus status={status} />
-        </div>
-      </div>
-
-      <div className="detail-hero-meta">
-        <span>
-          <Tag size={14} />
-          Categoria
-        </span>
-
-        <strong>{categoryName}</strong>
-      </div>
-
-      <div className="detail-hero-meta">
-        <span>
-          <Building2 size={14} />
-          Centro de custo
-        </span>
-
-        <strong>{centerName}</strong>
-      </div>
-    </section>
-  );
-}
-
-// ============================================
-// COMPONENTE: SITUAÇÃO FINANCEIRA
-// ============================================
-
-function PayableFinancialSummary({
-  financial,
-}) {
-  const hasMissingInformation =
-    financial.paidAmount === null ||
-    financial.pendingBalance === null;
-
-  return (
-    <section className="form-card payable-financial-card">
-      <h2>
-        <Wallet size={18} />
-        Situação financeira
-      </h2>
-
-      <p className="form-hint">
-        Acompanhe os valores relacionados
-        ao compromisso financeiro.
-      </p>
-
-      <div className="payable-financial-grid">
-        <div className="payable-financial-item original">
-          <span>Valor original</span>
-
-          <strong>
-            {formatOptionalCurrency(
-              financial.originalAmount
-            )}
-          </strong>
-
-          <small>
-            Valor cadastrado da conta
-          </small>
-        </div>
-
-        <div className="payable-financial-item paid">
-          <span>Valor pago</span>
-
-          <strong>
-            {formatOptionalCurrency(
-              financial.paidAmount
-            )}
-          </strong>
-
-          <small>
-            Pagamentos registrados
-          </small>
-        </div>
-
-        <div className="payable-financial-item pending">
-          <span>Saldo pendente</span>
-
-          <strong>
-            {formatOptionalCurrency(
-              financial.pendingBalance
-            )}
-          </strong>
-
-          <small>
-            Valor restante para pagamento
-          </small>
-        </div>
-      </div>
-
-      {hasMissingInformation && (
-        <div
-          className="detail-info-banner"
-          role="status"
-        >
-          <Info size={16} />
-
-          <span>
-            Não foi possível obter todas
-            as informações financeiras
-            desta conta.
-          </span>
-        </div>
-      )}
-    </section>
-  );
-}
-
-// ============================================
-// COMPONENTE: CAMPO DE INFORMAÇÃO
+// CAMPO DE INFORMAÇÃO
 // ============================================
 
 function DetailField({
+  icon: Icon,
   label,
   children,
 }) {
   return (
-    <div className="detail-field">
-      <small>{label}</small>
+    <div className="track-detail-field">
+      <div
+        className="track-field-icon"
+        aria-hidden="true"
+      >
+        <Icon size={18} />
+      </div>
 
-      <strong>{children}</strong>
+      <div className="track-field-content">
+        <dt>{label}</dt>
+
+        <dd>{children}</dd>
+      </div>
     </div>
   );
 }
 
 // ============================================
-// COMPONENTE: INFORMAÇÕES DA CONTA
+// INFORMAÇÕES DA CONTA
 // ============================================
 
 function PayableInformation({
   account,
-  status,
   categoryName,
   centerName,
 }) {
-  const daysUntilDue = getDaysUntilDue(
-    account.dataVencimento
-  );
-
-  let dueDescription = "Não informado";
-
-  if (daysUntilDue !== null) {
-    if (daysUntilDue < 0) {
-      const days = Math.abs(daysUntilDue);
-
-      dueDescription =
-        `Há ${days} ${days === 1 ? "dia" : "dias"}`;
-    } else if (daysUntilDue === 0) {
-      dueDescription = "Hoje";
-    } else if (daysUntilDue === 1) {
-      dueDescription = "Amanhã";
-    } else {
-      dueDescription =
-        `Em ${daysUntilDue} dias`;
-    }
-  }
-
   return (
-    <section className="form-card detail-information">
-      <h2>
-        <FileText size={18} />
-        Informações da conta
-      </h2>
+    <section className="track-panel track-information animate-slide-up animation-delay-2">
+      <PanelHeading
+        icon={FileText}
+        title="Informações da conta"
+        description="Identificação e classificação do compromisso."
+      />
 
-      <div className="detail-description">
-        <small>Descrição</small>
-
-        <p>
-          {account.descricao ||
-            "Sem descrição"}
-        </p>
-      </div>
-
-      <div className="detail-fields">
-        <DetailField label="Identificação">
-          #{String(account.id).padStart(5, "0")}
-        </DetailField>
-
-        <DetailField label="Status">
-          <PayableStatus status={status} />
-        </DetailField>
-
-        <DetailField label="Data de emissão">
-          <CalendarDays size={14} />
-
-          {formatDate(
-            account.dataEmissao
-          )}
-        </DetailField>
-
-        <DetailField label="Data de vencimento">
-          <CalendarClock size={14} />
-
-          {formatDate(
-            account.dataVencimento
-          )}
-        </DetailField>
-
-        <DetailField label="Referência do vencimento">
-          <Clock3 size={14} />
-
-          {dueDescription}
-        </DetailField>
-
-        <DetailField label="Categoria">
-          <Tag size={14} />
-
+      <dl className="track-detail-fields">
+        <DetailField
+          icon={Tag}
+          label="Categoria"
+        >
           {categoryName}
         </DetailField>
 
-        <DetailField label="Centro de custo">
-          <Building2 size={14} />
-
+        <DetailField
+          icon={Building2}
+          label="Centro de custo"
+        >
           {centerName}
         </DetailField>
 
-        <DetailField label="Data de cadastro">
+        <DetailField
+          icon={CalendarDays}
+          label="Data de emissão"
+        >
+          {account.dataEmissao
+            ? formatDate(account.dataEmissao)
+            : "Não informada"}
+        </DetailField>
+
+        <DetailField
+          icon={Hash}
+          label="Identificação"
+        >
+          {formatAccountId(account.id)}
+        </DetailField>
+
+        <DetailField
+          icon={Clock3}
+          label="Data de cadastro"
+        >
           {formatDateTime(
             account.dataCadastro
           )}
         </DetailField>
+      </dl>
+    </section>
+  );
+}
+
+// ============================================
+// HISTÓRICO DA CONTA
+// ============================================
+
+function TimelineItem({
+  icon: Icon,
+  title,
+  date,
+  description,
+  variant = "success",
+}) {
+  return (
+    <li
+      className={`track-timeline-item ${variant}`}
+    >
+      <div
+        className="track-timeline-marker"
+        aria-hidden="true"
+      >
+        <Icon size={17} />
       </div>
-    </section>
+
+      <div className="track-timeline-content">
+        <strong>{title}</strong>
+
+        <span>{date}</span>
+
+        {description && (
+          <p>{description}</p>
+        )}
+      </div>
+    </li>
   );
 }
-
-// ============================================
-// COMPONENTE: CONTA CANCELADA
-// ============================================
-
-function CancellationNotice({
-  status,
-}) {
-  if (status.group !== "Cancelada") {
-    return null;
-  }
-
-  return (
-    <section className="form-card cancellation-card">
-      <h2>
-        <Ban size={18} />
-        Conta cancelada
-      </h2>
-
-      <p className="form-hint">
-        Esta conta foi cancelada.
-        As ações de edição e pagamento
-        estão indisponíveis.
-      </p>
-    </section>
-  );
-}
-
-// ============================================
-// COMPONENTE: AÇÕES RÁPIDAS
-// ============================================
-
-function PayableQuickActions({
-  account,
-  status,
-  paymentAvailability,
-  onRegisterPayment,
-  onPrint,
-}) {
-  const navigate = useNavigate();
-
-  const cancelled =
-    status.group === "Cancelada";
-
-  return (
-    <section className="form-card quick-actions">
-      <h2>Ações rápidas</h2>
-
-      {/* EDITAR CONTA */}
-
-      <button
-        type="button"
-        disabled={cancelled}
-        onClick={() =>
-          navigate(
-            `${PAYABLES_ROUTE}/${account.id}/editar`
-          )
-        }
-      >
-        <Pencil size={18} />
-
-        <span>
-          <strong>Editar conta</strong>
-
-          <small>
-            {cancelled
-              ? "Conta cancelada"
-              : "Alterar informações da conta"}
-          </small>
-        </span>
-      </button>
-
-      {/* REGISTRAR PAGAMENTO */}
-
-      <button
-        type="button"
-        disabled={!paymentAvailability.enabled}
-        title={paymentAvailability.reason}
-        onClick={onRegisterPayment}
-      >
-        <Banknote size={18} />
-
-        <span>
-          <strong>
-            Registrar pagamento
-          </strong>
-
-          <small>
-            {paymentAvailability.reason}
-          </small>
-        </span>
-      </button>
-
-      {/* CANCELAR CONTA */}
-
-      <button
-        type="button"
-        className="quick-action-danger"
-        disabled
-        title="Cancelamento em preparação"
-      >
-        <Ban size={18} />
-
-        <span>
-          <strong>Cancelar conta</strong>
-
-          <small>
-            {cancelled
-              ? "Conta já cancelada"
-              : "Em preparação"}
-          </small>
-        </span>
-      </button>
-
-      {/* IMPRIMIR DETALHES */}
-
-      <button
-        type="button"
-        className="quick-action-print"
-        onClick={onPrint}
-      >
-        <Printer size={18} />
-
-        <span>
-          <strong>Imprimir detalhes</strong>
-
-          <small>
-            Gerar versão para impressão
-          </small>
-        </span>
-      </button>
-    </section>
-  );
-}
-
-// ============================================
-// COMPONENTE: HISTÓRICO DA CONTA
-// ============================================
 
 function PayableHistory({
   account,
   status,
 }) {
   return (
-    <section className="form-card history-card">
-      <h2>Histórico da conta</h2>
+    <section className="track-panel track-history animate-slide-up animation-delay-3">
+      <PanelHeading
+        icon={History}
+        title="Histórico da conta"
+        description="Ciclo de vida do compromisso."
+      />
 
-      <div className="history-item history-success">
-        <span>
-          <CheckCircle2 size={17} />
-        </span>
+      <ol className="track-timeline">
+        <TimelineItem
+          icon={CheckCircle2}
+          title="Conta cadastrada"
+          date={formatDateTime(
+            account.dataCadastro
+          )}
+          description="Compromisso financeiro registrado no sistema."
+        />
 
-        <div>
-          <strong>Conta cadastrada</strong>
-
-          <small>
-            {formatDateTime(
-              account.dataCadastro
-            )}
-          </small>
-
-          <p className="history-description">
-            Compromisso financeiro
-            registrado no sistema.
-          </p>
-        </div>
-      </div>
-
-      {status.group === "Cancelada" && (
-        <div className="history-item history-error">
-          <span>
-            <Ban size={17} />
-          </span>
-
-          <div>
-            <strong>Conta cancelada</strong>
-
-            <small>
-              {account.dataCancelamento
+        {status.group === "Cancelada" && (
+          <TimelineItem
+            icon={Ban}
+            title="Conta cancelada"
+            date={
+              account.dataCancelamento
                 ? formatDateTime(
                     account.dataCancelamento
                   )
-                : "Data não disponibilizada"}
-            </small>
-          </div>
-        </div>
-      )}
+                : "Data não disponibilizada"
+            }
+            variant="error"
+          />
+        )}
+      </ol>
 
-      <p className="form-hint history-footer">
-        São exibidos somente os eventos
-        disponibilizados pela API.
-      </p>
+      <div className="track-history-footer">
+        <Info size={14} />
+
+        <span>
+          São exibidos somente os eventos
+          disponibilizados pela API.
+        </span>
+      </div>
     </section>
   );
 }
 
 // ============================================
-// COMPONENTE: ESTADO VAZIO
+// AVISOS
+// ============================================
+
+function TrackNotice({
+  children,
+  variant = "info",
+}) {
+  const Icon =
+    variant === "cancelled"
+      ? Ban
+      : Info;
+
+  return (
+    <div
+      className={`track-notice ${variant}`}
+      role="status"
+    >
+      <Icon size={18} />
+
+      <div>{children}</div>
+    </div>
+  );
+}
+
+function CancellationNotice({ status }) {
+  if (status.group !== "Cancelada") {
+    return null;
+  }
+
+  return (
+    <TrackNotice variant="cancelled">
+      <strong>Conta cancelada</strong>
+
+      <p>
+        Esta conta foi cancelada.
+        As ações de edição e pagamento
+        estão indisponíveis.
+      </p>
+    </TrackNotice>
+  );
+}
+
+// ============================================
+// ESTADO DE CARREGAMENTO
+// ============================================
+
+function TrackSkeleton() {
+  return (
+    <div
+      className="track-skeleton"
+      role="status"
+      aria-label="Carregando detalhes da conta"
+    >
+      <div className="track-skeleton-hero">
+        <div className="track-skeleton-header">
+          <Skeleton
+            width="100px"
+            height="30px"
+          />
+
+          <Skeleton
+            variant="rounded"
+            width="70px"
+            height="26px"
+          />
+        </div>
+
+        <div className="track-skeleton-overview">
+          <div>
+            <Skeleton
+              width="120px"
+              height="14px"
+            />
+
+            <Skeleton
+              width="65%"
+              height="46px"
+            />
+
+            <Skeleton
+              variant="rounded"
+              width="145px"
+              height="28px"
+            />
+          </div>
+
+          <Skeleton
+            variant="rounded"
+            height="112px"
+          />
+        </div>
+
+        <Skeleton
+          width="180px"
+          height="14px"
+        />
+
+        <Skeleton
+          variant="rounded"
+          height="10px"
+        />
+
+        <div className="track-skeleton-header">
+          <Skeleton
+            width="110px"
+            height="32px"
+          />
+
+          <Skeleton
+            width="110px"
+            height="32px"
+          />
+        </div>
+      </div>
+
+      <div className="track-details-grid">
+        <div className="track-panel track-skeleton-panel">
+          <Skeleton
+            width="190px"
+            height="22px"
+          />
+
+          {Array.from(
+            { length: 4 },
+            (_, index) => (
+              <div
+                className="track-skeleton-field"
+                key={index}
+              >
+                <Skeleton
+                  variant="rounded"
+                  width="40px"
+                  height="40px"
+                />
+
+                <div>
+                  <Skeleton
+                    width="100px"
+                    height="12px"
+                  />
+
+                  <Skeleton
+                    width="75%"
+                    height="16px"
+                  />
+                </div>
+              </div>
+            )
+          )}
+        </div>
+
+        <div className="track-panel track-skeleton-panel">
+          <Skeleton
+            width="160px"
+            height="22px"
+          />
+
+          <Skeleton
+            variant="rounded"
+            height="100px"
+          />
+        </div>
+      </div>
+
+      <div className="track-panel track-skeleton-panel">
+        <Skeleton
+          width="210px"
+          height="22px"
+        />
+
+        <Skeleton
+          variant="rounded"
+          height="60px"
+        />
+      </div>
+    </div>
+  );
+}
+
+// ============================================
+// ESTADO VAZIO
 // ============================================
 
 function PayableEmptyState() {
   return (
-    <section className="form-card">
+    <section className="track-panel">
       <div className="finity-empty-state">
         <div className="finity-empty-icon">
           <SearchX size={28} />
@@ -1109,7 +1043,7 @@ function PayableEmptyState() {
           className="finity-btn finity-btn-primary"
           to={PAYABLES_ROUTE}
         >
-          <ArrowLeft size={15} />
+          <ArrowLeft size={16} />
 
           Voltar para contas a pagar
         </Link>
@@ -1119,28 +1053,50 @@ function PayableEmptyState() {
 }
 
 // ============================================
-// COMPONENTE: DETALHES DA CONTA
+// RODAPÉ
+// ============================================
+
+function TrackFooter() {
+  return (
+    <footer className="track-page-footer">
+      <Link
+        className="track-back-link"
+        to={PAYABLES_ROUTE}
+      >
+        <ArrowLeft size={16} />
+
+        Voltar para contas a pagar
+      </Link>
+
+      <span>
+        Finity · Acompanhamento financeiro
+      </span>
+    </footer>
+  );
+}
+
+// ============================================
+// CONTEÚDO DA PÁGINA
 // ============================================
 
 function PayableDetailsContent({
   id,
   companyId,
 }) {
-  // ==========================================
-  // ESTADOS DA INTERFACE
-  // ==========================================
-
   const [paymentOpen, setPaymentOpen] =
     useState(false);
-
-  const [toast, setToast] =
-    useState(null);
 
   const [paymentSaving, setPaymentSaving] =
     useState(false);
 
   const [awaitingRefresh, setAwaitingRefresh] =
     useState(false);
+
+  const [paymentNeedsReview, setPaymentNeedsReview] =
+    useState(false);
+
+  const [toast, setToast] =
+    useState(null);
 
   const paymentLock = useRef(false);
 
@@ -1168,86 +1124,39 @@ function PayableDetailsContent({
   } = useApiResource(loader);
 
   // ==========================================
-  // CONTA A PAGAR
+  // DADOS DA CONTA
   // ==========================================
 
-  const account = useMemo(() => {
-    const item = data?.account;
+  const account = isValidAccount(
+    data?.account,
+    id,
+    companyId
+  )
+    ? data.account
+    : null;
 
-    if (
-      !item ||
-      Number(item.id) !== id ||
-      !belongsToCompany(
-        item,
-        companyId
-      )
-    ) {
-      return null;
-    }
+  const financial = account
+    ? getFinancialValues(account)
+    : null;
 
-    return item;
-  }, [data, id, companyId]);
-
-  // ==========================================
-  // CATEGORIA E CENTRO DE CUSTO
-  // ==========================================
-
-  const category = useMemo(
-    () =>
-      findCompanyItem(
-        data?.categories,
-        account?.idCategoria,
-        companyId
-      ),
-    [
-      data,
-      account,
-      companyId,
-    ]
-  );
-
-  const center = useMemo(
-    () =>
-      findCompanyItem(
-        data?.centers,
-        account?.idCentroCusto,
-        companyId
-      ),
-    [
-      data,
-      account,
-      companyId,
-    ]
-  );
+  const status = account
+    ? getPayableStatus(account)
+    : null;
 
   const categoryName = getRelatedName(
-    category,
-    account?.idCategoria
+    data?.categories,
+    account?.idCategoria,
+    companyId
   );
 
   const centerName = getRelatedName(
-    center,
-    account?.idCentroCusto
+    data?.centers,
+    account?.idCentroCusto,
+    companyId
   );
 
-  // ==========================================
-  // INFORMAÇÕES FINANCEIRAS
-  // ==========================================
-
-  const financial = useMemo(
-    () =>
-      account
-        ? getFinancialValues(account)
-        : null,
-    [account]
-  );
-
-  const status = useMemo(
-    () =>
-      account
-        ? getPayableStatus(account)
-        : null,
-    [account]
+  const daysUntilDue = getDaysUntilDue(
+    account?.dataVencimento
   );
 
   // ==========================================
@@ -1267,19 +1176,25 @@ function PayableDetailsContent({
     awaitingRefresh &&
     data === previousData.current;
 
-  const paymentAvailability =
+  const busy =
+    loading ||
     paymentSaving ||
-    refreshingAfterPayment ||
-    loading
-      ? {
-          enabled: false,
-          reason: "Atualizando informações",
-        }
-      : getPaymentAvailability({
-          account,
-          financial,
-          status,
-        });
+    refreshingAfterPayment;
+
+  const paymentAvailability =
+    paymentNeedsReview
+      ? paymentUnavailable(
+          "Confira o histórico antes de registrar outro pagamento."
+        )
+      : busy
+        ? paymentUnavailable(
+            "Atualizando informações"
+          )
+        : getPaymentAvailability({
+            account,
+            financial,
+            status,
+          });
 
   // ==========================================
   // NOTIFICAÇÕES
@@ -1294,7 +1209,7 @@ function PayableDetailsContent({
   // ==========================================
 
   function handlePrint() {
-    if (!showAccount) {
+    if (!showAccount || busy) {
       return;
     }
 
@@ -1302,7 +1217,7 @@ function PayableDetailsContent({
   }
 
   // ==========================================
-  // ABRIR MODAL DE PAGAMENTO
+  // CONTROLE DO MODAL
   // ==========================================
 
   function handleOpenPayment() {
@@ -1317,16 +1232,39 @@ function PayableDetailsContent({
     setPaymentOpen(true);
   }
 
-  // ==========================================
-  // FECHAR MODAL DE PAGAMENTO
-  // ==========================================
-
   function handleClosePayment() {
     if (paymentLock.current) {
       return;
     }
 
     setPaymentOpen(false);
+  }
+
+  // ==========================================
+  // ATUALIZAÇÃO APÓS PAGAMENTO
+  // ==========================================
+
+  function refreshAfterPayment() {
+    previousData.current = data;
+
+    setAwaitingRefresh(true);
+
+    setPaymentOpen(false);
+
+    reload();
+  }
+
+  function handleConfirmReview() {
+    if (
+      !showAccount ||
+      busy ||
+      !Array.isArray(data?.payments) ||
+      data?.paymentsError
+    ) {
+      return;
+    }
+
+    setPaymentNeedsReview(false);
   }
 
   // ==========================================
@@ -1354,13 +1292,12 @@ function PayableDetailsContent({
       );
     }
 
-    // Valida novamente a sessão.
-
     const currentSession = getSession();
 
     if (
       !currentSession?.token ||
-      Number(currentSession.idEmpresa) !== companyId ||
+      Number(currentSession.idEmpresa) !==
+        companyId ||
       !isValidId(
         Number(currentSession.idUsuario)
       )
@@ -1370,24 +1307,21 @@ function PayableDetailsContent({
       );
     }
 
-    // Bloqueia envios simultâneos pela interface.
-
     paymentLock.current = true;
 
     setPaymentSaving(true);
 
     try {
-      // Consulta novamente a conta antes
-      // de registrar o pagamento.
+      // Consulta novamente a conta
+      // antes de registrar o pagamento.
 
       const currentAccount =
         await finityApi.payable(id);
 
       if (
-        !currentAccount ||
-        Number(currentAccount.id) !== id ||
-        !belongsToCompany(
+        !isValidAccount(
           currentAccount,
+          id,
           companyId
         )
       ) {
@@ -1415,46 +1349,69 @@ function PayableDetailsContent({
         );
       }
 
-      // Valida o pagamento utilizando
-      // o saldo mais recente da API.
-
       const payment =
         validatePaymentPayload(
           payload,
           currentFinancial.pendingBalance
         );
 
-      // Envia o mesmo contrato utilizado
-      // pelo aplicativo mobile.
+      // Confirma que a sessão continua
+      // sendo a mesma antes do envio.
 
-      await finityApi.registerPayment(
-        id,
-        {
-          idCategoria:
-            currentAccount.idCategoria,
+      const latestSession = getSession();
 
-          idCentroCusto:
-            currentAccount.idCentroCusto,
+      if (
+        !latestSession?.token ||
+        Number(latestSession.idEmpresa) !==
+          companyId ||
+        Number(latestSession.idUsuario) !==
+          Number(currentSession.idUsuario)
+      ) {
+        throw new Error(
+          "Sua sessão foi alterada. Faça login novamente."
+        );
+      }
 
-          valorPago:
-            payment.valorPago,
+      try {
+        // Mantém o contrato atual da API.
 
-          dataPagamento:
-            payment.dataPagamento,
-        }
-      );
+        await finityApi.registerPayment(
+          id,
+          {
+            idCategoria:
+              currentAccount.idCategoria,
 
-      // Bloqueia novos pagamentos até
-      // que os dados sejam atualizados.
+            idCentroCusto:
+              currentAccount.idCentroCusto,
 
-      previousData.current = data;
+            valorPago:
+              payment.valorPago,
 
-      setAwaitingRefresh(true);
+            dataPagamento:
+              payment.dataPagamento,
+          }
+        );
+      } catch (paymentError) {
+        // Não assume que o pagamento falhou.
+        // A API pode ter processado a operação
+        // antes de ocorrer uma falha de conexão.
 
-      // Fecha o modal após confirmação
-      // de sucesso da API.
+        setPaymentNeedsReview(true);
 
-      setPaymentOpen(false);
+        setToast({
+          type: "warning",
+
+          title: "Confira o pagamento",
+
+          message:
+            paymentError?.message ||
+            "Não foi possível confirmar o resultado da operação.",
+        });
+
+        refreshAfterPayment();
+
+        return;
+      }
 
       setToast({
         type: "success",
@@ -1465,9 +1422,7 @@ function PayableDetailsContent({
           "O pagamento foi registrado com sucesso.",
       });
 
-      // Atualiza conta, saldo e histórico.
-
-      reload();
+      refreshAfterPayment();
     } finally {
       paymentLock.current = false;
 
@@ -1480,14 +1435,25 @@ function PayableDetailsContent({
   // ==========================================
 
   return (
-    <section className="form-page detail-page payable-details-page">
-      <PayableDetailsHeading />
-
-      <ApiFeedback
-        loading={loading}
-        error={error}
-        onRetry={reload}
+    <section className="financial-track-page">
+      <TrackHeading
+        account={showAccount ? account : null}
+        status={status}
+        busy={busy || paymentOpen}
+        onPrint={handlePrint}
       />
+
+      {loading && (
+        <TrackSkeleton />
+      )}
+
+      {!loading && error && (
+        <ApiFeedback
+          loading={false}
+          error={error}
+          onRetry={reload}
+        />
+      )}
 
       {!loading &&
         !error &&
@@ -1498,154 +1464,140 @@ function PayableDetailsContent({
       {showAccount && (
         <>
           {data?.partialData && (
-            <div
-              className="detail-info-banner"
-              role="status"
-            >
-              <Info size={16} />
-
-              <span>
-                Algumas informações
-                complementares não puderam
-                ser carregadas.
-              </span>
-            </div>
+            <TrackNotice>
+              Algumas informações
+              complementares não puderam
+              ser carregadas.
+            </TrackNotice>
           )}
 
           {refreshingAfterPayment && (
-            <div
-              className="detail-info-banner"
-              role="status"
-            >
-              <Info size={16} />
-
-              <span>
-                Atualizando o saldo e
-                o histórico de pagamentos.
-              </span>
-            </div>
+            <TrackNotice>
+              Atualizando o saldo e
+              o histórico de pagamentos.
+            </TrackNotice>
           )}
 
-          <div className="detail-grid">
-            {/* CONTEÚDO PRINCIPAL */}
+          {paymentNeedsReview && (
+            <TrackNotice variant="warning">
+              <strong>
+                Pagamento aguardando conferência
+              </strong>
 
-            <div className="detail-main">
-              <PayableHero
-                account={account}
-                status={status}
-                financial={financial}
-                categoryName={categoryName}
-                centerName={centerName}
-              />
+              <p>
+                Confira o saldo e o histórico
+                atualizado para evitar um
+                pagamento duplicado.
+              </p>
 
-              <PayableFinancialSummary
-                financial={financial}
-              />
+              <div className="track-review-actions">
+                <button
+                  type="button"
+                  className="track-secondary-button"
+                  onClick={reload}
+                  disabled={busy}
+                >
+                  Atualizar dados
+                </button>
 
-              <PayableInformation
-                account={account}
-                status={status}
-                categoryName={categoryName}
-                centerName={centerName}
-              />
+                <button
+                  type="button"
+                  className="track-secondary-button"
+                  onClick={handleConfirmReview}
+                  disabled={
+                    busy ||
+                    !Array.isArray(
+                      data?.payments
+                    ) ||
+                    Boolean(data?.paymentsError)
+                  }
+                >
+                  Já conferi o histórico
+                </button>
+              </div>
+            </TrackNotice>
+          )}
 
-              <CancellationNotice
-                status={status}
-              />
+          <PaymentTracker
+            account={account}
+            financial={financial}
+            status={status}
+            daysUntilDue={daysUntilDue}
+            paymentAvailability={
+              paymentAvailability
+            }
+            onRegisterPayment={
+              handleOpenPayment
+            }
+          />
 
-              {/* HISTÓRICO REAL */}
+          <CancellationNotice
+            status={status}
+          />
 
-              <PaymentHistory
-                payments={
-                  data?.payments ?? null
-                }
+          <div className="track-details-grid">
+            <PayableInformation
+              account={account}
+              categoryName={categoryName}
+              centerName={centerName}
+            />
 
-                totalPaid={
-                  financial.paidAmount
-                }
-
-                pendingBalance={
-                  financial.pendingBalance
-                }
-
-                loading={false}
-
-                error={
-                  data?.paymentsError ?? null
-                }
-
-                onRetry={reload}
-
-                onRegisterPayment={
-                  handleOpenPayment
-                }
-
-                canRegisterPayment={
-                  paymentAvailability.enabled
-                }
-              />
-            </div>
-
-            {/* BARRA LATERAL */}
-
-            <aside className="detail-aside">
-              <PayableQuickActions
-                account={account}
-
-                status={status}
-
-                paymentAvailability={
-                  paymentAvailability
-                }
-
-                onRegisterPayment={
-                  handleOpenPayment
-                }
-
-                onPrint={handlePrint}
-              />
-
-              <PayableHistory
-                account={account}
-                status={status}
-              />
-            </aside>
+            <PayableHistory
+              account={account}
+              status={status}
+            />
           </div>
+
+          <div className="track-payments-section animate-slide-up animation-delay-4">
+            <PaymentHistory
+              payments={
+                data?.payments ?? null
+              }
+              totalPaid={
+                financial.paidAmount
+              }
+              pendingBalance={
+                financial.pendingBalance
+              }
+              loading={false}
+              error={
+                data?.paymentsError ?? null
+              }
+              onRetry={reload}
+              onRegisterPayment={
+                handleOpenPayment
+              }
+              canRegisterPayment={
+                paymentAvailability.enabled
+              }
+            />
+          </div>
+
+          <TrackFooter />
         </>
       )}
 
-      {/* MODAL DE PAGAMENTO REAL */}
-
-      {paymentOpen && account && financial && (
-        <PaymentModal
-          key={`payment-${account.id}`}
-
-          open={paymentOpen}
-
-          account={account}
-
-          pendingBalance={
-            financial.pendingBalance
-          }
-
-          onClose={handleClosePayment}
-
-          onSave={handleRegisterPayment}
-        />
-      )}
-
-      {/* NOTIFICAÇÕES */}
+      {paymentOpen &&
+        account &&
+        financial && (
+          <PaymentModal
+            key={`payment-${account.id}`}
+            open={paymentOpen}
+            account={account}
+            pendingBalance={
+              financial.pendingBalance
+            }
+            onClose={handleClosePayment}
+            onSave={handleRegisterPayment}
+          />
+        )}
 
       {toast && (
         <Toast
           type={toast.type}
-
           title={toast.title}
-
           message={toast.message}
-
           duration={4000}
-
           onClose={closeToast}
         />
       )}
@@ -1681,12 +1633,11 @@ export default function PayableDetailsPage() {
     !validAccountId
   ) {
     return (
-      <section className="form-page detail-page payable-details-page">
-        <PayableDetailsHeading />
+      <section className="financial-track-page">
+        <TrackHeading />
 
         <ApiFeedback
           loading={false}
-
           error={
             !validCompany
               ? "Sua sessão não foi identificada. Faça login novamente."

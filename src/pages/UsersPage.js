@@ -1,5 +1,6 @@
 
 import { useCallback, useMemo, useState } from "react";
+
 import {
   Plus,
   Search,
@@ -7,21 +8,28 @@ import {
   ShieldCheck,
   UserRoundCheck,
   UserRoundX,
+  UserRound,
   Pencil,
   SearchX,
   RotateCcw,
+  SlidersHorizontal,
+  CalendarDays,
+  Mail,
+  AlertCircle,
 } from "lucide-react";
 
-import ApiFeedback from "../components/api/ApiFeedback";
-import MetricCards from "../components/admin/MetricCards";
 import UserModal from "../components/admin/UserModal";
 import Toast from "../components/ui/Toast";
+import Select from "../components/ui/Select";
+import Skeleton from "../components/ui/Skeleton";
 
 import useApiResource from "../hooks/useApiResource";
 
 import { finityApi } from "../services/finityApi";
 import { getSession } from "../services/auth";
 import { asArray, formatDate } from "../utils/finance";
+
+import "../styles/users.css";
 
 // ============================================
 // CONSTANTES
@@ -36,23 +44,40 @@ const DEFAULT_FILTERS = {
 };
 
 const STATUS_OPTIONS = [
-  "Todos",
-  "Ativo",
-  "Inativo",
+  { value: "Todos", label: "Todos os status" },
+  { value: "Ativo", label: "Ativos" },
+  { value: "Inativo", label: "Inativos" },
 ];
 
 const TABLE_COLUMNS = [
-  "Nome",
-  "E-mail",
-  "Perfil",
-  "Cadastro",
+  "Usuário",
+  "Perfil de acesso",
+  "Data de cadastro",
   "Status",
   "Ações",
+];
+
+const AVATAR_TONES = [
+  "purple",
+  "blue",
+  "green",
+  "orange",
+  "pink",
 ];
 
 // ============================================
 // FUNÇÕES AUXILIARES
 // ============================================
+
+function isValidId(value) {
+  const id = Number(value);
+
+  return (
+    Number.isSafeInteger(id) &&
+    id > 0 &&
+    id <= 2147483647
+  );
+}
 
 function normalizeText(value) {
   return String(value ?? "")
@@ -63,7 +88,10 @@ function normalizeText(value) {
 }
 
 function belongsToCompany(user, companyId) {
-  return Number(user.idEmpresa) === companyId;
+  return (
+    isValidId(companyId) &&
+    Number(user?.idEmpresa) === companyId
+  );
 }
 
 function isAdministrator(profileId) {
@@ -71,22 +99,51 @@ function isAdministrator(profileId) {
 }
 
 function getInitials(name) {
+  const parts = String(name ?? "")
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean);
+
+  if (parts.length === 0) {
+    return "?";
+  }
+
+  if (parts.length === 1) {
+    return parts[0].slice(0, 2).toUpperCase();
+  }
+
   return (
-    String(name ?? "")
-      .trim()
-      .split(/\s+/)
-      .filter(Boolean)
-      .slice(0, 2)
-      .map((part) => part.charAt(0))
-      .join("")
-      .toUpperCase() || "?"
-  );
+    parts[0].charAt(0) +
+    parts[parts.length - 1].charAt(0)
+  ).toUpperCase();
+}
+
+function getAvatarTone(id) {
+  if (!isValidId(id)) {
+    return AVATAR_TONES[0];
+  }
+
+  return AVATAR_TONES[
+    (Number(id) - 1) % AVATAR_TONES.length
+  ];
 }
 
 function getPercentage(value, total) {
+  if (!total) {
+    return 0;
+  }
+
+  return Math.round((value / total) * 100);
+}
+
+function getPercentageLabel(value, total) {
   return total
-    ? `${Math.round((value / total) * 100)}% do total`
-    : "Sem usuários";
+    ? `${getPercentage(value, total)}% da equipe`
+    : "Sem usuários cadastrados";
+}
+
+function getRecordLabel(count) {
+  return `${count} ${count === 1 ? "usuário" : "usuários"}`;
 }
 
 // ============================================
@@ -99,6 +156,15 @@ async function loadPageData({ signal }) {
     finityApi.profiles({ signal }),
   ]);
 
+  if (
+    !Array.isArray(users) ||
+    !Array.isArray(profiles)
+  ) {
+    throw new Error(
+      "Não foi possível interpretar os dados da equipe."
+    );
+  }
+
   return {
     users,
     profiles,
@@ -106,7 +172,9 @@ async function loadPageData({ signal }) {
 }
 
 function buildUsers(data, companyId) {
-  if (!data) return [];
+  if (!data) {
+    return [];
+  }
 
   const profilesById = new Map(
     asArray(data.profiles).map((profile) => [
@@ -116,8 +184,10 @@ function buildUsers(data, companyId) {
   );
 
   return asArray(data.users)
-    .filter((user) =>
-      belongsToCompany(user, companyId)
+    .filter(
+      (user) =>
+        isValidId(user?.id) &&
+        belongsToCompany(user, companyId)
     )
     .map((user) => {
       const profile = profilesById.get(
@@ -136,7 +206,14 @@ function buildUsers(data, companyId) {
         isAdmin:
           isAdministrator(user.idPerfil),
       };
-    });
+    })
+    .sort((a, b) =>
+      String(a.nome ?? "").localeCompare(
+        String(b.nome ?? ""),
+        "pt-BR",
+        { sensitivity: "base" }
+      )
+    );
 }
 
 // ============================================
@@ -196,7 +273,7 @@ function calculateMetrics(users) {
   );
 }
 
-function buildMetricCards(metrics, loading, error) {
+function buildMetricCards(metrics) {
   const {
     total,
     active,
@@ -204,131 +281,500 @@ function buildMetricCards(metrics, loading, error) {
     admins,
   } = metrics;
 
-  function getValue(value) {
-    if (loading) return "…";
-    if (error) return "—";
-
-    return String(value);
-  }
-
   return [
     {
-      label: "Total de Usuários",
-      value: getValue(total),
-      note: error
-        ? "Dados indisponíveis"
-        : "Usuários cadastrados",
+      id: "total",
+      label: "Total de usuários",
+      value: total,
+      description: "Usuários cadastrados",
       icon: UsersRound,
+      tone: "primary",
+    },
+    {
+      id: "admins",
+      label: "Administradores",
+      value: admins,
+      description: getPercentageLabel(admins, total),
+      icon: ShieldCheck,
       tone: "purple",
     },
     {
-      label: "Administradores",
-      value: getValue(admins),
-      note: error
-        ? "Dados indisponíveis"
-        : getPercentage(admins, total),
-      icon: ShieldCheck,
-      tone: "blue",
-    },
-    {
-      label: "Usuários Ativos",
-      value: getValue(active),
-      note: error
-        ? "Dados indisponíveis"
-        : getPercentage(active, total),
+      id: "active",
+      label: "Usuários ativos",
+      value: active,
+      description: getPercentageLabel(active, total),
+      progress: getPercentage(active, total),
       icon: UserRoundCheck,
       tone: "green",
     },
     {
-      label: "Usuários Inativos",
-      value: getValue(inactive),
-      note: error
-        ? "Dados indisponíveis"
-        : getPercentage(inactive, total),
+      id: "inactive",
+      label: "Usuários inativos",
+      value: inactive,
+      description: getPercentageLabel(inactive, total),
+      progress: getPercentage(inactive, total),
       icon: UserRoundX,
-      tone: "yellow",
+      tone: "neutral",
     },
   ];
 }
 
 // ============================================
-// COMPONENTES DA PÁGINA
+// CABEÇALHO DA PÁGINA
+// ============================================
+
+function UsersHeading({
+  onCreate,
+  disabled,
+  canManage,
+}) {
+  return (
+    <header className="team-heading animate-slide-up">
+      <div className="team-heading-content">
+        <span className="team-eyebrow">
+          <ShieldCheck size={15} />
+
+          Administração e acesso
+        </span>
+
+        <h1>Usuários</h1>
+
+        <p>
+          Gerencie sua equipe e controle os acessos
+          ao Finity.
+        </p>
+      </div>
+
+      {canManage && (
+        <button
+          type="button"
+          className="team-create-button"
+          onClick={onCreate}
+          disabled={disabled}
+        >
+          <Plus size={19} />
+
+          Novo usuário
+        </button>
+      )}
+    </header>
+  );
+}
+
+// ============================================
+// INDICADOR DE PROGRESSO
+// ============================================
+
+function MetricProgress({
+  value,
+  label,
+}) {
+  return (
+    <div
+      className="team-metric-progress"
+      role="progressbar"
+      aria-label={label}
+      aria-valuemin={0}
+      aria-valuemax={100}
+      aria-valuenow={value}
+    >
+      <div
+        className="team-metric-progress-fill"
+        style={{ width: `${value}%` }}
+      />
+    </div>
+  );
+}
+
+// ============================================
+// CARD DE INDICADOR
+// ============================================
+
+function TeamMetricCard({
+  item,
+  index,
+  loading,
+  error,
+}) {
+  const Icon = item.icon;
+
+  return (
+    <article
+      className={
+        `team-metric-card ${item.tone} animate-slide-up`
+      }
+      style={{
+        "--animation-delay": `${index * 70}ms`,
+      }}
+    >
+      {item.tone === "primary" && (
+        <div
+          className="team-metric-decoration"
+          aria-hidden="true"
+        >
+          <span />
+          <span />
+          <span />
+        </div>
+      )}
+
+      <div className="team-metric-header">
+        <h2>{item.label}</h2>
+
+        <div className="team-metric-icon">
+          <Icon size={21} />
+        </div>
+      </div>
+
+      <div className="team-metric-content">
+        {loading ? (
+          <>
+            <Skeleton
+              width={54}
+              height={32}
+            />
+
+            <Skeleton
+              width="65%"
+              height={12}
+            />
+          </>
+        ) : (
+          <>
+            <strong className="team-metric-value">
+              {error
+                ? "—"
+                : String(item.value).padStart(2, "0")}
+            </strong>
+
+            {!error &&
+              item.progress !== undefined && (
+                <MetricProgress
+                  value={item.progress}
+                  label={item.label}
+                />
+              )}
+
+            <span className="team-metric-description">
+              {error
+                ? "Dados indisponíveis"
+                : item.description}
+            </span>
+          </>
+        )}
+      </div>
+    </article>
+  );
+}
+
+// ============================================
+// RESUMO DA EQUIPE
+// ============================================
+
+function TeamMetrics({
+  metrics,
+  loading,
+  error,
+}) {
+  const items = buildMetricCards(metrics);
+
+  return (
+    <section
+      className="team-metrics"
+      aria-label="Indicadores da equipe"
+      aria-busy={loading}
+    >
+      {items.map((item, index) => (
+        <TeamMetricCard
+          key={item.id}
+          item={item}
+          index={index}
+          loading={loading}
+          error={error}
+        />
+      ))}
+    </section>
+  );
+}
+
+// ============================================
+// FILTROS
 // ============================================
 
 function UserFilters({
   filters,
   profiles,
+  count,
+  hasFilters,
+  disabled,
   onChange,
   onClear,
 }) {
+  const profileOptions = [
+    {
+      value: "Todos",
+      label: "Todos os perfis",
+    },
+    ...profiles.map((profile) => ({
+      value: String(profile.id),
+      label: profile.nome,
+    })),
+  ];
+
   return (
-    <div className="admin-filterbar">
-      <label className="admin-search">
-        <Search size={16} />
+    <section
+      className="team-filters-panel animate-slide-up animation-delay-2"
+      aria-label="Filtros de usuários"
+    >
+      <header className="team-filters-heading">
+        <div className="team-filters-title">
+          <SlidersHorizontal size={17} />
 
-        <input
-          type="search"
-          value={filters.query}
-          onChange={(event) =>
-            onChange("query", event.target.value)
-          }
-          aria-label="Buscar usuário"
-          placeholder="Buscar por nome ou e-mail..."
-        />
-      </label>
+          <h2>Filtros</h2>
+        </div>
 
-      <label>
-        Status
+        {!disabled && (
+          <span
+            className="team-filters-count"
+            aria-live="polite"
+          >
+            {getRecordLabel(count)}{" "}
+            {count === 1 ? "encontrado" : "encontrados"}
+          </span>
+        )}
+      </header>
 
-        <select
+      <div className="team-filters-grid">
+        <div className="team-search-field">
+          <label htmlFor="team-user-search">
+            Pesquisar
+          </label>
+
+          <div className="team-search-control">
+            <Search size={18} />
+
+            <input
+              id="team-user-search"
+              type="search"
+              value={filters.query}
+              onChange={(event) =>
+                onChange("query", event.target.value)
+              }
+              placeholder="Nome ou e-mail..."
+              disabled={disabled}
+            />
+          </div>
+        </div>
+
+        <Select
+          label="Status"
           value={filters.status}
-          onChange={(event) =>
-            onChange("status", event.target.value)
+          options={STATUS_OPTIONS}
+          onChange={(value) =>
+            onChange("status", value)
           }
-        >
-          {STATUS_OPTIONS.map((option) => (
-            <option key={option} value={option}>
-              {option}
-            </option>
-          ))}
-        </select>
-      </label>
+          disabled={disabled}
+          className="team-filter-select"
+        />
 
-      <label>
-        Perfil
-
-        <select
+        <Select
+          label="Perfil"
           value={filters.role}
-          onChange={(event) =>
-            onChange("role", event.target.value)
+          options={profileOptions}
+          onChange={(value) =>
+            onChange("role", value)
           }
+          disabled={disabled}
+          className="team-filter-select"
+        />
+
+        <button
+          type="button"
+          className="team-clear-filters"
+          onClick={onClear}
+          disabled={disabled || !hasFilters}
         >
-          <option value="Todos">
-            Todos
-          </option>
+          <RotateCcw size={16} />
 
-          {profiles.map((profile) => (
-            <option
-              key={profile.id}
-              value={String(profile.id)}
-            >
-              {profile.nome}
-            </option>
-          ))}
-        </select>
-      </label>
+          Limpar filtros
+        </button>
+      </div>
+    </section>
+  );
+}
 
-      <button
-        className="admin-clear"
-        type="button"
-        onClick={onClear}
-      >
-        <RotateCcw size={14} />
-        {" "}Limpar filtros
-      </button>
+// ============================================
+// AVATAR DO USUÁRIO
+// ============================================
+
+function UserAvatar({
+  user,
+  isCurrentUser,
+}) {
+  const tone = getAvatarTone(user.id);
+
+  return (
+    <div
+      className={
+        `team-avatar ${tone} ${
+          isCurrentUser ? "is-current" : ""
+        }`
+      }
+      aria-hidden="true"
+    >
+      <span>{getInitials(user.nome)}</span>
+
+      <span
+        className={
+          `team-avatar-status ${
+            user.ativo ? "active" : "inactive"
+          }`
+        }
+      />
     </div>
   );
 }
+
+// ============================================
+// PERFIL DE ACESSO
+// ============================================
+
+function UserRole({ user }) {
+  const Icon = user.isAdmin
+    ? ShieldCheck
+    : UserRound;
+
+  return (
+    <span
+      className={
+        `team-role-badge ${
+          user.isAdmin ? "administrator" : "standard"
+        }`
+      }
+    >
+      <Icon size={15} />
+
+      {user.roleName}
+    </span>
+  );
+}
+
+// ============================================
+// STATUS DO USUÁRIO
+// ============================================
+
+function UserStatus({ active }) {
+  return (
+    <span
+      className={
+        `team-status-badge ${
+          active ? "active" : "inactive"
+        }`
+      }
+    >
+      <span
+        className="team-status-dot"
+        aria-hidden="true"
+      />
+
+      {active ? "Ativo" : "Inativo"}
+    </span>
+  );
+}
+
+// ============================================
+// LINHA DA TABELA
+// ============================================
+
+function UserRow({
+  user,
+  index,
+  currentUserId,
+  onEdit,
+  disabled,
+}) {
+  const isCurrentUser =
+    Number(user.id) === currentUserId;
+
+  const name =
+    user.nome || "Usuário sem nome";
+
+  return (
+    <tr
+      className={
+        `team-user-row animate-fade-in ${
+          isCurrentUser ? "is-current-user" : ""
+        }`
+      }
+      style={{
+        "--animation-delay":
+          `${Math.min(index, 7) * 50}ms`,
+      }}
+    >
+      <td>
+        <div className="team-user-identity">
+          <UserAvatar
+            user={user}
+            isCurrentUser={isCurrentUser}
+          />
+
+          <div className="team-user-information">
+            <div className="team-user-name">
+              <strong>{name}</strong>
+
+              {isCurrentUser && (
+                <span className="team-current-user">
+                  Você
+                </span>
+              )}
+            </div>
+
+            <span className="team-user-email">
+              <Mail size={13} />
+
+              {user.email || "E-mail não informado"}
+            </span>
+          </div>
+        </div>
+      </td>
+
+      <td>
+        <UserRole user={user} />
+      </td>
+
+      <td>
+        <span className="team-user-date">
+          <CalendarDays size={15} />
+
+          {user.dataCadastro
+            ? formatDate(user.dataCadastro)
+            : "—"}
+        </span>
+      </td>
+
+      <td>
+        <UserStatus active={user.ativo} />
+      </td>
+
+      <td className="team-actions-cell">
+        <button
+          type="button"
+          className="team-edit-button"
+          title="Editar usuário"
+          aria-label={`Editar ${name}`}
+          onClick={() => onEdit(user)}
+          disabled={disabled}
+        >
+          <Pencil size={17} />
+        </button>
+      </td>
+    </tr>
+  );
+}
+
+// ============================================
+// ESTADO VAZIO
+// ============================================
 
 function UserEmptyState({
   hasFilters,
@@ -339,33 +785,33 @@ function UserEmptyState({
     ? SearchX
     : UsersRound;
 
-  const title = hasFilters
-    ? "Nenhum usuário encontrado"
-    : "Nenhum usuário cadastrado";
-
-  const description = hasFilters
-    ? "Tente alterar os filtros da sua busca."
-    : "Cadastre usuários e defina suas permissões de acesso ao sistema.";
-
   return (
-    <div className="finity-empty-state">
-      <div className="finity-empty-icon">
-        <Icon size={28} />
+    <div className="team-empty-state">
+      <div className="team-empty-icon">
+        <Icon size={32} />
       </div>
 
-      <h3>{title}</h3>
+      <h3>
+        {hasFilters
+          ? "Nenhum usuário encontrado"
+          : "Sua equipe começa aqui"}
+      </h3>
 
-      <p>{description}</p>
+      <p>
+        {hasFilters
+          ? "Tente alterar os filtros para encontrar o usuário desejado."
+          : "Cadastre os membros da sua equipe e organize seus acessos ao Finity."}
+      </p>
 
       <button
-        className="finity-btn finity-btn-primary"
         type="button"
+        className="team-create-button"
         onClick={hasFilters ? onClear : onCreate}
       >
         {hasFilters ? (
-          <RotateCcw size={16} />
+          <RotateCcw size={17} />
         ) : (
-          <Plus size={16} />
+          <Plus size={17} />
         )}
 
         {hasFilters
@@ -376,91 +822,153 @@ function UserEmptyState({
   );
 }
 
-function UserRow({
-  user,
-  currentUserId,
-  onEdit,
-  disabled,
-}) {
-  const {
-    id,
-    nome,
-    email,
-    roleName,
-    statusLabel,
-    dataCadastro,
-    isAdmin,
-  } = user;
+// ============================================
+// ESTADO DE ERRO
+// ============================================
 
-  const isCurrentUser =
-    Number(id) === currentUserId;
+function UserErrorState({
+  error,
+  onRetry,
+}) {
+  const message =
+    typeof error === "string"
+      ? error
+      : error?.message;
 
   return (
-    <tr>
-      <td>
-        <span className="user-name-cell">
-          <i
-            className="user-initials violet"
-            aria-hidden="true"
-          >
-            {getInitials(nome)}
-          </i>
+    <div
+      className="team-empty-state team-error-state"
+      role="alert"
+    >
+      <div className="team-empty-icon">
+        <AlertCircle size={32} />
+      </div>
 
-          <span>
-            <strong>{nome}</strong>
+      <h3>Não foi possível carregar a equipe</h3>
 
-            <small>
-              {isCurrentUser
-                ? "Você"
-                : roleName}
-            </small>
-          </span>
-        </span>
-      </td>
+      <p>
+        {message ||
+          "Ocorreu um erro ao consultar os usuários."}
+      </p>
 
-      <td>{email || "—"}</td>
+      <button
+        type="button"
+        className="finity-btn finity-btn-secondary"
+        onClick={onRetry}
+      >
+        <RotateCcw size={16} />
 
-      <td>
-        <span
-          className={`admin-badge ${
-            isAdmin
-              ? "role-admin"
-              : "role-operator"
-          }`}
-        >
-          {roleName}
-        </span>
-      </td>
-
-      <td>
-        {dataCadastro
-          ? formatDate(dataCadastro)
-          : "—"}
-      </td>
-
-      <td>
-        <span
-          className={`admin-badge status-${statusLabel.toLowerCase()}`}
-        >
-          {statusLabel}
-        </span>
-      </td>
-
-      <td>
-        <button
-          className="finity-icon-button"
-          type="button"
-          title="Editar usuário"
-          aria-label={`Editar ${nome}`}
-          onClick={() => onEdit(user)}
-          disabled={disabled}
-        >
-          <Pencil size={16} />
-        </button>
-      </td>
-    </tr>
+        Tentar novamente
+      </button>
+    </div>
   );
 }
+
+// ============================================
+// SKELETON DA TABELA
+// ============================================
+
+function UserTableSkeleton() {
+  return Array.from(
+    { length: 4 },
+    (_, index) => (
+      <tr
+        key={index}
+        className="team-skeleton-row"
+        aria-hidden="true"
+      >
+        <td>
+          <div className="team-user-identity">
+            <Skeleton
+              variant="rounded"
+              width={46}
+              height={46}
+            />
+
+            <div className="team-user-information">
+              <Skeleton
+                width="65%"
+                height={14}
+              />
+
+              <Skeleton
+                width="85%"
+                height={11}
+              />
+            </div>
+          </div>
+        </td>
+
+        <td>
+          <Skeleton
+            variant="rounded"
+            width={115}
+            height={27}
+          />
+        </td>
+
+        <td>
+          <Skeleton
+            width={95}
+            height={13}
+          />
+        </td>
+
+        <td>
+          <Skeleton
+            variant="rounded"
+            width={65}
+            height={26}
+          />
+        </td>
+
+        <td className="team-actions-cell">
+          <Skeleton
+            variant="rounded"
+            width={36}
+            height={36}
+          />
+        </td>
+      </tr>
+    )
+  );
+}
+
+// ============================================
+// CABEÇALHO DA TABELA
+// ============================================
+
+function UserTableHeading({
+  count,
+  loading,
+  error,
+}) {
+  return (
+    <header className="team-table-heading">
+      <div className="team-table-heading-icon">
+        <UsersRound size={22} />
+      </div>
+
+      <div className="team-table-heading-content">
+        <h2>Sua equipe</h2>
+
+        <p>
+          Gerencie os membros e seus níveis de acesso.
+        </p>
+      </div>
+
+      {!loading && !error && (
+        <span className="team-table-count">
+          {count} {count === 1 ? "membro" : "membros"}
+        </span>
+      )}
+    </header>
+  );
+}
+
+// ============================================
+// TABELA DE USUÁRIOS
+// ============================================
 
 function UserTable({
   users,
@@ -473,25 +981,41 @@ function UserTable({
   onEdit,
   onCreate,
   onClear,
+  onRetry,
 }) {
-  const showEmptyState =
-    !loading &&
-    !error &&
-    canManage &&
-    users.length === 0;
-
   return (
-    <div className="admin-table-card">
-      <div className="admin-table-scroll">
+    <section
+      className="team-table-panel animate-slide-up animation-delay-3"
+      aria-label="Equipe cadastrada"
+      aria-busy={loading}
+    >
+      <UserTableHeading
+        count={total}
+        loading={loading}
+        error={error}
+      />
+
+      {loading && (
+        <span
+          className="team-sr-only"
+          role="status"
+        >
+          Carregando usuários...
+        </span>
+      )}
+
+      <div className="team-table-scroll">
         <table
-          className="admin-table users-table"
+          className="team-table"
           aria-label="Usuários do sistema"
-          aria-busy={loading}
         >
           <thead>
             <tr>
               {TABLE_COLUMNS.map((column) => (
-                <th key={column} scope="col">
+                <th
+                  key={column}
+                  scope="col"
+                >
                   {column}
                 </th>
               ))}
@@ -499,21 +1023,18 @@ function UserTable({
           </thead>
 
           <tbody>
-            {users.map((user) => (
-              <UserRow
-                key={user.id}
-                user={user}
-                currentUserId={currentUserId}
-                onEdit={onEdit}
-                disabled={
-                  loading ||
-                  Boolean(error) ||
-                  !canManage
-                }
-              />
-            ))}
-
-            {showEmptyState && (
+            {loading ? (
+              <UserTableSkeleton />
+            ) : error ? (
+              <tr>
+                <td colSpan={TABLE_COLUMNS.length}>
+                  <UserErrorState
+                    error={error}
+                    onRetry={onRetry}
+                  />
+                </td>
+              </tr>
+            ) : users.length === 0 ? (
               <tr>
                 <td colSpan={TABLE_COLUMNS.length}>
                   <UserEmptyState
@@ -523,17 +1044,66 @@ function UserTable({
                   />
                 </td>
               </tr>
+            ) : (
+              users.map((user, index) => (
+                <UserRow
+                  key={user.id}
+                  user={user}
+                  index={index}
+                  currentUserId={currentUserId}
+                  onEdit={onEdit}
+                  disabled={!canManage}
+                />
+              ))
             )}
           </tbody>
         </table>
       </div>
 
-      <div className="admin-table-footer">
-        <span>
-          Mostrando {users.length} de {total} usuários
-        </span>
+      {!loading && !error && (
+        <footer className="team-table-footer">
+          <span>
+            Mostrando{" "}
+            <strong>{users.length}</strong>
+            {" "}de{" "}
+            <strong>{total}</strong>
+            {" "}usuários
+          </span>
+
+          <span className="team-table-footer-note">
+            <ShieldCheck size={15} />
+
+            Gestão de acessos
+          </span>
+        </footer>
+      )}
+    </section>
+  );
+}
+
+// ============================================
+// ACESSO RESTRITO
+// ============================================
+
+function RestrictedAccess({
+  validSession,
+}) {
+  return (
+    <section className="team-restricted-panel">
+      <div className="team-empty-state">
+        <div className="team-empty-icon">
+          <ShieldCheck size={34} />
+        </div>
+
+        <h3>Acesso restrito</h3>
+
+        <p>
+          {validSession
+            ? "Somente administradores podem gerenciar os usuários do sistema."
+            : "Sua sessão não foi identificada. Faça login novamente."}
+        </p>
       </div>
-    </div>
+    </section>
   );
 }
 
@@ -548,24 +1118,35 @@ export default function UsersPage() {
   const currentUserId = Number(session?.idUsuario);
   const currentProfileId = Number(session?.idPerfil);
 
-  const validCompany =
-    Number.isInteger(companyId) &&
-    companyId > 0;
+  const validCompany = isValidId(companyId);
+  const validUser = isValidId(currentUserId);
 
-  const validUser =
-    Number.isInteger(currentUserId) &&
-    currentUserId > 0;
+  const validSession =
+    validCompany && validUser;
 
   const canManage =
-    validCompany &&
-    validUser &&
+    validSession &&
     isAdministrator(currentProfileId);
 
+  // ==========================================
+  // CARREGAMENTO
+  // ==========================================
+
   const loader = useCallback(
-    ({ signal }) =>
-      canManage
-        ? loadPageData({ signal })
-        : Promise.resolve(null),
+    ({ signal }) => {
+      const activeSession = getSession();
+
+      const sameSession =
+        Number(activeSession?.idEmpresa) === companyId &&
+        Number(activeSession?.idUsuario) === currentUserId &&
+        isAdministrator(activeSession?.idPerfil);
+
+      if (!canManage || !sameSession) {
+        return Promise.resolve(null);
+      }
+
+      return loadPageData({ signal });
+    },
     [canManage, companyId, currentUserId]
   );
 
@@ -575,6 +1156,10 @@ export default function UsersPage() {
     error,
     reload,
   } = useApiResource(loader);
+
+  // ==========================================
+  // ESTADOS
+  // ==========================================
 
   const [filters, setFilters] =
     useState(DEFAULT_FILTERS);
@@ -588,12 +1173,15 @@ export default function UsersPage() {
   const [successMessage, setSuccessMessage] =
     useState("");
 
-  // Dados derivados
+  // ==========================================
+  // DADOS DERIVADOS
+  // ==========================================
 
   const profiles = useMemo(
-    () => canManage
-      ? asArray(data?.profiles)
-      : [],
+    () =>
+      canManage
+        ? asArray(data?.profiles)
+        : [],
     [data, canManage]
   );
 
@@ -615,18 +1203,17 @@ export default function UsersPage() {
     [users]
   );
 
-  const metricCards = buildMetricCards(
-    metrics,
-    loading,
-    error
-  );
-
   const hasFilters =
     filters.query.trim() !== "" ||
     filters.status !== DEFAULT_FILTERS.status ||
     filters.role !== DEFAULT_FILTERS.role;
 
-  // Ações dos filtros
+  const actionsDisabled =
+    loading || Boolean(error) || !canManage;
+
+  // ==========================================
+  // AÇÕES DOS FILTROS
+  // ==========================================
 
   function handleFilterChange(field, value) {
     setFilters((current) => ({
@@ -639,10 +1226,14 @@ export default function UsersPage() {
     setFilters(DEFAULT_FILTERS);
   }
 
-  // Ações do modal
+  // ==========================================
+  // AÇÕES DO MODAL
+  // ==========================================
 
   function openCreateModal() {
-    if (!canManage) return;
+    if (actionsDisabled) {
+      return;
+    }
 
     setSelectedUser(null);
     setSuccessMessage("");
@@ -651,7 +1242,7 @@ export default function UsersPage() {
 
   function openEditModal(user) {
     if (
-      !canManage ||
+      actionsDisabled ||
       !belongsToCompany(user, companyId)
     ) {
       return;
@@ -671,10 +1262,19 @@ export default function UsersPage() {
     setSuccessMessage("");
   }, []);
 
-  // Persistência dos dados
+  // ==========================================
+  // PERSISTÊNCIA DOS DADOS
+  // ==========================================
 
   async function handleSave(formData) {
-    if (!canManage) {
+    const activeSession = getSession();
+
+    const sameSession =
+      Number(activeSession?.idEmpresa) === companyId &&
+      Number(activeSession?.idUsuario) === currentUserId &&
+      isAdministrator(activeSession?.idPerfil);
+
+    if (!canManage || !sameSession) {
       throw new Error(
         "Você não possui permissão para gerenciar usuários."
       );
@@ -722,7 +1322,9 @@ export default function UsersPage() {
     } else {
       await finityApi.createUser({
         ...payload,
+
         idEmpresa: companyId,
+
         senha: formData.senha,
       });
 
@@ -734,75 +1336,46 @@ export default function UsersPage() {
     reload();
   }
 
-  // Restrição de acesso à página
+  // ==========================================
+  // RESTRIÇÃO DE ACESSO
+  // ==========================================
 
   if (!canManage) {
     return (
-      <section className="admin-page">
-        <div className="admin-page-heading">
-          <div>
-            <h1>Usuários</h1>
-            <p>
-              Gerenciamento de usuários e permissões.
-            </p>
-          </div>
-        </div>
+      <section className="team-page">
+        <UsersHeading canManage={false} />
 
-        <div className="admin-table-card">
-          <div className="finity-empty-state">
-            <div className="finity-empty-icon">
-              <ShieldCheck size={28} />
-            </div>
-
-            <h3>Acesso restrito</h3>
-
-            <p>
-              {!validCompany || !validUser
-                ? "Sua sessão não foi identificada. Faça login novamente."
-                : "Somente administradores podem gerenciar os usuários do sistema."}
-            </p>
-          </div>
-        </div>
+        <RestrictedAccess
+          validSession={validSession}
+        />
       </section>
     );
   }
 
-  // Renderização da página
+  // ==========================================
+  // RENDERIZAÇÃO
+  // ==========================================
 
   return (
-    <section className="admin-page">
-      <div className="admin-page-heading">
-        <div>
-          <h1>Usuários</h1>
-
-          <p>
-            Gerencie os usuários que têm acesso
-            ao sistema e defina suas permissões.
-          </p>
-        </div>
-
-        <button
-          className="primary-action"
-          type="button"
-          onClick={openCreateModal}
-          disabled={loading || Boolean(error)}
-        >
-          <Plus size={16} />
-          Novo Usuário
-        </button>
-      </div>
-
-      <ApiFeedback
-        loading={loading}
-        error={error}
-        onRetry={reload}
+    <section className="team-page">
+      <UsersHeading
+        onCreate={openCreateModal}
+        disabled={actionsDisabled}
+        canManage={canManage}
       />
 
-      <MetricCards items={metricCards} />
+      <TeamMetrics
+        metrics={metrics}
+        loading={loading}
+        error={error}
+      />
 
       <UserFilters
         filters={filters}
         profiles={profiles}
+        count={filteredUsers.length}
+        hasFilters={hasFilters}
+        disabled={actionsDisabled}
         onChange={handleFilterChange}
         onClear={clearFilters}
       />
@@ -818,6 +1391,7 @@ export default function UsersPage() {
         onEdit={openEditModal}
         onCreate={openCreateModal}
         onClear={clearFilters}
+        onRetry={reload}
       />
 
       <UserModal

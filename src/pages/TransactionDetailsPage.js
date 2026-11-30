@@ -1,17 +1,15 @@
-
-import { useCallback, useMemo } from "react";
+import { useCallback } from "react";
 import { Link, useParams } from "react-router-dom";
 
 import {
-  ArrowDown,
-  ArrowLeft,
-  ArrowUp,
+  ArrowDownLeft,
+  ArrowUpRight,
   ArrowLeftRight,
+  ArrowLeft,
   Building2,
   CalendarDays,
   CheckCircle2,
   FileText,
-  Pencil,
   Ban,
   Printer,
   Tag,
@@ -19,9 +17,13 @@ import {
   SearchX,
   Clock,
   UserRound,
+  Hash,
+  Undo2,
 } from "lucide-react";
 
 import ApiFeedback from "../components/api/ApiFeedback";
+import Skeleton from "../components/ui/Skeleton";
+
 import useApiResource from "../hooks/useApiResource";
 
 import { finityApi } from "../services/finityApi";
@@ -35,32 +37,33 @@ import {
 } from "../utils/finance";
 
 import "../styles/forms.css";
+import "../styles/financial-insight.css";
 
 // ============================================
-// CONSTANTES
+// CONFIGURAÇÕES
 // ============================================
 
 const TRANSACTIONS_ROUTE = "/movimentacoes";
 
 const TRANSACTION_TYPES = {
   Entrada: {
-    label: "Entrada",
-    className: "income",
-    textClass: "type-income",
-    icon: ArrowUp,
+    label: "Entrada financeira",
+    variant: "income",
+    sign: "+",
+    icon: ArrowDownLeft,
   },
 
   Saída: {
-    label: "Saída",
-    className: "expense",
-    textClass: "type-expense",
-    icon: ArrowDown,
+    label: "Saída financeira",
+    variant: "expense",
+    sign: "−",
+    icon: ArrowUpRight,
   },
 
   default: {
-    label: "Não identificado",
-    className: "neutral",
-    textClass: "type-neutral",
+    label: "Tipo não identificado",
+    variant: "neutral",
+    sign: "",
     icon: ArrowLeftRight,
   },
 };
@@ -78,32 +81,14 @@ function isValidId(value) {
 }
 
 function belongsToCompany(item, companyId) {
-  return (
-    Number(item?.idEmpresa) === companyId
-  );
+  return Number(item?.idEmpresa) === companyId;
 }
 
 function getTransactionType(value) {
-  const normalized = normalizedType(value);
-
   return (
-    TRANSACTION_TYPES[normalized] ||
+    TRANSACTION_TYPES[normalizedType(value)] ||
     TRANSACTION_TYPES.default
   );
-}
-
-function getTransactionStatus(transaction) {
-  if (transaction.cancelada) {
-    return {
-      label: "Cancelada",
-      className: "cancelled",
-    };
-  }
-
-  return {
-    label: "Concluída",
-    className: "complete",
-  };
 }
 
 function formatDateTime(value) {
@@ -121,40 +106,62 @@ function formatDateTime(value) {
   });
 }
 
-function formatUser(userId) {
-  if (!userId) return "Não informado";
-
-  return `Usuário #${userId}`;
-}
-
-function findCompanyItem(
-  items,
-  itemId,
-  companyId
-) {
-  if (!itemId) return null;
+function findCompanyRecord(items, itemId, companyId) {
+  if (!isValidId(Number(itemId))) {
+    return null;
+  }
 
   return (
     asArray(items).find(
       (item) =>
-        String(item.id) === String(itemId) &&
+        Number(item?.id) === Number(itemId) &&
         belongsToCompany(item, companyId)
     ) || null
   );
 }
 
-function getRelatedName(
-  item,
-  itemId,
-  fallback
-) {
-  if (item?.nome) return item.nome;
-
-  if (itemId) {
-    return `Registro #${itemId}`;
+function formatUser(userId, users, companyId) {
+  if (!isValidId(Number(userId))) {
+    return "Não informado";
   }
 
-  return fallback;
+  const user = findCompanyRecord(
+    users,
+    userId,
+    companyId
+  );
+
+  const name =
+    typeof user?.nome === "string"
+      ? user.nome.trim()
+      : "";
+
+  return name || `Usuário #${userId}`;
+}
+
+function getRelatedName(
+  items,
+  itemId,
+  companyId,
+  fallback
+) {
+  if (!isValidId(Number(itemId))) {
+    return fallback;
+  }
+
+  const item = findCompanyRecord(
+    items,
+    itemId,
+    companyId
+  );
+
+  return item?.nome || `Registro #${itemId}`;
+}
+
+function isReversal(transaction) {
+  return isValidId(
+    Number(transaction?.idMovimentacaoOriginal)
+  );
 }
 
 // ============================================
@@ -183,12 +190,6 @@ async function loadPageData({
     { signal }
   );
 
-  /*
-   * Validação adicional no front-end.
-   * A autorização definitiva deverá
-   * ser realizada pelo backend.
-   */
-
   if (
     !movement ||
     !belongsToCompany(movement, companyId) ||
@@ -199,7 +200,7 @@ async function loadPageData({
     );
   }
 
-  const [categories, centers] =
+  const [categories, centers, users] =
     await Promise.all([
       loadOptionalResource(() =>
         finityApi.categories({ signal })
@@ -208,42 +209,374 @@ async function loadPageData({
       loadOptionalResource(() =>
         finityApi.costCenters({ signal })
       ),
+
+      loadOptionalResource(() =>
+        finityApi.users({ signal })
+      ),
     ]);
+
+  // Mantém apenas os dados necessários dos usuários
+  // pertencentes à empresa da sessão atual.
+  const companyUsers = asArray(users)
+    .filter((user) =>
+      belongsToCompany(user, companyId)
+    )
+    .map((user) => ({
+      id: user.id,
+      idEmpresa: user.idEmpresa,
+      nome: user.nome,
+    }));
 
   return {
     movement,
     categories,
     centers,
+    users: companyUsers,
 
     partialData:
       categories === null ||
-      centers === null,
+      centers === null ||
+      users === null,
   };
 }
 
 // ============================================
-// COMPONENTE: CABEÇALHO
+// CABEÇALHO DA PÁGINA
 // ============================================
 
-function DetailsHeading() {
+function InsightHeading({ transaction }) {
   return (
-    <div className="form-page-heading">
-      <div>
-        <h1>Detalhes da Movimentação</h1>
+    <header className="insight-heading">
+      <div className="insight-heading-content">
+        {transaction && (
+          <span className="insight-reference">
+            Movimentação #
+            {String(transaction.id).padStart(4, "0")}
+          </span>
+        )}
+
+        <h1>Detalhes da movimentação</h1>
 
         <p>
-          Consulte as informações do registro
-          financeiro.
+          Acompanhe as informações e o histórico
+          deste registro financeiro.
         </p>
       </div>
 
-      <div className="form-heading-actions">
-        <Link
-          className="secondary-action"
-          to={TRANSACTIONS_ROUTE}
+      {transaction && (
+        <button
+          type="button"
+          className="insight-print-button"
+          onClick={() => window.print()}
         >
-          <ArrowLeft size={15} />
-          Voltar
+          <Printer size={17} strokeWidth={1.8} />
+
+          <span>Imprimir detalhes</span>
+        </button>
+      )}
+    </header>
+  );
+}
+
+// ============================================
+// IDENTIDADE VISUAL DO CARTÃO
+// ============================================
+
+function InsightDecoration() {
+  return (
+    <div
+      className="insight-decoration"
+      aria-hidden="true"
+    >
+      <span className="insight-ring ring-one" />
+      <span className="insight-ring ring-two" />
+
+      <svg
+        className="insight-symbol"
+        viewBox="0 0 120 120"
+        fill="none"
+        focusable="false"
+      >
+        <path
+          d="
+            M10 60
+            Q10 10 60 10
+            H110
+            V40
+            H60
+            Q40 40 40 60
+            V110
+            H10
+            Z
+          "
+          fill="currentColor"
+          opacity="0.65"
+        />
+
+        <path
+          d="
+            M110 40
+            V60
+            Q110 110 60 110
+            H10
+            V80
+            H60
+            Q80 80 80 60
+            V40
+            Z
+          "
+          fill="currentColor"
+          opacity="0.35"
+        />
+      </svg>
+    </div>
+  );
+}
+
+// ============================================
+// STATUS FINANCEIRO
+// ============================================
+
+function InsightStatus({ cancelled }) {
+  return (
+    <span
+      className={`insight-status ${
+        cancelled ? "cancelled" : "complete"
+      }`}
+    >
+      <span
+        className="insight-status-dot"
+        aria-hidden="true"
+      />
+
+      {cancelled ? "Cancelada" : "Concluída"}
+    </span>
+  );
+}
+
+// ============================================
+// INFORMAÇÃO DO CARTÃO
+// ============================================
+
+function HeroField({ icon: Icon, label, children }) {
+  return (
+    <div className="insight-hero-field">
+      <dt>
+        <Icon size={15} aria-hidden="true" />
+        {label}
+      </dt>
+
+      <dd>{children}</dd>
+    </div>
+  );
+}
+
+// ============================================
+// CARTÃO FINANCEIRO — FINITY INSIGHT
+// ============================================
+
+function TransactionHero({
+  transaction,
+  categoryName,
+}) {
+  const type = getTransactionType(transaction.tipo);
+
+  const cancelled = Boolean(transaction.cancelada);
+  const reversal = isReversal(transaction);
+
+  const TypeIcon = cancelled
+    ? Ban
+    : reversal
+      ? Undo2
+      : type.icon;
+
+  const variant = cancelled
+    ? "cancelled"
+    : type.variant;
+
+  const numericAmount = Number(transaction.valor);
+
+  const validAmount =
+    transaction.valor !== null &&
+    transaction.valor !== undefined &&
+    transaction.valor !== "" &&
+    Number.isFinite(numericAmount);
+
+  const amount = validAmount
+    ? formatCurrency(Math.abs(numericAmount))
+    : "Não informado";
+
+  const sign =
+    !cancelled &&
+    validAmount &&
+    numericAmount !== 0
+      ? type.sign
+      : "";
+
+  return (
+    <section
+      className={`insight-hero ${variant} animate-slide-up`}
+      aria-label="Resumo financeiro"
+    >
+      <InsightDecoration />
+
+      <div className="insight-hero-content">
+        <header className="insight-brand-header">
+          <div className="insight-brand">
+            finity<span>.</span>
+          </div>
+
+          <span className="insight-edition">
+            Insight
+          </span>
+        </header>
+
+        <div className="insight-hero-body">
+          <div className="insight-hero-main">
+            <div className="insight-type">
+              <span
+                className="insight-type-icon"
+                aria-hidden="true"
+              >
+                <TypeIcon
+                  size={22}
+                  strokeWidth={1.8}
+                />
+              </span>
+
+              <span>{type.label}</span>
+
+              {reversal && (
+                <span className="insight-reversal-badge">
+                  Estorno
+                </span>
+              )}
+            </div>
+
+            <div className="insight-amount">
+              {sign && (
+                <span className="insight-amount-sign">
+                  {sign}
+                </span>
+              )}
+
+              <strong>{amount}</strong>
+            </div>
+
+            <InsightStatus cancelled={cancelled} />
+          </div>
+
+          <dl className="insight-hero-details">
+            <HeroField
+              icon={Tag}
+              label="Categoria"
+            >
+              {categoryName}
+            </HeroField>
+
+            <HeroField
+              icon={CalendarDays}
+              label="Data da movimentação"
+            >
+              {formatDate(
+                transaction.dataMovimentacao
+              )}
+            </HeroField>
+          </dl>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ============================================
+// CABEÇALHO DOS PAINÉIS
+// ============================================
+
+function PanelHeading({
+  icon: Icon,
+  title,
+  description,
+}) {
+  return (
+    <header className="insight-panel-heading">
+      <div
+        className="insight-panel-icon"
+        aria-hidden="true"
+      >
+        <Icon size={19} strokeWidth={1.8} />
+      </div>
+
+      <div>
+        <h2>{title}</h2>
+
+        {description && <p>{description}</p>}
+      </div>
+    </header>
+  );
+}
+
+// ============================================
+// CAMPO DE INFORMAÇÃO
+// ============================================
+
+function DetailField({
+  icon: Icon,
+  label,
+  children,
+}) {
+  return (
+    <div className="insight-detail-field">
+      <dt>{label}</dt>
+
+      <dd>
+        {Icon && (
+          <Icon
+            size={16}
+            strokeWidth={1.7}
+            aria-hidden="true"
+          />
+        )}
+
+        <span>{children}</span>
+      </dd>
+    </div>
+  );
+}
+
+// ============================================
+// MOVIMENTAÇÃO VINCULADA
+// ============================================
+
+function RelatedTransaction({ originalId }) {
+  if (!isValidId(Number(originalId))) {
+    return null;
+  }
+
+  return (
+    <div className="insight-related">
+      <div
+        className="insight-related-icon"
+        aria-hidden="true"
+      >
+        <Undo2 size={20} strokeWidth={1.8} />
+      </div>
+
+      <div className="insight-related-content">
+        <strong>Movimentação vinculada</strong>
+
+        <p>
+          Este registro está relacionado a outra
+          movimentação financeira.
+        </p>
+
+        <Link
+          to={`${TRANSACTIONS_ROUTE}/${originalId}`}
+          className="insight-related-link"
+        >
+          Visualizar movimentação #{originalId}
+
+          <ArrowUpRight size={15} />
         </Link>
       </div>
     </div>
@@ -251,131 +584,31 @@ function DetailsHeading() {
 }
 
 // ============================================
-// COMPONENTE: STATUS
-// ============================================
-
-function TransactionStatus({ transaction }) {
-  const status =
-    getTransactionStatus(transaction);
-
-  return (
-    <span
-      className={`table-status ${status.className}`}
-    >
-      {status.label}
-    </span>
-  );
-}
-
-// ============================================
-// COMPONENTE: RESUMO PRINCIPAL
-// ============================================
-
-function TransactionHero({
-  transaction,
-  type,
-  categoryName,
-  centerName,
-}) {
-  const TypeIcon = type.icon;
-
-  return (
-    <section className="form-card detail-hero">
-      <div
-        className={`detail-type-icon ${type.className}`}
-      >
-        <TypeIcon size={24} />
-      </div>
-
-      <div className="detail-hero-value">
-        <span className={type.textClass}>
-          {type.label}
-        </span>
-
-        <strong>
-          {formatCurrency(transaction.valor)}
-        </strong>
-
-        <div className="detail-date">
-          <CalendarDays size={14} />
-
-          <span>
-            {formatDate(
-              transaction.dataMovimentacao
-            )}
-          </span>
-
-          <TransactionStatus
-            transaction={transaction}
-          />
-        </div>
-      </div>
-
-      <div className="detail-hero-meta">
-        <span>
-          <Tag size={14} />
-          Categoria
-        </span>
-
-        <strong>{categoryName}</strong>
-      </div>
-
-      <div className="detail-hero-meta">
-        <span>
-          <Building2 size={14} />
-          Centro de custo
-        </span>
-
-        <strong>{centerName}</strong>
-      </div>
-    </section>
-  );
-}
-
-// ============================================
-// COMPONENTE: CAMPO DE INFORMAÇÃO
-// ============================================
-
-function DetailField({
-  label,
-  children,
-  className = "",
-}) {
-  return (
-    <div
-      className={[
-        "detail-field",
-        className,
-      ].filter(Boolean).join(" ")}
-    >
-      <small>{label}</small>
-
-      <strong>{children}</strong>
-    </div>
-  );
-}
-
-// ============================================
-// COMPONENTE: INFORMAÇÕES PRINCIPAIS
+// INFORMAÇÕES DO REGISTRO
 // ============================================
 
 function TransactionInformation({
   transaction,
-  type,
-  categoryName,
   centerName,
+  registeredBy,
 }) {
-  const TypeIcon = type.icon;
-
   return (
-    <section className="form-card detail-information">
-      <h2>
-        <FileText size={17} />
-        Informações da movimentação
-      </h2>
+    <section
+      className="
+        insight-panel
+        insight-information
+        animate-slide-up
+        animation-delay-1
+      "
+    >
+      <PanelHeading
+        icon={FileText}
+        title="Informações do registro"
+        description="Dados complementares da operação financeira."
+      />
 
-      <div className="detail-description">
-        <small>Descrição</small>
+      <div className="insight-description">
+        <span>Descrição</span>
 
         <p>
           {transaction.descricao ||
@@ -383,128 +616,94 @@ function TransactionInformation({
         </p>
       </div>
 
-      <div className="detail-fields">
-        <DetailField label="Código da movimentação">
-          #{transaction.id}
-        </DetailField>
-
-        <DetailField label="Valor">
-          {formatCurrency(transaction.valor)}
-        </DetailField>
-
-        <DetailField label="Tipo">
-          <span className={type.textClass}>
-            <TypeIcon size={14} />
-            {type.label}
-          </span>
-        </DetailField>
-
-        <DetailField label="Status">
-          <TransactionStatus
-            transaction={transaction}
-          />
-        </DetailField>
-
-        <DetailField label="Data da movimentação">
-          <CalendarDays size={14} />
-
-          {formatDate(
-            transaction.dataMovimentacao
-          )}
-        </DetailField>
-
-        <DetailField label="Categoria">
-          <Tag size={14} />
-          {categoryName}
-        </DetailField>
-
-        <DetailField label="Centro de custo">
-          <Building2 size={14} />
+      <dl className="insight-detail-grid">
+        <DetailField
+          icon={Building2}
+          label="Centro de custo"
+        >
           {centerName}
         </DetailField>
 
-        <DetailField label="Registrado por">
-          <UserRound size={14} />
-
-          {formatUser(
-            transaction.idUsuario
-          )}
+        <DetailField
+          icon={UserRound}
+          label="Registrado por"
+        >
+          {registeredBy}
         </DetailField>
 
-        <DetailField label="Data de cadastro">
-          <Clock size={14} />
-
+        <DetailField
+          icon={Clock}
+          label="Data de cadastro"
+        >
           {formatDateTime(
             transaction.dataCadastro
           )}
         </DetailField>
-      </div>
 
-      {transaction.idMovimentacaoOriginal && (
-        <div className="detail-note">
-          <ArrowLeftRight size={17} />
+        <DetailField
+          icon={Hash}
+          label="Identificador"
+        >
+          #{transaction.id}
+        </DetailField>
+      </dl>
 
-          <div>
-            <small>
-              Movimentação vinculada
-            </small>
-
-            <p>
-              Este registro está relacionado
-              a outra movimentação financeira.
-            </p>
-
-            <Link
-              className="detail-related-link"
-              to={`${TRANSACTIONS_ROUTE}/${transaction.idMovimentacaoOriginal}`}
-            >
-              Visualizar movimentação #
-              {transaction.idMovimentacaoOriginal}
-            </Link>
-          </div>
-        </div>
-      )}
+      <RelatedTransaction
+        originalId={
+          transaction.idMovimentacaoOriginal
+        }
+      />
     </section>
   );
 }
 
 // ============================================
-// COMPONENTE: CANCELAMENTO
+// INFORMAÇÕES DO CANCELAMENTO
 // ============================================
 
-function CancellationDetails({ transaction }) {
+function CancellationDetails({
+  transaction,
+  cancelledBy,
+}) {
   if (!transaction.cancelada) {
     return null;
   }
 
   return (
-    <section className="form-card cancellation-card">
-      <h2>
-        <Ban size={17} />
-        Informações do cancelamento
-      </h2>
+    <section
+      className="
+        insight-panel
+        insight-cancellation
+        animate-slide-up
+        animation-delay-3
+      "
+    >
+      <PanelHeading
+        icon={Ban}
+        title="Informações do cancelamento"
+        description="Este registro permanece disponível para consulta."
+      />
 
-      <p className="form-hint">
-        Esta movimentação está marcada como
-        cancelada.
-      </p>
-
-      <div className="detail-fields">
-        <DetailField label="Data do cancelamento">
+      <dl className="insight-detail-grid">
+        <DetailField
+          icon={CalendarDays}
+          label="Data do cancelamento"
+        >
           {formatDateTime(
             transaction.dataCancelamento
           )}
         </DetailField>
 
-        <DetailField label="Cancelado por">
-          {formatUser(
-            transaction.idUsuarioCancelamento
-          )}
+        <DetailField
+          icon={UserRound}
+          label="Cancelado por"
+        >
+          {cancelledBy}
         </DetailField>
-      </div>
+      </dl>
 
-      <div className="cancellation-reason">
-        <small>Motivo do cancelamento</small>
+      <div className="insight-cancellation-reason">
+        <span>Motivo do cancelamento</span>
 
         <p>
           {transaction.motivoCancelamento ||
@@ -516,177 +715,225 @@ function CancellationDetails({ transaction }) {
 }
 
 // ============================================
-// COMPONENTE: AÇÕES RÁPIDAS
+// EVENTO DA TIMELINE
 // ============================================
 
-function QuickActions({
-  transaction,
-  onPrint,
+function TimelineItem({
+  icon: Icon,
+  title,
+  date,
+  userName,
+  variant = "success",
+  description,
 }) {
-  const cancelled = Boolean(
-    transaction.cancelada
+  return (
+    <li
+      className={`insight-timeline-item ${variant}`}
+    >
+      <div className="insight-timeline-marker">
+        <Icon
+          size={17}
+          strokeWidth={1.8}
+          aria-hidden="true"
+        />
+      </div>
+
+      <div className="insight-timeline-content">
+        <h3>{title}</h3>
+
+        <span className="insight-timeline-date">
+          {formatDateTime(date)}
+        </span>
+
+        <span className="insight-timeline-user">
+          {userName}
+        </span>
+
+        {description && (
+          <p className="insight-timeline-description">
+            {description}
+          </p>
+        )}
+      </div>
+    </li>
   );
+}
+
+// ============================================
+// HISTÓRICO DA OPERAÇÃO
+// ============================================
+
+function TransactionHistory({
+  transaction,
+  registeredBy,
+  cancelledBy,
+}) {
+  const events = [
+    {
+      id: "created",
+      icon: CheckCircle2,
+      title: "Movimentação registrada",
+      date: transaction.dataCadastro,
+      userName: registeredBy,
+      variant: "success",
+    },
+  ];
+
+  if (transaction.cancelada) {
+    events.push({
+      id: "cancelled",
+      icon: Ban,
+      title: "Movimentação cancelada",
+      date: transaction.dataCancelamento,
+      userName: cancelledBy,
+      description: transaction.motivoCancelamento,
+      variant: "error",
+    });
+  }
 
   return (
-    <section className="form-card quick-actions">
-      <h2>Ações rápidas</h2>
+    <section
+      className="
+        insight-panel
+        insight-history
+        animate-slide-up
+        animation-delay-2
+      "
+    >
+      <PanelHeading
+        icon={Clock}
+        title="Histórico da operação"
+        description="Rastreabilidade do registro financeiro."
+      />
 
-      {!cancelled && (
-        <>
-          <button
-            type="button"
-            disabled
-          >
-            <Pencil size={18} />
+      <ol className="insight-timeline">
+        {events.map(({ id, ...event }) => (
+          <TimelineItem
+            key={id}
+            {...event}
+          />
+        ))}
+      </ol>
 
-            <span>
-              <strong>
-                Editar movimentação
-              </strong>
-
-              <small>
-                Disponível após integração.
-              </small>
-            </span>
-          </button>
-
-          <button
-            className="quick-action-danger"
-            type="button"
-            disabled
-          >
-            <Ban size={18} />
-
-            <span>
-              <strong>
-                Cancelar movimentação
-              </strong>
-
-              <small>
-                Disponível após integração.
-              </small>
-            </span>
-          </button>
-        </>
-      )}
-
-      <button
-        className="quick-action-print"
-        type="button"
-        onClick={onPrint}
-      >
-        <Printer size={18} />
+      <footer className="insight-history-footer">
+        <Info
+          size={14}
+          strokeWidth={1.8}
+          aria-hidden="true"
+        />
 
         <span>
-          <strong>
-            Imprimir detalhes
-          </strong>
-
-          <small>
-            Imprimir ou salvar em PDF.
-          </small>
+          Eventos disponíveis no registro
+          financeiro.
         </span>
-      </button>
-
-      {cancelled && (
-        <p className="form-hint">
-          Esta movimentação está cancelada.
-          Seus dados permanecem disponíveis
-          para consulta.
-        </p>
-      )}
+      </footer>
     </section>
   );
 }
 
 // ============================================
-// COMPONENTE: EVENTO DO HISTÓRICO
+// SKELETON
 // ============================================
 
-function HistoryItem({
-  icon: Icon,
-  title,
-  date,
-  userId,
-  variant = "success",
-  description,
-}) {
+function InsightSkeleton() {
   return (
     <div
-      className={`history-item history-${variant}`}
+      className="insight-loading"
+      role="status"
+      aria-label="Carregando movimentação"
+      aria-busy="true"
     >
-      <span>
-        <Icon size={14} />
-      </span>
+      <div className="insight-skeleton-hero">
+        <Skeleton width="90px" height="24px" />
 
-      <div>
-        <strong>{title}</strong>
+        <Skeleton width="160px" height="22px" />
 
-        <small>
-          {formatDateTime(date)}
-        </small>
+        <Skeleton width="230px" height="42px" />
 
-        <small>
-          {formatUser(userId)}
-        </small>
+        <Skeleton
+          variant="rounded"
+          width="100px"
+          height="28px"
+        />
+      </div>
 
-        {description && (
-          <p className="history-description">
-            {description}
-          </p>
-        )}
+      <div className="insight-layout">
+        <div className="insight-panel">
+          <Skeleton width="65%" height="22px" />
+
+          <Skeleton width="85%" height="14px" />
+
+          <Skeleton
+            variant="rounded"
+            width="100%"
+            height="78px"
+          />
+
+          <div className="insight-detail-grid">
+            {Array.from(
+              { length: 4 },
+              (_, index) => (
+                <div
+                  className="insight-skeleton-field"
+                  key={index}
+                >
+                  <Skeleton
+                    width="60%"
+                    height="12px"
+                  />
+
+                  <Skeleton
+                    width="85%"
+                    height="18px"
+                  />
+                </div>
+              )
+            )}
+          </div>
+        </div>
+
+        <div className="insight-panel">
+          <Skeleton width="75%" height="22px" />
+
+          <Skeleton width="90%" height="14px" />
+
+          <div className="insight-skeleton-event">
+            <Skeleton
+              variant="circular"
+              width="36px"
+              height="36px"
+            />
+
+            <div>
+              <Skeleton
+                width="100%"
+                height="16px"
+              />
+
+              <Skeleton
+                width="80%"
+                height="12px"
+              />
+
+              <Skeleton
+                width="60%"
+                height="12px"
+              />
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   );
 }
 
 // ============================================
-// COMPONENTE: HISTÓRICO
-// ============================================
-
-function TransactionHistory({ transaction }) {
-  return (
-    <section className="form-card history-card">
-      <h2>Histórico</h2>
-
-      <HistoryItem
-        icon={CheckCircle2}
-        title="Movimentação registrada"
-        date={transaction.dataCadastro}
-        userId={transaction.idUsuario}
-        variant="success"
-      />
-
-      {transaction.cancelada && (
-        <HistoryItem
-          icon={Ban}
-          title="Movimentação cancelada"
-          date={transaction.dataCancelamento}
-          userId={
-            transaction.idUsuarioCancelamento
-          }
-          description={
-            transaction.motivoCancelamento
-          }
-          variant="error"
-        />
-      )}
-
-      <p className="form-hint history-footer">
-        Eventos disponíveis no registro
-        financeiro.
-      </p>
-    </section>
-  );
-}
-
-// ============================================
-// COMPONENTE: ESTADO VAZIO
+// ESTADO VAZIO
 // ============================================
 
 function TransactionEmptyState() {
   return (
-    <section className="form-card">
+    <section className="insight-panel">
       <div className="finity-empty-state">
         <div className="finity-empty-icon">
           <SearchX size={28} />
@@ -712,22 +959,26 @@ function TransactionEmptyState() {
 }
 
 // ============================================
-// COMPONENTE: AVISO DE DADOS PARCIAIS
+// AVISO DE DADOS PARCIAIS
 // ============================================
 
 function PartialDataNotice() {
   return (
     <div
-      className="detail-info-banner"
+      className="insight-partial-notice"
       role="status"
     >
-      <Info size={17} />
+      <Info
+        size={18}
+        strokeWidth={1.8}
+        aria-hidden="true"
+      />
 
-      <span>
-        Algumas informações complementares
-        não puderam ser carregadas. Os dados
-        principais continuam disponíveis.
-      </span>
+      <p>
+        Algumas informações complementares não
+        puderam ser carregadas. Os dados principais
+        continuam disponíveis.
+      </p>
     </div>
   );
 }
@@ -741,14 +992,10 @@ export default function TransactionDetailsPage() {
 
   const session = getSession();
 
-  const companyId = Number(
-    session?.idEmpresa
-  );
-
+  const companyId = Number(session?.idEmpresa);
   const transactionId = Number(id);
 
-  const validCompany =
-    isValidId(companyId);
+  const validCompany = isValidId(companyId);
 
   const validTransactionId =
     /^\d+$/.test(id || "") &&
@@ -760,10 +1007,7 @@ export default function TransactionDetailsPage() {
 
   const loader = useCallback(
     ({ signal }) => {
-      if (
-        !validCompany ||
-        !validTransactionId
-      ) {
+      if (!validCompany || !validTransactionId) {
         return Promise.resolve(null);
       }
 
@@ -774,8 +1018,8 @@ export default function TransactionDetailsPage() {
       });
     },
     [
-      transactionId,
       companyId,
+      transactionId,
       validCompany,
       validTransactionId,
     ]
@@ -792,77 +1036,47 @@ export default function TransactionDetailsPage() {
   // DADOS DERIVADOS
   // ==========================================
 
-  const transaction = useMemo(() => {
-    const movement = data?.movement;
+  const movement = data?.movement;
 
-    if (
-      !validCompany ||
-      !validTransactionId ||
-      !movement ||
-      Number(movement.id) !== transactionId ||
-      !belongsToCompany(
-        movement,
-        companyId
-      )
-    ) {
-      return null;
-    }
-
-    return movement;
-  }, [
-    data,
-    transactionId,
-    companyId,
-    validCompany,
-    validTransactionId,
-  ]);
-
-  const type = getTransactionType(
-    transaction?.tipo
-  );
-
-  const category = useMemo(
-    () =>
-      findCompanyItem(
-        data?.categories,
-        transaction?.idCategoria,
-        companyId
-      ),
-    [
-      data,
-      transaction,
-      companyId,
-    ]
-  );
-
-  const center = useMemo(
-    () =>
-      findCompanyItem(
-        data?.centers,
-        transaction?.idCentroCusto,
-        companyId
-      ),
-    [
-      data,
-      transaction,
-      companyId,
-    ]
-  );
+  const transaction =
+    validCompany &&
+    validTransactionId &&
+    movement &&
+    Number(movement.id) === transactionId &&
+    belongsToCompany(movement, companyId)
+      ? movement
+      : null;
 
   const categoryName = getRelatedName(
-    category,
+    data?.categories,
     transaction?.idCategoria,
+    companyId,
     "Não informada"
   );
 
   const centerName = getRelatedName(
-    center,
+    data?.centers,
     transaction?.idCentroCusto,
+    companyId,
     "Não informado"
   );
 
+  // Identifica os responsáveis pelo registro
+  // e pelo eventual cancelamento.
+  const registeredBy = formatUser(
+    transaction?.idUsuario,
+    data?.users,
+    companyId
+  );
+
+  const cancelledBy = formatUser(
+    transaction?.idUsuarioCancelamento,
+    data?.users,
+    companyId
+  );
+
   // ==========================================
-  // TRATAMENTO DE ERROS
+  // ESTADOS DA PÁGINA
   // ==========================================
 
   let pageError = error;
@@ -875,6 +1089,9 @@ export default function TransactionDetailsPage() {
       "O código da movimentação é inválido.";
   }
 
+  const showLoading =
+    loading && !pageError;
+
   const showTransaction =
     !loading &&
     !pageError &&
@@ -886,28 +1103,30 @@ export default function TransactionDetailsPage() {
     !transaction;
 
   // ==========================================
-  // IMPRESSÃO
-  // ==========================================
-
-  function handlePrint() {
-    if (!showTransaction) return;
-
-    window.print();
-  }
-
-  // ==========================================
   // RENDERIZAÇÃO
   // ==========================================
 
   return (
-    <section className="form-page detail-page">
-      <DetailsHeading />
-
-      <ApiFeedback
-        loading={loading}
-        error={pageError}
-        onRetry={reload}
+    <section className="financial-insight-page">
+      <InsightHeading
+        transaction={
+          showTransaction ? transaction : null
+        }
       />
+
+      {showLoading && <InsightSkeleton />}
+
+      {pageError && (
+        <ApiFeedback
+          loading={false}
+          error={pageError}
+          onRetry={
+            validCompany && validTransactionId
+              ? reload
+              : undefined
+          }
+        />
+      )}
 
       {showEmptyState && (
         <TransactionEmptyState />
@@ -919,38 +1138,42 @@ export default function TransactionDetailsPage() {
             <PartialDataNotice />
           )}
 
-          <div className="detail-grid">
-            <div className="detail-main">
-              <TransactionHero
-                transaction={transaction}
-                type={type}
-                categoryName={categoryName}
-                centerName={centerName}
-              />
+          <TransactionHero
+            transaction={transaction}
+            categoryName={categoryName}
+          />
 
+          <div className="insight-layout">
+            <div className="insight-main">
               <TransactionInformation
                 transaction={transaction}
-                type={type}
-                categoryName={categoryName}
                 centerName={centerName}
+                registeredBy={registeredBy}
               />
 
               <CancellationDetails
                 transaction={transaction}
+                cancelledBy={cancelledBy}
               />
             </div>
 
-            <aside className="detail-aside">
-              <QuickActions
-                transaction={transaction}
-                onPrint={handlePrint}
-              />
-
+            <aside className="insight-aside">
               <TransactionHistory
                 transaction={transaction}
+                registeredBy={registeredBy}
+                cancelledBy={cancelledBy}
               />
             </aside>
           </div>
+
+          <footer className="insight-page-footer">
+            <span
+              className="insight-footer-dot"
+              aria-hidden="true"
+            />
+
+            Consulta de registro financeiro
+          </footer>
         </>
       )}
     </section>

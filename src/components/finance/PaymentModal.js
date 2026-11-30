@@ -1,31 +1,39 @@
 
 import {
   useEffect,
+  useId,
+  useRef,
   useState,
 } from "react";
 
 import {
-  Banknote,
+  Wallet,
   CalendarDays,
   Check,
+  CheckCircle2,
+  Circle,
+  Banknote,
   Info,
   LoaderCircle,
-  Wallet,
+  AlertCircle,
+  ArrowRight,
 } from "lucide-react";
 
 import Modal from "../ui/Modal";
 
-import {
-  formatCurrency,
-} from "../../utils/finance";
+import { formatCurrency } from "../../utils/finance";
 
 import "../../styles/ui.css";
+import "../../styles/payment-modal.css";
 
 // ============================================
 // CONSTANTES
 // ============================================
 
-const FORM_ID = "payment-form";
+const PAYMENT_TYPES = {
+  FULL: "full",
+  PARTIAL: "partial",
+};
 
 // ============================================
 // FUNÇÕES AUXILIARES
@@ -56,13 +64,16 @@ function toCents(value) {
     return null;
   }
 
-  const number = Number(value);
+  const amount = Number(value);
 
-  if (!Number.isFinite(number)) {
+  if (
+    !Number.isFinite(amount) ||
+    amount < 0
+  ) {
     return null;
   }
 
-  const cents = Math.round(number * 100);
+  const cents = Math.round(amount * 100);
 
   return Number.isSafeInteger(cents)
     ? cents
@@ -92,9 +103,15 @@ function formatCurrencyInput(cents) {
   );
 }
 
+function formatAmount(cents) {
+  return cents === null
+    ? "—"
+    : formatCurrency(cents / 100);
+}
+
 function isValidDate(value) {
   if (
-    !value ||
+    typeof value !== "string" ||
     !/^\d{4}-\d{2}-\d{2}$/.test(value)
   ) {
     return false;
@@ -110,6 +127,60 @@ function isValidDate(value) {
   );
 }
 
+function getPaymentProgress(account) {
+  const original = toCents(
+    account?.valorOriginal
+  );
+
+  const paid = toCents(
+    account?.totalPago
+  );
+
+  if (
+    original === null ||
+    paid === null ||
+    original <= 0
+  ) {
+    return null;
+  }
+
+  return Math.min(
+    100,
+    Math.max(
+      0,
+      (paid / original) * 100
+    )
+  );
+}
+
+function getUnavailableMessage(
+  account,
+  balance
+) {
+  const id = Number(account?.id);
+
+  if (
+    !Number.isSafeInteger(id) ||
+    id <= 0
+  ) {
+    return "A conta não foi identificada.";
+  }
+
+  if (account.cancelada) {
+    return "Esta conta está cancelada.";
+  }
+
+  if (balance === null) {
+    return "O saldo pendente não está disponível.";
+  }
+
+  if (balance <= 0) {
+    return "Esta conta não possui saldo pendente.";
+  }
+
+  return "";
+}
+
 // ============================================
 // VALIDAÇÃO DO PAGAMENTO
 // ============================================
@@ -119,21 +190,16 @@ function validatePayment({
   amount,
   balance,
   paymentDate,
+  paymentType,
 }) {
-  if (!account) {
-    return "A conta não foi identificada.";
-  }
+  const unavailableMessage =
+    getUnavailableMessage(
+      account,
+      balance
+    );
 
-  if (account.cancelada) {
-    return "Não é possível pagar uma conta cancelada.";
-  }
-
-  if (balance === null) {
-    return "O saldo pendente da conta não está disponível.";
-  }
-
-  if (balance <= 0) {
-    return "Esta conta não possui saldo pendente.";
+  if (unavailableMessage) {
+    return unavailableMessage;
   }
 
   if (
@@ -145,6 +211,13 @@ function validatePayment({
 
   if (amount > balance) {
     return "O pagamento não pode ultrapassar o saldo pendente.";
+  }
+
+  if (
+    paymentType === PAYMENT_TYPES.PARTIAL &&
+    amount === balance
+  ) {
+    return "Para quitar a conta, selecione o pagamento total.";
   }
 
   if (!isValidDate(paymentDate)) {
@@ -159,225 +232,421 @@ function validatePayment({
 }
 
 // ============================================
-// COMPONENTE: RESUMO DA CONTA
+// RESUMO FINANCEIRO
 // ============================================
 
-function PaymentAccountSummary({
+function PaymentBalanceCard({
   account,
   balance,
 }) {
+  const progress =
+    getPaymentProgress(account);
+
+  const formattedProgress =
+    progress === null
+      ? null
+      : new Intl.NumberFormat("pt-BR", {
+          maximumFractionDigits: 1,
+        }).format(progress);
+
   return (
-    <div className="payment-account-summary">
-      <div className="payment-account-heading">
-        <span className="payment-account-icon">
-          <Wallet size={20} />
-        </span>
-
-        <div>
-          <small>Conta a pagar</small>
-
-          <strong>
-            {account?.descricao ||
-              "Conta não identificada"}
-          </strong>
-        </div>
+    <section
+      className="payment-balance-card"
+      aria-label="Resumo financeiro da conta"
+    >
+      <div
+        className="payment-card-decoration"
+        aria-hidden="true"
+      >
+        <span />
+        <span />
       </div>
 
-      <div className="payment-account-values">
-        <div>
-          <small>Valor original</small>
+      <div className="payment-balance-content">
+        <div className="payment-balance-header">
+          <span>Saldo pendente</span>
 
-          <strong>
-            {account?.valorOriginal == null
-              ? "—"
-              : formatCurrency(
-                  account.valorOriginal
-                )}
-          </strong>
+          <div className="payment-balance-icon">
+            <Wallet size={19} />
+          </div>
         </div>
 
-        <div>
-          <small>Saldo pendente</small>
+        <strong className="payment-balance-amount">
+          {formatAmount(balance)}
+        </strong>
 
-          <strong className="payment-pending-value">
-            {balance === null
-              ? "—"
-              : formatCurrency(balance / 100)}
-          </strong>
-        </div>
+        {progress !== null && (
+          <div className="payment-balance-progress">
+            <div
+              className="payment-balance-progress-bar"
+              role="progressbar"
+              aria-label="Percentual já pago"
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-valuenow={progress}
+            >
+              <div
+                className="payment-balance-progress-fill"
+                style={{
+                  width: `${progress}%`,
+                }}
+              />
+            </div>
+
+            <span>
+              {formattedProgress}% do compromisso
+              já foi pago
+            </span>
+          </div>
+        )}
+
+        {progress === null && (
+          <span className="payment-balance-caption">
+            Progresso financeiro indisponível
+          </span>
+        )}
       </div>
+    </section>
+  );
+}
+
+// ============================================
+// SELEÇÃO DO TIPO DE PAGAMENTO
+// ============================================
+
+function PaymentTypeOption({
+  id,
+  name,
+  value,
+  selected,
+  title,
+  description,
+  disabled,
+  onChange,
+}) {
+  const Icon = selected
+    ? CheckCircle2
+    : Circle;
+
+  return (
+    <label
+      htmlFor={id}
+      className={`payment-type-option ${
+        selected ? "is-selected" : ""
+      } ${
+        disabled ? "is-disabled" : ""
+      }`}
+    >
+      <input
+        id={id}
+        name={name}
+        type="radio"
+        value={value}
+        checked={selected}
+        disabled={disabled}
+        onChange={() => onChange(value)}
+      />
+
+      <div className="payment-type-option-header">
+        <Icon size={18} />
+
+        <strong>{title}</strong>
+      </div>
+
+      <span>{description}</span>
+    </label>
+  );
+}
+
+function PaymentTypeSelector({
+  value,
+  disabled,
+  balance,
+  onChange,
+}) {
+  const groupId = useId();
+
+  return (
+    <fieldset
+      className="payment-type-selector"
+      disabled={disabled}
+    >
+      <legend>Tipo de pagamento</legend>
+
+      <div className="payment-type-options">
+        <PaymentTypeOption
+          id={`${groupId}-full`}
+          name={groupId}
+          value={PAYMENT_TYPES.FULL}
+          selected={
+            value === PAYMENT_TYPES.FULL
+          }
+          title="Total"
+          description="Quitar compromisso"
+          disabled={disabled}
+          onChange={onChange}
+        />
+
+        <PaymentTypeOption
+          id={`${groupId}-partial`}
+          name={groupId}
+          value={PAYMENT_TYPES.PARTIAL}
+          selected={
+            value === PAYMENT_TYPES.PARTIAL
+          }
+          title="Parcial"
+          description="Informar outro valor"
+          disabled={
+            disabled ||
+            balance === null ||
+            balance <= 1
+          }
+          onChange={onChange}
+        />
+      </div>
+    </fieldset>
+  );
+}
+
+// ============================================
+// CAMPO DE VALOR
+// ============================================
+
+function PaymentAmount({
+  amount,
+  balance,
+  paymentType,
+  disabled,
+  onChange,
+}) {
+  const inputId = useId();
+
+  const isFullPayment =
+    paymentType === PAYMENT_TYPES.FULL;
+
+  const formattedAmount =
+    formatCurrencyInput(amount);
+
+  const exceedsBalance =
+    balance !== null &&
+    amount > balance;
+
+  const equalsBalance =
+    !isFullPayment &&
+    balance !== null &&
+    amount > 0 &&
+    amount === balance;
+
+  const invalid =
+    exceedsBalance || equalsBalance;
+
+  const hint = exceedsBalance
+    ? "O valor ultrapassa o saldo pendente."
+    : equalsBalance
+      ? "Selecione pagamento total para quitar a conta."
+      : isFullPayment
+        ? "O valor corresponde ao saldo pendente."
+        : "Informe o valor efetivamente pago.";
+
+  return (
+    <div
+      className={`payment-amount-panel ${
+        invalid ? "has-error" : ""
+      }`}
+    >
+      <label htmlFor={inputId}>
+        Valor do pagamento
+      </label>
+
+      <div className="payment-amount-control">
+        <span>R$</span>
+
+        <input
+          id={inputId}
+          type="text"
+          inputMode="numeric"
+          autoComplete="off"
+          value={formattedAmount}
+          readOnly={isFullPayment}
+          disabled={disabled}
+          aria-invalid={invalid}
+          aria-describedby={`${inputId}-hint`}
+          style={{
+            width: `${formattedAmount.length}ch`,
+          }}
+          onFocus={(event) => {
+            if (!isFullPayment) {
+              event.target.select();
+            }
+          }}
+          onChange={(event) =>
+            onChange(event.target.value)
+          }
+        />
+      </div>
+
+      <span
+        id={`${inputId}-hint`}
+        className="payment-amount-hint"
+      >
+        {hint}
+      </span>
     </div>
   );
 }
 
 // ============================================
-// COMPONENTE: CAMPOS DO PAGAMENTO
+// DATA DO PAGAMENTO
 // ============================================
 
-function PaymentFields({
-  amount,
-  paymentDate,
-  balance,
+function PaymentDate({
+  value,
   disabled,
-  onAmountChange,
-  onDateChange,
-  onFillBalance,
+  onChange,
 }) {
+  const inputId = useId();
+
   return (
-    <>
-      <div className="finity-field">
-        <label htmlFor="payment-amount">
-          Valor do pagamento <b>*</b>
-        </label>
+    <div className="payment-date-field">
+      <label htmlFor={inputId}>
+        Data do pagamento <b>*</b>
+      </label>
 
-        <div className="payment-currency-input">
-          <span>R$</span>
+      <div className="payment-date-control">
+        <CalendarDays
+          size={18}
+          aria-hidden="true"
+        />
 
-          <input
-            id="payment-amount"
-            type="text"
-            inputMode="numeric"
-            value={formatCurrencyInput(amount)}
-            onChange={(event) =>
-              onAmountChange(event.target.value)
-            }
-            disabled={disabled}
-            required
-          />
-        </div>
-
-        <button
-          type="button"
-          className="payment-fill-balance"
-          onClick={onFillBalance}
-          disabled={
-            disabled ||
-            balance === null ||
-            balance <= 0
+        <input
+          id={inputId}
+          type="date"
+          value={value}
+          max={getToday()}
+          disabled={disabled}
+          required
+          onChange={(event) =>
+            onChange(event.target.value)
           }
-        >
-          <Wallet size={14} />
-
-          Preencher saldo total
-        </button>
+        />
       </div>
 
-      <div className="finity-field">
-        <label htmlFor="payment-date">
-          Data do pagamento <b>*</b>
-        </label>
-
-        <div className="payment-date-input">
-          <CalendarDays size={17} />
-
-          <input
-            id="payment-date"
-            type="date"
-            value={paymentDate}
-            max={getToday()}
-            onChange={(event) =>
-              onDateChange(event.target.value)
-            }
-            disabled={disabled}
-            required
-          />
-        </div>
-
-        <small className="finity-field-hint">
-          Informe a data em que o pagamento
-          foi efetivamente realizado.
-        </small>
-      </div>
-    </>
+      <small>
+        Data em que o pagamento foi realizado.
+      </small>
+    </div>
   );
 }
 
 // ============================================
-// COMPONENTE: PRÉVIA DO PAGAMENTO
+// PRÉVIA FINANCEIRA
 // ============================================
 
-function PaymentPreview({
+function PaymentResult({
   amount,
   balance,
+  paymentType,
 }) {
   const validAmount =
     balance !== null &&
     balance > 0 &&
+    Number.isSafeInteger(amount) &&
     amount > 0 &&
-    amount <= balance;
+    amount <= balance &&
+    !(
+      paymentType === PAYMENT_TYPES.PARTIAL &&
+      amount === balance
+    );
 
   const remaining = validAmount
     ? balance - amount
     : null;
 
-  const fullPayment =
+  const completed =
     validAmount && remaining === 0;
 
   return (
-    <div className="payment-preview">
-      <h3>Resumo do pagamento</h3>
+    <section
+      className="payment-result"
+      aria-label="Prévia do pagamento"
+      aria-live="polite"
+    >
+      <div className="payment-result-row">
+        <div className="payment-result-label">
+          <ArrowRight size={17} />
 
-      <div className="payment-preview-row">
-        <span>Valor do pagamento</span>
-
-        <strong>
-          {validAmount
-            ? formatCurrency(amount / 100)
-            : "—"}
-        </strong>
-      </div>
-
-      <div className="payment-preview-row">
-        <span>Saldo após pagamento</span>
-
-        <strong>
-          {remaining === null
-            ? "—"
-            : formatCurrency(remaining / 100)}
-        </strong>
-      </div>
-
-      <div className="payment-preview-divider" />
-
-      <div className="payment-preview-row">
-        <span>Tipo de pagamento</span>
+          <span>
+            Saldo após o pagamento
+          </span>
+        </div>
 
         <strong
-          className={
-            !validAmount
-              ? "payment-status-neutral"
-              : fullPayment
-                ? "payment-status-success"
-                : "payment-status-warning"
-          }
+          className={`payment-result-value ${
+            completed ? "is-complete" : ""
+          }`}
         >
-          {!validAmount
-            ? "Não definido"
-            : fullPayment
-              ? "Integral"
-              : "Parcial"}
+          {formatAmount(remaining)}
         </strong>
       </div>
+
+      {validAmount && (
+        <div
+          className={`payment-result-feedback ${
+            completed ? "success" : "partial"
+          }`}
+        >
+          {completed ? (
+            <CheckCircle2 size={17} />
+          ) : (
+            <Info size={17} />
+          )}
+
+          <p>
+            {completed
+              ? "Este pagamento quitará completamente a conta."
+              : "A conta continuará com saldo pendente após este pagamento."}
+          </p>
+        </div>
+      )}
+    </section>
+  );
+}
+
+// ============================================
+// AVISO FINANCEIRO
+// ============================================
+
+function PaymentNotice() {
+  return (
+    <div className="payment-register-notice">
+      <Info size={16} />
+
+      <p>
+        Registre somente pagamentos já realizados.
+        Nenhuma transferência bancária será
+        efetuada pelo Finity.
+      </p>
     </div>
   );
 }
 
 // ============================================
-// COMPONENTE: AVISO FINANCEIRO
+// FEEDBACK DE ERRO
 // ============================================
 
-function PaymentNotice() {
-  return (
-    <div className="payment-notice">
-      <Info size={17} />
+function PaymentError({ message }) {
+  if (!message) {
+    return null;
+  }
 
-      <p>
-        O registro representa um pagamento
-        já realizado e deverá gerar uma
-        movimentação financeira de despesa.
-        Nenhuma transferência bancária será
-        efetuada pelo sistema.
-      </p>
+  return (
+    <div
+      className="payment-modal-error"
+      role="alert"
+    >
+      <AlertCircle size={18} />
+
+      <span>{message}</span>
     </div>
   );
 }
@@ -393,11 +662,18 @@ export default function PaymentModal({
   onClose,
   onSave,
 }) {
+  const formId = useId();
+
+  const submitLock = useRef(false);
+
   // ==========================================
   // ESTADOS
   // ==========================================
 
-  const [amount, setAmount] =
+  const [paymentType, setPaymentType] =
+    useState(PAYMENT_TYPES.FULL);
+
+  const [partialAmount, setPartialAmount] =
     useState(0);
 
   const [paymentDate, setPaymentDate] =
@@ -413,47 +689,96 @@ export default function PaymentModal({
   // DADOS FINANCEIROS
   // ==========================================
 
-  const balance = toCents(pendingBalance);
-
   const accountId = account?.id;
 
-  const cancelled =
-    account?.cancelada === true;
+  const balance = toCents(
+    pendingBalance
+  );
 
-  const unavailable =
-    !accountId ||
-    cancelled ||
-    balance === null ||
-    balance <= 0;
+  const amount =
+    paymentType === PAYMENT_TYPES.FULL
+      ? balance ?? 0
+      : partialAmount;
+
+  const unavailableMessage =
+    getUnavailableMessage(
+      account,
+      balance
+    );
 
   const disabled =
-    saving || unavailable;
+    saving || Boolean(unavailableMessage);
+
+  const validationError =
+    validatePayment({
+      account,
+      amount,
+      balance,
+      paymentDate,
+      paymentType,
+    });
 
   const cannotSubmit =
     disabled ||
-    amount <= 0 ||
-    amount > balance ||
-    !isValidDate(paymentDate) ||
-    paymentDate > getToday();
+    Boolean(validationError) ||
+    typeof onSave !== "function";
 
   // ==========================================
-  // REINICIALIZAÇÃO DO MODAL
+  // REINICIALIZAÇÃO
   // ==========================================
 
   useEffect(() => {
-    if (!open) return;
+    if (!open) {
+      return;
+    }
 
-    setAmount(0);
+    setPaymentType(PAYMENT_TYPES.FULL);
+    setPartialAmount(0);
     setPaymentDate(getToday());
     setError("");
   }, [open, accountId]);
 
   // ==========================================
-  // EVENTOS DOS CAMPOS
+  // EVENTOS
   // ==========================================
 
+  function handleTypeChange(value) {
+    if (
+      disabled ||
+      submitLock.current
+    ) {
+      return;
+    }
+
+    if (
+      value !== PAYMENT_TYPES.FULL &&
+      value !== PAYMENT_TYPES.PARTIAL
+    ) {
+      return;
+    }
+
+    if (
+      value === PAYMENT_TYPES.PARTIAL &&
+      (balance === null || balance <= 1)
+    ) {
+      return;
+    }
+
+    setPaymentType(value);
+    setError("");
+  }
+
   function handleAmountChange(value) {
-    const cents = parseCurrencyInput(value);
+    if (
+      disabled ||
+      submitLock.current ||
+      paymentType !== PAYMENT_TYPES.PARTIAL
+    ) {
+      return;
+    }
+
+    const cents =
+      parseCurrencyInput(value);
 
     if (cents === null) {
       setError(
@@ -463,26 +788,29 @@ export default function PaymentModal({
       return;
     }
 
-    setAmount(cents);
+    setPartialAmount(cents);
     setError("");
   }
 
   function handleDateChange(value) {
+    if (
+      disabled ||
+      submitLock.current
+    ) {
+      return;
+    }
+
     setPaymentDate(value);
     setError("");
   }
 
-  function handleFillBalance() {
-    if (balance === null || balance <= 0) {
+  function handleClose() {
+    if (
+      saving ||
+      submitLock.current
+    ) {
       return;
     }
-
-    setAmount(balance);
-    setError("");
-  }
-
-  function handleClose() {
-    if (saving) return;
 
     onClose?.();
   }
@@ -494,25 +822,33 @@ export default function PaymentModal({
   async function handleSubmit(event) {
     event.preventDefault();
 
-    if (saving || !open) return;
+    if (
+      saving ||
+      submitLock.current ||
+      !open
+    ) {
+      return;
+    }
 
     setError("");
 
-    const validationError = validatePayment({
-      account,
-      amount,
-      balance,
-      paymentDate,
-    });
+    const currentValidation =
+      validatePayment({
+        account,
+        amount,
+        balance,
+        paymentDate,
+        paymentType,
+      });
 
-    if (validationError) {
-      setError(validationError);
+    if (currentValidation) {
+      setError(currentValidation);
       return;
     }
 
     if (typeof onSave !== "function") {
       setError(
-        "A integração de pagamentos ainda não foi configurada."
+        "A integração de pagamentos não está disponível."
       );
 
       return;
@@ -523,10 +859,15 @@ export default function PaymentModal({
       dataPagamento: paymentDate,
     };
 
-    try {
-      setSaving(true);
+    submitLock.current = true;
 
-      await onSave(accountId, payload);
+    setSaving(true);
+
+    try {
+      await onSave(
+        accountId,
+        payload
+      );
 
       onClose?.();
     } catch (requestError) {
@@ -535,23 +876,24 @@ export default function PaymentModal({
           "Não foi possível registrar o pagamento."
       );
     } finally {
+      submitLock.current = false;
+
       setSaving(false);
     }
   }
 
   // ==========================================
-  // AVISOS DE INDISPONIBILIDADE
+  // IDENTIFICAÇÃO DA CONTA
   // ==========================================
 
-  const unavailableMessage = !accountId
-    ? "A conta não foi identificada."
-    : cancelled
-      ? "Esta conta está cancelada."
-      : balance === null
-        ? "O saldo pendente ainda não está disponível."
-        : balance <= 0
-          ? "Esta conta não possui saldo pendente."
-          : "";
+  const accountDescription =
+    account?.descricao ||
+    "Conta não identificada";
+
+  const formattedAccountId =
+    accountId
+      ? `#${String(accountId).padStart(5, "0")}`
+      : "";
 
   // ==========================================
   // RENDERIZAÇÃO
@@ -560,8 +902,15 @@ export default function PaymentModal({
   return (
     <Modal
       open={open}
+      size="large"
+      fixedLayout
+      className="finity-payment-modal"
       title="Registrar pagamento"
-      description="Informe os dados do pagamento realizado."
+      description={`${accountDescription}${
+        formattedAccountId
+          ? ` · ${formattedAccountId}`
+          : ""
+      }`}
       onClose={handleClose}
       loading={saving}
       footer={
@@ -577,17 +926,17 @@ export default function PaymentModal({
 
           <button
             type="submit"
-            form={FORM_ID}
-            className="finity-btn finity-btn-primary"
+            form={formId}
+            className="finity-btn finity-btn-primary payment-confirm-button"
             disabled={cannotSubmit}
           >
             {saving ? (
               <LoaderCircle
-                size={16}
+                size={17}
                 className="finity-spin"
               />
             ) : (
-              <Check size={16} />
+              <Check size={17} />
             )}
 
             {saving
@@ -598,48 +947,52 @@ export default function PaymentModal({
       }
     >
       <form
-        id={FORM_ID}
-        className="finity-form payment-form"
+        id={formId}
+        className="payment-register-form"
         onSubmit={handleSubmit}
         noValidate
         aria-busy={saving}
       >
-        <PaymentAccountSummary
+        <PaymentBalanceCard
           account={account}
           balance={balance}
         />
 
-        {unavailableMessage && (
-          <div
-            className="finity-form-error"
-            role="alert"
-          >
-            {unavailableMessage}
-          </div>
-        )}
-
-        {error && (
-          <div
-            className="finity-form-error"
-            role="alert"
-          >
-            {error}
-          </div>
-        )}
-
-        <PaymentFields
-          amount={amount}
-          paymentDate={paymentDate}
-          balance={balance}
-          disabled={disabled}
-          onAmountChange={handleAmountChange}
-          onDateChange={handleDateChange}
-          onFillBalance={handleFillBalance}
+        <PaymentError
+          message={unavailableMessage}
         />
 
-        <PaymentPreview
+        <PaymentError
+          message={error}
+        />
+
+        <PaymentTypeSelector
+          value={paymentType}
+          balance={balance}
+          disabled={disabled}
+          onChange={handleTypeChange}
+        />
+
+        <div className="payment-input-grid">
+          <PaymentAmount
+            amount={amount}
+            balance={balance}
+            paymentType={paymentType}
+            disabled={disabled}
+            onChange={handleAmountChange}
+          />
+
+          <PaymentDate
+            value={paymentDate}
+            disabled={disabled}
+            onChange={handleDateChange}
+          />
+        </div>
+
+        <PaymentResult
           amount={amount}
           balance={balance}
+          paymentType={paymentType}
         />
 
         <PaymentNotice />

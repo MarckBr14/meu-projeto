@@ -1,0 +1,1223 @@
+
+/* ============================================
+   FINITY TRACK — PAYMENT MODAL
+   ============================================ */
+
+.payment-register-form {
+  --payment-gradient-start: #4930c8;
+  --payment-gradient-end: #281b70;
+  --payment-on-gradient: #ffffff;
+  --payment-on-gradient-muted: #dcd3ff;
+
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+
+  width: 100%;
+  min-width: 0;
+
+  color: var(--finity-text);
+}
+
+/* ============================================
+   RESUMO FINANCEIRO
+   ============================================ */
+
+.payment-balance-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  padding: 20px;
+
+  border-radius: var(--finity-radius-xl);
+
+  background:
+    radial-gradient(
+      ellipse at 100% 0%,
+      rgba(192, 167, 255, 0.22),
+      transparent 60%
+    ),
+    linear-gradient(
+      120deg,
+      var(--payment-gradient-start),
+      var(--payment-gradient-end)
+    );
+
+  color: var(--payment-on-gradient);
+
+  animation:
+    payment-card-enter 350ms
+    var(--finity-ease-smooth) both;
+}
+
+.payment-balance-content {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ============================================
+   DECORAÇÃO DA IDENTIDADE
+   ============================================ */
+
+.payment-card-decoration {
+  position: absolute;
+  inset: 0;
+
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.payment-card-decoration > span {
+  position: absolute;
+
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 50%;
+}
+
+.payment-card-decoration > span:first-child {
+  top: -140px;
+  right: -65px;
+
+  width: 280px;
+  height: 280px;
+}
+
+.payment-card-decoration > span:last-child {
+  top: -110px;
+  right: -35px;
+
+  width: 220px;
+  height: 220px;
+}
+
+/* ============================================
+   SALDO PENDENTE
+   ============================================ */
+
+.payment-balance-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.payment-balance-header > span {
+  color: var(--payment-on-gradient-muted);
+
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.payment-balance-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 34px;
+  height: 34px;
+
+  flex-shrink: 0;
+
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: var(--finity-radius-md);
+
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--payment-on-gradient-muted);
+}
+
+.payment-balance-amount {
+  display: block;
+
+  color: var(--payment-on-gradient);
+
+  font-size: clamp(26px, 4vw, 34px);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  letter-spacing: -1.2px;
+  overflow-wrap: anywhere;
+}
+
+/* ============================================
+   PROGRESSO DO PAGAMENTO
+   ============================================ */
+
+.payment-balance-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  margin-top: 6px;
+}
+
+.payment-balance-progress-bar {
+  width: 100%;
+  height: 6px;
+
+  overflow: hidden;
+
+  border-radius: var(--finity-radius-full);
+
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.payment-balance-progress-fill {
+  height: 100%;
+  max-width: 100%;
+
+  border-radius: inherit;
+
+  background: linear-gradient(
+    90deg,
+    #a995ff,
+    #ded2ff
+  );
+
+  transform-origin: left center;
+
+  animation:
+    payment-progress-enter 700ms
+    var(--finity-ease-smooth) both;
+
+  transition:
+    width 400ms var(--finity-ease-smooth);
+}
+
+.payment-balance-progress > span,
+.payment-balance-caption {
+  color: var(--payment-on-gradient-muted);
+
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* ============================================
+   SELEÇÃO DO TIPO DE PAGAMENTO
+   ============================================ */
+
+.payment-type-selector {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+
+  border: 0;
+}
+
+.payment-type-selector > legend {
+  margin-bottom: 10px;
+  padding: 0;
+
+  color: var(--finity-text);
+
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.payment-type-options {
+  display: grid;
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 10px;
+}
+
+/* ============================================
+   CARTÕES SELECIONÁVEIS
+   ============================================ */
+
+.payment-type-option {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+
+  min-width: 0;
+  min-height: 78px;
+  padding: 14px;
+
+  border: 1px solid var(--finity-border);
+  border-radius: var(--finity-radius-lg);
+
+  background: var(--finity-surface);
+
+  cursor: pointer;
+
+  transition:
+    background var(--finity-transition),
+    border-color var(--finity-transition),
+    box-shadow var(--finity-transition),
+    transform var(--finity-transition);
+}
+
+/* Mantém o radio acessível pelo teclado. */
+
+.payment-type-option > input {
+  position: absolute;
+
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+
+  overflow: hidden;
+
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+
+  white-space: nowrap;
+}
+
+.payment-type-option:hover:not(.is-disabled) {
+  border-color: var(--finity-primary);
+  background: var(--finity-surface-hover);
+}
+
+.payment-type-option:active:not(.is-disabled) {
+  transform: scale(0.98);
+}
+
+.payment-type-option:has(input:focus-visible) {
+  outline: 2px solid var(--finity-primary);
+  outline-offset: 3px;
+}
+
+/* ============================================
+   CONTEÚDO DA OPÇÃO
+   ============================================ */
+
+.payment-type-option-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.payment-type-option-header > svg {
+  flex-shrink: 0;
+
+  color: var(--finity-secondary-text);
+
+  transition: color var(--finity-transition);
+}
+
+.payment-type-option-header > strong {
+  color: var(--finity-text);
+
+  font-size: 13px;
+  font-weight: 600;
+
+  transition: color var(--finity-transition);
+}
+
+.payment-type-option > span {
+  color: var(--finity-secondary-text);
+
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* ============================================
+   OPÇÃO SELECIONADA
+   ============================================ */
+
+.payment-type-option.is-selected {
+  border-color: var(--finity-primary);
+
+  background: var(--finity-primary-soft);
+
+  box-shadow:
+    0 0 0 1px var(--finity-primary);
+}
+
+.payment-type-option.is-selected
+.payment-type-option-header > svg,
+.payment-type-option.is-selected
+.payment-type-option-header > strong {
+  color: var(--finity-primary);
+}
+
+.payment-type-option.is-selected
+.payment-type-option-header > svg {
+  animation:
+    payment-option-check 250ms
+    var(--finity-ease-smooth) both;
+}
+
+/* ============================================
+   OPÇÃO DESABILITADA
+   ============================================ */
+
+.payment-type-option.is-disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ============================================
+   PAINEL DO VALOR
+   ============================================ */
+
+.payment-amount-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+
+  min-width: 0;
+  padding: 20px 16px;
+
+  border: 1px solid var(--finity-border);
+  border-radius: var(--finity-radius-lg);
+
+  background: var(--finity-background);
+
+  transition:
+    border-color var(--finity-transition),
+    background var(--finity-transition),
+    box-shadow var(--finity-transition);
+}
+
+.payment-amount-panel > label {
+  color: var(--finity-secondary-text);
+
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.payment-amount-panel:focus-within {
+  border-color: var(--finity-primary);
+
+  box-shadow:
+    0 0 0 3px var(--finity-focus-ring);
+}
+
+/* ============================================
+   INPUT MONETÁRIO
+   ============================================ */
+
+.payment-amount-control {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 7px;
+
+  width: fit-content;
+  max-width: 100%;
+  min-width: 0;
+  margin: 0 auto;
+
+  color: var(--finity-primary);
+}
+
+.payment-amount-control > span {
+  flex-shrink: 0;
+
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.payment-amount-control > input {
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+
+  border: 0;
+  outline: none;
+
+  background: transparent;
+  color: var(--finity-primary);
+
+  font-family: inherit;
+  font-size: clamp(28px, 5vw, 38px);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.25;
+  letter-spacing: -1.5px;
+  text-align: center;
+
+  transition: color var(--finity-transition);
+}
+
+.payment-amount-control > input:focus,
+.payment-amount-control > input:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+.payment-amount-control > input:read-only {
+  cursor: default;
+}
+
+.payment-amount-control > input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.payment-amount-control > input::selection {
+  background: var(--finity-primary);
+  color: var(--finity-on-primary);
+}
+
+.payment-amount-hint {
+  color: var(--finity-secondary-text);
+
+  font-size: 11px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+/* ============================================
+   VALOR INVÁLIDO
+   ============================================ */
+
+.payment-amount-panel.has-error {
+  border-color: var(--finity-error-border);
+  background: var(--finity-error-soft);
+}
+
+.payment-amount-panel.has-error:focus-within {
+  border-color: var(--finity-error);
+
+  box-shadow:
+    0 0 0 3px rgba(235, 87, 87, 0.12);
+}
+
+.payment-amount-panel.has-error
+.payment-amount-control,
+.payment-amount-panel.has-error
+.payment-amount-control > input,
+.payment-amount-panel.has-error
+.payment-amount-hint {
+  color: var(--finity-error-text);
+}
+
+/* ============================================
+   DATA DO PAGAMENTO
+   ============================================ */
+
+.payment-date-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  min-width: 0;
+}
+
+.payment-date-field > label {
+  color: var(--finity-text);
+
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.payment-date-field > label > b {
+  color: var(--finity-error);
+}
+
+.payment-date-control {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  min-height: 44px;
+  padding: 0 12px;
+
+  border: 1px solid var(--finity-border);
+  border-radius: var(--finity-radius-md);
+
+  background: var(--finity-surface);
+
+  transition:
+    border-color var(--finity-transition),
+    box-shadow var(--finity-transition);
+}
+
+.payment-date-control > svg {
+  flex-shrink: 0;
+
+  color: var(--finity-secondary-text);
+}
+
+.payment-date-control > input {
+  flex: 1;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  padding: 8px 0;
+
+  border: 0;
+  outline: none;
+
+  background: transparent;
+  color: var(--finity-text);
+
+  font-family: inherit;
+  font-size: 13px;
+
+  color-scheme: inherit;
+}
+
+.payment-date-control > input:focus,
+.payment-date-control > input:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+.payment-date-control:focus-within {
+  border-color: var(--finity-primary);
+
+  box-shadow:
+    0 0 0 3px var(--finity-focus-ring);
+}
+
+.payment-date-control:focus-within > svg {
+  color: var(--finity-primary);
+}
+
+.payment-date-control:has(input:disabled) {
+  background: var(--finity-surface-disabled);
+  opacity: 0.7;
+}
+
+.payment-date-control > input:disabled {
+  cursor: not-allowed;
+}
+
+.payment-date-control
+input::-webkit-calendar-picker-indicator {
+  opacity: 0.6;
+  cursor: pointer;
+}
+
+.payment-date-field > small {
+  color: var(--finity-secondary-text);
+
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* ============================================
+   PRÉVIA FINANCEIRA
+   ============================================ */
+
+.payment-result {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  min-width: 0;
+  padding-top: 16px;
+
+  border-top: 1px solid var(--finity-divider);
+}
+
+.payment-result-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.payment-result-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  color: var(--finity-secondary-text);
+
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.payment-result-label > svg {
+  flex-shrink: 0;
+
+  color: var(--finity-primary);
+}
+
+.payment-result-value {
+  max-width: 100%;
+
+  color: var(--finity-text);
+
+  font-size: 21px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.6px;
+  overflow-wrap: anywhere;
+
+  transition: color var(--finity-transition);
+}
+
+.payment-result-value.is-complete {
+  color: var(--finity-success-text);
+}
+
+/* ============================================
+   FEEDBACK DA OPERAÇÃO
+   ============================================ */
+
+.payment-result-feedback {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+
+  padding: 12px;
+
+  border: 1px solid transparent;
+  border-radius: var(--finity-radius-md);
+
+  animation:
+    payment-feedback-enter 250ms
+    var(--finity-ease-smooth) both;
+}
+
+.payment-result-feedback > svg {
+  flex-shrink: 0;
+
+  margin-top: 1px;
+}
+
+.payment-result-feedback > p {
+  margin: 0;
+
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+/* Pagamento total */
+
+.payment-result-feedback.success {
+  border-color: var(--finity-success-border);
+
+  background: var(--finity-success-soft);
+  color: var(--finity-success-text);
+}
+
+/* Pagamento parcial */
+
+.payment-result-feedback.partial {
+  border-color: var(--finity-warning-border);
+
+  background: var(--finity-warning-soft);
+  color: var(--finity-warning-text);
+}
+
+/* ============================================
+   AVISO SOBRE A OPERAÇÃO
+   ============================================ */
+
+.payment-register-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+
+  padding: 2px 0;
+
+  color: var(--finity-secondary-text);
+}
+
+.payment-register-notice > svg {
+  flex-shrink: 0;
+
+  margin-top: 2px;
+}
+
+.payment-register-notice > p {
+  margin: 0;
+
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+/* ============================================
+   ERROS
+   ============================================ */
+
+.payment-modal-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+
+  padding: 12px 14px;
+
+  border: 1px solid var(--finity-error-border);
+  border-radius: var(--finity-radius-md);
+
+  background: var(--finity-error-soft);
+  color: var(--finity-error-text);
+
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+
+  animation:
+    payment-feedback-enter 200ms
+    ease-out both;
+}
+
+.payment-modal-error > svg {
+  flex-shrink: 0;
+}
+
+/* ============================================
+   BOTÃO DE CONFIRMAÇÃO
+   ============================================ */
+
+.payment-confirm-button {
+  min-height: 42px;
+
+  transition:
+    background var(--finity-transition),
+    box-shadow var(--finity-transition),
+    transform var(--finity-transition);
+}
+
+.payment-confirm-button:hover:not(:disabled) {
+  box-shadow:
+    0 5px 14px rgba(73, 48, 200, 0.2);
+
+  transform: translateY(-1px);
+}
+
+.payment-confirm-button:active:not(:disabled) {
+  transform: translateY(0) scale(0.98);
+}
+
+.payment-confirm-button:disabled {
+  cursor: not-allowed;
+}
+
+/* ============================================
+   ANIMAÇÕES
+   ============================================ */
+
+@keyframes payment-card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes payment-progress-enter {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes payment-option-check {
+  from {
+    opacity: 0.5;
+    transform: scale(0.8);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes payment-feedback-enter {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============================================
+   RESPONSIVIDADE
+   ============================================ */
+
+@media (max-width: 600px) {
+  .payment-register-form {
+    gap: 16px;
+  }
+
+  .payment-balance-card {
+    padding: 18px;
+  }
+
+  .payment-amount-panel {
+    padding: 18px 14px;
+  }
+
+  .payment-date-control {
+    min-height: 46px;
+  }
+
+  .payment-date-control > input {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 400px) {
+  .payment-register-form {
+    gap: 14px;
+  }
+
+  .payment-balance-card {
+    padding: 16px;
+  }
+
+  .payment-balance-amount {
+    font-size: 28px;
+  }
+
+  .payment-type-options {
+    gap: 8px;
+  }
+
+  .payment-type-option {
+    min-height: 76px;
+    padding: 11px;
+  }
+
+  .payment-type-option-header {
+    gap: 6px;
+  }
+
+  .payment-type-option-header > svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .payment-type-option > span {
+    font-size: 10px;
+  }
+
+  .payment-amount-control > input {
+    font-size: 30px;
+  }
+
+  .payment-amount-control > span {
+    font-size: 17px;
+  }
+
+  .payment-result-value {
+    font-size: 19px;
+  }
+
+  .payment-result-label {
+    font-size: 11px;
+  }
+
+  .payment-confirm-button {
+    font-size: 12px;
+  }
+}
+
+/* ============================================
+   ACESSIBILIDADE
+   REDUÇÃO DE MOVIMENTO
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .payment-register-form *,
+  .payment-register-form *::before,
+  .payment-register-form *::after,
+  .payment-confirm-button {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .payment-type-option:active,
+  .payment-confirm-button:hover:not(:disabled),
+  .payment-confirm-button:active:not(:disabled) {
+    transform: none;
+  }
+}
+
+/* ============================================
+   FINITY TRACK — LAYOUT COMPACTO
+   ============================================ */
+
+.finity-payment-modal {
+  width: 640px;
+}
+
+/* ============================================
+   ESTRUTURA DO FORMULÁRIO
+   ============================================ */
+
+.finity-payment-modal .payment-register-form {
+  gap: 16px;
+}
+
+.finity-payment-modal .finity-modal-header {
+  padding: 18px 24px;
+}
+
+.finity-payment-modal .finity-modal-body {
+  padding: 20px 24px;
+}
+
+.finity-payment-modal .finity-modal-footer {
+  padding: 14px 24px;
+}
+
+/* ============================================
+   CARTÃO DE SALDO PENDENTE
+   ============================================ */
+
+.finity-payment-modal .payment-balance-card {
+  padding: 18px 20px;
+}
+
+.finity-payment-modal .payment-balance-content {
+  gap: 6px;
+}
+
+.finity-payment-modal .payment-balance-header {
+  min-height: 28px;
+}
+
+.finity-payment-modal .payment-balance-icon {
+  width: 30px;
+  height: 30px;
+}
+
+.finity-payment-modal .payment-balance-amount {
+  font-size: 32px;
+  letter-spacing: -1px;
+}
+
+.finity-payment-modal .payment-balance-progress {
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.finity-payment-modal .payment-balance-progress-bar {
+  height: 5px;
+}
+
+/* ============================================
+   TIPO DE PAGAMENTO
+   ============================================ */
+
+.finity-payment-modal .payment-type-selector > legend {
+  margin-bottom: 8px;
+}
+
+.finity-payment-modal .payment-type-options {
+  gap: 12px;
+}
+
+.finity-payment-modal .payment-type-option {
+  min-height: 68px;
+  padding: 12px 14px;
+  gap: 5px;
+}
+
+/* ============================================
+   VALOR E DATA — GRID
+   ============================================ */
+
+.payment-input-grid {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1.1fr)
+    minmax(0, 1fr);
+
+  align-items: stretch;
+
+  gap: 16px;
+
+  min-width: 0;
+}
+
+/* ============================================
+   PAINEL MONETÁRIO
+   ============================================ */
+
+.finity-payment-modal .payment-amount-panel {
+  justify-content: center;
+
+  min-height: 116px;
+  padding: 14px 12px;
+
+  gap: 6px;
+}
+
+.finity-payment-modal .payment-amount-control {
+  gap: 5px;
+}
+
+.finity-payment-modal .payment-amount-control > input {
+  font-size: clamp(24px, 3vw, 32px);
+  letter-spacing: -1.2px;
+}
+
+.finity-payment-modal .payment-amount-control > span {
+  font-size: 17px;
+}
+
+.finity-payment-modal .payment-amount-hint {
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+/* ============================================
+   DATA DO PAGAMENTO
+   ============================================ */
+
+.finity-payment-modal .payment-date-field {
+  justify-content: center;
+  gap: 8px;
+}
+
+.finity-payment-modal .payment-date-control {
+  min-height: 44px;
+}
+
+.finity-payment-modal .payment-date-field > small {
+  line-height: 1.5;
+}
+
+/* ============================================
+   PRÉVIA DO SALDO
+   ============================================ */
+
+.finity-payment-modal .payment-result {
+  padding-top: 14px;
+  gap: 10px;
+}
+
+.finity-payment-modal .payment-result-value {
+  font-size: 22px;
+}
+
+.finity-payment-modal .payment-result-feedback {
+  padding: 10px 12px;
+}
+
+/* ============================================
+   AVISO FINANCEIRO
+   ============================================ */
+
+.finity-payment-modal .payment-register-notice {
+  padding: 0;
+}
+
+.finity-payment-modal .payment-register-notice > p {
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* ============================================
+   BOTÕES DO RODAPÉ
+   ============================================ */
+
+.finity-payment-modal .finity-modal-footer > button {
+  min-height: 42px;
+  padding-inline: 18px;
+}
+
+.finity-payment-modal .payment-confirm-button {
+  min-width: 190px;
+}
+
+/* ============================================
+   RESPONSIVIDADE — CELULARES
+   ============================================ */
+
+@media (max-width: 540px) {
+  .finity-payment-modal .finity-modal-header {
+    padding: 16px;
+  }
+
+  .finity-payment-modal .finity-modal-body {
+    padding: 16px;
+  }
+
+  .finity-payment-modal .finity-modal-footer {
+    padding: 14px 16px;
+  }
+
+  .payment-input-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .finity-payment-modal .payment-register-form {
+    gap: 14px;
+  }
+
+  .finity-payment-modal .payment-amount-panel {
+    min-height: 104px;
+  }
+
+  .finity-payment-modal .payment-balance-amount {
+    font-size: 28px;
+  }
+
+  .finity-payment-modal .payment-amount-control > input {
+    font-size: 30px;
+  }
+
+  .finity-payment-modal .payment-confirm-button {
+    min-width: 0;
+  }
+}
+
+/* ============================================
+   TELAS COM ALTURA REDUZIDA
+   ============================================ */
+
+@media (max-height: 760px) and (min-width: 541px) {
+  .finity-payment-modal .finity-modal-header {
+    padding-block: 14px;
+  }
+
+  .finity-payment-modal .finity-modal-body {
+    padding-block: 14px;
+  }
+
+  .finity-payment-modal .payment-register-form {
+    gap: 12px;
+  }
+
+  .finity-payment-modal .payment-balance-card {
+    padding: 14px 18px;
+  }
+
+  .finity-payment-modal .payment-type-option {
+    min-height: 60px;
+    padding: 10px 12px;
+  }
+
+  .finity-payment-modal .payment-amount-panel {
+    min-height: 100px;
+  }
+
+  .finity-payment-modal .payment-result {
+    padding-top: 12px;
+  }
+
+  .finity-payment-modal .finity-modal-footer {
+    padding-block: 12px;
+  }
+}

@@ -967,3 +967,179 @@
     font-size: var(--finity-font-sm);
   }
 }
+
+/* ============================================
+   MODAL — TAMANHOS PERSONALIZADOS
+   ============================================ */
+
+.finity-modal.finity-modal-small {
+  width: 400px;
+}
+
+.finity-modal.finity-modal-medium {
+  width: var(--finity-modal-width, 520px);
+}
+
+.finity-modal.finity-modal-large {
+  width: 640px;
+}
+
+.finity-modal.finity-modal-extra-large {
+  width: 800px;
+}
+
+.finity-modal {
+  max-width: calc(100vw - 32px);
+}
+
+/* ============================================
+   MODAL — LAYOUT FIXO
+   ============================================ */
+
+.finity-modal.finity-modal-fixed-layout {
+  max-height: calc(100dvh - 48px);
+  padding: 0;
+  overflow: hidden;
+}
+
+.finity-modal-fixed-layout .finity-modal-container {
+  display: flex;
+  flex-direction: column;
+
+  max-height: calc(100dvh - 48px);
+  min-height: 0;
+
+  overflow: hidden;
+}
+
+/* ============================================
+   CABEÇALHO FIXO
+   ============================================ */
+
+.finity-modal-fixed-layout .finity-modal-header {
+  flex-shrink: 0;
+
+  padding: 20px 24px;
+
+  background: var(--finity-surface);
+
+  border-bottom: 1px solid var(--finity-divider);
+}
+
+.finity-modal-heading {
+  flex: 1;
+  min-width: 0;
+}
+
+.finity-modal-heading h2,
+.finity-modal-heading p {
+  overflow-wrap: anywhere;
+}
+
+/* ============================================
+   CONTEÚDO COM ROLAGEM INDEPENDENTE
+   ============================================ */
+
+.finity-modal-fixed-layout .finity-modal-body {
+  flex: 1 1 auto;
+
+  min-height: 0;
+  min-width: 0;
+
+  padding: 20px 24px;
+
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  overscroll-behavior: contain;
+
+  scrollbar-width: thin;
+  scrollbar-color:
+    var(--finity-border-hover)
+    transparent;
+}
+
+/* ============================================
+   BARRA DE ROLAGEM PERSONALIZADA
+   ============================================ */
+
+.finity-modal-fixed-layout
+.finity-modal-body::-webkit-scrollbar {
+  width: 6px;
+}
+
+.finity-modal-fixed-layout
+.finity-modal-body::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.finity-modal-fixed-layout
+.finity-modal-body::-webkit-scrollbar-thumb {
+  background: var(--finity-border-hover);
+
+  border-radius: var(--finity-radius-full);
+}
+
+.finity-modal-fixed-layout
+.finity-modal-body::-webkit-scrollbar-thumb:hover {
+  background: var(--finity-secondary-text);
+}
+
+/* ============================================
+   RODAPÉ FIXO
+   ============================================ */
+
+.finity-modal-fixed-layout .finity-modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+
+  flex-shrink: 0;
+
+  padding: 16px 24px;
+
+  border-top: 1px solid var(--finity-divider);
+
+  background: var(--finity-surface);
+}
+
+/* ============================================
+   RESPONSIVIDADE
+   ============================================ */
+
+@media (max-width: 600px) {
+  .finity-modal.finity-modal-fixed-layout {
+    max-width: calc(100vw - 24px);
+    max-height: calc(100dvh - 24px);
+  }
+
+  .finity-modal-fixed-layout
+  .finity-modal-container {
+    max-height: calc(100dvh - 24px);
+  }
+
+  .finity-modal-fixed-layout
+  .finity-modal-header {
+    padding: 16px;
+  }
+
+  .finity-modal-fixed-layout
+  .finity-modal-body {
+    padding: 16px;
+  }
+
+  .finity-modal-fixed-layout
+  .finity-modal-footer {
+    padding: 14px 16px;
+  }
+}
+
+@media (max-width: 420px) {
+  .finity-modal-fixed-layout
+  .finity-modal-footer > button {
+    flex: 1 1 auto;
+    min-height: 44px;
+  }
+}

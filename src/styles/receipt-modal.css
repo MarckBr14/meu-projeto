@@ -1,0 +1,1041 @@
+
+/* ============================================
+   FINITY RECEIVE — MODAL DE RECEBIMENTO
+   ============================================ */
+
+.receipt-register-form {
+  --receipt-accent: #16743f;
+  --receipt-gradient-start: #219653;
+  --receipt-gradient-end: #104c35;
+  --receipt-on-gradient: #ffffff;
+  --receipt-gradient-muted: #d1fae5;
+
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+
+  width: 100%;
+  min-width: 0;
+}
+
+
+/* ============================================
+   DIMENSÕES E ESTRUTURA DO MODAL
+   ============================================ */
+
+.finity-modal:has(.receipt-register-form) {
+  width: min(620px, calc(100% - 32px));
+  max-width: 620px;
+  max-height: calc(100dvh - 32px);
+
+  padding: 0;
+
+  overflow: hidden;
+}
+
+.finity-modal:has(.receipt-register-form)
+.finity-modal-container {
+  display: flex;
+  flex-direction: column;
+
+  max-height: calc(100dvh - 34px);
+  min-height: 0;
+
+  overflow: hidden;
+}
+
+.finity-modal:has(.receipt-register-form)
+.finity-modal-header {
+  flex-shrink: 0;
+}
+
+.finity-modal:has(.receipt-register-form)
+.finity-modal-header > div {
+  min-width: 0;
+}
+
+.finity-modal:has(.receipt-register-form)
+.finity-modal-header p {
+  overflow-wrap: anywhere;
+}
+
+.finity-modal:has(.receipt-register-form)
+.finity-modal-body {
+  flex: 1;
+  min-height: 0;
+
+  padding: 20px 24px;
+
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  scrollbar-width: thin;
+  scrollbar-color:
+    var(--finity-border-hover)
+    transparent;
+}
+
+.finity-modal:has(.receipt-register-form)
+.finity-modal-footer {
+  flex-shrink: 0;
+
+  padding: 16px 24px;
+
+  background: var(--finity-surface);
+  border-top: 1px solid var(--finity-border);
+}
+
+
+/* ============================================
+   CARTÃO DE SALDO
+   ============================================ */
+
+.receipt-balance-card {
+  position: relative;
+  isolation: isolate;
+
+  min-width: 0;
+  padding: 20px;
+
+  overflow: hidden;
+
+  color: var(--receipt-on-gradient);
+
+  background:
+    radial-gradient(
+      ellipse at 100% 0%,
+      rgba(255, 255, 255, 0.15),
+      transparent 65%
+    ),
+    linear-gradient(
+      125deg,
+      var(--receipt-gradient-start),
+      var(--receipt-gradient-end)
+    );
+
+  border-radius: var(--finity-radius-xl);
+
+  animation: receipt-card-enter
+    350ms var(--finity-ease-smooth) both;
+}
+
+.receipt-card-decoration {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.receipt-card-decoration span {
+  position: absolute;
+
+  top: -125px;
+  right: -85px;
+
+  width: 280px;
+  height: 280px;
+
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 50%;
+}
+
+.receipt-card-decoration span:nth-child(2) {
+  top: -145px;
+  right: -105px;
+
+  width: 320px;
+  height: 320px;
+}
+
+.receipt-card-decoration span:nth-child(3) {
+  top: -165px;
+  right: -125px;
+
+  width: 360px;
+  height: 360px;
+}
+
+.receipt-balance-content {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.receipt-balance-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.receipt-balance-header > span {
+  color: var(--receipt-gradient-muted);
+
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.receipt-balance-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 36px;
+  height: 36px;
+
+  flex-shrink: 0;
+
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: var(--finity-radius-lg);
+}
+
+.receipt-balance-amount {
+  color: var(--receipt-on-gradient);
+
+  font-size: clamp(26px, 4vw, 34px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -1.2px;
+  font-variant-numeric: tabular-nums;
+
+  overflow-wrap: anywhere;
+}
+
+
+/* ============================================
+   PROGRESSO DO RECEBIMENTO
+   ============================================ */
+
+.receipt-balance-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  margin-top: 5px;
+}
+
+.receipt-balance-track {
+  width: 100%;
+  height: 6px;
+
+  overflow: hidden;
+
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: var(--finity-radius-full);
+}
+
+.receipt-balance-fill {
+  height: 100%;
+
+  background: linear-gradient(
+    90deg,
+    #86efac,
+    #d1fae5
+  );
+
+  border-radius: inherit;
+
+  transform-origin: left center;
+
+  transition: width 450ms var(--finity-ease-smooth);
+
+  animation: receipt-progress-enter
+    700ms var(--finity-ease-smooth) both;
+}
+
+.receipt-balance-progress > span,
+.receipt-balance-caption {
+  color: var(--receipt-gradient-muted);
+
+  font-size: 11px;
+  font-weight: 500;
+}
+
+
+/* ============================================
+   SELETOR DE RECEBIMENTO
+   ============================================ */
+
+.receipt-type-selector {
+  min-width: 0;
+
+  margin: 0;
+  padding: 0;
+
+  border: none;
+}
+
+.receipt-type-selector legend {
+  margin-bottom: 10px;
+  padding: 0;
+
+  color: var(--finity-text);
+
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.receipt-type-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.receipt-type-option {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 7px;
+
+  min-width: 0;
+  min-height: 76px;
+
+  padding: 13px;
+
+  background: var(--finity-surface);
+  border: 1px solid var(--finity-border);
+  border-radius: var(--finity-radius-lg);
+
+  cursor: pointer;
+
+  transition:
+    background var(--finity-transition),
+    border-color var(--finity-transition),
+    box-shadow var(--finity-transition),
+    transform var(--finity-transition-fast);
+}
+
+.receipt-type-option > input {
+  position: absolute;
+
+  width: 1px;
+  height: 1px;
+
+  padding: 0;
+  margin: -1px;
+
+  overflow: hidden;
+
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.receipt-type-option-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  min-width: 0;
+}
+
+.receipt-type-option-header svg {
+  flex-shrink: 0;
+
+  color: var(--finity-secondary-text);
+}
+
+.receipt-type-option-header strong {
+  color: var(--finity-text);
+
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.receipt-type-option > span {
+  color: var(--finity-secondary-text);
+
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.receipt-type-option:not(.is-disabled):hover {
+  background: var(--finity-surface-hover);
+  border-color: var(--finity-success);
+}
+
+.receipt-type-option:not(.is-disabled):active {
+  transform: scale(0.98);
+}
+
+.receipt-type-option.is-selected {
+  background: var(--finity-success-soft);
+  border-color: var(--finity-success);
+
+  box-shadow: 0 0 0 1px var(--finity-success-ring);
+}
+
+.receipt-type-option.is-selected
+.receipt-type-option-header svg {
+  color: var(--finity-success-text);
+
+  animation: receipt-check-enter
+    200ms ease-out both;
+}
+
+.receipt-type-option.is-selected strong {
+  color: var(--finity-success-text);
+}
+
+.receipt-type-option:has(input:focus-visible) {
+  outline: 2px solid var(--finity-success);
+  outline-offset: 3px;
+}
+
+.receipt-type-option.is-disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+
+/* ============================================
+   GRID DE VALOR E DATA
+   ============================================ */
+
+.receipt-fields-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  align-items: stretch;
+  gap: 12px;
+}
+
+
+/* ============================================
+   CAMPO MONETÁRIO
+   ============================================ */
+
+.receipt-amount-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  min-width: 0;
+  min-height: 126px;
+
+  padding: 16px 12px;
+
+  background: var(--finity-success-soft);
+  border: 1px solid var(--finity-success-border);
+  border-radius: var(--finity-radius-lg);
+
+  transition:
+    background var(--finity-transition),
+    border-color var(--finity-transition),
+    box-shadow var(--finity-transition);
+}
+
+.receipt-amount-panel > label {
+  color: var(--finity-success-text);
+
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.receipt-amount-control {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 6px;
+
+  width: fit-content;
+  max-width: 100%;
+  min-width: 0;
+
+  margin: 0 auto;
+}
+
+.receipt-amount-control > span {
+  flex-shrink: 0;
+
+  color: var(--finity-success-text);
+
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.receipt-amount-control .receipt-amount-input {
+  width: auto;
+  max-width: 100%;
+  min-width: 0;
+
+  margin: 0;
+  padding: 0;
+
+  color: var(--finity-success-text);
+  background: transparent;
+
+  border: none;
+  border-radius: 0;
+  outline: none;
+  box-shadow: none;
+
+  font-family: inherit;
+  font-size: clamp(23px, 3vw, 32px);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -1px;
+  font-variant-numeric: tabular-nums;
+
+  text-align: center;
+}
+
+.receipt-amount-input:focus-visible {
+  outline: none;
+}
+
+.receipt-amount-panel:focus-within {
+  border-color: var(--finity-success);
+
+  box-shadow:
+    0 0 0 3px var(--finity-success-ring);
+}
+
+.receipt-amount-input:read-only {
+  cursor: default;
+}
+
+.receipt-amount-input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.receipt-amount-panel > small {
+  color: var(--finity-success-text);
+
+  font-size: 10px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.receipt-amount-panel.has-error {
+  background: var(--finity-error-soft);
+  border-color: var(--finity-error-border);
+}
+
+.receipt-amount-panel.has-error > label,
+.receipt-amount-panel.has-error > small,
+.receipt-amount-panel.has-error
+.receipt-amount-control > span,
+.receipt-amount-panel.has-error
+.receipt-amount-input {
+  color: var(--finity-error-text);
+}
+
+
+/* ============================================
+   CAMPO DE DATA
+   ============================================ */
+
+.receipt-date-field {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 9px;
+
+  min-width: 0;
+
+  padding: 15px;
+
+  background: var(--finity-background);
+  border: 1px solid var(--finity-border);
+  border-radius: var(--finity-radius-lg);
+}
+
+.receipt-date-field > label {
+  color: var(--finity-text);
+
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.receipt-date-control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  min-width: 0;
+  min-height: 42px;
+
+  padding: 0 10px;
+
+  background: var(--finity-surface);
+  border: 1px solid var(--finity-border);
+  border-radius: var(--finity-radius-md);
+
+  transition:
+    border-color var(--finity-transition),
+    box-shadow var(--finity-transition);
+}
+
+.receipt-date-control > svg {
+  flex-shrink: 0;
+
+  color: var(--finity-secondary-text);
+}
+
+.receipt-date-control > input {
+  flex: 1;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 40px;
+
+  margin: 0;
+  padding: 0;
+
+  color: var(--finity-text);
+  background: transparent;
+
+  border: none;
+  outline: none;
+  box-shadow: none;
+
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.receipt-date-control > input:focus-visible {
+  outline: none;
+}
+
+.receipt-date-control:focus-within {
+  border-color: var(--finity-success);
+
+  box-shadow:
+    0 0 0 3px var(--finity-success-ring);
+}
+
+.receipt-date-control
+input::-webkit-calendar-picker-indicator {
+  opacity: 0.65;
+  cursor: pointer;
+}
+
+.receipt-date-control > input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.receipt-date-field > small {
+  color: var(--finity-secondary-text);
+
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.receipt-date-field.has-error {
+  border-color: var(--finity-error-border);
+}
+
+.receipt-date-field.has-error
+.receipt-date-control {
+  border-color: var(--finity-error);
+}
+
+.receipt-date-field.has-error > small {
+  color: var(--finity-error-text);
+}
+
+
+/* ============================================
+   RESULTADO DO RECEBIMENTO
+   ============================================ */
+
+.receipt-result {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  padding-top: 16px;
+
+  border-top: 1px solid var(--finity-divider);
+}
+
+.receipt-result-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.receipt-result-row > span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  color: var(--finity-secondary-text);
+
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.receipt-result-row > span svg {
+  flex-shrink: 0;
+
+  color: var(--finity-success-text);
+}
+
+.receipt-result-row > strong {
+  color: var(--finity-success-text);
+
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.6px;
+  font-variant-numeric: tabular-nums;
+
+  overflow-wrap: anywhere;
+}
+
+.receipt-result-feedback {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+
+  min-width: 0;
+
+  padding: 12px;
+
+  border: 1px solid transparent;
+  border-radius: var(--finity-radius-md);
+
+  animation: receipt-feedback-enter
+    250ms ease-out both;
+}
+
+.receipt-result-feedback > svg {
+  flex-shrink: 0;
+
+  margin-top: 1px;
+}
+
+.receipt-result-feedback > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.receipt-result-feedback strong {
+  display: block;
+
+  margin-bottom: 4px;
+
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.receipt-result-feedback p {
+  margin: 0;
+
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.receipt-result-feedback.complete {
+  color: var(--finity-success-text);
+  background: var(--finity-success-soft);
+  border-color: var(--finity-success-border);
+}
+
+.receipt-result-feedback.partial {
+  color: var(--finity-warning-text);
+  background: var(--finity-warning-soft);
+  border-color: var(--finity-warning-border);
+}
+
+.receipt-result-feedback.neutral {
+  color: var(--finity-secondary-text);
+  background: var(--finity-background);
+  border-color: var(--finity-border);
+}
+
+
+/* ============================================
+   AVISO INFORMATIVO
+   ============================================ */
+
+.receipt-operation-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+
+  color: var(--finity-secondary-text);
+}
+
+.receipt-operation-notice > svg {
+  flex-shrink: 0;
+
+  margin-top: 1px;
+}
+
+.receipt-operation-notice > p {
+  margin: 0;
+
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+
+/* ============================================
+   MENSAGENS DE ERRO
+   ============================================ */
+
+.receipt-operation-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+
+  padding: 12px;
+
+  color: var(--finity-error-text);
+  background: var(--finity-error-soft);
+  border: 1px solid var(--finity-error-border);
+  border-radius: var(--finity-radius-md);
+
+  font-size: 12px;
+  line-height: 1.5;
+
+  animation: receipt-feedback-enter
+    250ms ease-out both;
+}
+
+.receipt-operation-error > svg {
+  flex-shrink: 0;
+}
+
+.receipt-operation-error > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+
+/* ============================================
+   BOTÃO DE CONFIRMAÇÃO
+   ============================================ */
+
+.finity-modal .receipt-confirm-button {
+  min-height: 42px;
+
+  color: #ffffff;
+  background: #16743f;
+  border-color: #16743f;
+
+  transition:
+    background var(--finity-transition),
+    border-color var(--finity-transition),
+    box-shadow var(--finity-transition),
+    transform var(--finity-transition-fast);
+}
+
+.finity-modal
+.receipt-confirm-button:not(:disabled):hover {
+  color: #ffffff;
+  background: #105e33;
+  border-color: #105e33;
+
+  box-shadow: 0 4px 12px rgba(22, 116, 63, 0.2);
+
+  transform: translateY(-1px);
+}
+
+.finity-modal
+.receipt-confirm-button:not(:disabled):active {
+  transform: translateY(0) scale(0.98);
+}
+
+.finity-modal
+.receipt-confirm-button:focus-visible {
+  outline: 2px solid var(--finity-success);
+  outline-offset: 3px;
+}
+
+.finity-modal
+.receipt-confirm-button:disabled {
+  color: var(--finity-secondary-text);
+  background: var(--finity-surface-disabled);
+  border-color: var(--finity-border);
+
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+
+/* ============================================
+   ANIMAÇÕES
+   ============================================ */
+
+@keyframes receipt-card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes receipt-progress-enter {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes receipt-check-enter {
+  from {
+    opacity: 0.5;
+    transform: scale(0.8);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes receipt-feedback-enter {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* ============================================
+   RESPONSIVIDADE
+   ============================================ */
+
+@media (max-width: 600px) {
+  .finity-modal:has(.receipt-register-form) {
+    width: calc(100% - 24px);
+    max-height: calc(100dvh - 24px);
+  }
+
+  .finity-modal:has(.receipt-register-form)
+  .finity-modal-container {
+    max-height: calc(100dvh - 26px);
+  }
+
+  .finity-modal:has(.receipt-register-form)
+  .finity-modal-body {
+    padding: 18px;
+  }
+
+  .finity-modal:has(.receipt-register-form)
+  .finity-modal-footer {
+    padding: 14px 18px;
+  }
+
+  .receipt-register-form {
+    gap: 16px;
+  }
+
+  .receipt-balance-card {
+    padding: 18px;
+  }
+
+  .receipt-amount-panel {
+    min-height: 118px;
+  }
+
+  .receipt-date-field {
+    padding: 12px;
+  }
+
+  .receipt-date-control > input {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .receipt-fields-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .receipt-amount-panel {
+    min-height: 110px;
+  }
+
+  .receipt-amount-control .receipt-amount-input {
+    font-size: 30px;
+  }
+
+  .receipt-date-control {
+    min-height: 44px;
+  }
+
+  .receipt-result-row > strong {
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 380px) {
+  .receipt-type-options {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .receipt-type-option {
+    min-height: 64px;
+  }
+
+  .receipt-register-form {
+    gap: 14px;
+  }
+
+  .receipt-balance-card {
+    padding: 16px;
+  }
+
+  .finity-modal:has(.receipt-register-form)
+  .finity-modal-footer {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 8px;
+  }
+
+  .finity-modal:has(.receipt-register-form)
+  .finity-modal-footer > button {
+    width: 100%;
+  }
+}
+
+
+/* ============================================
+   ACESSIBILIDADE
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .receipt-register-form *,
+  .receipt-register-form *::before,
+  .receipt-register-form *::after,
+  .finity-modal .receipt-confirm-button {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .receipt-type-option:not(.is-disabled):active,
+  .finity-modal
+  .receipt-confirm-button:not(:disabled):hover,
+  .finity-modal
+  .receipt-confirm-button:not(:disabled):active {
+    transform: none;
+  }
+}

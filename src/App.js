@@ -1,9 +1,16 @@
+
 import {
   BrowserRouter,
   Navigate,
   Route,
   Routes,
 } from "react-router-dom";
+
+// ============================================
+// CONTEXTOS GLOBAIS
+// ============================================
+
+import { ThemeProvider } from "./contexts/ThemeContext";
 
 // ============================================
 // LAYOUT E AUTENTICAÇÃO
@@ -72,142 +79,142 @@ import "./styles/admin-pages.css";
 
 export default function App() {
   return (
-    <BrowserRouter>
-      <Routes>
+    <ThemeProvider>
+      <BrowserRouter>
+        <Routes>
 
-        {/* ==================================
-            ROTAS PÚBLICAS
-        ================================== */}
+          {/* ==================================
+              ROTAS PÚBLICAS
+          ================================== */}
 
-        <Route
-          path="/login"
-          element={<LoginPage />}
-        />
+          <Route
+            path="/login"
+            element={<LoginPage />}
+          />
 
-        {/* ==================================
-            ROTAS AUTENTICADAS
-        ================================== */}
+          {/* ==================================
+              ROTAS AUTENTICADAS
+          ================================== */}
 
-        <Route element={<RequireAuth />}>
+          <Route element={<RequireAuth />}>
+            <Route element={<AppLayout />}>
 
-          <Route element={<AppLayout />}>
+              {/* DASHBOARD */}
 
-            {/* DASHBOARD */}
+              <Route
+                path="/"
+                element={<DashboardPage />}
+              />
 
-            <Route
-              path="/"
-              element={<DashboardPage />}
-            />
+              {/* MOVIMENTAÇÕES */}
 
-            {/* MOVIMENTAÇÕES */}
+              <Route
+                path="/movimentacoes"
+                element={<TransactionsPage />}
+              />
 
-            <Route
-              path="/movimentacoes"
-              element={<TransactionsPage />}
-            />
+              <Route
+                path="/movimentacoes/nova"
+                element={<NewTransactionPage />}
+              />
 
-            <Route
-              path="/movimentacoes/nova"
-              element={<NewTransactionPage />}
-            />
+              <Route
+                path="/movimentacoes/:id"
+                element={<TransactionDetailsPage />}
+              />
 
-            <Route
-              path="/movimentacoes/:id"
-              element={<TransactionDetailsPage />}
-            />
+              {/* CONTAS A PAGAR */}
 
-            {/* CONTAS A PAGAR */}
+              <Route
+                path="/contas-a-pagar"
+                element={<PayablesPage />}
+              />
 
-            <Route
-              path="/contas-a-pagar"
-              element={<PayablesPage />}
-            />
+              <Route
+                path="/contas-a-pagar/nova"
+                element={<NewPayablePage />}
+              />
 
-            <Route
-              path="/contas-a-pagar/nova"
-              element={<NewPayablePage />}
-            />
+              <Route
+                path="/contas-a-pagar/:id"
+                element={<PayableDetailsPage />}
+              />
 
-            <Route
-              path="/contas-a-pagar/:id"
-              element={<PayableDetailsPage />}
-            />
+              <Route
+                path="/contas-a-pagar/:id/editar"
+                element={<NewPayablePage />}
+              />
 
-            <Route
-              path="/contas-a-pagar/:id/editar"
-              element={<NewPayablePage />}
-            />
+              {/* CONTAS A RECEBER */}
 
-            {/* CONTAS A RECEBER */}
+              <Route
+                path="/contas-a-receber"
+                element={<ReceivablesPage />}
+              />
 
-            <Route
-              path="/contas-a-receber"
-              element={<ReceivablesPage />}
-            />
+              <Route
+                path="/contas-a-receber/nova"
+                element={<NewReceivablePage />}
+              />
 
-            <Route
-              path="/contas-a-receber/nova"
-              element={<NewReceivablePage />}
-            />
+              <Route
+                path="/contas-a-receber/:id"
+                element={<ReceivableDetailsPage />}
+              />
 
-            <Route
-              path="/contas-a-receber/:id"
-              element={<ReceivableDetailsPage />}
-            />
+              <Route
+                path="/contas-a-receber/:id/editar"
+                element={<NewReceivablePage />}
+              />
 
-            <Route
-              path="/contas-a-receber/:id/editar"
-              element={<NewReceivablePage />}
-            />
+              {/* ADMINISTRAÇÃO */}
 
-            {/* ADMINISTRAÇÃO */}
+              <Route
+                path="/usuarios"
+                element={<UsersPage />}
+              />
 
-            <Route
-              path="/usuarios"
-              element={<UsersPage />}
-            />
+              <Route
+                path="/categorias"
+                element={<CategoriesPage />}
+              />
 
-            <Route
-              path="/categorias"
-              element={<CategoriesPage />}
-            />
+              <Route
+                path="/centros-de-custo"
+                element={<CostCentersPage />}
+              />
 
-            <Route
-              path="/centros-de-custo"
-              element={<CostCentersPage />}
-            />
+              {/* CONFIGURAÇÕES */}
 
-            {/* CONFIGURAÇÕES */}
+              <Route
+                path="/configuracoes"
+                element={<SettingsPage />}
+              />
 
-            <Route
-              path="/configuracoes"
-              element={<SettingsPage />}
-            />
+              <Route
+                path="/perfil"
+                element={<ProfilePage />}
+              />
 
-            <Route
-              path="/perfil"
-              element={<ProfilePage />}
-            />
-
+            </Route>
           </Route>
 
-        </Route>
+          {/* ==================================
+              ROTA NÃO ENCONTRADA
+          ================================== */}
 
-        {/* ==================================
-            ROTA NÃO ENCONTRADA
-        ================================== */}
+          <Route
+            path="*"
+            element={
+              <Navigate
+                to="/login"
+                replace
+              />
+            }
+          />
 
-        <Route
-          path="*"
-          element={
-            <Navigate
-              to="/login"
-              replace
-            />
-          }
-        />
-
-      </Routes>
-    </BrowserRouter>
+        </Routes>
+      </BrowserRouter>
+    </ThemeProvider>
   );
 }

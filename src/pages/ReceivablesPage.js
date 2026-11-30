@@ -1,3 +1,4 @@
+
 import {
   useCallback,
   useMemo,
@@ -7,18 +8,25 @@ import {
 import { Link } from "react-router-dom";
 
 import {
-  CalendarClock,
-  Clock3,
   Wallet,
   CheckCircle2,
+  CalendarClock,
+  Clock3,
   Plus,
   Search,
   SearchX,
   Eye,
   RotateCcw,
+  ArrowDownLeft,
+  SlidersHorizontal,
+  CalendarDays,
+  AlertCircle,
+  Ban,
 } from "lucide-react";
 
 import ApiFeedback from "../components/api/ApiFeedback";
+import Select from "../components/ui/Select";
+import Skeleton from "../components/ui/Skeleton";
 
 import useApiResource from "../hooks/useApiResource";
 
@@ -33,9 +41,10 @@ import {
 
 import "../styles/transactions.css";
 import "../styles/ui.css";
+import "../styles/receivables.css";
 
 // ============================================
-// CONSTANTES
+// CONFIGURAÇÕES
 // ============================================
 
 const RECEIVABLES_ROUTE = "/contas-a-receber";
@@ -49,7 +58,7 @@ const DEFAULT_FILTERS = {
 };
 
 const STATUS_OPTIONS = [
-  { value: "", label: "Todos" },
+  { value: "", label: "Todos os status" },
   { value: "Pendente", label: "Pendente" },
   { value: "Parcial", label: "Parcial" },
   { value: "Recebida", label: "Recebida" },
@@ -61,13 +70,9 @@ const STATUS_OPTIONS = [
 ];
 
 const TABLE_COLUMNS = [
-  "Data de emissão",
+  "Recebível",
   "Vencimento",
-  "Descrição",
-  "Categoria",
-  "Valor original",
-  "Total recebido",
-  "Saldo pendente",
+  "Recebimento",
   "Status",
   "Ações",
 ];
@@ -107,23 +112,28 @@ function getOptionalAmount(value) {
 
   const amount = Number(value);
 
-  return (
-    Number.isFinite(amount) &&
+  return Number.isFinite(amount) &&
     amount >= 0
-  )
     ? amount
     : null;
 }
 
 function formatOptionalCurrency(value) {
-  return value === null ||
-    value === undefined
+  const amount = getOptionalAmount(value);
+
+  return amount === null
     ? "—"
-    : formatCurrency(value);
+    : formatCurrency(amount);
+}
+
+function pluralize(count, singular, plural) {
+  return `${count} ${
+    count === 1 ? singular : plural
+  }`;
 }
 
 // ============================================
-// FUNÇÕES DE DATA
+// DATAS
 // ============================================
 
 function getTodayKey() {
@@ -162,13 +172,18 @@ function getDateKey(value) {
 
   if (
     Number.isNaN(date.getTime()) ||
-    date.toISOString().slice(0, 10) !==
-      dateKey
+    date.toISOString().slice(0, 10) !== dateKey
   ) {
     return "";
   }
 
   return dateKey;
+}
+
+function formatOptionalDate(value) {
+  return getDateKey(value)
+    ? formatDate(value)
+    : "—";
 }
 
 function getDaysUntilDue(value) {
@@ -200,8 +215,20 @@ function hasInvalidPeriod(filters) {
 }
 
 // ============================================
-// STATUS DA CONTA
+// SITUAÇÃO FINANCEIRA
 // ============================================
+
+function createStatus(
+  label,
+  className,
+  group
+) {
+  return {
+    label,
+    className,
+    group,
+  };
+}
 
 function getReceivableStatus(
   account,
@@ -212,134 +239,218 @@ function getReceivableStatus(
     account.situacao
   );
 
-  // Conta cancelada tem prioridade.
-
   if (
     account.cancelada ||
     state === "cancelada"
   ) {
-    return {
-      label: "Cancelada",
-      className: "cancelled",
-      group: "Cancelada",
-    };
+    return createStatus(
+      "Cancelada",
+      "cancelled",
+      "Cancelada"
+    );
   }
-
-  // Contas totalmente recebidas.
 
   if (
     state === "recebida" ||
     state === "quitada"
   ) {
-    return {
-      label: "Recebida",
-      className: "received",
-      group: "Recebida",
-    };
+    return createStatus(
+      "Recebida",
+      "received",
+      "Recebida"
+    );
   }
 
-  // Preserva a situação parcial
-  // informada pelo backend.
-
   if (state === "parcial") {
-    return {
-      label: "Parcial",
-      className: "pending",
-      group: "Parcial",
-    };
+    return createStatus(
+      "Parcial",
+      "partial",
+      "Parcial"
+    );
   }
 
   if (state === "vencida") {
-    return {
-      label: "Vencida",
-      className: "overdue",
-      group: "Vencida",
-    };
+    return createStatus(
+      "Vencida",
+      "overdue",
+      "Vencida"
+    );
   }
 
-  // Não presume um saldo financeiro
-  // quando a API não o disponibiliza.
-
-  if (pendingBalance === null) {
-    return {
-      label:
-        account.situacao ||
-        "Não apurado",
-
-      className: "unknown",
-      group: "NaoApurado",
-    };
+  if (
+    pendingBalance === null ||
+    pendingBalance === 0
+  ) {
+    return createStatus(
+      account.situacao ||
+        (pendingBalance === 0
+          ? "Sem saldo"
+          : "Não apurado"),
+      "unknown",
+      "NaoApurado"
+    );
   }
-
-  if (pendingBalance === 0) {
-    return {
-      label:
-        account.situacao ||
-        "Sem saldo",
-
-      className: "unknown",
-      group: "NaoApurado",
-    };
-  }
-
-  // Complementa o status pendente
-  // com informações de vencimento.
 
   if (
     state === "pendente" ||
     state === "a vencer"
   ) {
-    if (daysUntilDue !== null) {
-      if (daysUntilDue < 0) {
-        return {
-          label: "Vencida",
-          className: "overdue",
-          group: "Vencida",
-        };
-      }
-
-      if (daysUntilDue === 0) {
-        return {
-          label: "Vence hoje",
-          className: "pending",
-          group: "VenceHoje",
-        };
-      }
-
-      if (daysUntilDue === 1) {
-        return {
-          label: "Vence amanhã",
-          className: "pending",
-          group: "AVencer",
-        };
-      }
-
-      return {
-        label: `Faltam ${daysUntilDue} dias`,
-        className: "pending",
-        group: "AVencer",
-      };
+    if (
+      daysUntilDue !== null &&
+      daysUntilDue < 0
+    ) {
+      return createStatus(
+        "Vencida",
+        "overdue",
+        "Vencida"
+      );
     }
 
-    return {
-      label: "Pendente",
-      className: "pending",
-      group: "Pendente",
-    };
+    if (daysUntilDue === 0) {
+      return createStatus(
+        "Vence hoje",
+        "pending",
+        "VenceHoje"
+      );
+    }
+
+    if (
+      daysUntilDue !== null &&
+      daysUntilDue > 0
+    ) {
+      return createStatus(
+        "A vencer",
+        "pending",
+        "AVencer"
+      );
+    }
+
+    return createStatus(
+      "Pendente",
+      "pending",
+      "Pendente"
+    );
   }
 
-  return {
-    label:
-      account.situacao ||
-      "Não apurado",
+  return createStatus(
+    account.situacao || "Não apurado",
+    "unknown",
+    "NaoApurado"
+  );
+}
 
-    className: "unknown",
-    group: "NaoApurado",
-  };
+function isClosedAccount(item) {
+  return (
+    item.status.group === "Recebida" ||
+    item.status.group === "Cancelada"
+  );
+}
+
+function isOverdueAccount(item) {
+  return (
+    !isClosedAccount(item) &&
+    item.pendingBalance > 0 &&
+    item.daysUntilDue !== null &&
+    item.daysUntilDue < 0
+  );
 }
 
 // ============================================
-// CARREGAMENTO DOS DADOS
+// PROGRESSO DO RECEBIMENTO
+// ============================================
+
+function getReceiptProgress(item) {
+  const original = item.originalAmount;
+  const received = item.receivedAmount;
+
+  if (
+    original === null ||
+    received === null ||
+    original <= 0 ||
+    received > original
+  ) {
+    return null;
+  }
+
+  const originalCents = Math.round(
+    original * 100
+  );
+
+  const receivedCents = Math.round(
+    received * 100
+  );
+
+  if (
+    !Number.isSafeInteger(originalCents) ||
+    !Number.isSafeInteger(receivedCents) ||
+    originalCents <= 0
+  ) {
+    return null;
+  }
+
+  return Math.min(
+    100,
+    Math.max(
+      0,
+      (receivedCents / originalCents) * 100
+    )
+  );
+}
+
+function getProgressLabel(progress) {
+  if (progress === null) {
+    return "Progresso indisponível";
+  }
+
+  if (progress === 100) {
+    return "100% recebido";
+  }
+
+  if (progress > 0 && progress < 1) {
+    return "Menos de 1% recebido";
+  }
+
+  return `${Math.floor(progress)}% recebido`;
+}
+
+function getDueDescription(item) {
+  if (item.status.group === "Cancelada") {
+    return "Conta cancelada";
+  }
+
+  if (item.status.group === "Recebida") {
+    return "Recebimento concluído";
+  }
+
+  const days = item.daysUntilDue;
+
+  if (days === null) {
+    return "Vencimento não informado";
+  }
+
+  if (days < 0) {
+    const overdueDays = Math.abs(days);
+
+    return `Vencida há ${pluralize(
+      overdueDays,
+      "dia",
+      "dias"
+    )}`;
+  }
+
+  if (days === 0) {
+    return "Vence hoje";
+  }
+
+  if (days === 1) {
+    return "Vence amanhã";
+  }
+
+  return `Faltam ${days} dias`;
+}
+
+// ============================================
+// CARREGAMENTO E NORMALIZAÇÃO
 // ============================================
 
 async function loadPageData({ signal }) {
@@ -354,10 +465,6 @@ async function loadPageData({ signal }) {
     categories,
   };
 }
-
-// ============================================
-// PREPARAÇÃO DAS CONTAS
-// ============================================
 
 function buildReceivables(
   items,
@@ -377,7 +484,6 @@ function buildReceivables(
         belongsToCompany(item, companyId) &&
         isValidId(Number(item.id))
     )
-
     .map((item) => {
       const originalAmount =
         getOptionalAmount(
@@ -415,39 +521,24 @@ function buildReceivables(
           ) || "Não informada",
 
         originalAmount,
-
         receivedAmount,
-
         pendingBalance,
-
         daysUntilDue,
-
-        dueDateKey:
-          getDateKey(
-            item.dataVencimento
-          ),
-
         status,
+
+        dueDateKey: getDateKey(
+          item.dataVencimento
+        ),
       };
     })
-
     .sort((a, b) => {
-      const aClosed =
-        a.status.group === "Recebida" ||
-        a.status.group === "Cancelada";
-
-      const bClosed =
-        b.status.group === "Recebida" ||
-        b.status.group === "Cancelada";
-
-      // Contas abertas primeiro.
+      const aClosed = isClosedAccount(a);
+      const bClosed = isClosedAccount(b);
 
       if (aClosed !== bClosed) {
         return Number(aClosed) -
           Number(bClosed);
       }
-
-      // Vencimentos mais próximos primeiro.
 
       const aDays =
         a.daysUntilDue ??
@@ -466,13 +557,10 @@ function buildReceivables(
 }
 
 // ============================================
-// FILTRAGEM
+// FILTROS
 // ============================================
 
-function filterReceivables(
-  items,
-  filters
-) {
+function filterReceivables(items, filters) {
   if (hasInvalidPeriod(filters)) {
     return [];
   }
@@ -482,29 +570,26 @@ function filterReceivables(
   );
 
   return items.filter((item) => {
-    const searchableText =
-      normalizeText([
-        item.descricao,
-        item.categoryName,
-        item.status.label,
-        item.status.group,
-        item.situacao,
-        item.originalAmount,
-        item.receivedAmount,
-        item.pendingBalance,
-
-        formatOptionalCurrency(
-          item.originalAmount
-        ),
-
-        formatOptionalCurrency(
-          item.receivedAmount
-        ),
-
-        formatOptionalCurrency(
-          item.pendingBalance
-        ),
-      ].join(" "));
+    const searchableText = normalizeText([
+      item.descricao,
+      item.categoryName,
+      item.status.label,
+      item.status.group,
+      item.situacao,
+      getDueDescription(item),
+      item.originalAmount,
+      item.receivedAmount,
+      item.pendingBalance,
+      formatOptionalCurrency(
+        item.originalAmount
+      ),
+      formatOptionalCurrency(
+        item.receivedAmount
+      ),
+      formatOptionalCurrency(
+        item.pendingBalance
+      ),
+    ].join(" "));
 
     const matchesQuery =
       !query ||
@@ -514,7 +599,12 @@ function filterReceivables(
       !filters.status ||
       item.status.group === filters.status ||
       (
+        filters.status === "Vencida" &&
+        isOverdueAccount(item)
+      ) ||
+      (
         filters.status === "Pendente" &&
+        !isClosedAccount(item) &&
         normalizeText(item.situacao) ===
           "pendente"
       );
@@ -553,9 +643,6 @@ function filterReceivables(
 // ============================================
 
 function sumFinancialField(items, field) {
-  // Não transforma dados indisponíveis
-  // em valores financeiros iguais a zero.
-
   if (
     items.some(
       (item) => item[field] === null
@@ -564,16 +651,25 @@ function sumFinancialField(items, field) {
     return null;
   }
 
-  const cents = items.reduce(
-    (total, item) =>
-      total +
-      Math.round(item[field] * 100),
-    0
-  );
+  let cents = 0;
 
-  return Number.isSafeInteger(cents)
-    ? cents / 100
-    : null;
+  for (const item of items) {
+    const amount = Math.round(
+      item[field] * 100
+    );
+
+    if (!Number.isSafeInteger(amount)) {
+      return null;
+    }
+
+    cents += amount;
+
+    if (!Number.isSafeInteger(cents)) {
+      return null;
+    }
+  }
+
+  return cents / 100;
 }
 
 function calculateMetrics(items) {
@@ -584,8 +680,7 @@ function calculateMetrics(items) {
 
   const openAccounts =
     activeAccounts.filter(
-      (item) =>
-        item.status.group !== "Recebida"
+      (item) => !isClosedAccount(item)
     );
 
   const confirmedOpenAccounts =
@@ -657,82 +752,106 @@ function calculateMetrics(items) {
 }
 
 // ============================================
-// COMPONENTE: CABEÇALHO
+// CABEÇALHO
 // ============================================
 
-function ReceivablesHeading() {
+function ReceivablesHeading({
+  canCreate,
+}) {
   return (
-    <div className="transactions-heading">
-      <div>
-        <h1>Contas a Receber</h1>
+    <header className="receivables-heading animate-fade-in">
+      <div className="receivables-heading-content">
+        <span className="receivables-eyebrow">
+          <ArrowDownLeft size={14} />
+
+          Gestão de receitas
+        </span>
+
+        <h1>Contas a receber</h1>
 
         <p>
-          Acompanhe os valores que você
-          tem a receber e gerencie
-          seus recebimentos.
+          Acompanhe suas receitas,
+          organize seus recebimentos e
+          mantenha o controle financeiro.
         </p>
       </div>
 
-      <Link
-        className="primary-action"
-        to={`${RECEIVABLES_ROUTE}/nova`}
-      >
-        <Plus size={16} />
+      {canCreate && (
+        <Link
+          className="finity-btn finity-btn-primary receivables-create-button"
+          to={`${RECEIVABLES_ROUTE}/nova`}
+        >
+          <Plus size={18} />
 
-        Nova Conta a Receber
-      </Link>
-    </div>
+          Nova conta a receber
+        </Link>
+      )}
+    </header>
   );
 }
 
 // ============================================
-// COMPONENTE: CARD DE INDICADOR
+// CARD DE INDICADOR
 // ============================================
 
 function SummaryCard({
   icon: Icon,
-  color,
+  variant,
   label,
   value,
   description,
   loading,
   unavailable,
+  index,
 }) {
   return (
-    <article>
-      <span
-        className={`summary-icon ${color}`}
-      >
-        <Icon size={19} />
-      </span>
+    <article
+      className={`receivable-metric-card ${variant} animate-slide-up`}
+      style={{
+        "--animation-delay": `${index * 70}ms`,
+      }}
+    >
+      <div className="receivable-metric-header">
+        <h2>{label}</h2>
 
-      <div>
-        <small>{label}</small>
+        <div className="receivable-metric-icon">
+          <Icon size={21} />
+        </div>
+      </div>
 
-        <strong>
-          {loading
-            ? "..."
-            : unavailable
+      {loading ? (
+        <div className="receivable-metric-skeleton">
+          <Skeleton
+            width="150px"
+            height="28px"
+          />
+
+          <Skeleton
+            width="120px"
+            height="12px"
+          />
+        </div>
+      ) : (
+        <div className="receivable-metric-content animate-fade-in">
+          <strong>
+            {unavailable
               ? "—"
-              : formatOptionalCurrency(
-                  value
-                )}
-        </strong>
+              : formatOptionalCurrency(value)}
+          </strong>
 
-        <p>
-          {loading
-            ? "Carregando informações..."
-            : unavailable || value === null
+          <p>
+            {unavailable || value === null
               ? "Dados indisponíveis"
               : description}
-        </p>
-      </div>
+          </p>
+        </div>
+      )}
     </article>
   );
 }
 
 // ============================================
-// COMPONENTE: INDICADORES
+// INDICADORES
 // ============================================
 
 function ReceivablesSummary({
@@ -740,217 +859,591 @@ function ReceivablesSummary({
   loading,
   unavailable,
 }) {
+  const cards = [
+    {
+      icon: Wallet,
+      variant: "primary",
+      label: "Total a receber",
+      value: metrics.totalPending,
+      description: pluralize(
+        metrics.openCount,
+        "conta em aberto",
+        "contas em aberto"
+      ),
+    },
+    {
+      icon: CheckCircle2,
+      variant: "received",
+      label: "Total recebido",
+      value: metrics.totalReceived,
+      description: pluralize(
+        metrics.receivedCount,
+        "conta com recebimento",
+        "contas com recebimentos"
+      ),
+    },
+    {
+      icon: CalendarClock,
+      variant: "overdue",
+      label: "Total vencido",
+      value: metrics.totalOverdue,
+      description: pluralize(
+        metrics.overdueCount,
+        "conta em atraso",
+        "contas em atraso"
+      ),
+    },
+    {
+      icon: Clock3,
+      variant: "upcoming",
+      label: "Próximos 7 dias",
+      value: metrics.totalUpcoming,
+      description: pluralize(
+        metrics.upcomingCount,
+        "próximo recebimento",
+        "próximos recebimentos"
+      ),
+    },
+  ];
+
   return (
-    <div className="transaction-summary">
-      <SummaryCard
-        icon={Wallet}
-        color="purple"
-        label="Total a Receber"
-        value={metrics.totalPending}
-        description={
-          `${metrics.openCount} contas em aberto`
-        }
-        loading={loading}
-        unavailable={unavailable}
-      />
-
-      <SummaryCard
-        icon={CheckCircle2}
-        color="green"
-        label="Total Recebido"
-        value={metrics.totalReceived}
-        description={
-          `${metrics.receivedCount} contas com recebimentos`
-        }
-        loading={loading}
-        unavailable={unavailable}
-      />
-
-      <SummaryCard
-        icon={CalendarClock}
-        color="red"
-        label="Valores Vencidos"
-        value={metrics.totalOverdue}
-        description={
-          `${metrics.overdueCount} contas em atraso`
-        }
-        loading={loading}
-        unavailable={unavailable}
-      />
-
-      <SummaryCard
-        icon={Clock3}
-        color="yellow"
-        label="Vencem em até 7 dias"
-        value={metrics.totalUpcoming}
-        description={
-          `${metrics.upcomingCount} próximos recebimentos`
-        }
-        loading={loading}
-        unavailable={unavailable}
-      />
-    </div>
+    <section
+      className="receivables-summary"
+      aria-label="Indicadores de recebimentos"
+      aria-busy={loading}
+    >
+      {cards.map((card, index) => (
+        <SummaryCard
+          key={card.variant}
+          {...card}
+          index={index}
+          loading={loading}
+          unavailable={unavailable}
+        />
+      ))}
+    </section>
   );
 }
 
 // ============================================
-// COMPONENTE: FILTROS
+// CAMPO DE DATA
+// ============================================
+
+function DateFilter({
+  label,
+  value,
+  min,
+  max,
+  onChange,
+  invalid = false,
+}) {
+  return (
+    <label className="receivables-date-field">
+      <span>{label}</span>
+
+      <input
+        type="date"
+        value={value}
+        min={min}
+        max={max}
+        aria-invalid={invalid}
+        onChange={(event) =>
+          onChange(event.target.value)
+        }
+      />
+    </label>
+  );
+}
+
+// ============================================
+// PAINEL DE FILTROS
 // ============================================
 
 function ReceivablesFilters({
   filters,
   categories,
+  count,
+  loading,
+  unavailable,
+  hasFilters,
+  invalidPeriod,
   onChange,
   onClear,
 }) {
+  const categoryOptions = [
+    {
+      value: "",
+      label: "Todas as categorias",
+    },
+
+    ...categories.map((category) => ({
+      value: String(category.id),
+      label: category.nome,
+    })),
+  ];
+
   return (
-    <div className="transaction-filters receivables-filters">
+    <section className="receivables-filter-panel animate-slide-up">
+      <header className="receivables-filter-heading">
+        <div>
+          <SlidersHorizontal size={17} />
 
-      {/* PESQUISA */}
+          <h2>Filtros</h2>
+        </div>
 
-      <label className="transaction-search">
-        <Search size={16} />
+        <span>
+          {loading
+            ? "Carregando..."
+            : unavailable
+              ? "Dados indisponíveis"
+              : pluralize(
+                  count,
+                  "conta encontrada",
+                  "contas encontradas"
+                )}
+        </span>
+      </header>
 
-        <input
-          type="search"
-          aria-label="Pesquisar contas a receber"
-          placeholder="Buscar descrição, categoria ou valor..."
-          value={filters.query}
-          onChange={(event) =>
-            onChange(
-              "query",
-              event.target.value
-            )
-          }
-        />
-      </label>
+      <div className="receivables-filter-grid">
+        <label className="receivables-search-field">
+          <span>Pesquisar</span>
 
-      {/* STATUS */}
+          <div className="receivables-search-control">
+            <Search size={17} />
 
-      <label>
-        Status
+            <input
+              type="search"
+              placeholder="Descrição, categoria ou valor..."
+              value={filters.query}
+              onChange={(event) =>
+                onChange(
+                  "query",
+                  event.target.value
+                )
+              }
+            />
+          </div>
+        </label>
 
-        <select
+        <Select
+          label="Status"
           value={filters.status}
-          onChange={(event) =>
-            onChange(
-              "status",
-              event.target.value
-            )
-          }
-        >
-          {STATUS_OPTIONS.map((option) => (
-            <option
-              key={option.value}
-              value={option.value}
-            >
-              {option.label}
-            </option>
-          ))}
-        </select>
-      </label>
-
-      {/* CATEGORIA */}
-
-      <label>
-        Categoria
-
-        <select
-          value={filters.categoryId}
-          onChange={(event) =>
-            onChange(
-              "categoryId",
-              event.target.value
-            )
-          }
-        >
-          <option value="">
-            Todas
-          </option>
-
-          {categories.map((category) => (
-            <option
-              key={category.id}
-              value={category.id}
-            >
-              {category.nome}
-            </option>
-          ))}
-        </select>
-      </label>
-
-      {/* VENCIMENTO INICIAL */}
-
-      <label>
-        Vencimento inicial
-
-        <input
-          type="date"
-          value={filters.startDate}
-          onChange={(event) =>
-            onChange(
-              "startDate",
-              event.target.value
-            )
+          options={STATUS_OPTIONS}
+          onChange={(value) =>
+            onChange("status", value)
           }
         />
-      </label>
 
-      {/* VENCIMENTO FINAL */}
+        <Select
+          label="Categoria"
+          value={filters.categoryId}
+          options={categoryOptions}
+          disabled={loading}
+          onChange={(value) =>
+            onChange("categoryId", value)
+          }
+        />
 
-      <label>
-        Vencimento final
+        <DateFilter
+          label="Vencimento inicial"
+          value={filters.startDate}
+          max={filters.endDate || undefined}
+          invalid={invalidPeriod}
+          onChange={(value) =>
+            onChange("startDate", value)
+          }
+        />
 
-        <input
-          type="date"
+        <DateFilter
+          label="Vencimento final"
           value={filters.endDate}
           min={filters.startDate || undefined}
-          onChange={(event) =>
-            onChange(
-              "endDate",
-              event.target.value
-            )
+          invalid={invalidPeriod}
+          onChange={(value) =>
+            onChange("endDate", value)
           }
         />
-      </label>
 
-      {/* LIMPAR FILTROS */}
+        <button
+          type="button"
+          className="receivables-clear-button"
+          disabled={!hasFilters}
+          onClick={onClear}
+        >
+          <RotateCcw size={15} />
 
-      <button
-        className="clear-filters"
-        type="button"
-        onClick={onClear}
+          Limpar filtros
+        </button>
+      </div>
+
+      {invalidPeriod && (
+        <div
+          className="receivables-filter-error"
+          role="alert"
+        >
+          <AlertCircle size={16} />
+
+          A data final não pode ser
+          anterior à data inicial.
+        </div>
+      )}
+    </section>
+  );
+}
+
+// ============================================
+// IDENTIFICAÇÃO DO RECEBÍVEL
+// ============================================
+
+function ReceivableIdentity({ item }) {
+  const cancelled =
+    item.status.group === "Cancelada";
+
+  const Icon = cancelled
+    ? Ban
+    : ArrowDownLeft;
+
+  return (
+    <div className="receivable-identity">
+      <div
+        className={`receivable-identity-icon ${
+          cancelled ? "cancelled" : ""
+        }`}
       >
-        <RotateCcw size={14} />
+        <Icon size={21} />
+      </div>
 
-        Limpar filtros
-      </button>
+      <div className="receivable-identity-content">
+        <Link
+          className="receivable-description-link"
+          to={`${RECEIVABLES_ROUTE}/${item.id}`}
+          title={item.descricao}
+        >
+          {item.descricao ||
+            "Sem descrição"}
+        </Link>
+
+        <span className="receivable-category">
+          {item.categoryName}
+        </span>
+
+        <small>
+          Emissão:{" "}
+          {formatOptionalDate(
+            item.dataEmissao
+          )}
+        </small>
+      </div>
     </div>
   );
 }
 
 // ============================================
-// COMPONENTE: ESTADO VAZIO
+// VENCIMENTO
+// ============================================
+
+function ReceivableDueDate({ item }) {
+  const overdue =
+    isOverdueAccount(item);
+
+  return (
+    <div
+      className={`receivable-due-date ${
+        overdue ? "overdue" : ""
+      }`}
+    >
+      <strong>
+        <CalendarDays size={14} />
+
+        {formatOptionalDate(
+          item.dataVencimento
+        )}
+      </strong>
+
+      <small>
+        {getDueDescription(item)}
+      </small>
+    </div>
+  );
+}
+
+// ============================================
+// PROGRESSO FINANCEIRO
+// ============================================
+
+function ReceivableProgress({ item }) {
+  const progress =
+    getReceiptProgress(item);
+
+  const cancelled =
+    item.status.group === "Cancelada";
+
+  const overdue =
+    isOverdueAccount(item);
+
+  const variant = cancelled
+    ? "cancelled"
+    : overdue
+      ? "overdue"
+      : progress === 100
+        ? "completed"
+        : progress > 0
+          ? "partial"
+          : "pending";
+
+  return (
+    <div
+      className={`receivable-progress ${variant}`}
+    >
+      <div className="receivable-progress-header">
+        <strong>
+          {formatOptionalCurrency(
+            item.pendingBalance
+          )}
+        </strong>
+
+        <span>
+          Saldo pendente
+        </span>
+      </div>
+
+      {progress !== null && (
+        <div
+          className="receivable-progress-track"
+          role="progressbar"
+          aria-label={`Progresso de recebimento de ${
+            item.descricao || "conta"
+          }`}
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={progress}
+          aria-valuetext={
+            getProgressLabel(progress)
+          }
+        >
+          <div
+            className="receivable-progress-fill"
+            style={{
+              width: `${progress}%`,
+            }}
+          />
+        </div>
+      )}
+
+      <div className="receivable-progress-details">
+        <span>
+          {getProgressLabel(progress)}
+        </span>
+
+        <span>
+          Original:{" "}
+          {formatOptionalCurrency(
+            item.originalAmount
+          )}
+        </span>
+      </div>
+
+      <small className="receivable-received-value">
+        Recebido:{" "}
+        {formatOptionalCurrency(
+          item.receivedAmount
+        )}
+      </small>
+    </div>
+  );
+}
+
+// ============================================
+// STATUS
+// ============================================
+
+function ReceivableStatus({ item }) {
+  return (
+    <span
+      className={`receivable-status ${item.status.className}`}
+    >
+      <span
+        className="receivable-status-dot"
+        aria-hidden="true"
+      />
+
+      {item.status.label}
+    </span>
+  );
+}
+
+// ============================================
+// LINHA DA TABELA
+// ============================================
+
+function ReceivableRow({
+  item,
+  index,
+}) {
+  const cancelled =
+    item.status.group === "Cancelada";
+
+  return (
+    <tr
+      className={`receivable-table-row animate-fade-in ${
+        cancelled ? "is-cancelled" : ""
+      }`}
+      style={{
+        "--animation-delay": `${
+          Math.min(index, 7) * 45
+        }ms`,
+      }}
+    >
+      <td>
+        <ReceivableIdentity item={item} />
+      </td>
+
+      <td>
+        <ReceivableDueDate item={item} />
+      </td>
+
+      <td>
+        <ReceivableProgress item={item} />
+      </td>
+
+      <td>
+        <ReceivableStatus item={item} />
+      </td>
+
+      <td>
+        <Link
+          className="receivable-details-button"
+          to={`${RECEIVABLES_ROUTE}/${item.id}`}
+          title="Visualizar detalhes"
+          aria-label={`Visualizar conta ${
+            item.descricao || item.id
+          }`}
+        >
+          <Eye size={18} />
+        </Link>
+      </td>
+    </tr>
+  );
+}
+
+// ============================================
+// SKELETON DA TABELA
+// ============================================
+
+function ReceivableSkeletonRow() {
+  return (
+    <tr
+      className="receivable-skeleton-row"
+      aria-hidden="true"
+    >
+      <td>
+        <div className="receivable-identity">
+          <Skeleton
+            variant="rounded"
+            width="42px"
+            height="42px"
+          />
+
+          <div className="receivable-skeleton-content">
+            <Skeleton
+              width="170px"
+              height="14px"
+            />
+
+            <Skeleton
+              width="100px"
+              height="11px"
+            />
+
+            <Skeleton
+              width="120px"
+              height="10px"
+            />
+          </div>
+        </div>
+      </td>
+
+      <td>
+        <div className="receivable-skeleton-content">
+          <Skeleton
+            width="100px"
+            height="14px"
+          />
+
+          <Skeleton
+            width="85px"
+            height="11px"
+          />
+        </div>
+      </td>
+
+      <td>
+        <div className="receivable-skeleton-content">
+          <Skeleton
+            width="100px"
+            height="18px"
+          />
+
+          <Skeleton
+            width="100%"
+            height="6px"
+          />
+
+          <Skeleton
+            width="140px"
+            height="11px"
+          />
+        </div>
+      </td>
+
+      <td>
+        <Skeleton
+          variant="rounded"
+          width="80px"
+          height="26px"
+        />
+      </td>
+
+      <td>
+        <Skeleton
+          variant="rounded"
+          width="36px"
+          height="36px"
+        />
+      </td>
+    </tr>
+  );
+}
+
+// ============================================
+// ESTADO VAZIO
 // ============================================
 
 function ReceivablesEmptyState({
   hasFilters,
+  invalidPeriod,
   onClear,
 }) {
   return (
-    <div className="finity-empty-state">
+    <div className="finity-empty-state receivables-empty">
       <div className="finity-empty-icon">
         <SearchX size={28} />
       </div>
 
       <h3>
-        Nenhuma conta encontrada
+        {invalidPeriod
+          ? "Período inválido"
+          : hasFilters
+            ? "Nenhuma conta encontrada"
+            : "Nenhuma conta a receber"}
       </h3>
 
       <p>
-        {hasFilters
-          ? "Nenhuma conta corresponde aos filtros selecionados."
-          : "Você ainda não possui contas a receber cadastradas."}
+        {invalidPeriod
+          ? "Corrija as datas para consultar seus recebíveis."
+          : hasFilters
+            ? "Nenhuma conta corresponde aos filtros selecionados."
+            : "Cadastre sua primeira conta a receber e comece a acompanhar suas receitas."}
       </p>
 
       {hasFilters ? (
@@ -968,7 +1461,7 @@ function ReceivablesEmptyState({
           className="finity-btn finity-btn-primary"
           to={`${RECEIVABLES_ROUTE}/nova`}
         >
-          <Plus size={15} />
+          <Plus size={16} />
 
           Cadastrar conta
         </Link>
@@ -978,116 +1471,7 @@ function ReceivablesEmptyState({
 }
 
 // ============================================
-// COMPONENTE: LINHA DA TABELA
-// ============================================
-
-function ReceivableRow({ item }) {
-  const overdue =
-    item.daysUntilDue !== null &&
-    item.daysUntilDue < 0 &&
-    item.pendingBalance > 0 &&
-    item.status.group !== "Cancelada" &&
-    item.status.group !== "Recebida";
-
-  return (
-    <tr>
-      {/* DATA DE EMISSÃO */}
-
-      <td>
-        {formatDate(
-          item.dataEmissao
-        )}
-      </td>
-
-      {/* VENCIMENTO */}
-
-      <td
-        className={
-          overdue
-            ? "type-expense"
-            : ""
-        }
-      >
-        {formatDate(
-          item.dataVencimento
-        )}
-      </td>
-
-      {/* DESCRIÇÃO */}
-
-      <td>
-        <strong className="receivable-description">
-          {item.descricao ||
-            "Sem descrição"}
-        </strong>
-      </td>
-
-      {/* CATEGORIA */}
-
-      <td>
-        <span className="table-category">
-          <i />
-
-          {item.categoryName}
-        </span>
-      </td>
-
-      {/* VALOR ORIGINAL */}
-
-      <td className="receivable-amount">
-        {formatOptionalCurrency(
-          item.originalAmount
-        )}
-      </td>
-
-      {/* TOTAL RECEBIDO */}
-
-      <td className="receivable-amount type-income">
-        {formatOptionalCurrency(
-          item.receivedAmount
-        )}
-      </td>
-
-      {/* SALDO PENDENTE */}
-
-      <td className="receivable-amount">
-        <strong>
-          {formatOptionalCurrency(
-            item.pendingBalance
-          )}
-        </strong>
-      </td>
-
-      {/* STATUS */}
-
-      <td>
-        <span
-          className={`table-status ${item.status.className}`}
-        >
-          {item.status.label}
-        </span>
-      </td>
-
-      {/* AÇÕES */}
-
-      <td>
-        <Link
-          className="finity-icon-button"
-          to={`${RECEIVABLES_ROUTE}/${item.id}`}
-          title="Visualizar detalhes"
-          aria-label={
-            `Visualizar conta ${item.descricao}`
-          }
-        >
-          <Eye size={17} />
-        </Link>
-      </td>
-    </tr>
-  );
-}
-
-// ============================================
-// COMPONENTE: TABELA
+// TABELA DE RECEBÍVEIS
 // ============================================
 
 function ReceivablesTable({
@@ -1096,64 +1480,147 @@ function ReceivablesTable({
   loading,
   error,
   hasFilters,
+  invalidPeriod,
   onClear,
+  onRetry,
 }) {
   const showRows =
     !loading && !error;
 
   return (
-    <div className="transaction-table-wrap">
-      <table className="transaction-table">
-        <thead>
-          <tr>
-            {TABLE_COLUMNS.map((column) => (
-              <th
-                key={column}
-                scope="col"
-              >
-                {column}
-              </th>
-            ))}
-          </tr>
-        </thead>
+    <section
+      className="receivables-table-panel animate-slide-up"
+      aria-label="Contas a receber cadastradas"
+      aria-busy={loading}
+    >
+      <header className="receivables-table-heading">
+        <div>
+          <h2>Seus recebíveis</h2>
 
-        <tbody>
-          {showRows &&
-            items.map((item) => (
-              <ReceivableRow
-                key={item.id}
-                item={item}
-              />
-            ))}
+          <p>
+            Acompanhe o progresso de
+            cada recebimento.
+          </p>
+        </div>
 
-          {showRows &&
-            items.length === 0 && (
+        {!loading && !error && (
+          <span className="receivables-table-count">
+            {pluralize(
+              items.length,
+              "registro",
+              "registros"
+            )}
+          </span>
+        )}
+      </header>
+
+      <div className="receivables-table-scroll">
+        <table className="receivables-table">
+          <thead>
+            <tr>
+              {TABLE_COLUMNS.map((column) => (
+                <th
+                  key={column}
+                  scope="col"
+                >
+                  {column}
+                </th>
+              ))}
+            </tr>
+          </thead>
+
+          <tbody>
+            {loading &&
+              Array.from(
+                { length: 5 },
+                (_, index) => (
+                  <ReceivableSkeletonRow
+                    key={index}
+                  />
+                )
+              )}
+
+            {showRows &&
+              items.map((item, index) => (
+                <ReceivableRow
+                  key={item.id}
+                  item={item}
+                  index={index}
+                />
+              ))}
+
+            {showRows &&
+              items.length === 0 && (
+                <tr>
+                  <td
+                    colSpan={
+                      TABLE_COLUMNS.length
+                    }
+                  >
+                    <ReceivablesEmptyState
+                      hasFilters={hasFilters}
+                      invalidPeriod={
+                        invalidPeriod
+                      }
+                      onClear={onClear}
+                    />
+                  </td>
+                </tr>
+              )}
+
+            {!loading && error && (
               <tr>
                 <td
                   colSpan={
                     TABLE_COLUMNS.length
                   }
                 >
-                  <ReceivablesEmptyState
-                    hasFilters={hasFilters}
-                    onClear={onClear}
-                  />
+                  <div
+                    className="finity-empty-state"
+                    role="alert"
+                  >
+                    <div className="finity-empty-icon">
+                      <AlertCircle size={28} />
+                    </div>
+
+                    <h3>
+                      Não foi possível
+                      carregar as contas
+                    </h3>
+
+                    <p>
+                      Tente consultar
+                      seus recebíveis
+                      novamente.
+                    </p>
+
+                    <button
+                      type="button"
+                      className="finity-btn finity-btn-secondary"
+                      onClick={onRetry}
+                    >
+                      <RotateCcw size={15} />
+
+                      Tentar novamente
+                    </button>
+                  </div>
                 </td>
               </tr>
             )}
-        </tbody>
-      </table>
+          </tbody>
+        </table>
+      </div>
 
-      <footer className="table-footer">
+      <footer className="receivables-table-footer">
         <span>
           {loading
             ? "Carregando contas..."
             : error
-              ? "Não foi possível carregar as contas."
+              ? "Dados indisponíveis"
               : `Mostrando ${items.length} de ${totalItems} contas a receber`}
         </span>
       </footer>
-    </div>
+    </section>
   );
 }
 
@@ -1162,10 +1629,6 @@ function ReceivablesTable({
 // ============================================
 
 export default function ReceivablesPage() {
-  // ==========================================
-  // SESSÃO
-  // ==========================================
-
   const session = getSession();
 
   const companyId = Number(
@@ -1176,20 +1639,17 @@ export default function ReceivablesPage() {
     Boolean(session?.token) &&
     isValidId(companyId);
 
-  // ==========================================
-  // ESTADOS
-  // ==========================================
-
   const [filters, setFilters] =
     useState(DEFAULT_FILTERS);
 
-  // ==========================================
-  // CARREGAMENTO
-  // ==========================================
+  // Carregamento dos dados
 
   const loader = useCallback(
     ({ signal }) => {
-      if (!validCompany) {
+      if (
+        !validCompany ||
+        !isValidId(companyId)
+      ) {
         throw new Error(
           "Sua sessão não foi identificada. Faça login novamente."
         );
@@ -1207,37 +1667,34 @@ export default function ReceivablesPage() {
     reload,
   } = useApiResource(loader);
 
-  // ==========================================
-  // CATEGORIAS DA EMPRESA
-  // ==========================================
+  // Categorias da empresa
 
   const categories = useMemo(
     () =>
-      asArray(data?.categories)
-        .filter(
-          (category) =>
-            belongsToCompany(
-              category,
-              companyId
-            ) &&
-            normalizeText(
-              category.tipo
-            ) === "receita"
-        )
-
-        .sort((a, b) =>
-          String(a.nome || "")
-            .localeCompare(
-              String(b.nome || ""),
-              "pt-BR"
+      validCompany
+        ? asArray(data?.categories)
+            .filter(
+              (category) =>
+                belongsToCompany(
+                  category,
+                  companyId
+                ) &&
+                normalizeText(
+                  category.tipo
+                ) === "receita"
             )
-        ),
-    [data, companyId]
+            .sort((a, b) =>
+              String(a.nome || "")
+                .localeCompare(
+                  String(b.nome || ""),
+                  "pt-BR"
+                )
+            )
+        : [],
+    [data, companyId, validCompany]
   );
 
-  // ==========================================
-  // CONTAS A RECEBER
-  // ==========================================
+  // Contas normalizadas
 
   const items = useMemo(
     () =>
@@ -1256,9 +1713,7 @@ export default function ReceivablesPage() {
     ]
   );
 
-  // ==========================================
-  // CONTAS FILTRADAS
-  // ==========================================
+  // Contas filtradas
 
   const filteredItems = useMemo(
     () =>
@@ -1269,18 +1724,14 @@ export default function ReceivablesPage() {
     [items, filters]
   );
 
-  // ==========================================
-  // INDICADORES
-  // ==========================================
+  // Indicadores gerais da empresa
 
   const metrics = useMemo(
     () => calculateMetrics(items),
     [items]
   );
 
-  // ==========================================
-  // CONTROLE DA INTERFACE
-  // ==========================================
+  // Estados da interface
 
   const pageError =
     !validCompany
@@ -1293,9 +1744,7 @@ export default function ReceivablesPage() {
   const hasFilters =
     Object.values(filters).some(Boolean);
 
-  // ==========================================
-  // EVENTOS
-  // ==========================================
+  // Eventos
 
   function handleFilterChange(
     field,
@@ -1313,19 +1762,19 @@ export default function ReceivablesPage() {
     });
   }
 
-  // ==========================================
-  // RENDERIZAÇÃO
-  // ==========================================
-
   return (
     <section className="transactions-page receivables-page">
-      <ReceivablesHeading />
-
-      <ApiFeedback
-        loading={loading}
-        error={pageError}
-        onRetry={reload}
+      <ReceivablesHeading
+        canCreate={validCompany}
       />
+
+      {pageError && !loading && (
+        <ApiFeedback
+          loading={false}
+          error={pageError}
+          onRetry={reload}
+        />
+      )}
 
       <ReceivablesSummary
         metrics={metrics}
@@ -1339,19 +1788,14 @@ export default function ReceivablesPage() {
       <ReceivablesFilters
         filters={filters}
         categories={categories}
+        count={filteredItems.length}
+        loading={loading}
+        unavailable={Boolean(pageError)}
+        hasFilters={hasFilters}
+        invalidPeriod={invalidPeriod}
         onChange={handleFilterChange}
         onClear={handleClearFilters}
       />
-
-      {invalidPeriod && (
-        <div
-          className="finity-form-error"
-          role="alert"
-        >
-          A data final não pode ser
-          anterior à data inicial.
-        </div>
-      )}
 
       <ReceivablesTable
         items={filteredItems}
@@ -1359,7 +1803,9 @@ export default function ReceivablesPage() {
         loading={loading}
         error={pageError}
         hasFilters={hasFilters}
+        invalidPeriod={invalidPeriod}
         onClear={handleClearFilters}
+        onRetry={reload}
       />
     </section>
   );

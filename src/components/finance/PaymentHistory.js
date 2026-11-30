@@ -1,25 +1,30 @@
+
 import { useMemo } from "react";
 
 import { Link } from "react-router-dom";
 
 import {
   Receipt,
-  CheckCircle2,
+  Check,
   CalendarDays,
   ArrowUpRight,
-  LoaderCircle,
   AlertCircle,
   RefreshCw,
   Info,
+  ShieldCheck,
+  ArrowDownWideNarrow,
+  Plus,
+  UserRound,
 } from "lucide-react";
+
+import Skeleton from "../ui/Skeleton";
 
 import {
   formatCurrency,
   formatDate,
 } from "../../utils/finance";
 
-import "../../styles/forms.css";
-import "../../styles/ui.css";
+import "../../styles/payment-history.css";
 
 // ============================================
 // FUNÇÕES AUXILIARES
@@ -61,7 +66,9 @@ function formatOptionalCurrency(value) {
 }
 
 function getDateTimestamp(value) {
-  if (!value) return 0;
+  if (!value) {
+    return 0;
+  }
 
   const timestamp = Date.parse(value);
 
@@ -106,7 +113,24 @@ function sortPayments(payments) {
 }
 
 // ============================================
-// COMPONENTE: CABEÇALHO
+// IDENTIFICAÇÃO DO RESPONSÁVEL
+// ============================================
+
+function getPaymentUserName(payment) {
+  const name = payment?.nomeUsuario;
+
+  if (
+    typeof name === "string" &&
+    name.trim()
+  ) {
+    return name.trim();
+  }
+
+  return null;
+}
+
+// ============================================
+// CABEÇALHO
 // ============================================
 
 function PaymentHistoryHeading({
@@ -114,33 +138,38 @@ function PaymentHistoryHeading({
   available,
 }) {
   return (
-    <div className="payment-history-heading">
-      <div>
-        <h2>
-          <Receipt size={18} />
-          Histórico de pagamentos
-        </h2>
+    <header className="track-history-heading">
+      <div className="track-history-heading-main">
+        <div className="track-history-heading-icon">
+          <Receipt size={21} />
+        </div>
 
-        <p className="form-hint">
-          Consulte os pagamentos vinculados
-          a esta conta.
-        </p>
+        <div className="track-history-heading-text">
+          <h2>
+            Histórico de pagamentos
+          </h2>
+
+          <p>
+            Acompanhe os registros deste
+            compromisso financeiro.
+          </p>
+        </div>
       </div>
 
       {available && (
-        <span className="payment-history-count">
+        <span className="track-history-count">
           {count}{" "}
           {count === 1
-            ? "pagamento"
-            : "pagamentos"}
+            ? "registro"
+            : "registros"}
         </span>
       )}
-    </div>
+    </header>
   );
 }
 
 // ============================================
-// COMPONENTE: RESUMO FINANCEIRO
+// RESUMO FINANCEIRO OPCIONAL
 // ============================================
 
 function PaymentHistorySummary({
@@ -148,150 +177,305 @@ function PaymentHistorySummary({
   pendingBalance,
 }) {
   return (
-    <div className="payment-history-summary">
-      <div className="payment-history-metric paid">
+    <div className="track-history-summary">
+      <div className="track-history-summary-item paid">
         <span>Total pago</span>
 
         <strong>
           {formatOptionalCurrency(totalPaid)}
         </strong>
-
-        <small>
-          Pagamentos registrados
-        </small>
       </div>
 
-      <div className="payment-history-metric pending">
-        <span>Saldo restante</span>
+      <div className="track-history-summary-item pending">
+        <span>Saldo pendente</span>
 
         <strong>
           {formatOptionalCurrency(
             pendingBalance
           )}
         </strong>
-
-        <small>
-          Valor pendente da conta
-        </small>
       </div>
     </div>
   );
 }
 
 // ============================================
-// COMPONENTE: REGISTRO DE PAGAMENTO
+// IDENTIFICAÇÃO DO PAGAMENTO
 // ============================================
 
-function PaymentHistoryItem({
+function PaymentMetadata({ payment }) {
+  const userName =
+    getPaymentUserName(payment);
+
+  return (
+    <div className="track-history-metadata">
+      <div className="track-history-meta-item">
+        <CalendarDays
+          size={14}
+          aria-hidden="true"
+        />
+
+        <span>
+          {getDateTimestamp(
+            payment.dataPagamento
+          )
+            ? formatDate(
+                payment.dataPagamento
+              )
+            : "Data não informada"}
+        </span>
+      </div>
+
+      {userName && (
+        <div className="track-history-meta-item">
+          <UserRound
+            size={14}
+            aria-hidden="true"
+          />
+
+          <span>{userName}</span>
+        </div>
+      )}
+    </div>
+  );
+}
+
+// ============================================
+// LINK DA MOVIMENTAÇÃO
+// ============================================
+
+function PaymentMovementLink({
   payment,
 }) {
   const hasMovement = isValidId(
     payment.idMovimentacao
   );
 
+  if (!hasMovement) {
+    return (
+      <span className="track-history-unlinked">
+        Movimentação indisponível
+      </span>
+    );
+  }
+
   return (
-    <article className="payment-history-item">
-      <div className="payment-history-icon">
-        <CheckCircle2 size={22} />
-      </div>
+    <Link
+      className="track-history-movement-link"
+      to={`/movimentacoes/${payment.idMovimentacao}`}
+      aria-label={`Consultar movimentação do pagamento ${payment.id}`}
+    >
+      Ver movimentação
 
-      <div className="payment-history-information">
-        <strong>
-          Pagamento #
-          {formatPaymentId(payment.id)}
-        </strong>
-
-        <div className="payment-history-date">
-          <CalendarDays size={13} />
-
-          <span>
-            {formatDate(
-              payment.dataPagamento
-            )}
-          </span>
-        </div>
-
-        <span className="payment-history-status">
-          Registrado
-        </span>
-      </div>
-
-      <div className="payment-history-details">
-        <strong className="payment-history-amount">
-          {formatOptionalCurrency(
-            payment.valorPago
-          )}
-        </strong>
-
-        {hasMovement ? (
-          <Link
-            className="payment-history-link"
-            to={`/movimentacoes/${payment.idMovimentacao}`}
-            aria-label={`Consultar movimentação do pagamento ${payment.id}`}
-          >
-            Ver movimentação
-
-            <ArrowUpRight size={13} />
-          </Link>
-        ) : (
-          <small className="payment-history-unlinked">
-            Movimentação indisponível
-          </small>
-        )}
-      </div>
-    </article>
+      <ArrowUpRight size={14} />
+    </Link>
   );
 }
 
 // ============================================
-// COMPONENTE: LISTA DE PAGAMENTOS
+// REGISTRO INDIVIDUAL
+// ============================================
+
+function PaymentHistoryItem({
+  payment,
+  index,
+}) {
+  return (
+    <li
+      className="track-history-entry animate-slide-up"
+      style={{
+        "--animation-delay": `${
+          Math.min(index, 5) * 60
+        }ms`,
+      }}
+    >
+      <div
+        className="track-history-marker"
+        aria-hidden="true"
+      >
+        <Check size={18} />
+      </div>
+
+      <article className="track-history-entry-card">
+        <div className="track-history-entry-main">
+          <div className="track-history-entry-info">
+            <h3>
+              Pagamento #
+              {formatPaymentId(payment.id)}
+            </h3>
+
+            <PaymentMetadata
+              payment={payment}
+            />
+          </div>
+
+          <div className="track-history-entry-value">
+            <strong>
+              {formatOptionalCurrency(
+                payment.valorPago
+              )}
+            </strong>
+
+            <span className="track-history-entry-status">
+              <span aria-hidden="true" />
+
+              Registrado
+            </span>
+          </div>
+        </div>
+
+        <div className="track-history-entry-footer">
+          <span>
+            Registro financeiro
+          </span>
+
+          <PaymentMovementLink
+            payment={payment}
+          />
+        </div>
+      </article>
+    </li>
+  );
+}
+
+// ============================================
+// TIMELINE DE PAGAMENTOS
 // ============================================
 
 function PaymentHistoryList({
   payments,
 }) {
   return (
-    <div className="payment-history-list">
-      {payments.map((payment) => (
-        <PaymentHistoryItem
-          key={payment.id}
-          payment={payment}
+    <div className="track-history-list-container">
+      <div className="track-history-list-heading">
+        <span>
+          Mais recentes primeiro
+        </span>
+
+        <ArrowDownWideNarrow
+          size={16}
+          aria-hidden="true"
         />
+      </div>
+
+      <ol
+        className="track-history-list"
+        aria-label="Pagamentos registrados"
+      >
+        {payments.map((payment, index) => (
+          <PaymentHistoryItem
+            key={payment.id}
+            payment={payment}
+            index={index}
+          />
+        ))}
+      </ol>
+    </div>
+  );
+}
+
+// ============================================
+// SKELETON
+// ============================================
+
+function PaymentHistoryLoading() {
+  return (
+    <div
+      className="track-history-loading"
+      role="status"
+      aria-label="Carregando pagamentos"
+    >
+      {[0, 1, 2].map((item) => (
+        <div
+          className="track-history-skeleton-row"
+          key={item}
+        >
+          <Skeleton
+            variant="circular"
+            width="36px"
+            height="36px"
+          />
+
+          <div className="track-history-skeleton-card">
+            <div className="track-history-skeleton-main">
+              <div>
+                <Skeleton
+                  width="140px"
+                  height="14px"
+                />
+
+                <Skeleton
+                  width="100px"
+                  height="11px"
+                />
+              </div>
+
+              <div>
+                <Skeleton
+                  width="90px"
+                  height="20px"
+                />
+
+                <Skeleton
+                  width="65px"
+                  height="11px"
+                />
+              </div>
+            </div>
+
+            <div className="track-history-skeleton-footer">
+              <Skeleton
+                width="100px"
+                height="10px"
+              />
+
+              <Skeleton
+                width="110px"
+                height="10px"
+              />
+            </div>
+          </div>
+        </div>
       ))}
     </div>
   );
 }
 
 // ============================================
-// COMPONENTE: CARREGAMENTO
+// ESTADOS DA INTERFACE
 // ============================================
 
-function PaymentHistoryLoading() {
+function HistoryState({
+  icon: Icon,
+  title,
+  description,
+  variant = "neutral",
+  children,
+}) {
   return (
     <div
-      className="payment-history-loading"
-      role="status"
-      aria-live="polite"
+      className={`track-history-state ${variant}`}
+      role={
+        variant === "error"
+          ? "alert"
+          : undefined
+      }
     >
-      <LoaderCircle
-        size={24}
-        className="finity-spin"
-      />
+      <div className="track-history-state-icon">
+        <Icon size={28} />
+      </div>
 
-      <strong>
-        Carregando pagamentos...
-      </strong>
+      <h3>{title}</h3>
 
-      <small>
-        Aguarde enquanto consultamos
-        os registros.
-      </small>
+      <p>{description}</p>
+
+      {children}
     </div>
   );
 }
 
 // ============================================
-// COMPONENTE: ERRO
+// ERRO DE CARREGAMENTO
 // ============================================
 
 function PaymentHistoryError({
@@ -305,20 +489,12 @@ function PaymentHistoryError({
         "Não foi possível carregar os pagamentos.";
 
   return (
-    <div
-      className="payment-history-error"
-      role="alert"
+    <HistoryState
+      icon={AlertCircle}
+      title="Não foi possível carregar o histórico"
+      description={message}
+      variant="error"
     >
-      <div className="payment-history-error-icon">
-        <AlertCircle size={26} />
-      </div>
-
-      <strong>
-        Erro ao carregar pagamentos
-      </strong>
-
-      <p>{message}</p>
-
       {typeof onRetry === "function" && (
         <button
           type="button"
@@ -330,12 +506,12 @@ function PaymentHistoryError({
           Tentar novamente
         </button>
       )}
-    </div>
+    </HistoryState>
   );
 }
 
 // ============================================
-// COMPONENTE: ESTADO VAZIO
+// HISTÓRICO VAZIO
 // ============================================
 
 function PaymentHistoryEmpty({
@@ -343,20 +519,11 @@ function PaymentHistoryEmpty({
   canRegisterPayment,
 }) {
   return (
-    <div className="finity-empty-state payment-history-empty">
-      <div className="finity-empty-icon">
-        <Receipt size={28} />
-      </div>
-
-      <h3>
-        Nenhum pagamento registrado
-      </h3>
-
-      <p>
-        Os pagamentos realizados para
-        esta conta serão exibidos aqui.
-      </p>
-
+    <HistoryState
+      icon={Receipt}
+      title="Nenhum pagamento registrado"
+      description="Os pagamentos realizados para esta conta serão exibidos aqui, permitindo acompanhar toda a evolução do compromisso."
+    >
       {canRegisterPayment &&
         typeof onRegisterPayment === "function" && (
           <button
@@ -364,58 +531,67 @@ function PaymentHistoryEmpty({
             className="finity-btn finity-btn-primary"
             onClick={onRegisterPayment}
           >
-            <Receipt size={15} />
+            <Plus size={16} />
 
             Registrar pagamento
           </button>
         )}
-    </div>
+    </HistoryState>
   );
 }
 
 // ============================================
-// COMPONENTE: INTEGRAÇÃO INDISPONÍVEL
+// HISTÓRICO INDISPONÍVEL
 // ============================================
 
 function PaymentHistoryUnavailable() {
   return (
-    <div className="finity-empty-state payment-history-empty">
-      <div className="finity-empty-icon">
-        <Receipt size={28} />
-      </div>
-
-      <h3>
-        Histórico indisponível
-      </h3>
-
-      <p>
-        Os registros serão disponibilizados
-        após a integração dos pagamentos
-        com a API.
-      </p>
-    </div>
+    <HistoryState
+      icon={Info}
+      title="Histórico indisponível"
+      description="Não foi possível consultar os registros de pagamento desta conta no momento."
+    />
   );
 }
 
 // ============================================
-// COMPONENTE: AVISO DE DEMONSTRAÇÃO
+// AVISO DE DEMONSTRAÇÃO
 // ============================================
 
 function PaymentHistoryDemoNotice() {
   return (
     <div
-      className="payment-history-demo-notice"
+      className="track-history-demo-notice"
       role="status"
     >
-      <Info size={16} />
+      <Info size={17} />
 
       <span>
-        Modo de demonstração.
-        Os pagamentos exibidos são fictícios
-        e não representam registros financeiros
-        reais.
+        Modo de demonstração. Os pagamentos
+        exibidos são fictícios e não
+        representam registros financeiros reais.
       </span>
     </div>
+  );
+}
+
+// ============================================
+// RODAPÉ
+// ============================================
+
+function PaymentHistoryFooter() {
+  return (
+    <footer className="track-history-bottom">
+      <ShieldCheck
+        size={16}
+        aria-hidden="true"
+      />
+
+      <span>
+        Pagamentos vinculados a este
+        compromisso financeiro.
+      </span>
+    </footer>
   );
 }
 
@@ -433,9 +609,10 @@ export default function PaymentHistory({
   onRegisterPayment,
   canRegisterPayment = false,
   demo = false,
+  showSummary = false,
 }) {
   // ==========================================
-  // ORGANIZAÇÃO DOS PAGAMENTOS
+  // ORGANIZAÇÃO DOS REGISTROS
   // ==========================================
 
   const sortedPayments = useMemo(
@@ -444,7 +621,7 @@ export default function PaymentHistory({
   );
 
   // ==========================================
-  // CONTROLE DOS ESTADOS
+  // ESTADOS DA INTERFACE
   // ==========================================
 
   const available =
@@ -464,7 +641,8 @@ export default function PaymentHistory({
 
   return (
     <section
-      className="form-card payable-payment-history payment-history"
+      className="track-payment-history animate-slide-up"
+      aria-label="Histórico de pagamentos"
       aria-busy={loading}
     >
       <PaymentHistoryHeading
@@ -472,19 +650,13 @@ export default function PaymentHistory({
         available={showContent}
       />
 
-      {/* AVISO DE DEMONSTRAÇÃO */}
-
       {demo && (
         <PaymentHistoryDemoNotice />
       )}
 
-      {/* CARREGAMENTO */}
-
       {loading && (
         <PaymentHistoryLoading />
       )}
-
-      {/* ERRO */}
 
       {!loading && error && (
         <PaymentHistoryError
@@ -493,32 +665,28 @@ export default function PaymentHistory({
         />
       )}
 
-      {/* INTEGRAÇÃO INDISPONÍVEL */}
-
       {!loading &&
         !error &&
         !available && (
           <PaymentHistoryUnavailable />
         )}
 
-      {/* RESUMO FINANCEIRO */}
-
-      {showContent && (
+      {showContent && showSummary && (
         <PaymentHistorySummary
           totalPaid={totalPaid}
           pendingBalance={pendingBalance}
         />
       )}
 
-      {/* LISTA DE PAGAMENTOS */}
-
       {showContent && hasPayments && (
-        <PaymentHistoryList
-          payments={sortedPayments}
-        />
-      )}
+        <>
+          <PaymentHistoryList
+            payments={sortedPayments}
+          />
 
-      {/* ESTADO VAZIO */}
+          <PaymentHistoryFooter />
+        </>
+      )}
 
       {showContent && !hasPayments && (
         <PaymentHistoryEmpty

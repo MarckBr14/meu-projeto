@@ -1,0 +1,778 @@
+
+/* ============================================
+   FINITY RECEIVE — HISTÓRICO DE RECEBIMENTOS
+   ============================================ */
+
+.receipt-history-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+
+  min-width: 0;
+  padding: 24px;
+
+  background: var(--finity-surface);
+  border: 1px solid var(--finity-border);
+  border-radius: var(--finity-radius-xl);
+
+  box-shadow: var(--finity-shadow-sm);
+}
+
+
+/* ============================================
+   CABEÇALHO
+   ============================================ */
+
+.receipt-history-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  min-width: 0;
+}
+
+.receipt-history-heading-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 46px;
+  height: 46px;
+
+  flex-shrink: 0;
+
+  color: var(--finity-success-text);
+  background: var(--finity-success-soft);
+
+  border-radius: var(--finity-radius-lg);
+}
+
+.receipt-history-heading-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.receipt-history-heading-text h2 {
+  margin: 0 0 4px;
+
+  color: var(--finity-text);
+
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -0.3px;
+}
+
+.receipt-history-heading-text p {
+  margin: 0;
+
+  color: var(--finity-secondary-text);
+
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.receipt-history-count {
+  flex-shrink: 0;
+
+  padding: 6px 11px;
+
+  color: var(--finity-secondary-text);
+  background: var(--finity-background);
+  border: 1px solid var(--finity-border);
+
+  border-radius: var(--finity-radius-full);
+
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+
+/* ============================================
+   RESUMO FINANCEIRO
+   ============================================ */
+
+.receipt-history-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+
+  padding: 20px;
+
+  background: var(--finity-background);
+  border: 1px solid var(--finity-border);
+  border-radius: var(--finity-radius-lg);
+}
+
+.receipt-history-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.receipt-history-metric {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+
+  min-width: 0;
+}
+
+.receipt-history-metric + .receipt-history-metric {
+  padding-left: 20px;
+
+  border-left: 1px solid var(--finity-border);
+}
+
+.receipt-history-metric > span {
+  color: var(--finity-secondary-text);
+
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.receipt-history-metric > strong {
+  color: var(--finity-text);
+
+  font-size: clamp(20px, 2.5vw, 27px);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.8px;
+  font-variant-numeric: tabular-nums;
+
+  overflow-wrap: anywhere;
+}
+
+.receipt-history-metric.received > strong {
+  color: var(--finity-success-text);
+}
+
+
+/* ============================================
+   PROGRESSO FINANCEIRO
+   ============================================ */
+
+.receipt-history-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.receipt-history-progress-track {
+  width: 100%;
+  height: 7px;
+
+  overflow: hidden;
+
+  background: var(--finity-border);
+  border-radius: var(--finity-radius-full);
+}
+
+.receipt-history-progress-fill {
+  height: 100%;
+
+  background: linear-gradient(
+    90deg,
+    var(--finity-success-text),
+    var(--finity-success)
+  );
+
+  border-radius: inherit;
+
+  transform-origin: left center;
+
+  transition: width 450ms var(--finity-ease-smooth);
+
+  animation: receipt-history-progress-enter
+    650ms var(--finity-ease-smooth) both;
+}
+
+.receipt-history-progress > span {
+  color: var(--finity-secondary-text);
+
+  font-size: 11px;
+  font-weight: 500;
+}
+
+
+/* ============================================
+   LISTA DE RECEBIMENTOS
+   ============================================ */
+
+.receipt-history-list-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  min-width: 0;
+}
+
+.receipt-history-list-heading {
+  display: flex;
+  align-items: center;
+
+  padding: 0 2px;
+}
+
+.receipt-history-list-heading > span {
+  color: var(--finity-secondary-text);
+
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+
+.receipt-history-list {
+  display: flex;
+  flex-direction: column;
+
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+
+  border: 1px solid var(--finity-border);
+  border-radius: var(--finity-radius-lg);
+}
+
+
+/* ============================================
+   ITEM DE RECEBIMENTO
+   ============================================ */
+
+.receipt-history-item {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  min-width: 0;
+  min-height: 92px;
+
+  padding: 16px;
+
+  background: var(--finity-surface);
+
+  transition:
+    background var(--finity-transition),
+    box-shadow var(--finity-transition);
+}
+
+.receipt-history-item:first-child {
+  border-radius:
+    var(--finity-radius-lg)
+    var(--finity-radius-lg)
+    0 0;
+}
+
+.receipt-history-item:last-child {
+  border-radius:
+    0 0
+    var(--finity-radius-lg)
+    var(--finity-radius-lg);
+}
+
+.receipt-history-item:only-child {
+  border-radius: var(--finity-radius-lg);
+}
+
+.receipt-history-item + .receipt-history-item {
+  border-top: 1px solid var(--finity-divider);
+}
+
+.receipt-history-item:hover {
+  background: var(--finity-surface-hover);
+}
+
+
+/* ============================================
+   ÍCONE DO RECEBIMENTO
+   ============================================ */
+
+.receipt-history-item-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 46px;
+  height: 46px;
+
+  flex-shrink: 0;
+
+  color: var(--finity-success-text);
+  background: var(--finity-success-soft);
+
+  border: 1px solid var(--finity-success-border);
+  border-radius: var(--finity-radius-lg);
+
+  transition: transform var(--finity-transition);
+}
+
+.receipt-history-item:hover
+.receipt-history-item-icon {
+  transform: translateY(-2px);
+}
+
+
+/* ============================================
+   INFORMAÇÕES DO RECEBIMENTO
+   ============================================ */
+
+.receipt-history-item-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+
+  flex: 1;
+  min-width: 0;
+}
+
+.receipt-history-item-content > strong {
+  color: var(--finity-text);
+
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+
+  overflow-wrap: anywhere;
+}
+
+.receipt-history-item-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  color: var(--finity-secondary-text);
+
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.receipt-history-item-date > svg {
+  flex-shrink: 0;
+}
+
+.receipt-history-item-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+
+  color: var(--finity-success-text);
+
+  font-size: 10px;
+  font-weight: 500;
+}
+
+.receipt-history-item-status > svg {
+  flex-shrink: 0;
+}
+
+
+/* ============================================
+   VALOR DO RECEBIMENTO
+   ============================================ */
+
+.receipt-history-item-value {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+
+  min-width: 0;
+  max-width: 45%;
+
+  text-align: right;
+}
+
+.receipt-history-item-value > strong {
+  color: var(--finity-success-text);
+
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+  font-variant-numeric: tabular-nums;
+
+  overflow-wrap: anywhere;
+}
+
+
+/* ============================================
+   LINK PARA MOVIMENTAÇÃO
+   ============================================ */
+
+.receipt-history-movement-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+
+  min-height: 24px;
+
+  color: var(--finity-primary);
+
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: none;
+
+  transition: color var(--finity-transition);
+}
+
+.receipt-history-movement-link > svg {
+  flex-shrink: 0;
+
+  transition: transform var(--finity-transition);
+}
+
+.receipt-history-movement-link:hover {
+  color: var(--finity-primary-hover);
+  text-decoration: underline;
+}
+
+.receipt-history-movement-link:hover > svg {
+  transform: translate(2px, -2px);
+}
+
+.receipt-history-movement-link:focus-visible {
+  outline: 2px solid var(--finity-primary);
+  outline-offset: 4px;
+
+  border-radius: var(--finity-radius-xs);
+}
+
+
+/* ============================================
+   RODAPÉ DO HISTÓRICO
+   ============================================ */
+
+.receipt-history-footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 4px 2px 0;
+
+  color: var(--finity-secondary-text);
+}
+
+.receipt-history-footer > svg {
+  flex-shrink: 0;
+}
+
+.receipt-history-footer > span {
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+
+/* ============================================
+   ESTADO VAZIO E ERRO
+   ============================================ */
+
+.receipt-history-empty,
+.receipt-history-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  min-height: 240px;
+
+  padding: 32px 20px;
+
+  background: var(--finity-background);
+  border: 1px dashed var(--finity-border);
+  border-radius: var(--finity-radius-lg);
+
+  text-align: center;
+}
+
+.receipt-history-empty-icon,
+.receipt-history-error-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 64px;
+  height: 64px;
+
+  margin-bottom: 4px;
+
+  border-radius: var(--finity-radius-2xl);
+}
+
+.receipt-history-empty-icon {
+  color: var(--finity-success-text);
+  background: var(--finity-success-soft);
+}
+
+.receipt-history-error-icon {
+  color: var(--finity-error-text);
+  background: var(--finity-error-soft);
+}
+
+.receipt-history-empty h3,
+.receipt-history-error h3 {
+  margin: 0;
+
+  color: var(--finity-text);
+
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.receipt-history-empty p,
+.receipt-history-error p {
+  max-width: 340px;
+  margin: 0;
+
+  color: var(--finity-secondary-text);
+
+  font-size: 12px;
+  line-height: 1.7;
+
+  overflow-wrap: anywhere;
+}
+
+.receipt-history-error > button {
+  margin-top: 6px;
+}
+
+
+/* ============================================
+   BOTÃO DO ESTADO VAZIO
+   ============================================ */
+
+.receipt-history-register-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  min-height: 42px;
+
+  margin-top: 6px;
+  padding: 10px 16px;
+
+  color: #ffffff;
+  background: #16743f;
+
+  border: 1px solid transparent;
+  border-radius: var(--finity-radius-md);
+
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background var(--finity-transition),
+    box-shadow var(--finity-transition),
+    transform var(--finity-transition-fast);
+}
+
+.receipt-history-register-button:hover {
+  background: #105e33;
+
+  box-shadow: 0 4px 12px rgba(22, 116, 63, 0.18);
+
+  transform: translateY(-1px);
+}
+
+.receipt-history-register-button:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.receipt-history-register-button:focus-visible {
+  outline: 2px solid var(--finity-success);
+  outline-offset: 3px;
+}
+
+
+/* ============================================
+   SKELETON
+   ============================================ */
+
+.receipt-history-skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+  min-width: 0;
+}
+
+.receipt-history-skeleton-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  min-width: 0;
+  min-height: 88px;
+
+  padding: 16px;
+
+  border: 1px solid var(--finity-border);
+  border-radius: var(--finity-radius-lg);
+}
+
+.receipt-history-skeleton-content {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+
+  flex: 1;
+  min-width: 0;
+}
+
+
+/* ============================================
+   ANIMAÇÕES
+   ============================================ */
+
+@keyframes receipt-history-progress-enter {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+
+/* ============================================
+   RESPONSIVIDADE
+   ============================================ */
+
+@media (max-width: 768px) {
+  .receipt-history-panel {
+    gap: 20px;
+
+    padding: 20px;
+  }
+
+  .receipt-history-summary {
+    padding: 16px;
+  }
+
+  .receipt-history-item {
+    gap: 12px;
+
+    padding: 14px;
+  }
+
+  .receipt-history-item-value > strong {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .receipt-history-panel {
+    gap: 18px;
+
+    padding: 16px;
+  }
+
+  .receipt-history-heading {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .receipt-history-heading-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .receipt-history-heading-text h2 {
+    font-size: 15px;
+  }
+
+  .receipt-history-count {
+    margin-left: 50px;
+  }
+
+  .receipt-history-summary-grid {
+    gap: 12px;
+  }
+
+  .receipt-history-metric + .receipt-history-metric {
+    padding-left: 12px;
+  }
+
+  .receipt-history-metric > strong {
+    font-size: 19px;
+  }
+
+  .receipt-history-metric > span {
+    font-size: 11px;
+  }
+
+  .receipt-history-item {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr);
+    gap: 12px;
+
+    padding: 14px;
+  }
+
+  .receipt-history-item-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .receipt-history-item-value {
+    grid-column: 2;
+
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    max-width: none;
+
+    padding-top: 10px;
+
+    border-top: 1px solid var(--finity-divider);
+
+    text-align: left;
+  }
+
+  .receipt-history-item-value > strong {
+    font-size: 16px;
+  }
+
+  .receipt-history-empty,
+  .receipt-history-error {
+    min-height: 220px;
+
+    padding: 24px 16px;
+  }
+}
+
+
+/* ============================================
+   ACESSIBILIDADE
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .receipt-history-panel *,
+  .receipt-history-panel *::before,
+  .receipt-history-panel *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .receipt-history-item:hover
+  .receipt-history-item-icon,
+  .receipt-history-movement-link:hover > svg,
+  .receipt-history-register-button:hover,
+  .receipt-history-register-button:active {
+    transform: none;
+  }
+}

@@ -1,3 +1,4 @@
+
 import {
   useCallback,
   useMemo,
@@ -13,44 +14,43 @@ import {
 
 import {
   ArrowLeft,
-  CalendarDays,
+  ArrowDownLeft,
   Check,
-  Clock3,
-  FileText,
   Info,
-  Lightbulb,
+  LockKeyhole,
   LoaderCircle,
-  Wallet,
+  AlertCircle,
 } from "lucide-react";
 
 import ApiFeedback from "../components/api/ApiFeedback";
 import Toast from "../components/ui/Toast";
+import Select from "../components/ui/Select";
+import Skeleton from "../components/ui/Skeleton";
+
+import CollectPreview from "../components/finance/CollectPreview";
+import FormProgress from "../components/finance/FormProgress";
 
 import useApiResource from "../hooks/useApiResource";
 
 import { finityApi } from "../services/finityApi";
 import { getSession } from "../services/auth";
 
-import {
-  asArray,
-  formatCurrency,
-  formatDate,
-} from "../utils/finance";
+import { asArray } from "../utils/finance";
 
-import "../styles/forms.css";
 import "../styles/ui.css";
+import "../styles/financial-form.css";
+import "../styles/financial-collect.css";
 
 // ============================================
 // CONSTANTES
 // ============================================
 
 const RECEIVABLES_ROUTE = "/contas-a-receber";
-
 const FORM_ID = "receivable-form";
 
 const MAX_DESCRIPTION_LENGTH = 255;
-
 const MAX_AMOUNT_CENTS = 999999999999;
+const REQUIRED_FIELDS = 5;
 
 const PROTECTED_FIELDS = [
   "valorCentavos",
@@ -119,12 +119,9 @@ function isValidDate(value) {
 }
 
 function getDateKey(value) {
-  const date = String(value ?? "")
-    .slice(0, 10);
+  const date = String(value ?? "").slice(0, 10);
 
-  return isValidDate(date)
-    ? date
-    : "";
+  return isValidDate(date) ? date : "";
 }
 
 function calculateTerm(issueDate, dueDate) {
@@ -143,12 +140,18 @@ function calculateTerm(issueDate, dueDate) {
     `${dueDate}T00:00:00Z`
   );
 
-  return Math.round(
+  const term = Math.round(
     (due - issue) / 86400000
   );
+
+  return term >= 0 ? term : null;
 }
 
-function getOptionalAmount(value) {
+// ============================================
+// FORMATAÇÃO MONETÁRIA
+// ============================================
+
+function toCents(value) {
   if (
     value === null ||
     value === undefined ||
@@ -159,20 +162,10 @@ function getOptionalAmount(value) {
 
   const amount = Number(value);
 
-  return Number.isFinite(amount) &&
-    amount >= 0
-    ? amount
-    : null;
-}
-
-// ============================================
-// FORMATAÇÃO MONETÁRIA
-// ============================================
-
-function toCents(value) {
-  const amount = getOptionalAmount(value);
-
-  if (amount === null) {
+  if (
+    !Number.isFinite(amount) ||
+    amount < 0
+  ) {
     return null;
   }
 
@@ -184,8 +177,7 @@ function toCents(value) {
 }
 
 function parseCurrencyInput(value) {
-  const digits = String(value)
-    .replace(/\D/g, "");
+  const digits = String(value).replace(/\D/g, "");
 
   const cents = Number(digits || "0");
 
@@ -200,12 +192,17 @@ function parseCurrencyInput(value) {
 }
 
 function formatCurrencyInput(cents) {
-  return (cents / 100).toLocaleString(
-    "pt-BR",
-    {
-      minimumFractionDigits: 2,
-      maximumFractionDigits: 2,
-    }
+  return (cents / 100).toLocaleString("pt-BR", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  });
+}
+
+function isValidAmount(cents) {
+  return (
+    Number.isSafeInteger(cents) &&
+    cents > 0 &&
+    cents <= MAX_AMOUNT_CENTS
   );
 }
 
@@ -214,8 +211,6 @@ function formatCurrencyInput(cents) {
 // ============================================
 
 function getEditRules(account) {
-  // MODO DE CADASTRO
-
   if (!account) {
     return {
       allowed: true,
@@ -224,9 +219,7 @@ function getEditRules(account) {
     };
   }
 
-  const status = normalizeText(
-    account.situacao
-  );
+  const status = normalizeText(account.situacao);
 
   const received = toCents(
     account.totalRecebido
@@ -236,8 +229,6 @@ function getEditRules(account) {
     account.saldoPendente
   );
 
-  // CONTA CANCELADA
-
   if (
     account.cancelada ||
     status === "cancelada"
@@ -245,13 +236,10 @@ function getEditRules(account) {
     return {
       allowed: false,
       financialLocked: true,
-
       reason:
         "Não é possível editar uma conta cancelada.",
     };
   }
-
-  // CONTA TOTALMENTE RECEBIDA
 
   if (
     status === "recebida" ||
@@ -261,13 +249,10 @@ function getEditRules(account) {
     return {
       allowed: false,
       financialLocked: true,
-
       reason:
         "Não é possível editar uma conta totalmente recebida.",
     };
   }
-
-  // INFORMAÇÕES FINANCEIRAS INDISPONÍVEIS
 
   if (
     received === null ||
@@ -276,7 +261,6 @@ function getEditRules(account) {
     return {
       allowed: false,
       financialLocked: true,
-
       reason:
         "Não foi possível validar a situação financeira desta conta.",
     };
@@ -293,13 +277,10 @@ function getEditRules(account) {
     return {
       allowed: false,
       financialLocked: true,
-
       reason:
         "A situação desta conta não permite edição.",
     };
   }
-
-  // CONTA PARCIALMENTE RECEBIDA
 
   if (
     status === "parcial" ||
@@ -308,13 +289,10 @@ function getEditRules(account) {
     return {
       allowed: true,
       financialLocked: true,
-
       reason:
         "Esta conta possui recebimentos registrados. O valor original, a categoria e o centro de custo não podem ser alterados.",
     };
   }
-
-  // CONTA EM ABERTO
 
   return {
     allowed: true,
@@ -324,7 +302,7 @@ function getEditRules(account) {
 }
 
 // ============================================
-// ESTADO INICIAL DO FORMULÁRIO
+// ESTADO INICIAL
 // ============================================
 
 function createInitialForm(account = null) {
@@ -340,8 +318,7 @@ function createInitialForm(account = null) {
   }
 
   return {
-    descricao:
-      String(account.descricao ?? ""),
+    descricao: String(account.descricao ?? ""),
 
     valorCentavos:
       toCents(account.valorOriginal) ?? 0,
@@ -384,10 +361,7 @@ async function loadPageData({
 
     id === null
       ? Promise.resolve(null)
-      : finityApi.receivable(
-          id,
-          { signal }
-        ),
+      : finityApi.receivable(id, { signal }),
   ]);
 
   if (
@@ -395,10 +369,7 @@ async function loadPageData({
     (
       !account ||
       Number(account.id) !== id ||
-      !belongsToCompany(
-        account,
-        companyId
-      )
+      !belongsToCompany(account, companyId)
     )
   ) {
     throw new Error(
@@ -414,7 +385,76 @@ async function loadPageData({
 }
 
 // ============================================
-// VALIDAÇÃO DO FORMULÁRIO
+// CLASSIFICAÇÕES FINANCEIRAS
+// ============================================
+
+function filterClassifications(
+  items,
+  companyId,
+  originalId,
+  type = null
+) {
+  return asArray(items)
+    .filter((item) => {
+      const validCompany =
+        belongsToCompany(item, companyId);
+
+      const validType =
+        !type ||
+        String(item.tipo)
+          .trim()
+          .toUpperCase() === type;
+
+      const available =
+        item.ativo === true ||
+        (
+          isValidId(originalId) &&
+          Number(item.id) === Number(originalId)
+        );
+
+      return (
+        validCompany &&
+        validType &&
+        available
+      );
+    })
+    .sort((a, b) =>
+      String(a.nome || "").localeCompare(
+        String(b.nome || ""),
+        "pt-BR"
+      )
+    );
+}
+
+function createSelectOptions(items) {
+  return items.map((item) => ({
+    value: String(item.id),
+
+    label:
+      item.nome +
+      (item.ativo !== true ? " (Inativa)" : ""),
+
+    disabled: item.ativo !== true,
+  }));
+}
+
+function isAvailableClassification(
+  items,
+  selectedId,
+  originalId
+) {
+  return items.some(
+    (item) =>
+      String(item.id) === String(selectedId) &&
+      (
+        item.ativo === true ||
+        String(item.id) === String(originalId)
+      )
+  );
+}
+
+// ============================================
+// VALIDAÇÃO
 // ============================================
 
 function validateForm({
@@ -428,27 +468,19 @@ function validateForm({
     return "Não foi possível identificar sua empresa.";
   }
 
-  const description =
-    form.descricao.trim();
+  const description = form.descricao.trim();
 
   if (!description) {
     return "Informe a descrição da conta.";
   }
 
   if (
-    description.length >
-    MAX_DESCRIPTION_LENGTH
+    description.length > MAX_DESCRIPTION_LENGTH
   ) {
     return "A descrição deve possuir até 255 caracteres.";
   }
 
-  if (
-    !Number.isSafeInteger(
-      form.valorCentavos
-    ) ||
-    form.valorCentavos <= 0 ||
-    form.valorCentavos > MAX_AMOUNT_CENTS
-  ) {
+  if (!isValidAmount(form.valorCentavos)) {
     return "Informe um valor a receber válido.";
   }
 
@@ -460,47 +492,30 @@ function validateForm({
     return "Informe uma data de vencimento válida.";
   }
 
-  if (
-    form.dataVencimento <
-    form.dataEmissao
-  ) {
+  if (form.dataVencimento < form.dataEmissao) {
     return "O vencimento não pode ser anterior à emissão.";
   }
 
-  const validCategory = categories.some(
-    (category) =>
-      String(category.id) ===
-      String(form.idCategoria) &&
-      (
-        category.ativo === true ||
-        String(account?.idCategoria) ===
-          String(category.id)
-      )
-  );
-
-  if (!validCategory) {
+  if (
+    !isAvailableClassification(
+      categories,
+      form.idCategoria,
+      account?.idCategoria
+    )
+  ) {
     return "Selecione uma categoria de receita válida.";
   }
 
-  if (form.idCentroCusto) {
-    const validCostCenter =
-      costCenters.some(
-        (center) =>
-          String(center.id) ===
-          String(form.idCentroCusto) &&
-          (
-            center.ativo === true ||
-            String(account?.idCentroCusto) ===
-              String(center.id)
-          )
-      );
-
-    if (!validCostCenter) {
-      return "Selecione um centro de custo válido.";
-    }
+  if (
+    form.idCentroCusto &&
+    !isAvailableClassification(
+      costCenters,
+      form.idCentroCusto,
+      account?.idCentroCusto
+    )
+  ) {
+    return "Selecione um centro de custo válido.";
   }
-
-  // VALIDAR REGRAS DE EDIÇÃO
 
   if (account) {
     const rules = getEditRules(account);
@@ -527,8 +542,7 @@ function validateForm({
       const changedProtectedField =
         PROTECTED_FIELDS.some(
           (field) =>
-            form[field] !==
-            originalForm[field]
+            form[field] !== originalForm[field]
         );
 
       if (changedProtectedField) {
@@ -541,36 +555,107 @@ function validateForm({
 }
 
 // ============================================
-// MONTAGEM DO PAYLOAD
+// PROGRESSO DO PREENCHIMENTO
+// ============================================
+
+function getCompletedFields(
+  form,
+  categories,
+  account
+) {
+  const validDescription =
+    form.descricao.trim().length > 0 &&
+    form.descricao.trim().length <=
+      MAX_DESCRIPTION_LENGTH;
+
+  const validIssueDate =
+    isValidDate(form.dataEmissao);
+
+  const validDueDate =
+    validIssueDate &&
+    isValidDate(form.dataVencimento) &&
+    form.dataVencimento >= form.dataEmissao;
+
+  const validCategory =
+    isAvailableClassification(
+      categories,
+      form.idCategoria,
+      account?.idCategoria
+    );
+
+  return [
+    validDescription,
+    isValidAmount(form.valorCentavos),
+    validIssueDate,
+    validDueDate,
+    validCategory,
+  ].filter(Boolean).length;
+}
+
+// ============================================
+// PAYLOAD
 // ============================================
 
 function buildPayload(form, companyId) {
   return {
     idEmpresa: companyId,
 
-    idCategoria: Number(
-      form.idCategoria
-    ),
+    idCategoria: Number(form.idCategoria),
 
     tipoCategoria: "RECEITA",
 
-    idCentroCusto:
-      form.idCentroCusto
-        ? Number(form.idCentroCusto)
-        : null,
+    idCentroCusto: form.idCentroCusto
+      ? Number(form.idCentroCusto)
+      : null,
 
-    descricao:
-      form.descricao.trim(),
+    descricao: form.descricao.trim(),
 
-    valorOriginal:
-      form.valorCentavos / 100,
+    valorOriginal: form.valorCentavos / 100,
 
-    dataEmissao:
-      form.dataEmissao,
+    dataEmissao: form.dataEmissao,
 
-    dataVencimento:
-      form.dataVencimento,
+    dataVencimento: form.dataVencimento,
   };
+}
+
+// ============================================
+// CONTROLE DE SESSÃO E CONCORRÊNCIA
+// ============================================
+
+function hasValidSession(companyId) {
+  const session = getSession();
+
+  return (
+    Boolean(session?.token) &&
+    Number(session.idEmpresa) === companyId
+  );
+}
+
+function hasAccountChanged(original, current) {
+  const originalForm =
+    createInitialForm(original);
+
+  const currentForm =
+    createInitialForm(current);
+
+  return (
+    Object.keys(originalForm).some(
+      (field) =>
+        originalForm[field] !== currentForm[field]
+    ) ||
+
+    toCents(original.totalRecebido) !==
+      toCents(current.totalRecebido) ||
+
+    toCents(original.saldoPendente) !==
+      toCents(current.saldoPendente) ||
+
+    normalizeText(original.situacao) !==
+      normalizeText(current.situacao) ||
+
+    Boolean(original.cancelada) !==
+      Boolean(current.cancelada)
+  );
 }
 
 // ============================================
@@ -580,290 +665,90 @@ function buildPayload(form, companyId) {
 function ReceivableHeading({
   editing = false,
   saving = false,
-  disabled = false,
   backRoute = RECEIVABLES_ROUTE,
 }) {
   return (
-    <div className="form-page-heading">
+    <header className="collect-heading animate-fade-in">
 
-      <div>
+      <div className="collect-heading-content">
+
+        <span className="collect-eyebrow">
+          <ArrowDownLeft size={15} />
+
+          Planejamento de receitas
+        </span>
+
         <h1>
           {editing
-            ? "Editar Conta a Receber"
-            : "Nova Conta a Receber"}
+            ? "Editar conta a receber"
+            : "Nova conta a receber"}
         </h1>
 
         <p>
           {editing
-            ? "Atualize as informações da conta a receber."
-            : "Cadastre uma nova receita prevista para sua empresa."}
+            ? "Atualize as informações da sua receita prevista."
+            : "Organize suas receitas futuras e acompanhe seus recebimentos."}
         </p>
+
       </div>
 
-      <div className="form-heading-actions">
-
-        {saving ? (
-          <button
-            type="button"
-            className="finity-btn finity-btn-secondary"
-            disabled
-          >
-            <ArrowLeft size={16} />
-
-            Voltar
-          </button>
-        ) : (
-          <Link
-            to={backRoute}
-            className="finity-btn finity-btn-secondary"
-          >
-            <ArrowLeft size={16} />
-
-            Voltar
-          </Link>
-        )}
-
+      {saving ? (
         <button
-          type="submit"
-          form={FORM_ID}
-          className="finity-btn finity-btn-primary"
-          disabled={disabled || saving}
+          type="button"
+          className="finity-btn finity-btn-secondary"
+          disabled
         >
-          {saving ? (
-            <LoaderCircle
-              size={16}
-              className="finity-spin"
-            />
-          ) : (
-            <Check size={16} />
-          )}
-
-          {saving
-            ? "Salvando..."
-            : editing
-              ? "Salvar alterações"
-              : "Salvar conta"}
+          <ArrowLeft size={17} />
+          Voltar
         </button>
+      ) : (
+        <Link
+          to={backRoute}
+          className="finity-btn finity-btn-secondary"
+        >
+          <ArrowLeft size={17} />
+          Voltar
+        </Link>
+      )}
 
-      </div>
-    </div>
+    </header>
   );
 }
 
 // ============================================
-// COMPONENTE: IDENTIFICAÇÃO DA OPERAÇÃO
+// COMPONENTE: SEÇÃO DO FORMULÁRIO
 // ============================================
 
-function ReceivableIdentification() {
+function CollectSection({
+  number,
+  title,
+  description,
+  children,
+}) {
   return (
-    <section className="form-section">
+    <section className="collect-section">
 
-      <h2>Tipo de operação</h2>
+      <header className="collect-section-heading">
 
-      <p className="form-hint">
-        Identificação da operação financeira.
-      </p>
-
-      <div className="receivable-identification">
-
-        <div className="receivable-identification-icon">
-          <Wallet size={25} />
-        </div>
-
-        <div>
-          <strong>Conta a Receber</strong>
-
-          <p>
-            Entrada financeira prevista
-            para a empresa.
-          </p>
-        </div>
-
-        <span className="receivable-type-badge">
-          Receita
+        <span
+          className="collect-section-number"
+          aria-hidden="true"
+        >
+          {number}
         </span>
 
+        <div>
+          <h2>{title}</h2>
+
+          <p>{description}</p>
+        </div>
+
+      </header>
+
+      <div className="collect-section-content">
+        {children}
       </div>
-    </section>
-  );
-}
 
-// ============================================
-// COMPONENTE: DADOS FINANCEIROS
-// ============================================
-
-function ReceivableFields({
-  form,
-  categories,
-  costCenters,
-  disabled,
-  financialLocked,
-  onChange,
-  onAmountChange,
-}) {
-  const financialDisabled =
-    disabled || financialLocked;
-
-  return (
-    <section className="form-section">
-
-      <h2>Informações da conta</h2>
-
-      <p className="form-hint">
-        Informe os valores, datas e
-        classificações da receita.
-      </p>
-
-      <div className="form-fields receivable-fields">
-
-        {/* VALOR ORIGINAL */}
-
-        <label className="receivable-amount-field">
-          Valor a receber *
-
-          <div className="input-with-icon receivable-currency-input">
-            <span>R$</span>
-
-            <input
-              type="text"
-              inputMode="numeric"
-              autoComplete="off"
-              value={formatCurrencyInput(
-                form.valorCentavos
-              )}
-              disabled={financialDisabled}
-              onChange={(event) =>
-                onAmountChange(
-                  event.target.value
-                )
-              }
-              required
-            />
-          </div>
-
-          {financialLocked && (
-            <small className="finity-field-hint">
-              Valor protegido por recebimentos
-              já registrados.
-            </small>
-          )}
-        </label>
-
-        {/* DATA DE EMISSÃO */}
-
-        <label>
-          Data de emissão *
-
-          <input
-            type="date"
-            value={form.dataEmissao}
-            disabled={disabled}
-            onChange={(event) =>
-              onChange(
-                "dataEmissao",
-                event.target.value
-              )
-            }
-            required
-          />
-        </label>
-
-        {/* DATA DE VENCIMENTO */}
-
-        <label>
-          Data de vencimento *
-
-          <input
-            type="date"
-            value={form.dataVencimento}
-            min={form.dataEmissao || undefined}
-            disabled={disabled}
-            onChange={(event) =>
-              onChange(
-                "dataVencimento",
-                event.target.value
-              )
-            }
-            required
-          />
-        </label>
-
-        {/* CATEGORIA */}
-
-        <label>
-          Categoria *
-
-          <select
-            value={form.idCategoria}
-            disabled={financialDisabled}
-            onChange={(event) =>
-              onChange(
-                "idCategoria",
-                event.target.value
-              )
-            }
-            required
-          >
-            <option value="">
-              Selecione uma categoria
-            </option>
-
-            {categories.map((category) => (
-              <option
-                key={category.id}
-                value={category.id}
-                disabled={
-                  category.ativo !== true
-                }
-              >
-                {category.nome}
-
-                {category.ativo !== true
-                  ? " (Inativa)"
-                  : ""}
-              </option>
-            ))}
-          </select>
-        </label>
-
-        {/* CENTRO DE CUSTO */}
-
-        <label>
-          Centro de custo
-
-          <select
-            value={form.idCentroCusto}
-            disabled={financialDisabled}
-            onChange={(event) =>
-              onChange(
-                "idCentroCusto",
-                event.target.value
-              )
-            }
-          >
-            <option value="">
-              Não informado
-            </option>
-
-            {costCenters.map((center) => (
-              <option
-                key={center.id}
-                value={center.id}
-                disabled={
-                  center.ativo !== true
-                }
-              >
-                {center.nome}
-
-                {center.ativo !== true
-                  ? " (Inativo)"
-                  : ""}
-              </option>
-            ))}
-          </select>
-        </label>
-
-      </div>
     </section>
   );
 }
@@ -878,228 +763,97 @@ function ReceivableDescription({
   onChange,
 }) {
   return (
-    <section className="form-section">
+    <div className="collect-description-field">
 
-      <h2>Descrição da conta</h2>
+      <label htmlFor="collect-description">
+        Descrição da receita
+        <span className="collect-required"> *</span>
+      </label>
 
-      <p className="form-hint">
-        Adicione informações para identificar
-        facilmente esta receita.
-      </p>
+      <textarea
+        id="collect-description"
+        rows={2}
+        maxLength={MAX_DESCRIPTION_LENGTH}
+        placeholder="Ex.: Consultoria de dezembro..."
+        value={value}
+        disabled={disabled}
+        onChange={(event) =>
+          onChange(event.target.value)
+        }
+        required
+      />
 
-      <div className="form-fields">
+      <span className="collect-character-count">
+        {value.length}/{MAX_DESCRIPTION_LENGTH}
+      </span>
 
-        <label className="description-label">
-          Descrição *
+    </div>
+  );
+}
 
-          <textarea
-            rows={4}
-            maxLength={MAX_DESCRIPTION_LENGTH}
-            placeholder="Ex.: Recebimento de serviços prestados..."
-            value={value}
-            disabled={disabled}
+// ============================================
+// COMPONENTE: VALOR FINANCEIRO
+// ============================================
+
+function ReceivableAmount({
+  value,
+  disabled,
+  financialLocked,
+  onChange,
+}) {
+  return (
+    <div
+      className={`collect-amount-panel ${
+        financialLocked ? "is-locked" : ""
+      }`}
+    >
+
+      <div className="collect-amount-content">
+
+        <label htmlFor="collect-amount">
+          Valor previsto
+          <span className="collect-required"> *</span>
+        </label>
+
+        <div className="collect-amount-control">
+
+          <span>R$</span>
+
+          <input
+            id="collect-amount"
+            type="text"
+            inputMode="numeric"
+            autoComplete="off"
+            value={formatCurrencyInput(value)}
+            disabled={disabled || financialLocked}
+            onFocus={(event) =>
+              event.target.select()
+            }
             onChange={(event) =>
               onChange(event.target.value)
             }
             required
           />
 
-          <span className="character-count">
-            {value.length}/
-            {MAX_DESCRIPTION_LENGTH}
-          </span>
-        </label>
+        </div>
+
+        <small>
+          {financialLocked
+            ? "Valor original protegido."
+            : "Informe o valor total que espera receber."}
+        </small>
 
       </div>
-    </section>
-  );
-}
 
-// ============================================
-// COMPONENTE: PRÉVIA DA CONTA
-// ============================================
-
-function ReceivablePreview({
-  form,
-  category,
-  costCenter,
-  account,
-  editing,
-}) {
-  const term = calculateTerm(
-    form.dataEmissao,
-    form.dataVencimento
-  );
-
-  const amount =
-    form.valorCentavos / 100;
-
-  const received =
-    toCents(account?.totalRecebido);
-
-  const remaining =
-    received === null
-      ? null
-      : form.valorCentavos - received;
-
-  return (
-    <section className="form-card preview-card">
-
-      <h2>Prévia da conta</h2>
-
-      <p className="form-hint">
-        {editing
-          ? "Confira as informações antes de salvar as alterações."
-          : "Confira as informações antes de finalizar o cadastro."}
-      </p>
-
-      <div className="preview-summary receivable-preview">
-
-        <div>
-          <span>Tipo de operação</span>
-
-          <strong className="preview-type type-income">
-            Conta a Receber
-          </strong>
-        </div>
-
-        <div>
-          <span>Valor original</span>
-
-          <strong className="preview-amount type-income">
-            {formatCurrency(amount)}
-          </strong>
-        </div>
-
-        {editing && (
-          <>
-            <div>
-              <span>Total recebido</span>
-
-              <strong className="type-income">
-                {received === null
-                  ? "—"
-                  : formatCurrency(
-                      received / 100
-                    )}
-              </strong>
-            </div>
-
-            <div>
-              <span>Saldo pendente previsto</span>
-
-              <strong>
-                {remaining === null ||
-                  remaining < 0
-                  ? "—"
-                  : formatCurrency(
-                      remaining / 100
-                    )}
-              </strong>
-            </div>
-          </>
+      <div
+        className="collect-amount-icon"
+        aria-hidden="true"
+      >
+        {financialLocked ? (
+          <LockKeyhole size={24} />
+        ) : (
+          <ArrowDownLeft size={28} />
         )}
-
-        <div>
-          <span>Data de emissão</span>
-
-          <strong>
-            {form.dataEmissao
-              ? formatDate(
-                  form.dataEmissao
-                )
-              : "Não informada"}
-          </strong>
-        </div>
-
-        <div>
-          <span>Vencimento</span>
-
-          <strong>
-            {form.dataVencimento
-              ? formatDate(
-                  form.dataVencimento
-                )
-              : "Não informado"}
-          </strong>
-        </div>
-
-        <div>
-          <span>Prazo da conta</span>
-
-          <strong>
-            {term === null || term < 0
-              ? "—"
-              : `${term} ${
-                  term === 1
-                    ? "dia"
-                    : "dias"
-                }`}
-          </strong>
-        </div>
-
-        <div>
-          <span>Categoria</span>
-
-          <strong>
-            {category?.nome ||
-              "Não selecionada"}
-          </strong>
-        </div>
-
-        <div>
-          <span>Centro de custo</span>
-
-          <strong>
-            {costCenter?.nome ||
-              "Não informado"}
-          </strong>
-        </div>
-
-      </div>
-
-      <div className="preview-description">
-        <span>Descrição</span>
-
-        <p>
-          {form.descricao.trim() ||
-            "Nenhuma descrição informada."}
-        </p>
-      </div>
-
-    </section>
-  );
-}
-
-// ============================================
-// COMPONENTE: AVISO FINANCEIRO
-// ============================================
-
-function ReceivableNotice({
-  editing,
-  financialLocked,
-}) {
-  return (
-    <div className="integration-notice receivable-notice">
-
-      <Info size={19} />
-
-      <div>
-        <strong>
-          {financialLocked
-            ? "Informações financeiras protegidas"
-            : editing
-              ? "Atualização da conta"
-              : "Receita prevista"}
-        </strong>
-
-        <p>
-          {financialLocked
-            ? "Esta conta possui recebimentos registrados. Os campos financeiros protegidos permanecem bloqueados para preservar o histórico."
-            : editing
-              ? "As alterações serão enviadas à API. A edição não registra um novo recebimento."
-              : "O cadastro representa um valor que sua empresa espera receber. A entrada financeira será registrada ao realizar o recebimento da conta."}
-        </p>
       </div>
 
     </div>
@@ -1107,73 +861,275 @@ function ReceivableNotice({
 }
 
 // ============================================
-// COMPONENTE: DICAS
+// COMPONENTE: DATAS
 // ============================================
 
-function ReceivableTips() {
+function ReceivableDates({
+  form,
+  disabled,
+  onChange,
+}) {
+  const invalidPeriod =
+    isValidDate(form.dataEmissao) &&
+    isValidDate(form.dataVencimento) &&
+    form.dataVencimento < form.dataEmissao;
+
   return (
-    <section className="form-card tips-card">
+    <div className="collect-fields-grid">
 
-      <h2>
-        <Lightbulb size={19} />
+      <label className="collect-field">
 
-        Dicas úteis
-      </h2>
+        <span>
+          Data de emissão
+          <span className="collect-required"> *</span>
+        </span>
 
-      <div className="receivable-tip">
+        <input
+          type="date"
+          value={form.dataEmissao}
+          disabled={disabled}
+          onChange={(event) =>
+            onChange(
+              "dataEmissao",
+              event.target.value
+            )
+          }
+          required
+        />
 
-        <FileText size={18} />
+      </label>
 
-        <div>
-          <strong>
-            Descrição objetiva
-          </strong>
+      <label className="collect-field">
 
-          <p>
-            Utilize uma descrição que
-            facilite a identificação
-            da receita.
-          </p>
-        </div>
+        <span>
+          Data de vencimento
+          <span className="collect-required"> *</span>
+        </span>
+
+        <input
+          type="date"
+          value={form.dataVencimento}
+          min={form.dataEmissao || undefined}
+          disabled={disabled}
+          aria-invalid={invalidPeriod}
+          aria-describedby={
+            invalidPeriod
+              ? "collect-date-error"
+              : undefined
+          }
+          onChange={(event) =>
+            onChange(
+              "dataVencimento",
+              event.target.value
+            )
+          }
+          required
+        />
+
+      </label>
+
+      {invalidPeriod && (
+        <small
+          id="collect-date-error"
+          className="collect-field-error"
+          role="alert"
+        >
+          O vencimento não pode ser anterior à emissão.
+        </small>
+      )}
+
+    </div>
+  );
+}
+
+// ============================================
+// COMPONENTE: CLASSIFICAÇÃO
+// ============================================
+
+function ReceivableClassification({
+  form,
+  categories,
+  costCenters,
+  disabled,
+  financialLocked,
+  onChange,
+}) {
+  const categoryOptions =
+    createSelectOptions(categories);
+
+  const costCenterOptions = [
+    {
+      value: "",
+      label: "Não informado",
+    },
+
+    ...createSelectOptions(costCenters),
+  ];
+
+  const financialDisabled =
+    disabled || financialLocked;
+
+  return (
+    <div className="collect-fields-grid">
+
+      <Select
+        label="Categoria"
+        value={form.idCategoria}
+        options={categoryOptions}
+        placeholder="Selecione uma categoria"
+        disabled={financialDisabled}
+        onChange={(value) =>
+          onChange("idCategoria", value)
+        }
+        required
+      />
+
+      <Select
+        label="Centro de custo"
+        value={form.idCentroCusto}
+        options={costCenterOptions}
+        placeholder="Não informado"
+        disabled={financialDisabled}
+        onChange={(value) =>
+          onChange("idCentroCusto", value)
+        }
+      />
+
+      {financialLocked && (
+        <small className="collect-protected-hint">
+          <LockKeyhole size={13} />
+
+          Classificações protegidas por recebimentos
+          já registrados.
+        </small>
+      )}
+
+    </div>
+  );
+}
+
+// ============================================
+// COMPONENTE: AVISOS
+// ============================================
+
+function CollectNotice({
+  editing,
+  financialLocked,
+}) {
+  return (
+    <div className="collect-notice">
+
+      <div className="collect-notice-icon">
+        {financialLocked ? (
+          <LockKeyhole size={19} />
+        ) : (
+          <Info size={19} />
+        )}
+      </div>
+
+      <div>
+
+        <strong>
+          {financialLocked
+            ? "Informações protegidas"
+            : editing
+              ? "Atualização da receita"
+              : "Receita prevista"}
+        </strong>
+
+        <p>
+          {financialLocked
+            ? "Os campos financeiros permanecem bloqueados para preservar os recebimentos registrados."
+            : editing
+              ? "A edição atualiza a conta, mas não registra um novo recebimento."
+              : "A entrada financeira será registrada somente quando o recebimento desta conta for realizado."}
+        </p>
 
       </div>
 
-      <div className="receivable-tip">
+    </div>
+  );
+}
 
-        <CalendarDays size={18} />
+function CollectError({ children }) {
+  return (
+    <div
+      className="collect-error"
+      role="alert"
+    >
+      <AlertCircle size={18} />
 
-        <div>
-          <strong>
-            Confira o vencimento
-          </strong>
+      <div>{children}</div>
+    </div>
+  );
+}
 
-          <p>
-            Informe a data prevista
-            para receber o valor.
-          </p>
-        </div>
+// ============================================
+// COMPONENTE: AÇÕES
+// ============================================
+
+function CollectActions({
+  editing,
+  saving,
+  saved,
+  disabled,
+  backRoute,
+}) {
+  return (
+    <footer className="collect-actions">
+
+      <span className="collect-actions-hint">
+        * Campos obrigatórios
+      </span>
+
+      <div className="collect-action-buttons">
+
+        {saving || saved ? (
+          <button
+            type="button"
+            className="finity-btn finity-btn-secondary"
+            disabled
+          >
+            Cancelar
+          </button>
+        ) : (
+          <Link
+            to={backRoute}
+            className="finity-btn finity-btn-secondary"
+          >
+            Cancelar
+          </Link>
+        )}
+
+        <button
+          type="submit"
+          form={FORM_ID}
+          className="finity-btn finity-btn-primary"
+          disabled={disabled}
+        >
+
+          {saving ? (
+            <LoaderCircle
+              size={17}
+              className="finity-spin"
+            />
+          ) : (
+            <Check size={17} />
+          )}
+
+          {saving
+            ? "Salvando..."
+            : saved
+              ? "Salvo com sucesso"
+              : editing
+                ? "Salvar alterações"
+                : "Cadastrar receita"}
+
+        </button>
 
       </div>
 
-      <div className="receivable-tip">
-
-        <Clock3 size={18} />
-
-        <div>
-          <strong>
-            Acompanhe os recebimentos
-          </strong>
-
-          <p>
-            Registre recebimentos
-            parciais ou integrais
-            conforme forem realizados.
-          </p>
-        </div>
-
-      </div>
-
-    </section>
+    </footer>
   );
 }
 
@@ -1186,12 +1142,12 @@ function ReceivableBlockedState({
   backRoute,
 }) {
   return (
-    <section className="form-card">
+    <section className="collect-form-card">
 
       <div className="finity-empty-state">
 
         <div className="finity-empty-icon">
-          <Info size={30} />
+          <LockKeyhole size={28} />
         </div>
 
         <h3>Edição indisponível</h3>
@@ -1203,17 +1159,99 @@ function ReceivableBlockedState({
           className="finity-btn finity-btn-secondary"
         >
           <ArrowLeft size={16} />
-
           Voltar
         </Link>
 
       </div>
+
     </section>
   );
 }
 
 // ============================================
-// COMPONENTE: FORMULÁRIO PRINCIPAL
+// COMPONENTE: SKELETON
+// ============================================
+
+function CollectSkeleton() {
+  return (
+    <div
+      className="collect-layout"
+      role="status"
+      aria-label="Carregando formulário"
+    >
+
+      <div className="collect-form-card collect-skeleton">
+
+        {[1, 2, 3].map((section) => (
+          <div
+            className="collect-skeleton-section"
+            key={section}
+          >
+
+            <div className="collect-skeleton-heading">
+
+              <Skeleton
+                variant="rounded"
+                width={40}
+                height={40}
+              />
+
+              <div>
+
+                <Skeleton
+                  width={170}
+                  height={16}
+                />
+
+                <Skeleton
+                  width={220}
+                  height={12}
+                />
+
+              </div>
+
+            </div>
+
+            <Skeleton
+              variant="rounded"
+              height={section === 1 ? 80 : 46}
+            />
+
+            <Skeleton
+              variant="rounded"
+              height={section === 1 ? 110 : 46}
+            />
+
+          </div>
+        ))}
+
+      </div>
+
+      <aside className="collect-aside">
+
+        <Skeleton
+          variant="rounded"
+          height={380}
+        />
+
+        <Skeleton
+          variant="rounded"
+          height={120}
+        />
+
+        <Skeleton
+          variant="rounded"
+          height={95}
+        />
+
+      </aside>
+
+    </div>
+  );
+}
+
+// ============================================
+// FORMULÁRIO PRINCIPAL
 // ============================================
 
 function ReceivableForm({
@@ -1224,133 +1262,71 @@ function ReceivableForm({
   const navigate = useNavigate();
 
   const account = data.account;
-
   const editing = id !== null;
 
   const backRoute = editing
     ? `${RECEIVABLES_ROUTE}/${id}`
     : RECEIVABLES_ROUTE;
 
-  const editRules =
-    getEditRules(account);
+  const editRules = getEditRules(account);
 
   // ==========================================
   // ESTADOS
   // ==========================================
 
-  const [form, setForm] =
-    useState(
-      () => createInitialForm(account)
-    );
+  const [form, setForm] = useState(
+    () => createInitialForm(account)
+  );
 
-  const [saving, setSaving] =
-    useState(false);
-
-  const [saved, setSaved] =
-    useState(false);
-
-  const [formError, setFormError] =
-    useState("");
-
-  const [toast, setToast] =
-    useState(null);
+  const [saving, setSaving] = useState(false);
+  const [saved, setSaved] = useState(false);
+  const [formError, setFormError] = useState("");
+  const [toast, setToast] = useState(null);
 
   const submitLock = useRef(false);
 
   // ==========================================
-  // CATEGORIAS DE RECEITA
+  // CLASSIFICAÇÕES
   // ==========================================
 
   const categories = useMemo(
     () =>
-      asArray(data.categories)
-        .filter(
-          (category) =>
-            belongsToCompany(
-              category,
-              companyId
-            ) &&
-            String(category.tipo)
-              .trim()
-              .toUpperCase() === "RECEITA" &&
-            (
-              category.ativo === true ||
-              (
-                editing &&
-                Number(category.id) ===
-                  Number(account?.idCategoria)
-              )
-            )
-        )
-        .sort((a, b) =>
-          String(a.nome || "")
-            .localeCompare(
-              String(b.nome || ""),
-              "pt-BR"
-            )
-        ),
+      filterClassifications(
+        data.categories,
+        companyId,
+        account?.idCategoria,
+        "RECEITA"
+      ),
     [
       data.categories,
       companyId,
-      editing,
       account?.idCategoria,
     ]
   );
 
-  // ==========================================
-  // CENTROS DE CUSTO
-  // ==========================================
-
   const costCenters = useMemo(
     () =>
-      asArray(data.costCenters)
-        .filter(
-          (center) =>
-            belongsToCompany(
-              center,
-              companyId
-            ) &&
-            (
-              center.ativo === true ||
-              (
-                editing &&
-                Number(center.id) ===
-                  Number(account?.idCentroCusto)
-              )
-            )
-        )
-        .sort((a, b) =>
-          String(a.nome || "")
-            .localeCompare(
-              String(b.nome || ""),
-              "pt-BR"
-            )
-        ),
+      filterClassifications(
+        data.costCenters,
+        companyId,
+        account?.idCentroCusto
+      ),
     [
       data.costCenters,
       companyId,
-      editing,
       account?.idCentroCusto,
     ]
   );
 
-  // ==========================================
-  // DADOS SELECIONADOS
-  // ==========================================
+  const selectedCategory = categories.find(
+    (category) =>
+      String(category.id) === form.idCategoria
+  );
 
-  const selectedCategory =
-    categories.find(
-      (category) =>
-        String(category.id) ===
-        String(form.idCategoria)
-    );
-
-  const selectedCostCenter =
-    costCenters.find(
-      (center) =>
-        String(center.id) ===
-        String(form.idCentroCusto)
-    );
+  const selectedCostCenter = costCenters.find(
+    (center) =>
+      String(center.id) === form.idCentroCusto
+  );
 
   // ==========================================
   // CONTROLE DA INTERFACE
@@ -1364,6 +1340,27 @@ function ReceivableForm({
   const cannotSubmit =
     disabled ||
     categories.length === 0;
+
+  const completedFields = getCompletedFields(
+    form,
+    categories,
+    account
+  );
+
+  const term = calculateTerm(
+    form.dataEmissao,
+    form.dataVencimento
+  );
+
+  const receivedCents = editing
+    ? toCents(account?.totalRecebido)
+    : null;
+
+  const remainingCents =
+    receivedCents === null ||
+    form.valorCentavos < receivedCents
+      ? null
+      : form.valorCentavos - receivedCents;
 
   // ==========================================
   // ALTERAÇÃO DOS CAMPOS
@@ -1400,8 +1397,7 @@ function ReceivableForm({
       return;
     }
 
-    const cents =
-      parseCurrencyInput(value);
+    const cents = parseCurrencyInput(value);
 
     if (cents === null) {
       setFormError(
@@ -1411,10 +1407,7 @@ function ReceivableForm({
       return;
     }
 
-    handleChange(
-      "valorCentavos",
-      cents
-    );
+    handleChange("valorCentavos", cents);
   }
 
   // ==========================================
@@ -1425,16 +1418,15 @@ function ReceivableForm({
     () => {
       setToast(null);
 
-      navigate(
-        backRoute,
-        { replace: true }
-      );
+      navigate(backRoute, {
+        replace: true,
+      });
     },
     [navigate, backRoute]
   );
 
   // ==========================================
-  // CADASTRAR OU ATUALIZAR CONTA
+  // CADASTRO E ATUALIZAÇÃO
   // ==========================================
 
   async function handleSubmit(event) {
@@ -1449,14 +1441,7 @@ function ReceivableForm({
 
     setFormError("");
 
-    const currentSession =
-      getSession();
-
-    if (
-      !currentSession?.token ||
-      Number(currentSession.idEmpresa) !==
-        companyId
-    ) {
+    if (!hasValidSession(companyId)) {
       setFormError(
         "Sua sessão foi alterada. Faça login novamente."
       );
@@ -1464,25 +1449,20 @@ function ReceivableForm({
       return;
     }
 
-    // VALIDAR FORMULÁRIO
-
-    const validationError =
-      validateForm({
-        form,
-        companyId,
-        categories,
-        costCenters,
-        account,
-      });
+    const validationError = validateForm({
+      form,
+      companyId,
+      categories,
+      costCenters,
+      account,
+    });
 
     if (validationError) {
       setFormError(validationError);
-
       return;
     }
 
     submitLock.current = true;
-
     setSaving(true);
 
     try {
@@ -1492,10 +1472,6 @@ function ReceivableForm({
       );
 
       if (editing) {
-        // ====================================
-        // CONSULTAR A CONTA ATUALIZADA
-        // ====================================
-
         const currentAccount =
           await finityApi.receivable(id);
 
@@ -1512,72 +1488,34 @@ function ReceivableForm({
           );
         }
 
-        // ====================================
-        // VERIFICAR ALTERAÇÕES CONCORRENTES
-        // ====================================
-
-        const originalForm =
-          createInitialForm(account);
-
-        const currentForm =
-          createInitialForm(currentAccount);
-
-        const accountChanged =
-          Object.keys(originalForm).some(
-            (field) =>
-              originalForm[field] !==
-              currentForm[field]
-          ) ||
-          toCents(account.totalRecebido) !==
-            toCents(currentAccount.totalRecebido) ||
-          toCents(account.saldoPendente) !==
-            toCents(currentAccount.saldoPendente) ||
-          normalizeText(account.situacao) !==
-            normalizeText(currentAccount.situacao) ||
-          Boolean(account.cancelada) !==
-            Boolean(currentAccount.cancelada);
-
-        if (accountChanged) {
+        if (
+          hasAccountChanged(
+            account,
+            currentAccount
+          )
+        ) {
           throw new Error(
             "Esta conta foi alterada desde a abertura do formulário. Atualize a página antes de continuar."
           );
         }
 
-        // ====================================
-        // VALIDAR SITUAÇÃO ATUAL
-        // ====================================
-
-        const currentValidation =
-          validateForm({
-            form,
-            companyId,
-            categories,
-            costCenters,
-            account: currentAccount,
-          });
+        const currentValidation = validateForm({
+          form,
+          companyId,
+          categories,
+          costCenters,
+          account: currentAccount,
+        });
 
         if (currentValidation) {
-          throw new Error(
-            currentValidation
-          );
+          throw new Error(currentValidation);
         }
 
-        const latestSession =
-          getSession();
-
-        if (
-          !latestSession?.token ||
-          Number(latestSession.idEmpresa) !==
-            companyId
-        ) {
+        if (!hasValidSession(companyId)) {
           throw new Error(
             "Sua sessão foi alterada. Faça login novamente."
           );
         }
-
-        // ====================================
-        // ATUALIZAR CONTA
-        // ====================================
 
         const {
           idEmpresa,
@@ -1588,35 +1526,24 @@ function ReceivableForm({
           id,
           updatePayload
         );
-
       } else {
-        // ====================================
-        // CADASTRAR NOVA CONTA
-        // ====================================
-
         await finityApi.createReceivable(
           payload
         );
       }
-
-      // ======================================
-      // NOTIFICAÇÃO DE SUCESSO
-      // ======================================
 
       setSaved(true);
 
       setToast({
         type: "success",
 
-        title:
-          editing
-            ? "Conta atualizada!"
-            : "Conta cadastrada!",
+        title: editing
+          ? "Conta atualizada!"
+          : "Receita cadastrada!",
 
-        message:
-          editing
-            ? "A conta a receber foi atualizada com sucesso."
-            : "A conta a receber foi cadastrada com sucesso.",
+        message: editing
+          ? "A conta a receber foi atualizada com sucesso."
+          : "Sua receita prevista foi cadastrada com sucesso.",
       });
 
     } catch (requestError) {
@@ -1628,10 +1555,8 @@ function ReceivableForm({
             : "Não foi possível cadastrar a conta."
         )
       );
-
     } finally {
       setSaving(false);
-
       submitLock.current = false;
     }
   }
@@ -1642,11 +1567,10 @@ function ReceivableForm({
 
   if (!editRules.allowed) {
     return (
-      <section className="form-page new-receivable-page">
+      <section className="financial-collect-page">
 
         <ReceivableHeading
           editing={editing}
-          disabled
           backRoute={backRoute}
         />
 
@@ -1660,140 +1584,177 @@ function ReceivableForm({
   }
 
   // ==========================================
-  // RENDERIZAÇÃO
+  // INTERFACE
   // ==========================================
 
   return (
-    <section className="form-page new-receivable-page">
+    <section className="financial-collect-page">
 
       <ReceivableHeading
         editing={editing}
-        saving={saving}
-        disabled={cannotSubmit}
+        saving={saving || saved}
         backRoute={backRoute}
       />
 
-      <div className="new-transaction-grid">
+      <div className="collect-layout">
 
         {/* FORMULÁRIO PRINCIPAL */}
 
         <form
           id={FORM_ID}
-          className="form-card transaction-form"
+          className="collect-form-card animate-slide-up"
           onSubmit={handleSubmit}
           noValidate
           aria-busy={saving}
         >
 
-          {formError && (
-            <div
-              className="finity-form-error"
-              role="alert"
-            >
-              {formError}
+          {editRules.financialLocked && (
+            <div className="collect-lock-notice">
+
+              <LockKeyhole size={20} />
+
+              <div>
+                <strong>
+                  Conta parcialmente recebida
+                </strong>
+
+                <p>{editRules.reason}</p>
+              </div>
+
             </div>
           )}
 
-          <ReceivableIdentification />
-
-          {/* AVISO DE CAMPOS PROTEGIDOS */}
-
-          {editRules.financialLocked && (
-            <section className="form-section">
-
-              <div className="integration-notice receivable-notice">
-
-                <Info size={19} />
-
-                <div>
-                  <strong>
-                    Conta parcialmente recebida
-                  </strong>
-
-                  <p>
-                    {editRules.reason}
-                  </p>
-                </div>
-
-              </div>
-            </section>
-          )}
-
-          {/* AUSÊNCIA DE CATEGORIAS */}
-
           {categories.length === 0 && (
-            <section className="form-section">
+            <CollectError>
+              Nenhuma categoria de receita disponível
+              foi encontrada.{" "}
 
-              <div
-                className="finity-form-error"
-                role="alert"
-              >
-                Nenhuma categoria de receita
-                disponível foi encontrada.
-
-                {" "}
-
-                <Link to="/categorias">
-                  Gerenciar categorias.
-                </Link>
-
-              </div>
-            </section>
+              <Link to="/categorias">
+                Gerenciar categorias.
+              </Link>
+            </CollectError>
           )}
 
-          <ReceivableFields
-            form={form}
-            categories={categories}
-            costCenters={costCenters}
-            disabled={disabled}
-            financialLocked={
-              editRules.financialLocked
-            }
-            onChange={handleChange}
-            onAmountChange={
-              handleAmountChange
-            }
-          />
+          {/* 01 — SUA RECEITA */}
 
-          <ReceivableDescription
-            value={form.descricao}
-            disabled={disabled}
-            onChange={(value) =>
-              handleChange(
-                "descricao",
-                value
-              )
-            }
+          <CollectSection
+            number="01"
+            title="Sua receita"
+            description="O que sua empresa espera receber?"
+          >
+
+            <ReceivableDescription
+              value={form.descricao}
+              disabled={disabled}
+              onChange={(value) =>
+                handleChange("descricao", value)
+              }
+            />
+
+            <ReceivableAmount
+              value={form.valorCentavos}
+              disabled={disabled}
+              financialLocked={
+                editRules.financialLocked
+              }
+              onChange={handleAmountChange}
+            />
+
+          </CollectSection>
+
+          {/* 02 — PREVISÃO */}
+
+          <CollectSection
+            number="02"
+            title="Previsão de recebimento"
+            description="Defina quando a receita deverá entrar."
+          >
+
+            <ReceivableDates
+              form={form}
+              disabled={disabled}
+              onChange={handleChange}
+            />
+
+          </CollectSection>
+
+          {/* 03 — ORGANIZAÇÃO */}
+
+          <CollectSection
+            number="03"
+            title="Organização financeira"
+            description="Classifique a origem da receita."
+          >
+
+            <ReceivableClassification
+              form={form}
+              categories={categories}
+              costCenters={costCenters}
+              disabled={disabled}
+              financialLocked={
+                editRules.financialLocked
+              }
+              onChange={handleChange}
+            />
+
+          </CollectSection>
+
+          {formError && (
+            <CollectError>
+              {formError}
+            </CollectError>
+          )}
+
+          <CollectActions
+            editing={editing}
+            saving={saving}
+            saved={saved}
+            disabled={cannotSubmit}
+            backRoute={backRoute}
           />
 
         </form>
 
         {/* PAINEL LATERAL */}
 
-        <aside className="form-aside">
+        <aside className="collect-aside">
 
-          <ReceivablePreview
-            form={form}
-            category={selectedCategory}
-            costCenter={selectedCostCenter}
-            account={account}
+          <CollectPreview
+            amount={form.valorCentavos / 100}
+            description={form.descricao.trim()}
+            issueDate={form.dataEmissao}
+            dueDate={form.dataVencimento}
+            term={term}
+            category={selectedCategory?.nome}
+            costCenter={selectedCostCenter?.nome}
             editing={editing}
+            received={
+              receivedCents === null
+                ? null
+                : receivedCents / 100
+            }
+            remaining={
+              remainingCents === null
+                ? null
+                : remainingCents / 100
+            }
           />
 
-          <ReceivableNotice
+          <FormProgress
+            completed={completedFields}
+            total={REQUIRED_FIELDS}
+          />
+
+          <CollectNotice
             editing={editing}
             financialLocked={
               editRules.financialLocked
             }
           />
 
-          <ReceivableTips />
-
         </aside>
 
       </div>
-
-      {/* NOTIFICAÇÃO DE SUCESSO */}
 
       {toast && (
         <Toast
@@ -1810,7 +1771,7 @@ function ReceivableForm({
 }
 
 // ============================================
-// COMPONENTE: CARREGAMENTO DA PÁGINA
+// CARREGAMENTO DA PÁGINA
 // ============================================
 
 function ReceivablePageLoader({
@@ -1840,22 +1801,32 @@ function ReceivablePageLoader({
     reload,
   } = useApiResource(loader);
 
-  if (
-    loading ||
-    error ||
-    !data
-  ) {
+  if (loading || (!data && !error)) {
     return (
-      <section className="form-page new-receivable-page">
+      <section className="financial-collect-page">
 
         <ReceivableHeading
           editing={editing}
-          disabled
+          backRoute={backRoute}
+        />
+
+        <CollectSkeleton />
+
+      </section>
+    );
+  }
+
+  if (error) {
+    return (
+      <section className="financial-collect-page">
+
+        <ReceivableHeading
+          editing={editing}
           backRoute={backRoute}
         />
 
         <ApiFeedback
-          loading={loading || (!data && !error)}
+          loading={false}
           error={error}
           onRetry={reload}
         />
@@ -1887,31 +1858,20 @@ export default function NewReceivablePage() {
     session?.idEmpresa
   );
 
-  const editing =
-    routeId !== undefined;
+  const editing = routeId !== undefined;
 
   const id = editing
     ? Number(routeId)
     : null;
 
-  // ==========================================
-  // VALIDAR SESSÃO
-  // ==========================================
-
   const validCompany =
     Boolean(session?.token) &&
     isValidId(companyId);
 
-  // ==========================================
-  // VALIDAR IDENTIFICAÇÃO DA CONTA
-  // ==========================================
-
   const validAccountId =
     !editing ||
     (
-      /^\d+$/.test(
-        String(routeId)
-      ) &&
+      /^\d+$/.test(String(routeId)) &&
       isValidId(id)
     );
 
@@ -1920,11 +1880,10 @@ export default function NewReceivablePage() {
     !validAccountId
   ) {
     return (
-      <section className="form-page new-receivable-page">
+      <section className="financial-collect-page">
 
         <ReceivableHeading
           editing={editing}
-          disabled
         />
 
         <ApiFeedback

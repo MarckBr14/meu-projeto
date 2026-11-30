@@ -1,12 +1,7 @@
+import { useCallback, useMemo } from "react";
+import { Link, useSearchParams } from "react-router-dom";
 
 import {
-  useCallback,
-  useMemo,
-  useState,
-} from "react";
-
-import {
-  CalendarDays,
   CalendarClock,
   Clock3,
   FileText,
@@ -16,9 +11,16 @@ import {
   Eye,
   RotateCcw,
   Wallet,
+  CheckCircle2,
+  Receipt,
+  AlertCircle,
+  SlidersHorizontal,
 } from "lucide-react";
 
 import ApiFeedback from "../components/api/ApiFeedback";
+import Select from "../components/ui/Select";
+import Skeleton from "../components/ui/Skeleton";
+
 import useApiResource from "../hooks/useApiResource";
 
 import { finityApi } from "../services/finityApi";
@@ -28,28 +30,28 @@ import {
   asArray,
   formatCurrency,
   formatDate,
-  toAmount,
 } from "../utils/finance";
 
 import "../styles/transactions.css";
 import "../styles/ui.css";
-
-import { Link } from "react-router-dom";
+import "../styles/payables.css";
 
 // ============================================
-// CONSTANTES
+// CONFIGURAÇÕES
 // ============================================
 
-const DEFAULT_FILTERS = {
-  query: "",
-  status: "",
-  categoryId: "",
-  startDate: "",
-  endDate: "",
+const PAYABLES_ROUTE = "/contas-a-pagar";
+
+const FILTER_PARAMS = {
+  query: "busca",
+  status: "status",
+  categoryId: "categoria",
+  startDate: "dataInicial",
+  endDate: "dataFinal",
 };
 
 const STATUS_OPTIONS = [
-  { value: "", label: "Todos" },
+  { value: "", label: "Todos os status" },
   { value: "Vencida", label: "Vencida" },
   { value: "Vence hoje", label: "Vence hoje" },
   { value: "A vencer", label: "A vencer" },
@@ -57,15 +59,13 @@ const STATUS_OPTIONS = [
   { value: "Paga", label: "Paga" },
   { value: "Cancelada", label: "Cancelada" },
   { value: "Pendente", label: "Pendente" },
+  { value: "NaoApurado", label: "Não apurado" },
 ];
 
 const TABLE_COLUMNS = [
-  "Data de emissão",
+  "Compromisso",
   "Vencimento",
-  "Descrição",
-  "Categoria",
-  "Valor original",
-  "Saldo pendente",
+  "Pagamento",
   "Status",
   "Ações",
 ];
@@ -82,6 +82,14 @@ function normalizeText(value) {
     .trim();
 }
 
+function isValidId(value) {
+  return (
+    Number.isSafeInteger(value) &&
+    value > 0 &&
+    value <= 2147483647
+  );
+}
+
 function belongsToCompany(item, companyId) {
   return Number(item?.idEmpresa) === companyId;
 }
@@ -89,11 +97,21 @@ function belongsToCompany(item, companyId) {
 function getDateKey(value) {
   if (!value) return "";
 
-  const match = String(value).match(
+  const dateKey = String(value).match(
     /^\d{4}-\d{2}-\d{2}/
-  );
+  )?.[0];
 
-  return match?.[0] || "";
+  if (!dateKey) return "";
+
+  const date = new Date(`${dateKey}T00:00:00Z`);
+
+  if (Number.isNaN(date.getTime())) {
+    return "";
+  }
+
+  return date.toISOString().slice(0, 10) === dateKey
+    ? dateKey
+    : "";
 }
 
 function getTodayKey() {
@@ -122,113 +140,192 @@ function getDaysUntilDue(value) {
   );
 
   const today = Date.parse(
-    `${getTodayKey()}T00:00:00Z`
+    `${getTodayKey()}T00:00:00:00Z`
+      .replace("T00:00:00:00Z", "T00:00:00Z")
   );
-
-  if (
-    !Number.isFinite(dueDate) ||
-    !Number.isFinite(today)
-  ) {
-    return null;
-  }
 
   return Math.round(
     (dueDate - today) / 86400000
   );
 }
 
-function hasInvalidPeriod(filters) {
-  return Boolean(
-    filters.startDate &&
-    filters.endDate &&
-    filters.startDate > filters.endDate
-  );
+function formatCount(count, singular, plural) {
+  return `${count} ${
+    count === 1 ? singular : plural
+  }`;
 }
 
 // ============================================
-// SALDO PENDENTE
+// VALORES FINANCEIROS
 // ============================================
 
-function getPendingBalance(item) {
-  if (item.cancelada) return null;
-
-  const value =
-    item.saldoPendente ??
-    item.saldoAberto;
-
+function toCents(value) {
   if (
     value === null ||
     value === undefined ||
-    value === ""
+    value === "" ||
+    typeof value === "boolean"
   ) {
     return null;
   }
 
   const amount = Number(value);
 
-  return Number.isFinite(amount) && amount >= 0
-    ? amount
+  if (
+    !Number.isFinite(amount) ||
+    amount < 0
+  ) {
+    return null;
+  }
+
+  const cents = Math.round(amount * 100);
+
+  return Number.isSafeInteger(cents)
+    ? cents
     : null;
+}
+
+function formatCents(cents) {
+  return cents === null
+    ? "—"
+    : formatCurrency(cents / 100);
+}
+
+function getFinancialValues(item) {
+  const original = toCents(
+    item.valorOriginal
+  );
+
+  let pending = toCents(
+    item.saldoPendente ?? item.saldoAberto
+  );
+
+  let paid = toCents(item.totalPago);
+
+  const state = normalizeText(
+    item.situacao ?? item.statusConta
+  );
+
+  const cancelled =
+    Boolean(item.cancelada) ||
+    state === "cancelada";
+
+  if (cancelled) {
+    return {
+      original,
+      pending: null,
+      paid: null,
+      progress: null,
+      cancelled: true,
+    };
+  }
+
+  // Utiliza os valores disponíveis para
+  // completar informações financeiras ausentes.
+
+  if (
+    original !== null &&
+    pending !== null &&
+    paid === null &&
+    pending <= original
+  ) {
+    paid = original - pending;
+  }
+
+  if (
+    original !== null &&
+    paid !== null &&
+    pending === null &&
+    paid <= original
+  ) {
+    pending = original - paid;
+  }
+
+  const inconsistent =
+    original !== null &&
+    (
+      (pending !== null && pending > original) ||
+      (paid !== null && paid > original) ||
+      (
+        pending !== null &&
+        paid !== null &&
+        pending + paid !== original
+      )
+    );
+
+  if (inconsistent) {
+    pending = null;
+    paid = null;
+  }
+
+  const progress =
+    original !== null &&
+    original > 0 &&
+    paid !== null
+      ? Math.min(
+          100,
+          Math.max(0, (paid / original) * 100)
+        )
+      : null;
+
+  return {
+    original,
+    pending,
+    paid,
+    progress,
+    cancelled: false,
+  };
 }
 
 // ============================================
 // STATUS DA CONTA
 // ============================================
 
-function getPayableStatus(item, daysUntilDue) {
-  if (item.cancelada) {
-    return {
-      label: "Cancelada",
-      className: "cancelled",
-      group: "Cancelada",
-    };
-  }
-
+function getPayableStatus(
+  item,
+  financial,
+  daysUntilDue
+) {
   const state = normalizeText(
     item.situacao ?? item.statusConta
   );
 
-  if (state === "cancelada") {
+  if (financial.cancelled) {
     return {
       label: "Cancelada",
-      className: "cancelled",
+      variant: "cancelled",
       group: "Cancelada",
     };
   }
 
-  const balance = getPendingBalance(item);
-
   if (
-    state === "paga" ||
-    state === "quitada" ||
-    balance === 0
+    financial.pending === 0 ||
+    (
+      financial.pending === null &&
+      ["paga", "quitada"].includes(state)
+    )
   ) {
     return {
       label: "Paga",
-      className: "complete",
+      variant: "complete",
       group: "Paga",
     };
   }
 
-  /*
-   * Sem informações de pagamento,
-   * não podemos afirmar que a conta
-   * está efetivamente vencida ou em aberto.
-   */
-
   const hasPaymentInformation =
-    balance !== null ||
+    financial.pending !== null ||
     [
       "pendente",
       "parcial",
       "vencida",
       "a vencer",
+      "vence hoje",
     ].includes(state);
 
   if (!hasPaymentInformation) {
     return {
       label: "Não apurado",
-      className: "unknown",
+      variant: "unknown",
       group: "NaoApurado",
     };
   }
@@ -242,15 +339,23 @@ function getPayableStatus(item, daysUntilDue) {
   ) {
     return {
       label: "Vencida",
-      className: "overdue",
+      variant: "overdue",
       group: "Vencida",
     };
   }
 
-  if (state === "parcial") {
+  if (
+    state === "parcial" ||
+    (
+      financial.paid !== null &&
+      financial.paid > 0 &&
+      financial.pending !== null &&
+      financial.pending > 0
+    )
+  ) {
     return {
       label: "Parcial",
-      className: "pending",
+      variant: "partial",
       group: "Parcial",
     };
   }
@@ -258,47 +363,100 @@ function getPayableStatus(item, daysUntilDue) {
   if (daysUntilDue === 0) {
     return {
       label: "Vence hoje",
-      className: "pending",
+      variant: "due-today",
       group: "Vence hoje",
-    };
-  }
-
-  if (daysUntilDue === 1) {
-    return {
-      label: "Vence amanhã",
-      className: "pending",
-      group: "A vencer",
     };
   }
 
   if (
     daysUntilDue !== null &&
-    daysUntilDue > 1
+    daysUntilDue > 0
   ) {
     return {
-      label: `Faltam ${daysUntilDue} dias`,
-      className: "pending",
+      label: "A vencer",
+      variant: "upcoming",
       group: "A vencer",
     };
   }
 
   return {
     label: "Pendente",
-    className: "pending",
+    variant: "pending",
     group: "Pendente",
   };
 }
 
 // ============================================
-// CARREGAMENTO DOS DADOS
+// INFORMAÇÕES DE VENCIMENTO
+// ============================================
+
+function getDueInformation(item) {
+  const days = item.daysUntilDue;
+
+  if (item.status.group === "Paga") {
+    return {
+      label: "Pagamento concluído",
+      variant: "complete",
+    };
+  }
+
+  if (item.status.group === "Cancelada") {
+    return {
+      label: "Conta cancelada",
+      variant: "neutral",
+    };
+  }
+
+  if (
+    days === null ||
+    item.status.group === "NaoApurado"
+  ) {
+    return {
+      label: "Prazo não apurado",
+      variant: "neutral",
+    };
+  }
+
+  if (days < 0) {
+    return {
+      label:
+        days === -1
+          ? "Vencida há 1 dia"
+          : `Vencida há ${Math.abs(days)} dias`,
+
+      variant: "overdue",
+    };
+  }
+
+  if (days === 0) {
+    return {
+      label: "Vence hoje",
+      variant: "warning",
+    };
+  }
+
+  if (days === 1) {
+    return {
+      label: "Vence amanhã",
+      variant: "warning",
+    };
+  }
+
+  return {
+    label: `Vence em ${days} dias`,
+    variant: days <= 7 ? "warning" : "neutral",
+  };
+}
+
+// ============================================
+// CARREGAMENTO
 // ============================================
 
 async function loadPageData({ signal }) {
-  const [items, categories] =
-    await Promise.all([
-      finityApi.payables({ signal }),
-      finityApi.categories({ signal }),
-    ]);
+  const [items, categories] = await Promise.all([
+    finityApi.payables({ signal }),
+    finityApi.categories({ signal }),
+  ]);
 
   return {
     items,
@@ -309,6 +467,25 @@ async function loadPageData({ signal }) {
 // ============================================
 // PREPARAÇÃO DOS DADOS
 // ============================================
+
+function getPriority(item) {
+  switch (item.status.group) {
+    case "Vencida":
+      return 0;
+
+    case "Paga":
+      return 3;
+
+    case "Cancelada":
+      return 4;
+
+    case "NaoApurado":
+      return 2;
+
+    default:
+      return 1;
+  }
+}
 
 function buildPayables(
   items,
@@ -323,28 +500,29 @@ function buildPayables(
   );
 
   return asArray(items)
-    .filter((item) =>
-      belongsToCompany(item, companyId)
+    .filter(
+      (item) =>
+        belongsToCompany(item, companyId) &&
+        isValidId(Number(item.id))
     )
     .map((item) => {
+      const financial = getFinancialValues(item);
+
       const daysUntilDue = getDaysUntilDue(
         item.dataVencimento
       );
 
       const status = getPayableStatus(
         item,
+        financial,
         daysUntilDue
       );
 
       return {
         ...item,
-
-        originalAmount: toAmount(
-          item.valorOriginal
-        ),
-
-        pendingBalance:
-          getPendingBalance(item),
+        financial,
+        status,
+        daysUntilDue,
 
         categoryName:
           categoryMap.get(
@@ -354,28 +532,17 @@ function buildPayables(
         dueDateKey: getDateKey(
           item.dataVencimento
         ),
-
-        daysUntilDue,
-
-        status,
       };
     })
     .sort((a, b) => {
-      const aClosed = [
-        "Paga",
-        "Cancelada",
-      ].includes(a.status.group);
+      const priority =
+        getPriority(a) - getPriority(b);
 
-      const bClosed = [
-        "Paga",
-        "Cancelada",
-      ].includes(b.status.group);
-
-      if (aClosed !== bClosed) {
-        return aClosed ? 1 : -1;
+      if (priority !== 0) {
+        return priority;
       }
 
-      return (
+      const dueOrder =
         (
           a.daysUntilDue ??
           Number.MAX_SAFE_INTEGER
@@ -383,8 +550,9 @@ function buildPayables(
         (
           b.daysUntilDue ??
           Number.MAX_SAFE_INTEGER
-        )
-      );
+        );
+
+      return dueOrder || Number(b.id) - Number(a.id);
     });
 }
 
@@ -392,23 +560,58 @@ function buildPayables(
 // FILTROS
 // ============================================
 
+function readFilters(searchParams) {
+  const status = searchParams.get("status") || "";
+
+  return {
+    query: searchParams.get("busca") || "",
+
+    status: STATUS_OPTIONS.some(
+      (option) => option.value === status
+    )
+      ? status
+      : "",
+
+    categoryId:
+      searchParams.get("categoria") || "",
+
+    startDate: getDateKey(
+      searchParams.get("dataInicial")
+    ),
+
+    endDate: getDateKey(
+      searchParams.get("dataFinal")
+    ),
+  };
+}
+
+function hasInvalidPeriod(filters) {
+  return Boolean(
+    filters.startDate &&
+    filters.endDate &&
+    filters.startDate > filters.endDate
+  );
+}
+
 function filterPayables(items, filters) {
   if (hasInvalidPeriod(filters)) {
     return [];
   }
 
-  const query = normalizeText(
-    filters.query
-  );
+  const query = normalizeText(filters.query);
 
   return items.filter((item) => {
     const searchableText = normalizeText(
       [
         item.descricao,
         item.categoryName,
-        item.originalAmount,
-        formatCurrency(item.originalAmount),
         item.status.label,
+        formatCents(item.financial.original),
+        formatCents(item.financial.pending),
+        formatCents(item.financial.paid),
+        item.financial.original !== null
+          ? item.financial.original / 100
+          : "",
       ].join(" ")
     );
 
@@ -455,42 +658,61 @@ function filterPayables(items, filters) {
 
 function calculateMetrics(items) {
   const metrics = {
-    totalOriginal: 0,
-    totalAccounts: 0,
+    totalPending: 0,
+    pendingCount: 0,
 
-    pastDueOriginal: 0,
-    pastDueCount: 0,
+    overdueAmount: 0,
+    overdueCount: 0,
 
-    nextSevenDays: 0,
-    nextSevenDaysCount: 0,
+    upcomingAmount: 0,
+    upcomingCount: 0,
 
-    futureAmount: 0,
-    futureCount: 0,
+    totalPaid: 0,
+    paidCount: 0,
+
+    unknownPendingCount: 0,
+    unknownPaidCount: 0,
+    unknownDueCount: 0,
   };
 
   items.forEach((item) => {
-    if (item.status.group === "Cancelada") {
+    const { financial, daysUntilDue } = item;
+
+    if (financial.cancelled) return;
+
+    if (financial.paid !== null) {
+      metrics.totalPaid += financial.paid;
+
+      if (financial.paid > 0) {
+        metrics.paidCount += 1;
+      }
+    } else {
+      metrics.unknownPaidCount += 1;
+    }
+
+    if (financial.pending === null) {
+      metrics.unknownPendingCount += 1;
       return;
     }
 
-    const amount = item.originalAmount;
+    if (financial.pending === 0) {
+      return;
+    }
 
-    metrics.totalOriginal += amount;
-    metrics.totalAccounts += 1;
+    metrics.totalPending += financial.pending;
+    metrics.pendingCount += 1;
 
-    const days = item.daysUntilDue;
+    if (daysUntilDue === null) {
+      metrics.unknownDueCount += 1;
+      return;
+    }
 
-    if (days === null) return;
-
-    if (days < 0) {
-      metrics.pastDueOriginal += amount;
-      metrics.pastDueCount += 1;
-    } else if (days <= 7) {
-      metrics.nextSevenDays += amount;
-      metrics.nextSevenDaysCount += 1;
-    } else {
-      metrics.futureAmount += amount;
-      metrics.futureCount += 1;
+    if (daysUntilDue < 0) {
+      metrics.overdueAmount += financial.pending;
+      metrics.overdueCount += 1;
+    } else if (daysUntilDue <= 7) {
+      metrics.upcomingAmount += financial.pending;
+      metrics.upcomingCount += 1;
     }
   });
 
@@ -498,34 +720,106 @@ function calculateMetrics(items) {
 }
 
 // ============================================
-// COMPONENTE: CABEÇALHO
+// CABEÇALHO
 // ============================================
 
-function PayablesHeading() {
+function PayablesHeading({ canCreate }) {
   return (
-    <div className="transactions-heading">
+    <header className="payables-heading">
       <div>
-        <h1>Contas a Pagar</h1>
+        <h1>Contas a pagar</h1>
 
         <p>
-          Gerencie os compromissos financeiros
-          e acompanhe seus vencimentos.
+          Organize seus compromissos financeiros
+          e mantenha os pagamentos em dia.
         </p>
       </div>
 
-      <Link
-        className="primary-action"
-        to="/contas-a-pagar/nova"
-      >
-        <Plus size={16} />
-        Nova Conta a Pagar
-      </Link>
-    </div>
+      {canCreate && (
+        <Link
+          className="payables-create-button"
+          to={`${PAYABLES_ROUTE}/nova`}
+        >
+          <Plus size={18} strokeWidth={2} />
+
+          Nova conta a pagar
+        </Link>
+      )}
+    </header>
   );
 }
 
 // ============================================
-// COMPONENTE: INDICADORES
+// CARD DE INDICADOR
+// ============================================
+
+function PayableMetricCard({
+  title,
+  value,
+  description,
+  icon: Icon,
+  variant,
+  loading,
+  unavailable,
+  partial,
+  index,
+}) {
+  return (
+    <article
+      className={[
+        "payables-metric-card",
+        `metric-${variant}`,
+        "animate-slide-up",
+        `animation-delay-${index + 1}`,
+      ].join(" ")}
+    >
+      <header className="payables-metric-header">
+        <h2>{title}</h2>
+
+        <span className="payables-metric-icon">
+          <Icon
+            size={21}
+            strokeWidth={1.8}
+            aria-hidden="true"
+          />
+        </span>
+      </header>
+
+      {loading ? (
+        <div className="payables-metric-skeleton">
+          <Skeleton
+            width="75%"
+            height="30px"
+          />
+
+          <Skeleton
+            width="90%"
+            height="12px"
+          />
+        </div>
+      ) : (
+        <div className="payables-metric-content">
+          <strong>
+            {unavailable
+              ? "—"
+              : formatCents(value)}
+          </strong>
+
+          <p>
+            {unavailable
+              ? "Dados indisponíveis"
+              : partial
+                ? "Total parcial dos dados disponíveis"
+                : description}
+          </p>
+        </div>
+      )}
+    </article>
+  );
+}
+
+// ============================================
+// RESUMO FINANCEIRO
 // ============================================
 
 function PayablesSummary({
@@ -533,80 +827,99 @@ function PayablesSummary({
   loading,
   unavailable,
 }) {
+  const hasUnknownPending =
+    metrics.unknownPendingCount > 0;
+
+  const hasUnknownDue =
+    hasUnknownPending ||
+    metrics.unknownDueCount > 0;
+
   const cards = [
     {
-      title: "Total cadastrado",
-      value: metrics.totalOriginal,
-      description:
-        `${metrics.totalAccounts} contas não canceladas`,
+      title: "Total a pagar",
+      value: metrics.totalPending,
+
+      description: formatCount(
+        metrics.pendingCount,
+        "conta em aberto",
+        "contas em aberto"
+      ),
+
       icon: Wallet,
-      color: "purple",
+      variant: "primary",
+      partial: hasUnknownPending,
     },
+
     {
-      title: "Vencimentos passados",
-      value: metrics.pastDueOriginal,
-      description:
-        `${metrics.pastDueCount} contas cadastradas`,
+      title: "Total vencido",
+      value: metrics.overdueAmount,
+
+      description: formatCount(
+        metrics.overdueCount,
+        "conta necessita de atenção",
+        "contas necessitam de atenção"
+      ),
+
       icon: CalendarClock,
-      color: "red",
+      variant: "overdue",
+      partial: hasUnknownDue,
     },
+
     {
-      title: "Vencem em até 7 dias",
-      value: metrics.nextSevenDays,
+      title: "Próximos 7 dias",
+      value: metrics.upcomingAmount,
+
       description:
-        `${metrics.nextSevenDaysCount} contas cadastradas`,
+        metrics.upcomingCount === 0
+          ? "Nenhum vencimento próximo"
+          : formatCount(
+              metrics.upcomingCount,
+              "conta próxima do vencimento",
+              "contas próximas do vencimento"
+            ),
+
       icon: Clock3,
-      color: "yellow",
+      variant: "warning",
+      partial: hasUnknownDue,
     },
+
     {
-      title: "Vencem após 7 dias",
-      value: metrics.futureAmount,
-      description:
-        `${metrics.futureCount} contas cadastradas`,
-      icon: CalendarDays,
-      color: "green",
+      title: "Total pago",
+      value: metrics.totalPaid,
+
+      description: formatCount(
+        metrics.paidCount,
+        "conta com pagamentos",
+        "contas com pagamentos"
+      ),
+
+      icon: CheckCircle2,
+      variant: "success",
+      partial: metrics.unknownPaidCount > 0,
     },
   ];
 
   return (
-    <div className="transaction-summary">
-      {cards.map((card) => {
-        const Icon = card.icon;
-
-        return (
-          <article key={card.title}>
-            <span
-              className={`summary-icon ${card.color}`}
-            >
-              <Icon size={20} />
-            </span>
-
-            <div>
-              <small>{card.title}</small>
-
-              <strong>
-                {loading
-                  ? "..."
-                  : unavailable
-                    ? "—"
-                    : formatCurrency(card.value)}
-              </strong>
-
-              <p>
-                {loading || unavailable
-                  ? "Valores originais"
-                  : card.description}
-              </p>
-            </div>
-          </article>
-        );
-      })}
-    </div>
+    <section
+      className="payables-summary"
+      aria-label="Resumo das contas a pagar"
+      aria-busy={loading}
+    >
+      {cards.map((card, index) => (
+        <PayableMetricCard
+          key={card.title}
+          {...card}
+          index={index}
+          loading={loading}
+          unavailable={unavailable}
+        />
+      ))}
+    </section>
   );
 }
 
 // ============================================
-// COMPONENTE: FILTROS
+// FILTROS
 // ============================================
 
 function PayablesFilters({
@@ -614,126 +927,429 @@ function PayablesFilters({
   categories,
   onChange,
   onClear,
+  hasFilters,
+  disabled,
 }) {
+  const categoryOptions = [
+    {
+      value: "",
+      label: "Todas as categorias",
+    },
+
+    ...categories.map((category) => ({
+      value: String(category.id),
+      label: category.nome,
+    })),
+  ];
+
   return (
-    <div className="transaction-filters payables-filters">
-      <label className="transaction-search">
-        <Search size={16} />
+    <section
+      className="payables-filter-panel animate-slide-up"
+      aria-label="Filtros das contas a pagar"
+    >
+      <header className="payables-filter-heading">
+        <div className="payables-filter-title">
+          <SlidersHorizontal
+            size={18}
+            strokeWidth={1.8}
+          />
 
-        <input
-          type="search"
-          aria-label="Buscar contas a pagar"
-          value={filters.query}
-          placeholder="Buscar por descrição, categoria ou valor..."
-          onChange={(event) =>
-            onChange(
-              "query",
-              event.target.value
-            )
-          }
-        />
-      </label>
+          <h2>Filtrar contas</h2>
+        </div>
 
-      <label>
-        Status
+        {hasFilters && (
+          <span className="payables-filter-indicator">
+            Filtros ativos
+          </span>
+        )}
+      </header>
 
-        <select
+      <div className="payables-filter-grid">
+        <label className="payables-filter-field">
+          <span>Buscar conta</span>
+
+          <div className="payables-search-control">
+            <Search
+              size={17}
+              strokeWidth={1.8}
+              aria-hidden="true"
+            />
+
+            <input
+              type="search"
+              value={filters.query}
+              placeholder="Descrição, categoria ou valor..."
+              disabled={disabled}
+              onChange={(event) =>
+                onChange(
+                  "query",
+                  event.target.value
+                )
+              }
+            />
+          </div>
+        </label>
+
+        <Select
+          label="Status"
           value={filters.status}
-          onChange={(event) =>
-            onChange(
-              "status",
-              event.target.value
-            )
+          options={STATUS_OPTIONS}
+          disabled={disabled}
+          onChange={(value) =>
+            onChange("status", value)
           }
-        >
-          {STATUS_OPTIONS.map((option) => (
-            <option
-              key={option.value}
-              value={option.value}
-            >
-              {option.label}
-            </option>
-          ))}
+        />
 
-          <option value="NaoApurado">
-            Não apurado
-          </option>
-        </select>
-      </label>
-
-      <label>
-        Categoria
-
-        <select
+        <Select
+          label="Categoria"
           value={filters.categoryId}
-          onChange={(event) =>
-            onChange(
-              "categoryId",
-              event.target.value
-            )
+          options={categoryOptions}
+          disabled={disabled}
+          onChange={(value) =>
+            onChange("categoryId", value)
           }
+        />
+
+        <label className="payables-filter-field">
+          <span>Vencimento inicial</span>
+
+          <input
+            type="date"
+            value={filters.startDate}
+            max={filters.endDate || undefined}
+            disabled={disabled}
+            onChange={(event) =>
+              onChange(
+                "startDate",
+                event.target.value
+              )
+            }
+          />
+        </label>
+
+        <label className="payables-filter-field">
+          <span>Vencimento final</span>
+
+          <input
+            type="date"
+            value={filters.endDate}
+            min={filters.startDate || undefined}
+            disabled={disabled}
+            onChange={(event) =>
+              onChange(
+                "endDate",
+                event.target.value
+              )
+            }
+          />
+        </label>
+
+        <button
+          type="button"
+          className="payables-clear-button"
+          onClick={onClear}
+          disabled={!hasFilters}
         >
-          <option value="">
-            Todas
-          </option>
+          <RotateCcw size={15} />
 
-          {categories.map((category) => (
-            <option
-              key={category.id}
-              value={category.id}
-            >
-              {category.nome}
-            </option>
-          ))}
-        </select>
-      </label>
+          Limpar filtros
+        </button>
+      </div>
+    </section>
+  );
+}
 
-      <label className="period-filter">
-        Vencimento inicial
+// ============================================
+// STATUS VISUAL
+// ============================================
 
-        <input
-          type="date"
-          value={filters.startDate}
-          max={filters.endDate || undefined}
-          onChange={(event) =>
-            onChange(
-              "startDate",
-              event.target.value
-            )
-          }
-        />
-      </label>
+function PayableStatus({ status }) {
+  return (
+    <span
+      className={`payables-status ${status.variant}`}
+    >
+      <span
+        className="payables-status-dot"
+        aria-hidden="true"
+      />
 
-      <label className="period-filter">
-        Vencimento final
+      {status.label}
+    </span>
+  );
+}
 
-        <input
-          type="date"
-          value={filters.endDate}
-          min={filters.startDate || undefined}
-          onChange={(event) =>
-            onChange(
-              "endDate",
-              event.target.value
-            )
-          }
-        />
-      </label>
+// ============================================
+// PROGRESSO DO PAGAMENTO
+// ============================================
 
-      <button
-        className="clear-filters"
-        type="button"
-        onClick={onClear}
-      >
-        <RotateCcw size={14} />
-        Limpar filtros
-      </button>
+function PaymentProgress({ item }) {
+  const {
+    original,
+    pending,
+    progress,
+    cancelled,
+  } = item.financial;
+
+  if (cancelled) {
+    return (
+      <div className="payables-payment">
+        <strong>—</strong>
+
+        <small>
+          Original: {formatCents(original)}
+        </small>
+
+        <small>Conta cancelada</small>
+      </div>
+    );
+  }
+
+  const variant =
+    progress === 100
+      ? "complete"
+      : item.status.group === "Vencida"
+        ? "overdue"
+        : progress > 0
+          ? "partial"
+          : "pending";
+
+  return (
+    <div className="payables-payment">
+      <div className="payables-payment-header">
+        <div className="payables-payment-value">
+          <small>Saldo pendente</small>
+
+          <strong>
+            {formatCents(pending)}
+          </strong>
+        </div>
+
+        {progress !== null && (
+          <span className="payables-payment-percent">
+            {Math.round(progress)}%
+          </span>
+        )}
+      </div>
+
+      {progress !== null ? (
+        <div
+          className={`payables-progress-track ${variant}`}
+          role="progressbar"
+          aria-label={`Percentual pago: ${item.descricao}`}
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={Math.round(progress)}
+        >
+          <span
+            className="payables-progress-fill"
+            style={{
+              width: `${progress}%`,
+            }}
+          />
+        </div>
+      ) : (
+        <small className="payables-progress-unavailable">
+          Progresso não disponível
+        </small>
+      )}
+
+      <small className="payables-original-value">
+        Original: {formatCents(original)}
+      </small>
     </div>
   );
 }
 
 // ============================================
-// COMPONENTE: ESTADO VAZIO
+// IDENTIFICAÇÃO DA CONTA
+// ============================================
+
+function PayableIdentity({ item }) {
+  const Icon =
+    item.status.group === "Paga"
+      ? CheckCircle2
+      : item.status.group === "Vencida"
+        ? CalendarClock
+        : Receipt;
+
+  return (
+    <div className="payables-identity">
+      <div
+        className={`payables-account-icon ${item.status.variant}`}
+        aria-hidden="true"
+      >
+        <Icon
+          size={21}
+          strokeWidth={1.8}
+        />
+      </div>
+
+      <div className="payables-identity-content">
+        <Link
+          className="payables-account-name"
+          to={`${PAYABLES_ROUTE}/${item.id}`}
+        >
+          {item.descricao || "Sem descrição"}
+        </Link>
+
+        <span className="payables-account-category">
+          {item.categoryName}
+        </span>
+
+        <small className="payables-account-issued">
+          Emissão: {formatDate(item.dataEmissao)}
+        </small>
+      </div>
+    </div>
+  );
+}
+
+// ============================================
+// LINHA DA TABELA
+// ============================================
+
+function PayableRow({ item }) {
+  const due = getDueInformation(item);
+
+  return (
+    <tr>
+      <td>
+        <PayableIdentity item={item} />
+      </td>
+
+      <td>
+        <div className="payables-due-date">
+          <strong>
+            {formatDate(item.dataVencimento)}
+          </strong>
+
+          <span
+            className={`payables-due-label ${due.variant}`}
+          >
+            {due.label}
+          </span>
+        </div>
+      </td>
+
+      <td>
+        <PaymentProgress item={item} />
+      </td>
+
+      <td>
+        <PayableStatus status={item.status} />
+      </td>
+
+      <td>
+        <Link
+          className="payables-details-button"
+          to={`${PAYABLES_ROUTE}/${item.id}`}
+          title="Visualizar detalhes"
+          aria-label={`Visualizar detalhes de ${
+            item.descricao || `conta ${item.id}`
+          }`}
+        >
+          <Eye
+            size={17}
+            strokeWidth={1.8}
+          />
+        </Link>
+      </td>
+    </tr>
+  );
+}
+
+// ============================================
+// SKELETON DA TABELA
+// ============================================
+
+function PayablesTableSkeleton() {
+  return Array.from(
+    { length: 5 },
+    (_, index) => (
+      <tr key={index}>
+        <td>
+          <div className="payables-identity">
+            <Skeleton
+              variant="rounded"
+              width="42px"
+              height="42px"
+            />
+
+            <div className="payables-skeleton-group">
+              <Skeleton
+                width="85%"
+                height="15px"
+              />
+
+              <Skeleton
+                width="65%"
+                height="12px"
+              />
+
+              <Skeleton
+                width="50%"
+                height="10px"
+              />
+            </div>
+          </div>
+        </td>
+
+        <td>
+          <div className="payables-skeleton-group">
+            <Skeleton
+              width="90px"
+              height="14px"
+            />
+
+            <Skeleton
+              width="110px"
+              height="12px"
+            />
+          </div>
+        </td>
+
+        <td>
+          <div className="payables-skeleton-group">
+            <Skeleton
+              width="100px"
+              height="18px"
+            />
+
+            <Skeleton
+              variant="rounded"
+              width="100%"
+              height="6px"
+            />
+
+            <Skeleton
+              width="80px"
+              height="12px"
+            />
+          </div>
+        </td>
+
+        <td>
+          <Skeleton
+            variant="rounded"
+            width="76px"
+            height="26px"
+          />
+        </td>
+
+        <td>
+          <Skeleton
+            variant="rounded"
+            width="34px"
+            height="34px"
+          />
+        </td>
+      </tr>
+    )
+  );
+}
+
+// ============================================
+// ESTADO VAZIO
 // ============================================
 
 function PayablesEmptyState({
@@ -758,95 +1374,36 @@ function PayablesEmptyState({
 
       <p>
         {hasFilters
-          ? "Altere os filtros para encontrar outras contas."
-          : "Suas contas a pagar serão exibidas aqui."}
+          ? "Experimente alterar os filtros da sua busca."
+          : "Cadastre seu primeiro compromisso financeiro."}
       </p>
 
-      {hasFilters && (
+      {hasFilters ? (
         <button
-          className="finity-btn finity-btn-primary"
           type="button"
+          className="finity-btn finity-btn-primary"
           onClick={onClear}
         >
           <RotateCcw size={15} />
+
           Limpar filtros
         </button>
+      ) : (
+        <Link
+          className="finity-btn finity-btn-primary"
+          to={`${PAYABLES_ROUTE}/nova`}
+        >
+          <Plus size={16} />
+
+          Nova conta a pagar
+        </Link>
       )}
     </div>
   );
 }
 
 // ============================================
-// COMPONENTE: LINHA DA TABELA
-// ============================================
-
-function PayableRow({ item }) {
-  const isOverdue =
-    item.status.group === "Vencida";
-
-  return (
-    <tr>
-      <td>
-        {formatDate(item.dataEmissao)}
-      </td>
-
-      <td
-        className={
-          isOverdue ? "type-expense" : ""
-        }
-      >
-        {formatDate(item.dataVencimento)}
-      </td>
-
-      <td>
-        <strong className="payable-description">
-          {item.descricao || "Sem descrição"}
-        </strong>
-      </td>
-
-      <td>
-        <span className="table-category">
-          <i />
-          {item.categoryName}
-        </span>
-      </td>
-
-      <td>
-        {formatCurrency(item.originalAmount)}
-      </td>
-
-      <td>
-        {item.pendingBalance === null
-          ? "—"
-          : formatCurrency(
-              item.pendingBalance
-            )}
-      </td>
-
-      <td>
-        <span
-          className={`table-status ${item.status.className}`}
-        >
-          {item.status.label}
-        </span>
-      </td>
-
-      <td>
-        <Link
-          className="finity-icon-button"
-          to={`/contas-a-pagar/${item.id}`}
-          title="Visualizar detalhes"
-          aria-label={`Visualizar detalhes da conta ${item.id}`}
-        >
-          <Eye size={16} />
-        </Link>
-      </td>
-    </tr>
-  );
-}
-
-// ============================================
-// COMPONENTE: TABELA
+// TABELA
 // ============================================
 
 function PayablesTable({
@@ -854,66 +1411,139 @@ function PayablesTable({
   total,
   loading,
   error,
+  invalidPeriod,
   hasFilters,
   onClear,
+  onRetry,
 }) {
   return (
-    <div className="transaction-table-wrap">
-      <table
-        className="transaction-table"
-        aria-label="Contas a pagar"
-        aria-busy={loading}
-      >
-        <thead>
-          <tr>
-            {TABLE_COLUMNS.map((column) => (
-              <th
-                key={column}
-                scope="col"
-              >
-                {column}
-              </th>
-            ))}
-          </tr>
-        </thead>
+    <section className="payables-table-panel animate-slide-up animation-delay-2">
+      <header className="payables-table-heading">
+        <div>
+          <h2>Compromissos financeiros</h2>
 
-        <tbody>
-          {!loading &&
-            !error &&
-            items.map((item) => (
-              <PayableRow
-                key={item.id}
-                item={item}
-              />
-            ))}
+          <p>
+            Acompanhe seus pagamentos e vencimentos.
+          </p>
+        </div>
 
-          {!loading &&
-            !error &&
-            items.length === 0 && (
-              <tr>
-                <td
-                  className="empty-results"
-                  colSpan={TABLE_COLUMNS.length}
-                >
-                  <PayablesEmptyState
-                    hasFilters={hasFilters}
-                    onClear={onClear}
-                  />
-                </td>
-              </tr>
+        {!loading && !error && !invalidPeriod && (
+          <span className="payables-record-count">
+            {formatCount(
+              items.length,
+              "registro",
+              "registros"
             )}
-        </tbody>
-      </table>
+          </span>
+        )}
+      </header>
 
-      <footer className="table-footer">
-        <span>
-          {loading
-            ? "Carregando contas a pagar..."
-            : error
-              ? "Dados indisponíveis"
-              : `Mostrando ${items.length} de ${total} contas a pagar`}
-        </span>
+      {error ? (
+        <ApiFeedback
+          loading={false}
+          error={error}
+          onRetry={onRetry}
+        />
+      ) : invalidPeriod ? (
+        <div className="finity-empty-state">
+          <div className="finity-empty-icon">
+            <CalendarClock size={28} />
+          </div>
+
+          <h3>Período inválido</h3>
+
+          <p>
+            A data inicial não pode ser posterior
+            à data final.
+          </p>
+
+          <button
+            type="button"
+            className="finity-btn finity-btn-primary"
+            onClick={onClear}
+          >
+            <RotateCcw size={15} />
+
+            Limpar filtros
+          </button>
+        </div>
+      ) : (
+        <div className="payables-table-scroll">
+          <table
+            className="payables-data-table"
+            aria-label="Contas a pagar"
+            aria-busy={loading}
+          >
+            <thead>
+              <tr>
+                {TABLE_COLUMNS.map((column) => (
+                  <th
+                    key={column}
+                    scope="col"
+                  >
+                    {column}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+
+            <tbody>
+              {loading ? (
+                <PayablesTableSkeleton />
+              ) : items.length > 0 ? (
+                items.map((item) => (
+                  <PayableRow
+                    key={item.id}
+                    item={item}
+                  />
+                ))
+              ) : (
+                <tr>
+                  <td colSpan={TABLE_COLUMNS.length}>
+                    <PayablesEmptyState
+                      hasFilters={hasFilters}
+                      onClear={onClear}
+                    />
+                  </td>
+                </tr>
+              )}
+            </tbody>
+          </table>
+        </div>
+      )}
+
+      <footer className="payables-table-footer">
+        {loading
+          ? "Carregando contas a pagar..."
+          : error || invalidPeriod
+            ? "Registros indisponíveis"
+            : `Mostrando ${items.length} de ${total} contas a pagar`}
       </footer>
+    </section>
+  );
+}
+
+// ============================================
+// AVISO DE DADOS FINANCEIROS
+// ============================================
+
+function PartialFinancialNotice() {
+  return (
+    <div
+      className="payables-financial-notice"
+      role="status"
+    >
+      <AlertCircle
+        size={18}
+        strokeWidth={1.8}
+        aria-hidden="true"
+      />
+
+      <p>
+        Algumas contas possuem informações
+        financeiras incompletas. Os indicadores
+        consideram apenas os valores disponíveis.
+      </p>
     </div>
   );
 }
@@ -929,17 +1559,19 @@ export default function PayablesPage() {
     session?.idEmpresa
   );
 
-  const validCompany =
-    Number.isSafeInteger(companyId) &&
-    companyId > 0;
+  const validCompany = isValidId(companyId);
 
   // ==========================================
-  // ESTADOS
+  // FILTROS PERSISTENTES
   // ==========================================
 
-  const [filters, setFilters] = useState({
-    ...DEFAULT_FILTERS,
-  });
+  const [searchParams, setSearchParams] =
+    useSearchParams();
+
+  const filters = useMemo(
+    () => readFilters(searchParams),
+    [searchParams]
+  );
 
   // ==========================================
   // CARREGAMENTO
@@ -973,12 +1605,8 @@ export default function PayablesPage() {
     return asArray(data?.categories)
       .filter(
         (item) =>
-          belongsToCompany(
-            item,
-            companyId
-          ) &&
-          normalizeText(item.tipo) ===
-            "despesa"
+          belongsToCompany(item, companyId) &&
+          normalizeText(item.tipo) === "despesa"
       )
       .sort((a, b) =>
         String(a.nome ?? "").localeCompare(
@@ -986,11 +1614,7 @@ export default function PayablesPage() {
           "pt-BR"
         )
       );
-  }, [
-    data,
-    companyId,
-    validCompany,
-  ]);
+  }, [data, companyId, validCompany]);
 
   // ==========================================
   // CONTAS A PAGAR
@@ -1016,17 +1640,19 @@ export default function PayablesPage() {
     [items, filters]
   );
 
+  // Indicadores gerais, independentes dos filtros.
   const metrics = useMemo(
-    () => calculateMetrics(filteredItems),
-    [filteredItems]
+    () => calculateMetrics(items),
+    [items]
   );
 
-  const hasFilters = Object.keys(
-    DEFAULT_FILTERS
-  ).some(
-    (key) =>
-      filters[key] !== DEFAULT_FILTERS[key]
-  );
+  // ==========================================
+  // ESTADOS DERIVADOS
+  // ==========================================
+
+  const hasFilters = Object.values(
+    filters
+  ).some(Boolean);
 
   const invalidPeriod =
     hasInvalidPeriod(filters);
@@ -1035,26 +1661,52 @@ export default function PayablesPage() {
     ? "Sua sessão não foi identificada. Faça login novamente."
     : error;
 
-  const hasUnknownStatus = items.some(
-    (item) =>
-      item.status.group === "NaoApurado"
-  );
+  const showLoading =
+    loading && !pageError;
+
+  const hasPartialFinancialData =
+    metrics.unknownPendingCount > 0 ||
+    metrics.unknownPaidCount > 0 ||
+    metrics.unknownDueCount > 0;
 
   // ==========================================
   // EVENTOS
   // ==========================================
 
   function handleFilterChange(field, value) {
-    setFilters((current) => ({
-      ...current,
-      [field]: value,
-    }));
+    const param = FILTER_PARAMS[field];
+
+    if (!param) return;
+
+    setSearchParams(
+      (current) => {
+        const next = new URLSearchParams(current);
+
+        if (value) {
+          next.set(param, value);
+        } else {
+          next.delete(param);
+        }
+
+        return next;
+      },
+      { replace: true }
+    );
   }
 
   function handleClearFilters() {
-    setFilters({
-      ...DEFAULT_FILTERS,
-    });
+    setSearchParams(
+      (current) => {
+        const next = new URLSearchParams(current);
+
+        Object.values(FILTER_PARAMS).forEach(
+          (param) => next.delete(param)
+        );
+
+        return next;
+      },
+      { replace: true }
+    );
   }
 
   // ==========================================
@@ -1062,67 +1714,41 @@ export default function PayablesPage() {
   // ==========================================
 
   return (
-    <section className="transactions-page payables-page">
-      <PayablesHeading />
-
-      <ApiFeedback
-        loading={loading}
-        error={pageError}
-        onRetry={reload}
+    <section className="payables-page payables-modern-page">
+      <PayablesHeading
+        canCreate={validCompany}
       />
 
       <PayablesSummary
         metrics={metrics}
-        loading={loading}
-        unavailable={
-          Boolean(pageError) ||
-          invalidPeriod
-        }
+        loading={showLoading}
+        unavailable={Boolean(pageError)}
       />
 
-      {!loading &&
+      {!showLoading &&
         !pageError &&
-        hasUnknownStatus && (
-          <div
-            className="payables-notice"
-            role="status"
-          >
-            <FileText size={16} />
-
-            <span>
-              Os indicadores apresentam os
-              valores originais cadastrados.
-              O saldo pendente e a situação
-              dos pagamentos serão exibidos
-              quando estiverem disponíveis.
-            </span>
-          </div>
+        hasPartialFinancialData && (
+          <PartialFinancialNotice />
         )}
 
       <PayablesFilters
         filters={filters}
         categories={categories}
+        hasFilters={hasFilters}
+        disabled={showLoading || Boolean(pageError)}
         onChange={handleFilterChange}
         onClear={handleClearFilters}
       />
 
-      {invalidPeriod && (
-        <div
-          className="finity-form-error"
-          role="alert"
-        >
-          A data inicial não pode ser
-          posterior à data final.
-        </div>
-      )}
-
       <PayablesTable
         items={filteredItems}
         total={items.length}
-        loading={loading}
-        error={pageError || invalidPeriod}
+        loading={showLoading}
+        error={pageError}
+        invalidPeriod={invalidPeriod}
         hasFilters={hasFilters}
         onClear={handleClearFilters}
+        onRetry={validCompany ? reload : undefined}
       />
     </section>
   );

@@ -1,3 +1,4 @@
+
 import {
   useCallback,
   useMemo,
@@ -30,11 +31,16 @@ import {
   Receipt,
   ArrowUpRight,
   RefreshCw,
+  ArrowDownLeft,
+  History,
 } from "lucide-react";
 
 import ApiFeedback from "../components/api/ApiFeedback";
 import ReceiptModal from "../components/finance/ReceiptModal";
+import ReceiptHistory from "../components/finance/ReceiptHistory";
+import ReceivableOverview from "../components/finance/ReceivableOverview";
 import Toast from "../components/ui/Toast";
+import Skeleton from "../components/ui/Skeleton";
 
 import useApiResource from "../hooks/useApiResource";
 
@@ -49,12 +55,20 @@ import {
 
 import "../styles/forms.css";
 import "../styles/ui.css";
+import "../styles/receivable-details.css";
 
 // ============================================
 // CONSTANTES
 // ============================================
 
 const RECEIVABLES_ROUTE = "/contas-a-receber";
+
+const EDITABLE_STATUSES = [
+  "pendente",
+  "a vencer",
+  "vencida",
+  "parcial",
+];
 
 // ============================================
 // FUNÇÕES AUXILIARES
@@ -93,8 +107,7 @@ function getOptionalAmount(value) {
 
   const amount = Number(value);
 
-  return Number.isFinite(amount) &&
-    amount >= 0
+  return Number.isFinite(amount) && amount >= 0
     ? amount
     : null;
 }
@@ -114,10 +127,13 @@ function toCents(value) {
 }
 
 function formatOptionalCurrency(value) {
-  return value === null ||
-    value === undefined
+  return value === null || value === undefined
     ? "—"
     : formatCurrency(value);
+}
+
+function formatAccountCode(id) {
+  return `#${String(id).padStart(5, "0")}`;
 }
 
 function formatDateTime(value) {
@@ -189,26 +205,37 @@ function getDaysUntilDue(value) {
   );
 }
 
+function getRelatedName(items, id, companyId) {
+  if (!isValidId(id)) {
+    return "Não informado";
+  }
+
+  const item = asArray(items).find(
+    (entry) =>
+      Number(entry.id) === Number(id) &&
+      belongsToCompany(entry, companyId)
+  );
+
+  return item?.nome || "Não identificado";
+}
+
 // ============================================
 // INFORMAÇÕES FINANCEIRAS
 // ============================================
 
 function getFinancialValues(account) {
   return {
-    originalAmount:
-      getOptionalAmount(
-        account.valorOriginal
-      ),
+    originalAmount: getOptionalAmount(
+      account.valorOriginal
+    ),
 
-    receivedAmount:
-      getOptionalAmount(
-        account.totalRecebido
-      ),
+    receivedAmount: getOptionalAmount(
+      account.totalRecebido
+    ),
 
-    pendingBalance:
-      getOptionalAmount(
-        account.saldoPendente
-      ),
+    pendingBalance: getOptionalAmount(
+      account.saldoPendente
+    ),
   };
 }
 
@@ -217,14 +244,9 @@ function getFinancialValues(account) {
 // ============================================
 
 function getReceivableStatus(account) {
-  const state = normalizeText(
-    account.situacao
-  );
+  const state = normalizeText(account.situacao);
 
-  if (
-    account.cancelada ||
-    state === "cancelada"
-  ) {
+  if (account.cancelada || state === "cancelada") {
     return {
       label: "Cancelada",
       group: "Cancelada",
@@ -233,10 +255,7 @@ function getReceivableStatus(account) {
     };
   }
 
-  if (
-    state === "recebida" ||
-    state === "quitada"
-  ) {
+  if (state === "recebida" || state === "quitada") {
     return {
       label: "Recebida",
       group: "Recebida",
@@ -263,10 +282,7 @@ function getReceivableStatus(account) {
     };
   }
 
-  if (
-    state === "pendente" ||
-    state === "a vencer"
-  ) {
+  if (state === "pendente" || state === "a vencer") {
     const balance = getOptionalAmount(
       account.saldoPendente
     );
@@ -312,10 +328,7 @@ function getReceivableStatus(account) {
   }
 
   return {
-    label:
-      account.situacao ||
-      "Não apurado",
-
+    label: account.situacao || "Não apurado",
     group: "NaoApurado",
     className: "unknown",
     icon: Info,
@@ -323,8 +336,22 @@ function getReceivableStatus(account) {
 }
 
 // ============================================
-// DISPONIBILIDADE DA EDIÇÃO
+// DISPONIBILIDADE DAS OPERAÇÕES
 // ============================================
+
+function unavailable(reason) {
+  return {
+    allowed: false,
+    reason,
+  };
+}
+
+function available(reason) {
+  return {
+    allowed: true,
+    reason,
+  };
+}
 
 function getEditAvailability({
   account,
@@ -333,27 +360,20 @@ function getEditAvailability({
   busy = false,
 }) {
   if (busy) {
-    return {
-      allowed: false,
-      reason: "Aguarde a atualização da conta",
-    };
+    return unavailable(
+      "Aguarde a atualização da conta"
+    );
   }
 
   if (!account || !financial || !status) {
-    return {
-      allowed: false,
-      reason: "Conta indisponível",
-    };
+    return unavailable("Conta indisponível");
   }
 
   if (
     account.cancelada ||
     status.group === "Cancelada"
   ) {
-    return {
-      allowed: false,
-      reason: "Conta cancelada",
-    };
+    return unavailable("Conta cancelada");
   }
 
   const received = toCents(
@@ -368,68 +388,45 @@ function getEditAvailability({
     status.group === "Recebida" ||
     pending === 0
   ) {
-    return {
-      allowed: false,
-      reason: "Conta totalmente recebida",
-    };
+    return unavailable(
+      "Conta totalmente recebida"
+    );
+  }
+
+  if (received === null || pending === null) {
+    return unavailable(
+      "Informações financeiras indisponíveis"
+    );
   }
 
   if (
-    received === null ||
-    pending === null
-  ) {
-    return {
-      allowed: false,
-      reason: "Informações financeiras indisponíveis",
-    };
-  }
-
-  const validStatuses = [
-    "pendente",
-    "a vencer",
-    "vencida",
-    "parcial",
-  ];
-
-  if (
-    !validStatuses.includes(
+    !EDITABLE_STATUSES.includes(
       normalizeText(account.situacao)
     )
   ) {
-    return {
-      allowed: false,
-      reason: "Situação não permite edição",
-    };
+    return unavailable(
+      "Situação não permite edição"
+    );
   }
 
   if (
     typeof finityApi.updateReceivable !== "function"
   ) {
-    return {
-      allowed: false,
-      reason: "Serviço de atualização indisponível",
-    };
+    return unavailable(
+      "Serviço de atualização indisponível"
+    );
   }
 
-  if (
-    status.group === "Parcial" ||
-    received > 0
-  ) {
-    return {
-      allowed: true,
-      reason: "Editar informações permitidas",
-    };
+  if (status.group === "Parcial" || received > 0) {
+    return available(
+      "Editar informações permitidas"
+    );
   }
 
-  return {
-    allowed: true,
-    reason: "Alterar informações da conta",
-  };
+  return available(
+    "Alterar informações da conta"
+  );
 }
-
-// ============================================
-// DISPONIBILIDADE DO RECEBIMENTO
-// ============================================
 
 function getReceiptAvailability({
   account,
@@ -438,84 +435,65 @@ function getReceiptAvailability({
   busy = false,
 }) {
   if (busy) {
-    return {
-      allowed: false,
-      reason: "Atualizando informações...",
-    };
+    return unavailable(
+      "Atualizando informações..."
+    );
   }
 
   if (!account || !financial || !status) {
-    return {
-      allowed: false,
-      reason: "Conta indisponível",
-    };
+    return unavailable("Conta indisponível");
   }
 
   if (status.group === "Cancelada") {
-    return {
-      allowed: false,
-      reason: "Conta cancelada",
-    };
+    return unavailable("Conta cancelada");
   }
 
   if (status.group === "Recebida") {
-    return {
-      allowed: false,
-      reason: "Conta totalmente recebida",
-    };
+    return unavailable(
+      "Conta totalmente recebida"
+    );
   }
 
   if (status.group === "NaoApurado") {
-    return {
-      allowed: false,
-      reason: "Situação não identificada",
-    };
+    return unavailable(
+      "Situação não identificada"
+    );
   }
 
   if (financial.pendingBalance === null) {
-    return {
-      allowed: false,
-      reason: "Saldo pendente indisponível",
-    };
+    return unavailable(
+      "Saldo pendente indisponível"
+    );
   }
 
   if (financial.pendingBalance <= 0) {
-    return {
-      allowed: false,
-      reason: "Conta sem saldo pendente",
-    };
+    return unavailable(
+      "Conta sem saldo pendente"
+    );
   }
 
   if (!isValidId(account.idCategoria)) {
-    return {
-      allowed: false,
-      reason: "Categoria não identificada",
-    };
+    return unavailable(
+      "Categoria não identificada"
+    );
   }
 
   if (
     typeof finityApi.registerReceipt !== "function"
   ) {
-    return {
-      allowed: false,
-      reason: "Serviço indisponível",
-    };
+    return unavailable("Serviço indisponível");
   }
 
-  return {
-    allowed: true,
-    reason: "Registrar entrada de dinheiro",
-  };
+  return available(
+    "Registrar entrada de dinheiro"
+  );
 }
 
 // ============================================
 // VALIDAÇÃO DO RECEBIMENTO
 // ============================================
 
-function validateReceiptPayload(
-  receipt,
-  financial
-) {
+function validateReceiptPayload(receipt, financial) {
   const amount = toCents(
     receipt?.valorRecebido
   );
@@ -548,27 +526,8 @@ function validateReceiptPayload(
 }
 
 // ============================================
-// RECURSOS RELACIONADOS
+// CARREGAMENTO DOS RECURSOS
 // ============================================
-
-function getRelatedName(
-  items,
-  id,
-  companyId
-) {
-  if (!isValidId(id)) {
-    return "Não informado";
-  }
-
-  const item = asArray(items).find(
-    (entry) =>
-      Number(entry.id) === Number(id) &&
-      belongsToCompany(entry, companyId)
-  );
-
-  return item?.nome ||
-    "Não identificado";
-}
 
 async function loadOptionalResource(request) {
   try {
@@ -591,21 +550,16 @@ async function loadOptionalResource(request) {
   }
 }
 
-// ============================================
-// HISTÓRICO DE RECEBIMENTOS
-// ============================================
-
 async function loadReceiptHistory({
   id,
   companyId,
   signal,
 }) {
-  try {
-    const receipts =
-      await finityApi.receipts(
-        id,
-        { signal }
-      );
+  return loadOptionalResource(async () => {
+    const receipts = await finityApi.receipts(
+      id,
+      { signal }
+    );
 
     if (!Array.isArray(receipts)) {
       throw new Error(
@@ -615,11 +569,8 @@ async function loadReceiptHistory({
 
     const validReceipts = receipts.every(
       (receipt) =>
-        isValidId(receipt.id) &&
-        belongsToCompany(
-          receipt,
-          companyId
-        ) &&
+        isValidId(receipt?.id) &&
+        belongsToCompany(receipt, companyId) &&
         Number(receipt.idContaReceber) === id
     );
 
@@ -629,40 +580,19 @@ async function loadReceiptHistory({
       );
     }
 
-    return {
-      data: receipts,
-      error: null,
-    };
-
-  } catch (error) {
-    if (error?.name === "AbortError") {
-      throw error;
-    }
-
-    return {
-      data: null,
-
-      error:
-        error?.message ||
-        "Não foi possível carregar os recebimentos.",
-    };
-  }
+    return receipts;
+  });
 }
-
-// ============================================
-// CARREGAMENTO DA PÁGINA
-// ============================================
 
 async function loadPageData({
   id,
   companyId,
   signal,
 }) {
-  const account =
-    await finityApi.receivable(
-      id,
-      { signal }
-    );
+  const account = await finityApi.receivable(
+    id,
+    { signal }
+  );
 
   if (
     !account ||
@@ -697,21 +627,16 @@ async function loadPageData({
   return {
     account,
 
-    categories:
-      categories.data,
+    categories: categories.data,
 
-    costCenters:
-      costCenters.data,
+    costCenters: costCenters.data,
 
-    receipts:
-      receipts.data,
+    receipts: receipts.data,
 
-    receiptsError:
-      receipts.error,
+    receiptsError: receipts.error,
 
     partialData: Boolean(
-      categories.error ||
-      costCenters.error
+      categories.error || costCenters.error
     ),
   };
 }
@@ -723,248 +648,96 @@ async function loadPageData({
 function ReceivableDetailsHeading({
   account,
   onPrint,
+  onEdit,
+  editAvailability,
 }) {
   return (
-    <div className="form-page-heading">
+    <header className="receive-heading animate-fade-in">
+      <div className="receive-heading-content">
+        <span className="receive-eyebrow">
+          <ArrowDownLeft size={16} />
 
-      <div>
-        <h1>Detalhes da Conta a Receber</h1>
+          Acompanhamento de receitas
+        </span>
+
+        <h1>
+          {account?.descricao ||
+            "Detalhes da conta a receber"}
+        </h1>
 
         <p>
-          Consulte as informações e acompanhe
-          os recebimentos desta conta.
+          {account
+            ? `Conta a receber ${formatAccountCode(account.id)}`
+            : "Acompanhe suas receitas e recebimentos."}
         </p>
       </div>
 
-      <div className="form-heading-actions">
-
+      <div className="receive-heading-actions">
         <Link
           to={RECEIVABLES_ROUTE}
           className="finity-btn finity-btn-secondary"
         >
-          <ArrowLeft size={16} />
+          <ArrowLeft size={17} />
 
           Voltar
         </Link>
 
-        <button
-          type="button"
-          className="finity-btn finity-btn-secondary"
-          onClick={onPrint}
-          disabled={!account}
-        >
-          <Printer size={16} />
+        {account && (
+          <>
+            <button
+              type="button"
+              className="finity-btn finity-btn-secondary"
+              onClick={onPrint}
+            >
+              <Printer size={17} />
 
-          Imprimir
-        </button>
+              Imprimir
+            </button>
 
+            <button
+              type="button"
+              className="finity-btn finity-btn-secondary"
+              onClick={onEdit}
+              disabled={!editAvailability?.allowed}
+              title={editAvailability?.reason}
+            >
+              <Pencil size={17} />
+
+              Editar
+            </button>
+          </>
+        )}
       </div>
-    </div>
+    </header>
   );
 }
 
 // ============================================
-// COMPONENTE: STATUS
+// COMPONENTE: CABEÇALHO DOS PAINÉIS
 // ============================================
 
-function ReceivableStatus({ status }) {
-  const Icon = status.icon;
-
-  return (
-    <span
-      className={
-        `receivable-status ${status.className}`
-      }
-    >
-      <Icon size={14} />
-
-      {status.label}
-    </span>
-  );
-}
-
-// ============================================
-// COMPONENTE: RESUMO PRINCIPAL
-// ============================================
-
-function ReceivableHero({
-  account,
-  financial,
-  status,
-  categoryName,
-  costCenterName,
-}) {
-  return (
-    <section className="form-card detail-hero">
-
-      <div className="detail-hero-value">
-
-        <div className="detail-type-icon receivable-hero-icon">
-          <Wallet size={27} />
-        </div>
-
-        <div>
-          <span>Conta a Receber</span>
-
-          <strong className="receivable-hero-amount">
-            {formatOptionalCurrency(
-              financial.originalAmount
-            )}
-          </strong>
-
-          <p>
-            {account.descricao ||
-              "Sem descrição"}
-          </p>
-        </div>
-
-      </div>
-
-      <div className="detail-hero-meta">
-
-        <div className="detail-date">
-          <CalendarDays size={18} />
-
-          <div>
-            <span>Vencimento</span>
-
-            <strong>
-              {formatDate(
-                account.dataVencimento
-              )}
-            </strong>
-          </div>
-        </div>
-
-        <div className="detail-date">
-          <Clock3 size={18} />
-
-          <div>
-            <span>Situação</span>
-
-            <ReceivableStatus
-              status={status}
-            />
-          </div>
-        </div>
-
-        <div className="detail-date">
-          <Tag size={18} />
-
-          <div>
-            <span>Categoria</span>
-
-            <strong>{categoryName}</strong>
-          </div>
-        </div>
-
-        <div className="detail-date">
-          <Building2 size={18} />
-
-          <div>
-            <span>Centro de custo</span>
-
-            <strong>{costCenterName}</strong>
-          </div>
-        </div>
-
-      </div>
-    </section>
-  );
-}
-
-// ============================================
-// COMPONENTE: CARD FINANCEIRO
-// ============================================
-
-function FinancialItem({
+function ReceivePanelHeading({
   icon: Icon,
-  label,
-  value,
-  variant,
+  title,
+  description,
+  children,
 }) {
   return (
-    <article
-      className={
-        `receivable-financial-item ${variant}`
-      }
-    >
-      <div className="receivable-financial-label">
-        <Icon size={18} />
-
-        <span>{label}</span>
+    <div className="receive-panel-heading">
+      <div className="receive-panel-icon">
+        <Icon size={21} />
       </div>
 
-      <strong>
-        {formatOptionalCurrency(value)}
-      </strong>
-    </article>
-  );
-}
+      <div className="receive-panel-heading-text">
+        <h2>{title}</h2>
 
-// ============================================
-// COMPONENTE: RESUMO FINANCEIRO
-// ============================================
-
-function ReceivableFinancialSummary({
-  financial,
-}) {
-  const unavailable =
-    Object.values(financial)
-      .some((value) => value === null);
-
-  return (
-    <section className="form-card receivable-financial-card">
-
-      <div className="receivable-card-heading">
-        <Wallet size={20} />
-
-        <div>
-          <h2>Resumo financeiro</h2>
-
-          <p className="form-hint">
-            Acompanhe os valores desta conta.
-          </p>
-        </div>
+        {description && (
+          <p>{description}</p>
+        )}
       </div>
 
-      <div className="receivable-financial-grid">
-
-        <FinancialItem
-          icon={Wallet}
-          label="Valor original"
-          value={financial.originalAmount}
-          variant="original"
-        />
-
-        <FinancialItem
-          icon={CheckCircle2}
-          label="Total recebido"
-          value={financial.receivedAmount}
-          variant="received"
-        />
-
-        <FinancialItem
-          icon={Clock3}
-          label="Saldo pendente"
-          value={financial.pendingBalance}
-          variant="pending"
-        />
-
-      </div>
-
-      {unavailable && (
-        <div className="detail-info-banner">
-          <Info size={18} />
-
-          <p>
-            Algumas informações financeiras
-            não foram disponibilizadas pela API.
-          </p>
-        </div>
-      )}
-
-    </section>
+      {children}
+    </div>
   );
 }
 
@@ -978,18 +751,18 @@ function DetailField({
   icon: Icon,
 }) {
   return (
-    <div className="detail-field">
+    <div className="receive-detail-field">
+      <div className="receive-field-icon">
+        {Icon && <Icon size={18} />}
+      </div>
 
-      <span>
-        {Icon && <Icon size={15} />}
+      <div className="receive-field-content">
+        <dt>{label}</dt>
 
-        {label}
-      </span>
-
-      <strong>
-        {value ?? "Não informado"}
-      </strong>
-
+        <dd>
+          {value ?? "Não informado"}
+        </dd>
+      </div>
     </div>
   );
 }
@@ -1005,17 +778,15 @@ function ReceivableInformation({
   costCenterName,
 }) {
   return (
-    <section className="form-card detail-information">
+    <section className="receive-panel receive-information-panel">
+      <ReceivePanelHeading
+        icon={FileText}
+        title="Informações da conta"
+        description="Identificação e classificação financeira."
+      />
 
-      <h2>Informações da conta</h2>
-
-      <p className="form-hint">
-        Dados de identificação e
-        classificação financeira.
-      </p>
-
-      <div className="detail-description">
-        <span>Descrição</span>
+      <div className="receive-description">
+        <span>Descrição da receita</span>
 
         <p>
           {account.descricao ||
@@ -1023,14 +794,10 @@ function ReceivableInformation({
         </p>
       </div>
 
-      <div className="detail-fields">
-
+      <dl className="receive-detail-fields">
         <DetailField
           label="Código da conta"
-          value={
-            `#${String(account.id)
-              .padStart(5, "0")}`
-          }
+          value={formatAccountCode(account.id)}
           icon={FileText}
         />
 
@@ -1042,17 +809,13 @@ function ReceivableInformation({
 
         <DetailField
           label="Data de emissão"
-          value={formatDate(
-            account.dataEmissao
-          )}
+          value={formatDate(account.dataEmissao)}
           icon={CalendarDays}
         />
 
         <DetailField
           label="Data de vencimento"
-          value={formatDate(
-            account.dataVencimento
-          )}
+          value={formatDate(account.dataVencimento)}
           icon={CalendarClock}
         />
 
@@ -1076,20 +839,42 @@ function ReceivableInformation({
 
         <DetailField
           label="Data de cadastro"
-          value={formatDateTime(
-            account.dataCadastro
-          )}
+          value={formatDateTime(account.dataCadastro)}
           icon={CalendarDays}
         />
-
-      </div>
+      </dl>
     </section>
   );
 }
 
 // ============================================
-// COMPONENTE: AVISO DE CANCELAMENTO
+// COMPONENTE: AVISOS
 // ============================================
+
+function ReceiveNotice({
+  icon: Icon = Info,
+  variant = "info",
+  title,
+  children,
+  role = "status",
+}) {
+  return (
+    <div
+      className={`receive-info-banner ${variant}`}
+      role={role}
+    >
+      <Icon size={19} />
+
+      <div className="receive-notice-content">
+        {title && (
+          <strong>{title}</strong>
+        )}
+
+        {children}
+      </div>
+    </div>
+  );
+}
 
 function CancellationNotice({ status }) {
   if (status.group !== "Cancelada") {
@@ -1097,328 +882,80 @@ function CancellationNotice({ status }) {
   }
 
   return (
-    <section className="form-card cancellation-card">
-
-      <Ban size={22} />
-
-      <div>
-        <h2>Conta cancelada</h2>
-
-        <p>
-          Esta conta foi cancelada e
-          não está disponível para
-          novos recebimentos.
-        </p>
-      </div>
-
-    </section>
+    <ReceiveNotice
+      icon={Ban}
+      variant="cancelled"
+      title="Conta cancelada"
+    >
+      <p>
+        Esta conta foi cancelada e não está
+        disponível para novos recebimentos.
+      </p>
+    </ReceiveNotice>
   );
 }
 
 // ============================================
-// COMPONENTE: ITEM DE RECEBIMENTO
+// COMPONENTE: CONFERÊNCIA DE RECEBIMENTO
 // ============================================
 
-function ReceiptItem({ receipt }) {
-  const amount = getOptionalAmount(
-    receipt.valorRecebido
-  );
-
-  return (
-    <article className="receipt-history-item">
-
-      <div className="receipt-history-icon">
-        <Banknote size={21} />
-      </div>
-
-      <div className="receipt-history-information">
-
-        <strong>
-          Recebimento #{String(receipt.id)
-            .padStart(5, "0")}
-        </strong>
-
-        <span>
-          <CalendarDays size={14} />
-
-          {formatDate(
-            receipt.dataRecebimento
-          )}
-        </span>
-
-        <small>
-          Recebimento registrado
-        </small>
-
-      </div>
-
-      <div className="receipt-history-value">
-
-        <strong>
-          {formatOptionalCurrency(amount)}
-        </strong>
-
-        {isValidId(
-          receipt.idMovimentacao
-        ) && (
-          <Link
-            to={
-              `/movimentacoes/${receipt.idMovimentacao}`
-            }
-          >
-            Ver movimentação
-
-            <ArrowUpRight size={14} />
-          </Link>
-        )}
-
-      </div>
-    </article>
-  );
-}
-
-// ============================================
-// COMPONENTE: HISTÓRICO DE RECEBIMENTOS
-// ============================================
-
-function ReceivableReceiptHistory({
-  receipts,
-  error,
-  onRetry,
-  onRegisterReceipt,
-  canRegisterReceipt,
+function ReceiptReviewNotice({
+  disabled,
+  onConfirm,
 }) {
-  const available =
-    Array.isArray(receipts);
-
-  const sortedReceipts = useMemo(
-    () =>
-      available
-        ? [...receipts].sort((a, b) => {
-            const dateA =
-              Date.parse(
-                a.dataRecebimento
-              ) || 0;
-
-            const dateB =
-              Date.parse(
-                b.dataRecebimento
-              ) || 0;
-
-            return (
-              dateB - dateA ||
-              Number(b.id) - Number(a.id)
-            );
-          })
-        : [],
-    [receipts, available]
-  );
-
   return (
-    <section className="form-card receivable-receipt-history">
+    <ReceiveNotice
+      variant="warning"
+      title="Confira o último recebimento"
+      role="alert"
+    >
+      <p>
+        Verifique se o último recebimento aparece
+        no histórico antes de realizar outra
+        operação.
+      </p>
 
-      <div className="receivable-card-heading">
+      <button
+        type="button"
+        className="finity-btn finity-btn-secondary"
+        onClick={onConfirm}
+        disabled={disabled}
+      >
+        <CheckCircle2 size={16} />
 
-        <Receipt size={21} />
-
-        <div>
-          <h2>Histórico de recebimentos</h2>
-
-          <p className="form-hint">
-            Recebimentos vinculados a esta conta.
-          </p>
-        </div>
-
-        {available && !error && (
-          <span className="receipt-history-count">
-            {sortedReceipts.length}
-          </span>
-        )}
-
-      </div>
-
-      {error ? (
-
-        <div
-          className="receipt-history-error"
-          role="alert"
-        >
-          <Info size={22} />
-
-          <p>{error}</p>
-
-          <button
-            type="button"
-            className="finity-btn finity-btn-secondary"
-            onClick={onRetry}
-          >
-            <RefreshCw size={15} />
-
-            Tentar novamente
-          </button>
-        </div>
-
-      ) : !available ? (
-
-        <div className="receipt-history-empty">
-          <Info size={28} />
-
-          <h3>Histórico indisponível</h3>
-
-          <p>
-            Não foi possível consultar
-            os recebimentos desta conta.
-          </p>
-        </div>
-
-      ) : sortedReceipts.length === 0 ? (
-
-        <div className="receipt-history-empty">
-
-          <div className="receipt-empty-icon">
-            <Receipt size={29} />
-          </div>
-
-          <h3>
-            Nenhum recebimento registrado
-          </h3>
-
-          <p>
-            Os recebimentos realizados
-            aparecerão neste histórico.
-          </p>
-
-          {canRegisterReceipt && (
-            <button
-              type="button"
-              className="finity-btn finity-btn-primary"
-              onClick={onRegisterReceipt}
-            >
-              <Banknote size={16} />
-
-              Registrar recebimento
-            </button>
-          )}
-
-        </div>
-
-      ) : (
-
-        <div className="receipt-history-list">
-          {sortedReceipts.map((receipt) => (
-            <ReceiptItem
-              key={receipt.id}
-              receipt={receipt}
-            />
-          ))}
-        </div>
-
-      )}
-
-    </section>
+        Conferi o histórico
+      </button>
+    </ReceiveNotice>
   );
 }
 
 // ============================================
-// COMPONENTE: AÇÕES RÁPIDAS
+// COMPONENTE: ITEM DA LINHA DO TEMPO
 // ============================================
 
-function ReceivableQuickActions({
-  status,
-  editAvailability,
-  receiptAvailability,
-  onEdit,
-  onRegisterReceipt,
-  onPrint,
+function ReceiveTimelineItem({
+  icon: Icon,
+  title,
+  date,
+  description,
+  variant = "success",
 }) {
-  const cancelled =
-    status.group === "Cancelada";
-
   return (
-    <section className="form-card quick-actions">
+    <div className={`receive-timeline-item ${variant}`}>
+      <div className="receive-timeline-marker">
+        <Icon size={18} />
+      </div>
 
-      <h2>Ações rápidas</h2>
+      <div className="receive-timeline-content">
+        <strong>{title}</strong>
 
-      {/* EDITAR CONTA */}
+        <span>{date}</span>
 
-      <button
-        type="button"
-        onClick={onEdit}
-        disabled={!editAvailability.allowed}
-        title={editAvailability.reason}
-      >
-        <Pencil size={18} />
-
-        <span>
-          <strong>Editar conta</strong>
-
-          <small>
-            {editAvailability.reason}
-          </small>
-        </span>
-      </button>
-
-      {/* REGISTRAR RECEBIMENTO */}
-
-      <button
-        type="button"
-        className="quick-action-receipt"
-        onClick={onRegisterReceipt}
-        disabled={!receiptAvailability.allowed}
-        title={receiptAvailability.reason}
-      >
-        <Banknote size={18} />
-
-        <span>
-          <strong>
-            Registrar recebimento
-          </strong>
-
-          <small>
-            {receiptAvailability.reason}
-          </small>
-        </span>
-      </button>
-
-      {/* CANCELAR CONTA */}
-
-      <button
-        type="button"
-        className="quick-action-danger"
-        disabled
-      >
-        <Ban size={18} />
-
-        <span>
-          <strong>Cancelar conta</strong>
-
-          <small>
-            {cancelled
-              ? "Conta já cancelada"
-              : "Integração em preparação"}
-          </small>
-        </span>
-      </button>
-
-      {/* IMPRIMIR CONTA */}
-
-      <button
-        type="button"
-        className="quick-action-print"
-        onClick={onPrint}
-      >
-        <Printer size={18} />
-
-        <span>
-          <strong>Imprimir conta</strong>
-
-          <small>
-            Gerar uma versão para impressão
-          </small>
-        </span>
-      </button>
-
-    </section>
+        {description && (
+          <p>{description}</p>
+        )}
+      </div>
+    </div>
   );
 }
 
@@ -1431,88 +968,104 @@ function ReceivableAccountHistory({
   status,
 }) {
   return (
-    <section className="form-card history-card">
+    <section className="receive-panel receive-account-history">
+      <ReceivePanelHeading
+        icon={History}
+        title="Histórico da conta"
+        description="Acompanhe os eventos desta receita."
+      />
 
-      <h2>Histórico da conta</h2>
+      <div className="receive-timeline">
+        <ReceiveTimelineItem
+          icon={CheckCircle2}
+          title="Conta cadastrada"
+          date={formatDateTime(account.dataCadastro)}
+          description="Registro de criação da conta a receber."
+        />
 
-      <div className="history-item history-success">
-
-        <CheckCircle2 size={18} />
-
-        <div>
-          <strong>Conta cadastrada</strong>
-
-          <span>
-            {formatDateTime(
-              account.dataCadastro
-            )}
-          </span>
-
-          <p className="history-description">
-            Registro de criação da conta
-            a receber.
-          </p>
-        </div>
-
+        {status.group === "Cancelada" && (
+          <ReceiveTimelineItem
+            icon={Ban}
+            variant="cancelled"
+            title="Conta cancelada"
+            date={
+              account.dataCancelamento
+                ? formatDateTime(account.dataCancelamento)
+                : "Data não informada"
+            }
+            description={
+              account.motivoCancelamento ||
+              "Motivo não disponibilizado."
+            }
+          />
+        )}
       </div>
 
-      {status.group === "Cancelada" && (
-        <div className="history-item history-error">
-
-          <Ban size={18} />
-
-          <div>
-            <strong>Conta cancelada</strong>
-
-            <span>
-              {account.dataCancelamento
-                ? formatDateTime(
-                    account.dataCancelamento
-                  )
-                : "Data não informada"}
-            </span>
-
-            <p className="history-description">
-              {account.motivoCancelamento ||
-                "Motivo não disponibilizado."}
-            </p>
-          </div>
-
-        </div>
-      )}
-
-      <div className="history-footer">
-        <Info size={14} />
+      <div className="receive-history-footer">
+        <Info size={15} />
 
         <span>
           Histórico baseado nas informações
           disponibilizadas pela API.
         </span>
       </div>
-
     </section>
   );
 }
 
 // ============================================
-// COMPONENTE: ESTADO VAZIO
+// COMPONENTE: SKELETON
+// ============================================
+
+function ReceiveSkeleton() {
+  return (
+    <div
+      className="receive-skeleton"
+      role="status"
+      aria-label="Carregando conta a receber"
+    >
+      <Skeleton
+        variant="rounded"
+        height={360}
+      />
+
+      <div className="receive-details-grid">
+        <Skeleton
+          variant="rounded"
+          height={290}
+        />
+
+        <Skeleton
+          variant="rounded"
+          height={290}
+        />
+      </div>
+
+      <Skeleton
+        variant="rounded"
+        height={180}
+      />
+    </div>
+  );
+}
+
+// ============================================
+// COMPONENTE: CONTA NÃO ENCONTRADA
 // ============================================
 
 function ReceivableEmptyState() {
   return (
-    <section className="form-card">
-
-      <div className="finity-empty-state">
-
-        <div className="finity-empty-icon">
+    <section className="receive-panel">
+      <div className="receive-history-empty">
+        <div className="receive-empty-icon">
           <SearchX size={30} />
         </div>
 
         <h3>Conta não encontrada</h3>
 
         <p>
-          Não foi possível localizar
-          a conta a receber solicitada.
+          Não foi possível localizar a conta
+          a receber solicitada.
         </p>
 
         <Link
@@ -1523,21 +1076,20 @@ function ReceivableEmptyState() {
 
           Voltar para contas a receber
         </Link>
-
       </div>
     </section>
   );
 }
 
 // ============================================
-// COMPONENTE: CONTEÚDO DA PÁGINA
+// COMPONENTE: CONTEÚDO PRINCIPAL
 // ============================================
 
 function ReceivableDetailsContent({
   id,
   companyId,
 }) {
-    const navigate = useNavigate();
+  const navigate = useNavigate();
 
   // ==========================================
   // ESTADOS
@@ -1584,22 +1136,15 @@ function ReceivableDetailsContent({
   } = useApiResource(loader);
 
   // ==========================================
-  // CONTA
+  // CONTA E INFORMAÇÕES FINANCEIRAS
   // ==========================================
 
   const account =
     data?.account &&
     Number(data.account.id) === id &&
-    belongsToCompany(
-      data.account,
-      companyId
-    )
+    belongsToCompany(data.account, companyId)
       ? data.account
       : null;
-
-  // ==========================================
-  // INFORMAÇÕES FINANCEIRAS
-  // ==========================================
 
   const financial = useMemo(
     () =>
@@ -1656,11 +1201,7 @@ function ReceivableDetailsContent({
   const showAccount =
     !loading &&
     !error &&
-    Boolean(
-      account &&
-      financial &&
-      status
-    );
+    Boolean(account && financial && status);
 
   const refreshingAfterReceipt =
     awaitingRefresh &&
@@ -1670,59 +1211,57 @@ function ReceivableDetailsContent({
       data === previousData.current
     );
 
+  const busy =
+    loading ||
+    Boolean(error) ||
+    receiptSaving ||
+    refreshingAfterReceipt;
+
   const receiptAvailability =
     receiptNeedsReview
-      ? {
-          allowed: false,
-          reason: "Confira o último recebimento",
-        }
+      ? unavailable("Confira o último recebimento")
       : getReceiptAvailability({
           account,
           financial,
           status,
-
-          busy:
-            loading ||
-            Boolean(error) ||
-            receiptSaving ||
-            refreshingAfterReceipt,
+          busy,
         });
 
-   // ==========================================
-// DISPONIBILIDADE DA EDIÇÃO
-// ==========================================
+  const editAvailability = getEditAvailability({
+    account,
+    financial,
+    status,
 
-const editAvailability = getEditAvailability({
-  account,
-  financial,
-  status,
+    busy:
+      busy ||
+      receiptOpen ||
+      receiptNeedsReview,
+  });
 
-  busy:
-    loading ||
-    Boolean(error) ||
-    receiptOpen ||
-    receiptSaving ||
-    refreshingAfterReceipt ||
-    receiptNeedsReview,
-});
+  const canConfirmReview =
+    showAccount &&
+    !data?.receiptsError &&
+    Array.isArray(data?.receipts) &&
+    !receiptSaving &&
+    !refreshingAfterReceipt;
 
-// ==========================================
-// EDITAR CONTA
-// ==========================================
+  // ==========================================
+  // EDIÇÃO
+  // ==========================================
 
-function handleEdit() {
-  if (
-    !showAccount ||
-    !editAvailability.allowed ||
-    receiptLock.current
-  ) {
-    return;
+  function handleEdit() {
+    if (
+      !showAccount ||
+      !editAvailability.allowed ||
+      receiptLock.current
+    ) {
+      return;
+    }
+
+    navigate(
+      `${RECEIVABLES_ROUTE}/${id}/editar`
+    );
   }
-
-  navigate(
-    `${RECEIVABLES_ROUTE}/${id}/editar`
-  );
-}     
 
   // ==========================================
   // TOAST
@@ -1733,7 +1272,7 @@ function handleEdit() {
   }, []);
 
   // ==========================================
-  // ABRIR MODAL
+  // CONTROLE DO MODAL
   // ==========================================
 
   function handleOpenReceipt() {
@@ -1747,10 +1286,6 @@ function handleEdit() {
 
     setReceiptOpen(true);
   }
-
-  // ==========================================
-  // FECHAR MODAL
-  // ==========================================
 
   function handleCloseReceipt() {
     if (receiptLock.current) {
@@ -1785,7 +1320,7 @@ function handleEdit() {
       );
     }
 
-    // VALIDAR SESSÃO ATUAL
+    // Validar sessão atual.
 
     const session = getSession();
 
@@ -1806,9 +1341,7 @@ function handleEdit() {
     let requestStarted = false;
 
     try {
-      // ======================================
-      // CONSULTAR CONTA ATUALIZADA
-      // ======================================
+      // Consultar a conta antes de registrar.
 
       const currentAccount =
         await finityApi.receivable(id);
@@ -1816,19 +1349,14 @@ function handleEdit() {
       if (
         !currentAccount ||
         Number(currentAccount.id) !== id ||
-        !belongsToCompany(
-          currentAccount,
-          companyId
-        )
+        !belongsToCompany(currentAccount, companyId)
       ) {
         throw new Error(
           "Não foi possível validar a conta selecionada."
         );
       }
 
-      // ======================================
-      // VALIDAR SALDO ATUAL
-      // ======================================
+      // Validar saldo e situação atualizados.
 
       const currentFinancial =
         getFinancialValues(currentAccount);
@@ -1859,9 +1387,7 @@ function handleEdit() {
         throw new Error(validationError);
       }
 
-      // ======================================
-      // REGISTRAR NA API
-      // ======================================
+      // Registrar recebimento na API.
 
       requestStarted = true;
 
@@ -1882,23 +1408,13 @@ function handleEdit() {
         }
       );
 
-      // ======================================
-      // BLOQUEAR ATÉ ATUALIZAR OS DADOS
-      // ======================================
+      // Bloquear novas operações até atualizar.
 
       previousData.current = data;
 
       setAwaitingRefresh(true);
 
-      // ======================================
-      // FECHAR MODAL
-      // ======================================
-
       setReceiptOpen(false);
-
-      // ======================================
-      // EXIBIR TOAST DE SUCESSO
-      // ======================================
 
       setToast({
         type: "success",
@@ -1909,18 +1425,15 @@ function handleEdit() {
           `${formatCurrency(receipt.valorRecebido)} recebido com sucesso.`,
       });
 
-      // ======================================
-      // ATUALIZAR DADOS DA PÁGINA
-      // ======================================
-
       reload();
 
     } catch (requestError) {
       if (requestStarted) {
-        // A requisição pode ter sido processada
+        // A operação pode ter sido processada,
         // mesmo que a resposta tenha falhado.
 
         setReceiptNeedsReview(true);
+
         setReceiptOpen(false);
 
         setToast({
@@ -1945,17 +1458,11 @@ function handleEdit() {
   }
 
   // ==========================================
-  // LIBERAR APÓS CONFERÊNCIA
+  // CONFIRMAR CONFERÊNCIA
   // ==========================================
 
   function handleConfirmReview() {
-    if (
-      !showAccount ||
-      data?.receiptsError ||
-      !Array.isArray(data?.receipts) ||
-      receiptSaving ||
-      refreshingAfterReceipt
-    ) {
+    if (!canConfirmReview) {
       return;
     }
 
@@ -1977,114 +1484,87 @@ function handleEdit() {
   // ==========================================
 
   return (
-    <section className="form-page detail-page receivable-details-page">
+    <section className="financial-receive-page">
+
+      {/* CABEÇALHO */}
 
       <ReceivableDetailsHeading
-        account={
-          showAccount
-            ? account
-            : null
-        }
+        account={showAccount ? account : null}
         onPrint={handlePrint}
+        onEdit={handleEdit}
+        editAvailability={editAvailability}
       />
 
-      <ApiFeedback
-        loading={loading}
-        error={error}
-        onRetry={reload}
-      />
+      {/* CARREGAMENTO E ERROS */}
 
-      {!loading &&
-        !error &&
-        !account && (
-          <ReceivableEmptyState />
-        )}
+      {loading ? (
+        <ReceiveSkeleton />
+      ) : (
+        <ApiFeedback
+          loading={false}
+          error={error}
+          onRetry={reload}
+        />
+      )}
+
+      {!loading && !error && !account && (
+        <ReceivableEmptyState />
+      )}
+
+      {/* ATUALIZAÇÃO DO RECEBIMENTO */}
+
+      {refreshingAfterReceipt && !error && (
+        <ReceiveNotice
+          title="Atualizando informações"
+        >
+          <p>
+            Aguarde a atualização do saldo
+            e do histórico de recebimentos.
+          </p>
+        </ReceiveNotice>
+      )}
+
+      {/* CONTEÚDO FINANCEIRO */}
 
       {showAccount && (
         <>
-          {/* AVISO DE DADOS PARCIAIS */}
+
+          {/* DADOS PARCIAIS */}
 
           {data?.partialData && (
-            <div className="detail-info-banner">
-              <Info size={18} />
-
+            <ReceiveNotice>
               <p>
                 Algumas informações de categoria
                 ou centro de custo não puderam
                 ser carregadas.
               </p>
-            </div>
-          )}
-
-          {/* ATUALIZAÇÃO APÓS RECEBIMENTO */}
-
-          {refreshingAfterReceipt && (
-            <div
-              className="detail-info-banner"
-              role="status"
-            >
-              <RefreshCw
-                size={18}
-                className="finity-spin"
-              />
-
-              <p>
-                Atualizando saldo e histórico
-                de recebimentos...
-              </p>
-            </div>
+            </ReceiveNotice>
           )}
 
           {/* CONFERÊNCIA DE OPERAÇÃO */}
 
           {receiptNeedsReview && (
-            <div
-              className="detail-info-banner"
-              role="alert"
-            >
-              <Info size={18} />
-
-              <div>
-                <p>
-                  Confira se o último recebimento
-                  aparece no histórico antes de
-                  realizar outra operação.
-                </p>
-
-                <button
-                  type="button"
-                  className="finity-btn finity-btn-secondary"
-                  onClick={handleConfirmReview}
-                  disabled={
-                    Boolean(data?.receiptsError) ||
-                    !Array.isArray(data?.receipts) ||
-                    refreshingAfterReceipt
-                  }
-                >
-                  Conferi o histórico
-                </button>
-              </div>
-            </div>
+            <ReceiptReviewNotice
+              disabled={!canConfirmReview}
+              onConfirm={handleConfirmReview}
+            />
           )}
 
-          <div className="detail-grid">
+          {/* CARTÃO FINITY RECEIVE */}
 
-            {/* CONTEÚDO PRINCIPAL */}
+          <ReceivableOverview
+            account={account}
+            financial={financial}
+            status={status}
+            receiptAvailability={receiptAvailability}
+            onRegisterReceipt={handleOpenReceipt}
+          />
 
-            <div className="detail-main">
+          {/* INFORMAÇÕES E LINHA DO TEMPO */}
 
-              <ReceivableHero
-                account={account}
-                financial={financial}
-                status={status}
-                categoryName={categoryName}
-                costCenterName={costCenterName}
-              />
+          <div className="receive-details-grid">
 
-              <ReceivableFinancialSummary
-                financial={financial}
-              />
-
+            <div className="receive-information-column animate-slide-up animation-delay-1">
               <ReceivableInformation
                 account={account}
                 status={status}
@@ -2095,69 +1575,48 @@ function handleEdit() {
               <CancellationNotice
                 status={status}
               />
-
-              <ReceivableReceiptHistory
-                receipts={data?.receipts}
-                error={data?.receiptsError}
-                onRetry={reload}
-                onRegisterReceipt={handleOpenReceipt}
-                canRegisterReceipt={
-                  receiptAvailability.allowed
-                }
-              />
-
             </div>
 
-            {/* PAINEL LATERAL */}
-
-            <aside className="detail-aside">
-
-              <ReceivableQuickActions
-                status={status}
-                editAvailability={
-                    editAvailability
-                }
-                receiptAvailability={
-                    receiptAvailability
-                }
-                onEdit={handleEdit}
-                onRegisterReceipt={
-                    handleOpenReceipt
-                }
-                onPrint={handlePrint}
-              />
-
+            <aside className="receive-history-column animate-slide-up animation-delay-2">
               <ReceivableAccountHistory
                 account={account}
                 status={status}
               />
-
             </aside>
 
+          </div>
+
+          {/* HISTÓRICO DE RECEBIMENTOS */}
+          <div className="receive-receipts-section animate-slide-up animation-delay-3">
+            <ReceiptHistory
+              receipts={data?.receipts}
+              financial={financial}
+              loading={loading}
+              error={data?.receiptsError}
+              onRetry={reload}
+              onRegisterReceipt={handleOpenReceipt}
+              canRegisterReceipt={
+                receiptAvailability.allowed
+              }
+            />
           </div>
         </>
       )}
 
-      {/* ======================================
-          MODAL DE RECEBIMENTO
-      ====================================== */}
+      {/* MODAL DE RECEBIMENTO */}
 
       {receiptOpen && account && financial && (
         <ReceiptModal
           key={account.id}
           open={receiptOpen}
           account={account}
-          pendingBalance={
-            financial.pendingBalance
-          }
+          pendingBalance={financial.pendingBalance}
           onClose={handleCloseReceipt}
           onSave={handleRegisterReceipt}
         />
       )}
 
-      {/* ======================================
-          TOAST
-      ====================================== */}
+      {/* NOTIFICAÇÕES */}
 
       {toast && (
         <Toast
@@ -2189,9 +1648,7 @@ export default function ReceivableDetailsPage() {
   const id = Number(routeId);
 
   const validAccountId =
-    /^\d+$/.test(
-      String(routeId ?? "")
-    ) &&
+    /^\d+$/.test(String(routeId ?? "")) &&
     isValidId(id);
 
   const validSession =
@@ -2200,8 +1657,7 @@ export default function ReceivableDetailsPage() {
 
   if (!validAccountId || !validSession) {
     return (
-      <section className="form-page detail-page receivable-details-page">
-
+      <section className="financial-receive-page">
         <ReceivableDetailsHeading />
 
         <ApiFeedback
@@ -2214,7 +1670,6 @@ export default function ReceivableDetailsPage() {
         />
 
         <ReceivableEmptyState />
-
       </section>
     );
   }

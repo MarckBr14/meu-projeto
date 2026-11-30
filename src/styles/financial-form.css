@@ -1,0 +1,1609 @@
+/* ============================================
+   FINITY FLOW
+   Formulários financeiros
+   ============================================ */
+
+/* ============================================
+   01. CONFIGURAÇÕES DA PÁGINA
+   ============================================ */
+
+.financial-flow-page {
+  --flow-card-padding: 28px;
+  --flow-section-gap: 28px;
+
+  --flow-gradient-start: #4930c8;
+  --flow-gradient-end: #251b69;
+  --flow-preview-text: #ffffff;
+  --flow-preview-muted: #d6c4ff;
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--finity-space-6);
+
+  width: 100%;
+  max-width: 1280px;
+  min-width: 0;
+
+  margin: 0 auto;
+
+  color: var(--finity-text);
+}
+
+/* ============================================
+   02. CABEÇALHO
+   ============================================ */
+
+.flow-page-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: var(--finity-space-4);
+}
+
+.flow-heading-content {
+  min-width: 0;
+}
+
+.flow-heading-content h1 {
+  margin: 0 0 6px;
+
+  color: var(--finity-text);
+
+  font-size: var(--finity-font-3xl);
+  font-weight: var(--finity-weight-bold);
+  line-height: var(--finity-line-tight);
+
+  letter-spacing: -0.8px;
+}
+
+.flow-heading-content p {
+  margin: 0;
+
+  color: var(--finity-secondary-text);
+
+  font-size: var(--finity-font-sm);
+  line-height: var(--finity-line-normal);
+}
+
+.flow-heading-icon {
+  display: grid;
+  place-items: center;
+
+  flex-shrink: 0;
+
+  width: 48px;
+  height: 48px;
+
+  border: 1px solid var(--finity-border);
+  border-radius: var(--finity-radius-lg);
+
+  background: var(--finity-primary-soft);
+  color: var(--finity-primary);
+}
+
+/* ============================================
+   03. LAYOUT PRINCIPAL
+   ============================================ */
+
+.flow-layout {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1.65fr)
+    minmax(300px, 1fr);
+
+  align-items: start;
+
+  gap: var(--finity-space-6);
+
+  min-width: 0;
+}
+
+.flow-form-card {
+  display: flex;
+  flex-direction: column;
+
+  gap: var(--flow-section-gap);
+
+  min-width: 0;
+
+  padding: var(--flow-card-padding);
+
+  border: 1px solid var(--finity-border);
+  border-radius: var(--finity-radius-xl);
+
+  background: var(--finity-surface);
+
+  box-shadow: var(--finity-shadow-xs);
+}
+
+.flow-aside {
+  position: sticky;
+  top: 88px;
+
+  min-width: 0;
+}
+
+.flow-aside-content {
+  display: flex;
+  flex-direction: column;
+
+  gap: var(--finity-space-4);
+
+  min-width: 0;
+}
+
+/* ============================================
+   04. TÍTULOS DAS SEÇÕES
+   ============================================ */
+
+.flow-type-section legend,
+.flow-section-heading h2 {
+  margin: 0;
+
+  color: var(--finity-text);
+
+  font-size: var(--finity-font-lg);
+  font-weight: var(--finity-weight-semibold);
+
+  letter-spacing: -0.3px;
+}
+
+.flow-section-description,
+.flow-section-heading p {
+  margin: 5px 0 0;
+
+  color: var(--finity-secondary-text);
+
+  font-size: var(--finity-font-sm);
+  line-height: var(--finity-line-normal);
+}
+
+/* ============================================
+   05. SELETOR DE TIPO
+   ============================================ */
+
+.flow-type-section {
+  min-width: 0;
+
+  margin: 0;
+  padding: 0;
+
+  border: 0;
+}
+
+.flow-type-section legend {
+  padding: 0;
+}
+
+.flow-type-selector {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  gap: 6px;
+
+  margin-top: var(--finity-space-4);
+  padding: 5px;
+
+  border: 1px solid var(--finity-border);
+  border-radius: var(--finity-radius-lg);
+
+  background: var(--finity-background);
+}
+
+.flow-type-option {
+  --type-color: var(--finity-success-text);
+  --type-soft: var(--finity-success-soft);
+
+  position: relative;
+
+  display: flex;
+  align-items: center;
+
+  min-width: 0;
+  min-height: 72px;
+
+  gap: var(--finity-space-3);
+  padding: 12px;
+
+  border: 1px solid transparent;
+  border-radius: var(--finity-radius-md);
+
+  cursor: pointer;
+
+  transition:
+    background-color var(--finity-transition),
+    border-color var(--finity-transition),
+    box-shadow var(--finity-transition),
+    transform var(--finity-transition-fast);
+}
+
+.flow-type-option.expense {
+  --type-color: var(--finity-error-text);
+  --type-soft: var(--finity-error-soft);
+}
+
+.flow-type-option:hover {
+  background: var(--finity-surface-hover);
+}
+
+.flow-type-option.is-selected {
+  border-color: var(--finity-border);
+
+  background: var(--finity-surface);
+
+  box-shadow: var(--finity-shadow-sm);
+}
+
+.flow-type-option:active {
+  transform: scale(0.985);
+}
+
+/* Radio nativo visualmente oculto */
+
+.flow-type-radio {
+  position: absolute;
+
+  width: 1px;
+  height: 1px;
+
+  margin: -1px;
+  padding: 0;
+
+  overflow: hidden;
+
+  clip-path: inset(50%);
+
+  white-space: nowrap;
+}
+
+.flow-type-option:has(.flow-type-radio:focus-visible) {
+  outline: 2px solid var(--finity-primary);
+  outline-offset: 3px;
+}
+
+.flow-type-section:disabled .flow-type-option {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.flow-type-section:disabled .flow-type-option:active {
+  transform: none;
+}
+
+/* Ícone do tipo */
+
+.flow-type-icon {
+  display: grid;
+  place-items: center;
+
+  flex-shrink: 0;
+
+  width: 40px;
+  height: 40px;
+
+  border-radius: var(--finity-radius-md);
+
+  background: var(--type-soft);
+  color: var(--type-color);
+
+  transition: transform var(--finity-transition);
+}
+
+.flow-type-option.is-selected .flow-type-icon {
+  transform: scale(1.04);
+}
+
+/* Textos */
+
+.flow-type-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+
+  min-width: 0;
+
+  gap: 3px;
+}
+
+.flow-type-text strong {
+  color: var(--finity-text);
+
+  font-size: var(--finity-font-md);
+  font-weight: var(--finity-weight-semibold);
+}
+
+.flow-type-text small {
+  color: var(--finity-secondary-text);
+
+  font-size: 11px;
+  line-height: var(--finity-line-normal);
+}
+
+/* Indicador de seleção */
+
+.flow-type-indicator {
+  display: grid;
+  place-items: center;
+
+  flex-shrink: 0;
+
+  width: 19px;
+  height: 19px;
+
+  border: 1px solid var(--finity-border-hover);
+  border-radius: var(--finity-radius-full);
+
+  color: transparent;
+
+  transition:
+    background-color var(--finity-transition),
+    border-color var(--finity-transition),
+    color var(--finity-transition);
+}
+
+.flow-type-option.is-selected .flow-type-indicator {
+  border-color: var(--type-color);
+
+  background: var(--type-color);
+  color: var(--finity-white);
+}
+
+/* ============================================
+   06. CAMPO MONETÁRIO
+   ============================================ */
+
+.flow-amount-section {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 0;
+  min-height: 172px;
+
+  gap: 10px;
+  padding: 24px 16px;
+
+  border: 1px solid var(--finity-border);
+  border-radius: var(--finity-radius-lg);
+
+  background: var(--finity-background);
+
+  transition:
+    border-color var(--finity-transition),
+    box-shadow var(--finity-transition);
+}
+
+.flow-amount-section:focus-within {
+  border-color: var(--finity-primary);
+
+  box-shadow: 0 0 0 4px var(--finity-focus-ring);
+}
+
+.flow-amount-label {
+  color: var(--finity-secondary-text);
+
+  font-size: var(--finity-font-sm);
+  font-weight: var(--finity-weight-medium);
+}
+
+.flow-amount-control {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+
+  width: fit-content;
+  max-width: 100%;
+  min-width: 0;
+
+  gap: 8px;
+  margin: 0 auto;
+}
+
+.flow-currency-symbol {
+  flex-shrink: 0;
+
+  color: var(--finity-primary);
+
+  font-size: clamp(22px, 2.4vw, 30px);
+  font-weight: var(--finity-weight-semibold);
+}
+
+.flow-amount-input {
+  width: auto;
+  max-width: 100%;
+  min-width: 0;
+
+  margin: 0;
+  padding: 0;
+
+  border: 0;
+  border-radius: 0;
+
+  outline: none;
+
+  background: transparent;
+  color: var(--finity-primary);
+
+  font-family: inherit;
+  font-size: clamp(30px, 3.5vw, 44px);
+  font-weight: var(--finity-weight-bold);
+
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -1.8px;
+  line-height: 1.25;
+
+  text-align: center;
+
+  caret-color: var(--finity-primary);
+}
+
+.flow-amount-input:focus,
+.flow-amount-input:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+.flow-amount-input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.flow-amount-hint {
+  margin: 0;
+
+  color: var(--finity-secondary-text);
+
+  font-size: var(--finity-font-xs);
+  line-height: var(--finity-line-normal);
+
+  text-align: center;
+}
+
+.flow-amount-section.has-error {
+  border-color: var(--finity-error);
+}
+
+.flow-amount-section.has-error:focus-within {
+  box-shadow: 0 0 0 4px var(--finity-error-soft);
+}
+
+/* ============================================
+   07. INFORMAÇÕES DO FORMULÁRIO
+   ============================================ */
+
+.flow-fields-section {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+
+  gap: var(--finity-space-5);
+}
+
+.flow-fields-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  align-items: start;
+
+  gap: 20px 16px;
+}
+
+.flow-field {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+
+  gap: 7px;
+}
+
+.flow-field-full {
+  grid-column: 1 / -1;
+}
+
+.flow-field > label,
+.flow-field .finity-select-label {
+  color: var(--finity-text);
+
+  font-size: var(--finity-font-sm);
+  font-weight: var(--finity-weight-medium);
+  line-height: var(--finity-line-normal);
+}
+
+.flow-required {
+  color: var(--finity-error-text);
+}
+
+.flow-field-hint {
+  color: var(--finity-secondary-text);
+
+  font-size: var(--finity-font-xs);
+  line-height: var(--finity-line-normal);
+}
+
+/* ============================================
+   08. INPUTS E TEXTAREA
+   ============================================ */
+
+.flow-input,
+.flow-textarea {
+  display: block;
+
+  width: 100%;
+  min-width: 0;
+
+  border: 1px solid var(--finity-border);
+  border-radius: var(--finity-radius-md);
+
+  background: var(--finity-surface);
+  color: var(--finity-text);
+
+  font-family: inherit;
+  font-size: var(--finity-font-md);
+  line-height: var(--finity-line-normal);
+
+  transition:
+    border-color var(--finity-transition),
+    box-shadow var(--finity-transition),
+    background-color var(--finity-transition);
+}
+
+.flow-input {
+  min-height: 46px;
+
+  padding: 0 13px;
+}
+
+.flow-textarea {
+  min-height: 96px;
+
+  padding: 12px 13px;
+
+  resize: vertical;
+}
+
+.flow-input::placeholder,
+.flow-textarea::placeholder {
+  color: var(--finity-placeholder);
+}
+
+.flow-input:hover:not(:disabled),
+.flow-textarea:hover:not(:disabled) {
+  border-color: var(--finity-border-hover);
+}
+
+.flow-input:focus,
+.flow-textarea:focus {
+  border-color: var(--finity-primary);
+
+  outline: none;
+
+  box-shadow: 0 0 0 3px var(--finity-focus-ring);
+}
+
+.flow-input:disabled,
+.flow-textarea:disabled {
+  background: var(--finity-surface-disabled);
+
+  opacity: 0.7;
+
+  cursor: not-allowed;
+}
+
+.flow-input[type="date"]::-webkit-calendar-picker-indicator {
+  opacity: 0.65;
+  cursor: pointer;
+}
+
+/* Select compartilhado */
+
+.financial-flow-page .finity-select-trigger {
+  min-height: 46px;
+
+  font-size: var(--finity-font-md);
+}
+
+.financial-flow-page .finity-select-menu {
+  max-height: 260px;
+}
+
+/* ============================================
+   09. VALIDAÇÃO DOS CAMPOS
+   ============================================ */
+
+.flow-input[aria-invalid="true"],
+.flow-textarea[aria-invalid="true"] {
+  border-color: var(--finity-error);
+}
+
+.flow-input[aria-invalid="true"]:focus,
+.flow-textarea[aria-invalid="true"]:focus {
+  box-shadow: 0 0 0 3px var(--finity-error-soft);
+}
+
+.flow-field-error {
+  display: flex;
+  align-items: flex-start;
+
+  gap: 5px;
+
+  color: var(--finity-error-text);
+
+  font-size: var(--finity-font-xs);
+  line-height: var(--finity-line-normal);
+}
+
+.flow-field-error svg {
+  flex-shrink: 0;
+
+  margin-top: 2px;
+}
+
+.flow-description-footer {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  gap: var(--finity-space-3);
+}
+
+.flow-character-count {
+  flex-shrink: 0;
+
+  margin-left: auto;
+
+  color: var(--finity-secondary-text);
+
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ============================================
+   10. CARTÃO FINANCEIRO — FINITY FLOW
+   ============================================ */
+
+.flow-preview-card {
+  position: relative;
+  isolation: isolate;
+
+  min-width: 0;
+
+  padding: 24px;
+
+  overflow: hidden;
+
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--finity-radius-2xl);
+
+  background:
+    radial-gradient(
+      ellipse at 100% 0%,
+      rgba(180, 160, 255, 0.2),
+      transparent 60%
+    ),
+    linear-gradient(
+      135deg,
+      var(--flow-gradient-start) 0%,
+      #382694 55%,
+      var(--flow-gradient-end) 100%
+    );
+
+  color: var(--flow-preview-text);
+
+  box-shadow:
+    0 12px 28px rgba(48, 37, 128, 0.18);
+}
+
+.flow-preview-content {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+}
+
+/* ============================================
+   11. GEOMETRIA DECORATIVA
+   ============================================ */
+
+.flow-preview-decoration {
+  position: absolute;
+  inset: 0;
+
+  z-index: 0;
+
+  overflow: hidden;
+
+  pointer-events: none;
+}
+
+.flow-preview-ring {
+  position: absolute;
+
+  display: block;
+
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+}
+
+.flow-preview-ring.ring-one {
+  top: -100px;
+  right: -90px;
+
+  width: 270px;
+  height: 270px;
+}
+
+.flow-preview-ring.ring-two {
+  top: -76px;
+  right: -66px;
+
+  width: 222px;
+  height: 222px;
+}
+
+.flow-preview-symbol {
+  position: absolute;
+
+  top: 54px;
+  right: -22px;
+
+  width: 160px;
+  height: 160px;
+
+  color: #b4a0ff;
+
+  opacity: 0.22;
+
+  transform: rotate(-8deg);
+
+  transition:
+    transform 600ms var(--finity-ease-smooth);
+}
+
+.flow-preview-card:hover .flow-preview-symbol {
+  transform: rotate(0deg) scale(1.04);
+}
+
+/* ============================================
+   12. MARCA DO CARTÃO
+   ============================================ */
+
+.flow-preview-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: var(--finity-space-3);
+
+  margin-bottom: 30px;
+}
+
+.flow-preview-brand {
+  color: var(--flow-preview-text);
+
+  font-size: 27px;
+  font-weight: var(--finity-weight-bold);
+  line-height: 1;
+
+  letter-spacing: -1.6px;
+}
+
+.flow-preview-brand span {
+  color: #b4a0ff;
+}
+
+.flow-preview-edition {
+  color: var(--flow-preview-muted);
+
+  font-size: 10px;
+  font-weight: var(--finity-weight-semibold);
+
+  letter-spacing: 2.8px;
+  text-transform: uppercase;
+}
+
+/* ============================================
+   13. TIPO E VALOR DO CARTÃO
+   ============================================ */
+
+.flow-preview-main {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+
+  gap: 12px;
+}
+
+.flow-preview-type {
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+}
+
+.flow-preview-type.income {
+  --preview-type-color: #a7f3c5;
+  --preview-type-icon: #16743f;
+  --preview-type-background: #e8f7ee;
+}
+
+.flow-preview-type.expense {
+  --preview-type-color: #ffc0c0;
+  --preview-type-icon: #b42318;
+  --preview-type-background: #fdecec;
+}
+
+.flow-preview-type-icon {
+  display: grid;
+  place-items: center;
+
+  flex-shrink: 0;
+
+  width: 36px;
+  height: 36px;
+
+  border-radius: 10px;
+
+  background: var(--preview-type-background);
+  color: var(--preview-type-icon);
+
+  transition:
+    background-color var(--finity-transition),
+    color var(--finity-transition);
+}
+
+.flow-preview-type-label {
+  color: var(--preview-type-color);
+
+  font-size: var(--finity-font-sm);
+  font-weight: var(--finity-weight-medium);
+}
+
+.flow-preview-amount {
+  display: flex;
+  align-items: baseline;
+
+  min-width: 0;
+
+  gap: 7px;
+
+  color: var(--flow-preview-text);
+
+  font-variant-numeric: tabular-nums;
+}
+
+.flow-preview-amount strong {
+  min-width: 0;
+
+  font-size: clamp(25px, 2.4vw, 36px);
+  font-weight: var(--finity-weight-bold);
+  line-height: 1.2;
+
+  letter-spacing: -1.3px;
+
+  overflow-wrap: anywhere;
+}
+
+.flow-preview-sign {
+  flex-shrink: 0;
+
+  font-size: 25px;
+  font-weight: var(--finity-weight-medium);
+}
+
+.flow-preview-category {
+  margin: 0;
+
+  color: var(--flow-preview-muted);
+
+  font-size: var(--finity-font-sm);
+  line-height: var(--finity-line-normal);
+
+  overflow-wrap: anywhere;
+}
+
+/* ============================================
+   14. DETALHES DO CARTÃO
+   ============================================ */
+
+.flow-preview-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  gap: 20px 16px;
+
+  margin: 24px 0 0;
+  padding: 22px 0 0;
+
+  border-top: 1px solid rgba(255, 255, 255, 0.17);
+}
+
+.flow-preview-detail {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+
+  gap: 6px;
+}
+
+.flow-preview-detail.is-full-width {
+  grid-column: 1 / -1;
+}
+
+.flow-preview-detail dt {
+  color: var(--flow-preview-muted);
+
+  font-size: 11px;
+  font-weight: var(--finity-weight-regular);
+}
+
+.flow-preview-detail dd {
+  margin: 0;
+
+  color: var(--flow-preview-text);
+
+  font-size: var(--finity-font-sm);
+  font-weight: var(--finity-weight-medium);
+  line-height: var(--finity-line-normal);
+
+  overflow-wrap: anywhere;
+}
+
+/* ============================================
+   15. INDICADOR DE PREENCHIMENTO
+   ============================================ */
+
+.flow-progress-card {
+  --progress-color: var(--finity-primary);
+  --progress-soft: var(--finity-primary-soft);
+
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+
+  gap: 16px;
+  padding: 20px;
+
+  border: 1px solid var(--finity-border);
+  border-radius: var(--finity-radius-lg);
+
+  background: var(--finity-surface);
+
+  box-shadow: var(--finity-shadow-xs);
+
+  transition: border-color var(--finity-transition);
+}
+
+.flow-progress-card.is-complete {
+  --progress-color: var(--finity-success-text);
+  --progress-soft: var(--finity-success-soft);
+
+  border-color: var(--finity-success-border);
+}
+
+.flow-progress-header {
+  display: flex;
+  align-items: center;
+
+  min-width: 0;
+
+  gap: 12px;
+}
+
+.flow-progress-icon {
+  display: grid;
+  place-items: center;
+
+  flex-shrink: 0;
+
+  width: 40px;
+  height: 40px;
+
+  border-radius: var(--finity-radius-md);
+
+  background: var(--progress-soft);
+  color: var(--progress-color);
+
+  transition:
+    background-color var(--finity-transition-slow),
+    color var(--finity-transition-slow);
+}
+
+.flow-progress-heading {
+  flex: 1;
+
+  min-width: 0;
+}
+
+.flow-progress-heading h2 {
+  margin: 0 0 4px;
+
+  color: var(--finity-text);
+
+  font-size: var(--finity-font-sm);
+  font-weight: var(--finity-weight-semibold);
+  line-height: var(--finity-line-normal);
+}
+
+.flow-progress-heading p {
+  margin: 0;
+
+  color: var(--finity-secondary-text);
+
+  font-size: 11px;
+  line-height: var(--finity-line-normal);
+}
+
+.flow-progress-percentage {
+  flex-shrink: 0;
+
+  color: var(--progress-color);
+
+  font-size: var(--finity-font-xl);
+  font-weight: var(--finity-weight-bold);
+  font-variant-numeric: tabular-nums;
+
+  letter-spacing: -0.5px;
+
+  transition: color var(--finity-transition-slow);
+}
+
+/* ============================================
+   16. BARRA DE PROGRESSO
+   ============================================ */
+
+.flow-progress-track {
+  width: 100%;
+  height: 7px;
+
+  overflow: hidden;
+
+  border-radius: var(--finity-radius-full);
+
+  background: var(--progress-soft);
+
+  transition: background-color 400ms ease;
+}
+
+.flow-progress-fill {
+  height: 100%;
+
+  border-radius: inherit;
+
+  background: var(--progress-color);
+
+  transition:
+    width 450ms var(--finity-ease-smooth),
+    background-color 400ms ease;
+}
+
+.flow-progress-message {
+  display: flex;
+  align-items: flex-start;
+
+  gap: 7px;
+
+  color: var(--finity-secondary-text);
+
+  transition: color var(--finity-transition);
+}
+
+.flow-progress-message svg {
+  flex-shrink: 0;
+
+  margin-top: 2px;
+}
+
+.flow-progress-message p {
+  margin: 0;
+
+  font-size: var(--finity-font-xs);
+  line-height: var(--finity-line-normal);
+}
+
+.flow-progress-card.is-complete .flow-progress-message {
+  color: var(--finity-success-text);
+}
+
+/* ============================================
+   17. AVISO DE PREPARAÇÃO
+   ============================================ */
+
+.flow-preparation-notice {
+  display: flex;
+  align-items: flex-start;
+
+  gap: 12px;
+  padding: 16px;
+
+  border: 1px solid var(--finity-info-border);
+  border-radius: var(--finity-radius-lg);
+
+  background: var(--finity-info-soft);
+}
+
+.flow-notice-icon {
+  display: grid;
+  place-items: center;
+
+  flex-shrink: 0;
+
+  width: 32px;
+  height: 32px;
+
+  border-radius: var(--finity-radius-md);
+
+  background: var(--finity-surface);
+  color: var(--finity-info-text);
+}
+
+.flow-notice-content {
+  min-width: 0;
+}
+
+.flow-notice-content h2 {
+  margin: 0 0 5px;
+
+  color: var(--finity-info-text);
+
+  font-size: var(--finity-font-sm);
+  font-weight: var(--finity-weight-semibold);
+}
+
+.flow-notice-content p {
+  margin: 0;
+
+  color: var(--finity-info-text);
+
+  font-size: var(--finity-font-xs);
+  line-height: var(--finity-line-relaxed);
+}
+
+/* ============================================
+   18. ORIENTAÇÃO FINANCEIRA
+   ============================================ */
+
+.flow-financial-guidance {
+  display: flex;
+  align-items: flex-start;
+
+  gap: 9px;
+  padding: 12px 14px;
+
+  border-radius: var(--finity-radius-md);
+
+  background: var(--finity-background);
+  color: var(--finity-secondary-text);
+}
+
+.flow-financial-guidance svg {
+  flex-shrink: 0;
+
+  margin-top: 2px;
+}
+
+.flow-financial-guidance p {
+  margin: 0;
+
+  font-size: var(--finity-font-xs);
+  line-height: var(--finity-line-normal);
+}
+
+/* ============================================
+   19. FEEDBACK DA VALIDAÇÃO
+   ============================================ */
+
+.flow-validation-feedback {
+  display: flex;
+  align-items: flex-start;
+
+  gap: 12px;
+  padding: 16px;
+
+  border: 1px solid;
+  border-radius: var(--finity-radius-lg);
+
+  animation:
+    finity-slide-up
+    var(--finity-duration-slow)
+    var(--finity-ease-smooth)
+    both;
+}
+
+.flow-validation-feedback.is-success {
+  border-color: var(--finity-success-border);
+
+  background: var(--finity-success-soft);
+  color: var(--finity-success-text);
+}
+
+.flow-validation-feedback.is-error {
+  border-color: var(--finity-error-border);
+
+  background: var(--finity-error-soft);
+  color: var(--finity-error-text);
+}
+
+.flow-validation-feedback > svg {
+  flex-shrink: 0;
+}
+
+.flow-validation-feedback strong {
+  font-size: var(--finity-font-sm);
+  font-weight: var(--finity-weight-semibold);
+}
+
+.flow-validation-feedback p {
+  margin: 5px 0 0;
+
+  font-size: var(--finity-font-xs);
+  line-height: var(--finity-line-normal);
+}
+
+/* ============================================
+   20. AÇÕES DO FORMULÁRIO
+   ============================================ */
+
+.flow-form-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+
+  gap: 12px;
+
+  padding-top: 22px;
+
+  border-top: 1px solid var(--finity-divider);
+}
+
+.flow-primary-button,
+.flow-secondary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 46px;
+
+  gap: 10px;
+  padding: 0 20px;
+
+  border: 1px solid transparent;
+  border-radius: var(--finity-radius-md);
+
+  font-family: inherit;
+  font-size: var(--finity-font-sm);
+  font-weight: var(--finity-weight-semibold);
+
+  text-decoration: none;
+
+  cursor: pointer;
+
+  transition:
+    background-color var(--finity-transition),
+    border-color var(--finity-transition),
+    color var(--finity-transition),
+    box-shadow var(--finity-transition),
+    transform var(--finity-transition-fast);
+}
+
+.flow-primary-button {
+  background: var(--finity-primary);
+  color: var(--finity-on-primary);
+
+  box-shadow:
+    0 3px 8px var(--finity-focus-ring);
+}
+
+.flow-primary-button:hover:not(:disabled) {
+  background: var(--finity-primary-hover);
+
+  box-shadow: var(--finity-shadow-md);
+
+  transform: translateY(-1px);
+}
+
+.flow-primary-button svg {
+  flex-shrink: 0;
+
+  transition: transform var(--finity-transition);
+}
+
+.flow-primary-button:hover:not(:disabled) svg {
+  transform: translateX(3px);
+}
+
+.flow-secondary-button {
+  border-color: var(--finity-border);
+
+  background: var(--finity-surface);
+  color: var(--finity-secondary-text);
+}
+
+.flow-secondary-button:hover {
+  border-color: var(--finity-border-hover);
+
+  background: var(--finity-surface-hover);
+  color: var(--finity-text);
+}
+
+.flow-primary-button:active:not(:disabled),
+.flow-secondary-button:active {
+  transform: scale(0.98);
+}
+
+.flow-primary-button:disabled {
+  opacity: 0.5;
+
+  box-shadow: none;
+
+  cursor: not-allowed;
+}
+
+/* ============================================
+   21. SKELETON
+   ============================================ */
+
+.flow-skeleton-card {
+  gap: 20px;
+}
+
+.flow-skeleton-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  gap: 16px;
+}
+
+.flow-skeleton-field {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+
+  gap: 8px;
+}
+
+.flow-layout[aria-busy="true"] .flow-aside {
+  display: flex;
+  flex-direction: column;
+
+  gap: var(--finity-space-4);
+}
+
+/* ============================================
+   22. RESPONSIVIDADE — DESKTOP COMPACTO
+   ============================================ */
+
+@media (max-width: 1280px) {
+  .financial-flow-page {
+    --flow-card-padding: 24px;
+    --flow-section-gap: 24px;
+  }
+
+  .flow-layout {
+    grid-template-columns:
+      minmax(0, 1.5fr)
+      minmax(280px, 1fr);
+
+    gap: 20px;
+  }
+
+  .flow-preview-card {
+    padding: 22px;
+  }
+
+  .flow-type-option {
+    gap: 8px;
+    padding: 10px;
+  }
+
+  .flow-type-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .flow-progress-card {
+    padding: 16px;
+  }
+}
+
+/* ============================================
+   23. RESPONSIVIDADE — TABLET
+   ============================================ */
+
+@media (max-width: 1100px) {
+  .flow-type-text small {
+    display: none;
+  }
+
+  .flow-type-option {
+    min-height: 62px;
+  }
+
+  .flow-progress-header {
+    gap: 9px;
+  }
+
+  .flow-progress-icon {
+    width: 34px;
+    height: 34px;
+  }
+
+  .flow-progress-percentage {
+    font-size: var(--finity-font-lg);
+  }
+}
+
+@media (max-width: 1000px) {
+  .flow-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .flow-aside {
+    position: static;
+  }
+
+  .flow-aside-content {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    align-items: start;
+  }
+
+  .flow-preview-card {
+    grid-row: span 2;
+  }
+
+  .flow-type-text small {
+    display: block;
+  }
+
+  .flow-amount-input {
+    font-size: 42px;
+  }
+}
+
+/* ============================================
+   24. RESPONSIVIDADE — MOBILE
+   ============================================ */
+
+@media (max-width: 700px) {
+  .financial-flow-page {
+    --flow-card-padding: 18px;
+    --flow-section-gap: 22px;
+
+    gap: 18px;
+  }
+
+  .flow-heading-content h1 {
+    font-size: var(--finity-font-2xl);
+  }
+
+  .flow-heading-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .flow-fields-grid,
+  .flow-aside-content {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .flow-preview-card {
+    grid-row: auto;
+  }
+
+  .flow-type-text small {
+    display: none;
+  }
+
+  .flow-amount-section {
+    min-height: 150px;
+  }
+
+  .flow-amount-input {
+    font-size: 36px;
+  }
+
+  .flow-currency-symbol {
+    font-size: 24px;
+  }
+
+  .flow-preview-amount strong {
+    font-size: 32px;
+  }
+
+  .flow-form-actions {
+    flex-wrap: wrap;
+  }
+
+  .flow-primary-button,
+  .flow-secondary-button {
+    flex: 1;
+  }
+}
+
+@media (max-width: 420px) {
+  .financial-flow-page {
+    --flow-card-padding: 14px;
+  }
+
+  .flow-type-option {
+    gap: 6px;
+    padding: 8px;
+  }
+
+  .flow-type-icon {
+    width: 30px;
+    height: 30px;
+  }
+
+  .flow-type-icon svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .flow-type-indicator {
+    width: 16px;
+    height: 16px;
+  }
+
+  .flow-amount-input {
+    font-size: 28px;
+  }
+
+  .flow-preview-card {
+    padding: 18px;
+  }
+
+  .flow-preview-amount strong {
+    font-size: 27px;
+  }
+
+  .flow-preview-details {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .flow-form-actions {
+    flex-direction: column-reverse;
+  }
+
+  .flow-primary-button,
+  .flow-secondary-button {
+    width: 100%;
+  }
+}
+
+/* ============================================
+   25. ACESSIBILIDADE E MOVIMENTO REDUZIDO
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .financial-flow-page *,
+  .financial-flow-page *::before,
+  .financial-flow-page *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .flow-preview-card:hover .flow-preview-symbol,
+  .flow-type-option:active,
+  .flow-primary-button:hover:not(:disabled),
+  .flow-primary-button:active:not(:disabled),
+  .flow-secondary-button:active,
+  .flow-primary-button:hover:not(:disabled) svg {
+    transform: none;
+  }
+}
