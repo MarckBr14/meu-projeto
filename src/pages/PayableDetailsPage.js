@@ -1,7 +1,8 @@
-
 import {
   useCallback,
   useMemo,
+  useState,
+  useRef,
 } from "react";
 
 import {
@@ -25,11 +26,13 @@ import {
   Clock3,
   Ban,
   Info,
-  Receipt,
   SearchX,
 } from "lucide-react";
 
 import ApiFeedback from "../components/api/ApiFeedback";
+import PaymentModal from "../components/finance/PaymentModal";
+import PaymentHistory from "../components/finance/PaymentHistory";
+import Toast from "../components/ui/Toast";
 
 import useApiResource from "../hooks/useApiResource";
 
@@ -76,7 +79,9 @@ function normalizeText(value) {
 }
 
 function formatDateTime(value) {
-  if (!value) return "Não informado";
+  if (!value) {
+    return "Não informado";
+  }
 
   const date = new Date(value);
 
@@ -107,7 +112,9 @@ function getTodayKey() {
 }
 
 function getDateKey(value) {
-  if (!value) return "";
+  if (!value) {
+    return "";
+  }
 
   return (
     String(value).match(
@@ -116,10 +123,30 @@ function getDateKey(value) {
   );
 }
 
+function isValidDate(value) {
+  if (
+    typeof value !== "string" ||
+    !/^\d{4}-\d{2}-\d{2}$/.test(value)
+  ) {
+    return false;
+  }
+
+  const date = new Date(
+    `${value}T00:00:00Z`
+  );
+
+  return (
+    !Number.isNaN(date.getTime()) &&
+    date.toISOString().slice(0, 10) === value
+  );
+}
+
 function getDaysUntilDue(value) {
   const dateKey = getDateKey(value);
 
-  if (!dateKey) return null;
+  if (!isValidDate(dateKey)) {
+    return null;
+  }
 
   const due = Date.parse(
     `${dateKey}T00:00:00Z`
@@ -128,13 +155,6 @@ function getDaysUntilDue(value) {
   const today = Date.parse(
     `${getTodayKey()}T00:00:00Z`
   );
-
-  if (
-    !Number.isFinite(due) ||
-    !Number.isFinite(today)
-  ) {
-    return null;
-  }
 
   return Math.round(
     (due - today) / 86400000
@@ -162,6 +182,20 @@ function getOptionalAmount(value) {
     : null;
 }
 
+function toCents(value) {
+  const amount = getOptionalAmount(value);
+
+  if (amount === null) {
+    return null;
+  }
+
+  const cents = Math.round(amount * 100);
+
+  return Number.isSafeInteger(cents)
+    ? cents
+    : null;
+}
+
 function getFinancialValues(account) {
   return {
     originalAmount: getOptionalAmount(
@@ -169,16 +203,12 @@ function getFinancialValues(account) {
     ),
 
     paidAmount: getOptionalAmount(
-      account.totalPago ??
-      account.valorPago
+      account.totalPago
     ),
 
-    pendingBalance: account.cancelada
-      ? null
-      : getOptionalAmount(
-          account.saldoPendente ??
-          account.saldoAberto
-        ),
+    pendingBalance: getOptionalAmount(
+      account.saldoPendente
+    ),
   };
 }
 
@@ -195,15 +225,7 @@ function formatOptionalCurrency(value) {
 
 function getPayableStatus(account) {
   const state = normalizeText(
-    account.situacao ??
-    account.statusConta
-  );
-
-  const { pendingBalance } =
-    getFinancialValues(account);
-
-  const daysUntilDue = getDaysUntilDue(
-    account.dataVencimento
+    account.situacao
   );
 
   if (
@@ -217,88 +239,189 @@ function getPayableStatus(account) {
     };
   }
 
+  switch (state) {
+    case "paga":
+    case "quitada":
+      return {
+        label: "Paga",
+        className: "complete",
+        group: "Paga",
+      };
+
+    case "parcial":
+      return {
+        label: "Parcial",
+        className: "pending",
+        group: "Parcial",
+      };
+
+    case "vencida":
+      return {
+        label: "Vencida",
+        className: "overdue",
+        group: "Vencida",
+      };
+
+    case "pendente":
+      return {
+        label: "Pendente",
+        className: "pending",
+        group: "Pendente",
+      };
+
+    case "a vencer":
+      return {
+        label: "A vencer",
+        className: "pending",
+        group: "AVencer",
+      };
+
+    default:
+      return {
+        label:
+          account.situacao ||
+          "Não apurado",
+
+        className: "unknown",
+        group: "NaoApurado",
+      };
+  }
+}
+
+// ============================================
+// DISPONIBILIDADE DO PAGAMENTO
+// ============================================
+
+function getPaymentAvailability({
+  account,
+  financial,
+  status,
+}) {
+  if (!account || !financial || !status) {
+    return {
+      enabled: false,
+      reason: "Conta indisponível",
+    };
+  }
+
   if (
-    state === "paga" ||
-    state === "quitada" ||
-    pendingBalance === 0
+    account.cancelada ||
+    status.group === "Cancelada"
   ) {
     return {
-      label: "Paga",
-      className: "complete",
-      group: "Paga",
+      enabled: false,
+      reason: "Conta cancelada",
     };
   }
 
-  const hasPaymentInformation =
-    pendingBalance !== null ||
-    [
-      "pendente",
-      "parcial",
-      "vencida",
-      "a vencer",
-    ].includes(state);
-
-  if (!hasPaymentInformation) {
+  if (status.group === "Paga") {
     return {
-      label: "Não apurado",
-      className: "unknown",
-      group: "NaoApurado",
+      enabled: false,
+      reason: "Conta quitada",
+    };
+  }
+
+  if (status.group === "NaoApurado") {
+    return {
+      enabled: false,
+      reason: "Situação financeira não confirmada",
+    };
+  }
+
+  const balance = toCents(
+    financial.pendingBalance
+  );
+
+  if (balance === null) {
+    return {
+      enabled: false,
+      reason: "Saldo pendente indisponível",
+    };
+  }
+
+  if (balance <= 0) {
+    return {
+      enabled: false,
+      reason: "Conta sem saldo pendente",
     };
   }
 
   if (
-    state === "vencida" ||
-    (
-      daysUntilDue !== null &&
-      daysUntilDue < 0
+    !isValidId(
+      Number(account.idCategoria)
     )
   ) {
     return {
-      label: "Vencida",
-      className: "overdue",
-      group: "Vencida",
-    };
-  }
-
-  if (state === "parcial") {
-    return {
-      label: "Parcial",
-      className: "pending",
-      group: "Parcial",
-    };
-  }
-
-  if (daysUntilDue === 0) {
-    return {
-      label: "Vence hoje",
-      className: "pending",
-      group: "VenceHoje",
-    };
-  }
-
-  if (daysUntilDue === 1) {
-    return {
-      label: "Vence amanhã",
-      className: "pending",
-      group: "AVencer",
+      enabled: false,
+      reason: "Categoria inválida",
     };
   }
 
   if (
-    daysUntilDue !== null &&
-    daysUntilDue > 1
+    typeof finityApi.registerPayment !== "function"
   ) {
     return {
-      label: `Faltam ${daysUntilDue} dias`,
-      className: "pending",
-      group: "AVencer",
+      enabled: false,
+      reason: "Serviço de pagamento indisponível",
     };
   }
 
   return {
-    label: "Pendente",
-    className: "pending",
-    group: "Pendente",
+    enabled: true,
+    reason: "Registrar pagamento realizado",
+  };
+}
+
+// ============================================
+// VALIDAÇÃO DO PAGAMENTO
+// ============================================
+
+function validatePaymentPayload(
+  payload,
+  pendingBalance
+) {
+  const amountCents = toCents(
+    payload?.valorPago
+  );
+
+  const balanceCents = toCents(
+    pendingBalance
+  );
+
+  if (
+    amountCents === null ||
+    balanceCents === null ||
+    amountCents <= 0
+  ) {
+    throw new Error(
+      "Informe um valor de pagamento válido."
+    );
+  }
+
+  if (amountCents > balanceCents) {
+    throw new Error(
+      "O pagamento não pode ultrapassar o saldo pendente."
+    );
+  }
+
+  const paymentDate =
+    payload?.dataPagamento;
+
+  if (!isValidDate(paymentDate)) {
+    throw new Error(
+      "Informe uma data de pagamento válida."
+    );
+  }
+
+  if (paymentDate > getTodayKey()) {
+    throw new Error(
+      "A data do pagamento não pode ser futura."
+    );
+  }
+
+  return {
+    valorPago: amountCents / 100,
+    dataPagamento: paymentDate,
   };
 }
 
@@ -313,10 +436,7 @@ function findCompanyItem(
 ) {
   return asArray(collection).find(
     (item) =>
-      belongsToCompany(
-        item,
-        companyId
-      ) &&
+      belongsToCompany(item, companyId) &&
       String(item.id) === String(id)
   );
 }
@@ -341,9 +461,7 @@ function getRelatedName(
 // CARREGAMENTO DOS DADOS
 // ============================================
 
-async function loadOptionalResource(
-  request
-) {
+async function loadOptionalResource(request) {
   try {
     return await request();
   } catch (error) {
@@ -352,6 +470,57 @@ async function loadOptionalResource(
     }
 
     return null;
+  }
+}
+
+async function loadPaymentHistory({
+  id,
+  companyId,
+  signal,
+}) {
+  try {
+    const response = await finityApi.payments(
+      id,
+      { signal }
+    );
+
+    if (!Array.isArray(response)) {
+      throw new Error(
+        "Formato de histórico inválido."
+      );
+    }
+
+    const hasInvalidPayment = response.some(
+      (payment) =>
+        !belongsToCompany(
+          payment,
+          companyId
+        ) ||
+        Number(payment.idContaPagar) !== id
+    );
+
+    if (hasInvalidPayment) {
+      throw new Error(
+        "O histórico retornou registros incompatíveis com esta conta."
+      );
+    }
+
+    return {
+      payments: response,
+      paymentsError: null,
+    };
+  } catch (error) {
+    if (error?.name === "AbortError") {
+      throw error;
+    }
+
+    return {
+      payments: null,
+
+      paymentsError:
+        error?.message ||
+        "Não foi possível carregar os pagamentos.",
+    };
   }
 }
 
@@ -378,21 +547,35 @@ async function loadPageData({
     );
   }
 
-  const [categories, centers] =
-    await Promise.all([
-      loadOptionalResource(() =>
-        finityApi.categories({ signal })
-      ),
+  const [
+    categories,
+    centers,
+    paymentHistory,
+  ] = await Promise.all([
+    loadOptionalResource(() =>
+      finityApi.categories({ signal })
+    ),
 
-      loadOptionalResource(() =>
-        finityApi.costCenters({ signal })
-      ),
-    ]);
+    loadOptionalResource(() =>
+      finityApi.costCenters({ signal })
+    ),
+
+    loadPaymentHistory({
+      id,
+      companyId,
+      signal,
+    }),
+  ]);
 
   return {
     account,
     categories,
     centers,
+
+    payments: paymentHistory.payments,
+
+    paymentsError:
+      paymentHistory.paymentsError,
 
     partialData:
       categories === null ||
@@ -580,9 +763,9 @@ function PayableFinancialSummary({
           <Info size={16} />
 
           <span>
-            Algumas informações financeiras
-            ainda não são disponibilizadas
-            pela API.
+            Não foi possível obter todas
+            as informações financeiras
+            desta conta.
           </span>
         </div>
       )}
@@ -715,9 +898,7 @@ function PayableInformation({
 function CancellationNotice({
   status,
 }) {
-  if (
-    status.group !== "Cancelada"
-  ) {
+  if (status.group !== "Cancelada") {
     return null;
   }
 
@@ -744,15 +925,14 @@ function CancellationNotice({
 function PayableQuickActions({
   account,
   status,
+  paymentAvailability,
+  onRegisterPayment,
   onPrint,
 }) {
   const navigate = useNavigate();
 
   const cancelled =
     status.group === "Cancelada";
-
-  const paid =
-    status.group === "Paga";
 
   return (
     <section className="form-card quick-actions">
@@ -765,7 +945,7 @@ function PayableQuickActions({
         disabled={cancelled}
         onClick={() =>
           navigate(
-            `/contas-a-pagar/${account.id}/editar`
+            `${PAYABLES_ROUTE}/${account.id}/editar`
           )
         }
       >
@@ -786,20 +966,19 @@ function PayableQuickActions({
 
       <button
         type="button"
-        disabled
-        title="Integração de pagamentos em preparação"
+        disabled={!paymentAvailability.enabled}
+        title={paymentAvailability.reason}
+        onClick={onRegisterPayment}
       >
         <Banknote size={18} />
 
         <span>
-          <strong>Registrar pagamento</strong>
+          <strong>
+            Registrar pagamento
+          </strong>
 
           <small>
-            {cancelled
-              ? "Conta cancelada"
-              : paid
-                ? "Conta quitada"
-                : "Em preparação"}
+            {paymentAvailability.reason}
           </small>
         </span>
       </button>
@@ -886,9 +1065,7 @@ function PayableHistory({
           </span>
 
           <div>
-            <strong>
-              Conta cancelada
-            </strong>
+            <strong>Conta cancelada</strong>
 
             <small>
               {account.dataCancelamento
@@ -905,41 +1082,6 @@ function PayableHistory({
         São exibidos somente os eventos
         disponibilizados pela API.
       </p>
-    </section>
-  );
-}
-
-// ============================================
-// COMPONENTE: HISTÓRICO DE PAGAMENTOS
-// ============================================
-
-function PaymentHistory() {
-  return (
-    <section className="form-card payable-payment-history">
-      <h2>
-        <Receipt size={18} />
-        Histórico de pagamentos
-      </h2>
-
-      <p className="form-hint">
-        Consulte os pagamentos vinculados
-        a esta conta.
-      </p>
-
-      <div className="finity-empty-state">
-        <div className="finity-empty-icon">
-          <Receipt size={28} />
-        </div>
-
-        <h3>
-          Informações indisponíveis
-        </h3>
-
-        <p>
-          O histórico será disponibilizado
-          após a integração dos pagamentos.
-        </p>
-      </div>
     </section>
   );
 }
@@ -977,52 +1119,45 @@ function PayableEmptyState() {
 }
 
 // ============================================
-// PÁGINA PRINCIPAL
+// COMPONENTE: DETALHES DA CONTA
 // ============================================
 
-export default function PayableDetailsPage() {
-  const { id: routeId } = useParams();
+function PayableDetailsContent({
+  id,
+  companyId,
+}) {
+  // ==========================================
+  // ESTADOS DA INTERFACE
+  // ==========================================
 
-  const session = getSession();
+  const [paymentOpen, setPaymentOpen] =
+    useState(false);
 
-  const companyId = Number(
-    session?.idEmpresa
-  );
+  const [toast, setToast] =
+    useState(null);
 
-  const id = Number(routeId);
+  const [paymentSaving, setPaymentSaving] =
+    useState(false);
 
-  const validCompany =
-    isValidId(companyId);
+  const [awaitingRefresh, setAwaitingRefresh] =
+    useState(false);
 
-  const validAccountId =
-    /^\d+$/.test(routeId || "") &&
-    isValidId(id);
+  const paymentLock = useRef(false);
+
+  const previousData = useRef(null);
 
   // ==========================================
   // CARREGAMENTO
   // ==========================================
 
   const loader = useCallback(
-    ({ signal }) => {
-      if (
-        !validCompany ||
-        !validAccountId
-      ) {
-        return Promise.resolve(null);
-      }
-
-      return loadPageData({
+    ({ signal }) =>
+      loadPageData({
         id,
         companyId,
         signal,
-      });
-    },
-    [
-      id,
-      companyId,
-      validCompany,
-      validAccountId,
-    ]
+      }),
+    [id, companyId]
   );
 
   const {
@@ -1040,8 +1175,6 @@ export default function PayableDetailsPage() {
     const item = data?.account;
 
     if (
-      !validCompany ||
-      !validAccountId ||
       !item ||
       Number(item.id) !== id ||
       !belongsToCompany(
@@ -1053,13 +1186,7 @@ export default function PayableDetailsPage() {
     }
 
     return item;
-  }, [
-    data,
-    id,
-    companyId,
-    validCompany,
-    validAccountId,
-  ]);
+  }, [data, id, companyId]);
 
   // ==========================================
   // CATEGORIA E CENTRO DE CUSTO
@@ -1127,25 +1254,225 @@ export default function PayableDetailsPage() {
   // CONTROLE DA INTERFACE
   // ==========================================
 
-  const pageError = !validCompany
-    ? "Sua sessão não foi identificada. Faça login novamente."
-    : !validAccountId
-      ? "Identificação da conta inválida."
-      : error;
-
   const showAccount =
     !loading &&
-    !pageError &&
+    !error &&
     Boolean(
       account &&
       financial &&
       status
     );
 
+  const refreshingAfterPayment =
+    awaitingRefresh &&
+    data === previousData.current;
+
+  const paymentAvailability =
+    paymentSaving ||
+    refreshingAfterPayment ||
+    loading
+      ? {
+          enabled: false,
+          reason: "Atualizando informações",
+        }
+      : getPaymentAvailability({
+          account,
+          financial,
+          status,
+        });
+
+  // ==========================================
+  // NOTIFICAÇÕES
+  // ==========================================
+
+  const closeToast = useCallback(() => {
+    setToast(null);
+  }, []);
+
+  // ==========================================
+  // IMPRESSÃO
+  // ==========================================
+
   function handlePrint() {
-    if (!showAccount) return;
+    if (!showAccount) {
+      return;
+    }
 
     window.print();
+  }
+
+  // ==========================================
+  // ABRIR MODAL DE PAGAMENTO
+  // ==========================================
+
+  function handleOpenPayment() {
+    if (
+      !showAccount ||
+      !paymentAvailability.enabled ||
+      paymentLock.current
+    ) {
+      return;
+    }
+
+    setPaymentOpen(true);
+  }
+
+  // ==========================================
+  // FECHAR MODAL DE PAGAMENTO
+  // ==========================================
+
+  function handleClosePayment() {
+    if (paymentLock.current) {
+      return;
+    }
+
+    setPaymentOpen(false);
+  }
+
+  // ==========================================
+  // REGISTRAR PAGAMENTO REAL
+  // ==========================================
+
+  async function handleRegisterPayment(
+    accountId,
+    payload
+  ) {
+    if (paymentLock.current) {
+      throw new Error(
+        "Já existe um pagamento em processamento."
+      );
+    }
+
+    if (
+      !paymentOpen ||
+      !showAccount ||
+      Number(accountId) !== id ||
+      !paymentAvailability.enabled
+    ) {
+      throw new Error(
+        "Não é possível registrar o pagamento desta conta."
+      );
+    }
+
+    // Valida novamente a sessão.
+
+    const currentSession = getSession();
+
+    if (
+      !currentSession?.token ||
+      Number(currentSession.idEmpresa) !== companyId ||
+      !isValidId(
+        Number(currentSession.idUsuario)
+      )
+    ) {
+      throw new Error(
+        "Sua sessão foi alterada ou expirou. Faça login novamente."
+      );
+    }
+
+    // Bloqueia envios simultâneos pela interface.
+
+    paymentLock.current = true;
+
+    setPaymentSaving(true);
+
+    try {
+      // Consulta novamente a conta antes
+      // de registrar o pagamento.
+
+      const currentAccount =
+        await finityApi.payable(id);
+
+      if (
+        !currentAccount ||
+        Number(currentAccount.id) !== id ||
+        !belongsToCompany(
+          currentAccount,
+          companyId
+        )
+      ) {
+        throw new Error(
+          "Não foi possível confirmar os dados da conta."
+        );
+      }
+
+      const currentFinancial =
+        getFinancialValues(currentAccount);
+
+      const currentStatus =
+        getPayableStatus(currentAccount);
+
+      const availability =
+        getPaymentAvailability({
+          account: currentAccount,
+          financial: currentFinancial,
+          status: currentStatus,
+        });
+
+      if (!availability.enabled) {
+        throw new Error(
+          availability.reason
+        );
+      }
+
+      // Valida o pagamento utilizando
+      // o saldo mais recente da API.
+
+      const payment =
+        validatePaymentPayload(
+          payload,
+          currentFinancial.pendingBalance
+        );
+
+      // Envia o mesmo contrato utilizado
+      // pelo aplicativo mobile.
+
+      await finityApi.registerPayment(
+        id,
+        {
+          idCategoria:
+            currentAccount.idCategoria,
+
+          idCentroCusto:
+            currentAccount.idCentroCusto,
+
+          valorPago:
+            payment.valorPago,
+
+          dataPagamento:
+            payment.dataPagamento,
+        }
+      );
+
+      // Bloqueia novos pagamentos até
+      // que os dados sejam atualizados.
+
+      previousData.current = data;
+
+      setAwaitingRefresh(true);
+
+      // Fecha o modal após confirmação
+      // de sucesso da API.
+
+      setPaymentOpen(false);
+
+      setToast({
+        type: "success",
+
+        title: "Pagamento registrado",
+
+        message:
+          "O pagamento foi registrado com sucesso.",
+      });
+
+      // Atualiza conta, saldo e histórico.
+
+      reload();
+    } finally {
+      paymentLock.current = false;
+
+      setPaymentSaving(false);
+    }
   }
 
   // ==========================================
@@ -1158,12 +1485,12 @@ export default function PayableDetailsPage() {
 
       <ApiFeedback
         loading={loading}
-        error={pageError}
+        error={error}
         onRetry={reload}
       />
 
       {!loading &&
-        !pageError &&
+        !error &&
         !account && (
           <PayableEmptyState />
         )}
@@ -1185,7 +1512,23 @@ export default function PayableDetailsPage() {
             </div>
           )}
 
+          {refreshingAfterPayment && (
+            <div
+              className="detail-info-banner"
+              role="status"
+            >
+              <Info size={16} />
+
+              <span>
+                Atualizando o saldo e
+                o histórico de pagamentos.
+              </span>
+            </div>
+          )}
+
           <div className="detail-grid">
+            {/* CONTEÚDO PRINCIPAL */}
+
             <div className="detail-main">
               <PayableHero
                 account={account}
@@ -1210,13 +1553,55 @@ export default function PayableDetailsPage() {
                 status={status}
               />
 
-              <PaymentHistory />
+              {/* HISTÓRICO REAL */}
+
+              <PaymentHistory
+                payments={
+                  data?.payments ?? null
+                }
+
+                totalPaid={
+                  financial.paidAmount
+                }
+
+                pendingBalance={
+                  financial.pendingBalance
+                }
+
+                loading={false}
+
+                error={
+                  data?.paymentsError ?? null
+                }
+
+                onRetry={reload}
+
+                onRegisterPayment={
+                  handleOpenPayment
+                }
+
+                canRegisterPayment={
+                  paymentAvailability.enabled
+                }
+              />
             </div>
+
+            {/* BARRA LATERAL */}
 
             <aside className="detail-aside">
               <PayableQuickActions
                 account={account}
+
                 status={status}
+
+                paymentAvailability={
+                  paymentAvailability
+                }
+
+                onRegisterPayment={
+                  handleOpenPayment
+                }
+
                 onPrint={handlePrint}
               />
 
@@ -1228,6 +1613,97 @@ export default function PayableDetailsPage() {
           </div>
         </>
       )}
+
+      {/* MODAL DE PAGAMENTO REAL */}
+
+      {paymentOpen && account && financial && (
+        <PaymentModal
+          key={`payment-${account.id}`}
+
+          open={paymentOpen}
+
+          account={account}
+
+          pendingBalance={
+            financial.pendingBalance
+          }
+
+          onClose={handleClosePayment}
+
+          onSave={handleRegisterPayment}
+        />
+      )}
+
+      {/* NOTIFICAÇÕES */}
+
+      {toast && (
+        <Toast
+          type={toast.type}
+
+          title={toast.title}
+
+          message={toast.message}
+
+          duration={4000}
+
+          onClose={closeToast}
+        />
+      )}
     </section>
+  );
+}
+
+// ============================================
+// PÁGINA PRINCIPAL
+// ============================================
+
+export default function PayableDetailsPage() {
+  const { id: routeId } = useParams();
+
+  const session = getSession();
+
+  const companyId = Number(
+    session?.idEmpresa
+  );
+
+  const id = Number(routeId);
+
+  const validCompany =
+    Boolean(session?.token) &&
+    isValidId(companyId);
+
+  const validAccountId =
+    /^\d+$/.test(routeId || "") &&
+    isValidId(id);
+
+  if (
+    !validCompany ||
+    !validAccountId
+  ) {
+    return (
+      <section className="form-page detail-page payable-details-page">
+        <PayableDetailsHeading />
+
+        <ApiFeedback
+          loading={false}
+
+          error={
+            !validCompany
+              ? "Sua sessão não foi identificada. Faça login novamente."
+              : "Identificação da conta inválida."
+          }
+        />
+
+        <PayableEmptyState />
+      </section>
+    );
+  }
+
+  return (
+    <PayableDetailsContent
+      key={`${companyId}-${id}`}
+      id={id}
+      companyId={companyId}
+    />
   );
 }

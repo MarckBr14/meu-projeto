@@ -2329,3 +2329,549 @@
     grid-column: auto;
   }
 }
+
+/* ============================================
+   HISTÓRICO DE PAGAMENTOS
+   ============================================ */
+
+.payment-history {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+/* ============================================
+   01. CABEÇALHO
+   ============================================ */
+
+.payment-history .payment-history-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.payment-history .payment-history-heading h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 6px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--finity-text, #252238);
+}
+
+.payment-history .payment-history-heading h2 svg {
+  flex-shrink: 0;
+  color: var(--finity-primary, #4930c8);
+}
+
+.payment-history .payment-history-heading .form-hint {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--finity-secondary, #777487);
+}
+
+.payment-history .payment-history-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: 6px 10px;
+  border: 1px solid var(--finity-border, #e5e1ef);
+  border-radius: 6px;
+  background: var(--finity-bg, #f7f6fc);
+  color: var(--finity-secondary, #777487);
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* ============================================
+   02. RESUMO FINANCEIRO
+   ============================================ */
+
+.payment-history .payment-history-summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.payment-history .payment-history-metric {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  min-width: 0;
+  min-height: 108px;
+  padding: 16px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+}
+
+.payment-history .payment-history-metric > span {
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.payment-history .payment-history-metric > strong {
+  font-size: clamp(16px, 2vw, 22px);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.5px;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.payment-history .payment-history-metric > small {
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--finity-secondary, #777487);
+}
+
+/* Total pago */
+
+.payment-history .payment-history-metric.paid {
+  background: var(--finity-success-soft, #e8f7ee);
+  border-color: #d4eddf;
+}
+
+.payment-history .payment-history-metric.paid > span,
+.payment-history .payment-history-metric.paid > strong {
+  color: var(--finity-success, #219653);
+}
+
+/* Saldo pendente */
+
+.payment-history .payment-history-metric.pending {
+  background: var(--finity-warning-soft, #fff4df);
+  border-color: #f4e5c6;
+}
+
+.payment-history .payment-history-metric.pending > span,
+.payment-history .payment-history-metric.pending > strong {
+  color: var(--finity-warning, #d97706);
+}
+
+/* ============================================
+   03. LISTA DE PAGAMENTOS
+   ============================================ */
+
+.payment-history .payment-history-list {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--finity-border, #e5e1ef);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.payment-history .payment-history-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  padding: 18px 16px;
+  background: var(--finity-card, #ffffff);
+  transition: background-color 0.2s ease;
+}
+
+.payment-history .payment-history-item
+  + .payment-history-item {
+  border-top: 1px solid var(--finity-divider, #eeedf3);
+}
+
+.payment-history .payment-history-item:hover {
+  background: #faf9fd;
+}
+
+/* ============================================
+   04. ÍCONE DO PAGAMENTO
+   ============================================ */
+
+.payment-history .payment-history-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: var(--finity-success-soft, #e8f7ee);
+  color: var(--finity-success, #219653);
+}
+
+/* ============================================
+   05. INFORMAÇÕES DO PAGAMENTO
+   ============================================ */
+
+.payment-history .payment-history-information {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  min-width: 0;
+}
+
+.payment-history .payment-history-information > strong {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--finity-text, #252238);
+  overflow-wrap: anywhere;
+}
+
+.payment-history .payment-history-date {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: var(--finity-secondary, #777487);
+}
+
+.payment-history .payment-history-date svg {
+  flex-shrink: 0;
+}
+
+/* ============================================
+   06. STATUS DO PAGAMENTO
+   ============================================ */
+
+.payment-history .payment-history-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px;
+  border-radius: 5px;
+  background: var(--finity-success-soft, #e8f7ee);
+  color: var(--finity-success, #219653);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.payment-history .payment-history-status::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* ============================================
+   07. VALOR DO PAGAMENTO
+   ============================================ */
+
+.payment-history .payment-history-details {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  min-width: 0;
+  text-align: right;
+}
+
+.payment-history .payment-history-amount {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--finity-success, #219653);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+/* ============================================
+   08. LINK DA MOVIMENTAÇÃO
+   ============================================ */
+
+.payment-history .payment-history-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--finity-primary, #4930c8);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.5;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.payment-history .payment-history-link svg {
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.payment-history .payment-history-link:hover {
+  color: var(--finity-primary-hover, #3c25ae);
+  text-decoration: underline;
+}
+
+.payment-history .payment-history-link:hover svg {
+  transform: translate(2px, -2px);
+}
+
+.payment-history .payment-history-link:focus-visible {
+  outline: 2px solid var(--finity-primary, #4930c8);
+  outline-offset: 4px;
+  border-radius: 3px;
+}
+
+.payment-history .payment-history-unlinked {
+  font-size: 10px;
+  line-height: 1.5;
+  color: var(--finity-secondary, #777487);
+}
+
+/* ============================================
+   09. ESTADO VAZIO
+   ============================================ */
+
+.payment-history .payment-history-empty {
+  min-height: 210px;
+  padding: 28px 20px;
+  border: 1px dashed var(--finity-border, #e5e1ef);
+  border-radius: 10px;
+  background: #fcfbfe;
+}
+
+.payment-history .payment-history-empty .finity-empty-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  background: var(--finity-primary-soft, #f3efff);
+  color: var(--finity-primary, #4930c8);
+}
+
+.payment-history .payment-history-empty h3 {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.payment-history .payment-history-empty p {
+  max-width: 300px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.payment-history .payment-history-empty button {
+  margin-top: 8px;
+}
+
+/* ============================================
+   10. ESTADO DE CARREGAMENTO
+   ============================================ */
+
+.payment-history .payment-history-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 200px;
+  padding: 24px;
+  border: 1px dashed var(--finity-border, #e5e1ef);
+  border-radius: 10px;
+  text-align: center;
+}
+
+.payment-history .payment-history-loading > svg {
+  color: var(--finity-primary, #4930c8);
+}
+
+.payment-history .payment-history-loading > strong {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--finity-text, #252238);
+}
+
+.payment-history .payment-history-loading > small {
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--finity-secondary, #777487);
+}
+
+/* ============================================
+   11. ESTADO DE ERRO
+   ============================================ */
+
+.payment-history .payment-history-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 210px;
+  padding: 24px;
+  border: 1px solid #f4dada;
+  border-radius: 10px;
+  background: #fffafa;
+  text-align: center;
+}
+
+.payment-history .payment-history-error-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  background: var(--finity-error-soft, #feecec);
+  color: var(--finity-error, #eb5757);
+}
+
+.payment-history .payment-history-error > strong {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--finity-text, #252238);
+}
+
+.payment-history .payment-history-error > p {
+  max-width: 320px;
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--finity-secondary, #777487);
+  overflow-wrap: anywhere;
+}
+
+.payment-history .payment-history-error > button {
+  margin-top: 6px;
+}
+
+/* ============================================
+   12. AVISO DE DEMONSTRAÇÃO
+   ============================================ */
+
+.payment-history .payment-history-demo-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid #d6e4ff;
+  border-radius: 8px;
+  background: var(--finity-info-soft, #eaf2ff);
+  color: var(--finity-info, #2563eb);
+}
+
+.payment-history .payment-history-demo-notice svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.payment-history .payment-history-demo-notice span {
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+/* ============================================
+   13. RESPONSIVIDADE DO COMPONENTE
+   ============================================ */
+
+.payment-history {
+  container-name: payment-history;
+  container-type: inline-size;
+}
+
+@container payment-history (max-width: 420px) {
+  .payment-history .payment-history-heading {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .payment-history .payment-history-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .payment-history .payment-history-metric {
+    min-height: 94px;
+    padding: 14px;
+  }
+
+  .payment-history .payment-history-item {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr);
+    gap: 12px;
+    padding: 14px;
+  }
+
+  .payment-history .payment-history-icon {
+    width: 40px;
+    height: 40px;
+    align-self: start;
+  }
+
+  .payment-history .payment-history-details {
+    grid-column: 2;
+    align-items: flex-start;
+    text-align: left;
+    gap: 6px;
+  }
+
+  .payment-history .payment-history-amount {
+    font-size: 16px;
+  }
+}
+
+/* Compatibilidade com telas menores */
+
+@media (max-width: 480px) {
+  .payment-history {
+    gap: 16px;
+  }
+
+  .payment-history .payment-history-heading {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .payment-history .payment-history-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .payment-history .payment-history-item {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr);
+    gap: 12px;
+    padding: 14px;
+  }
+
+  .payment-history .payment-history-details {
+    grid-column: 2;
+    align-items: flex-start;
+    text-align: left;
+  }
+}
+
+/* ============================================
+   14. IMPRESSÃO
+   ============================================ */
+
+@media print {
+  .payment-history {
+    break-inside: avoid;
+  }
+
+  .payment-history .payment-history-item {
+    break-inside: avoid;
+  }
+
+  .payment-history .payment-history-link,
+  .payment-history .payment-history-empty button,
+  .payment-history .payment-history-error button {
+    display: none;
+  }
+}
+
+/* ============================================
+   15. ACESSIBILIDADE
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .payment-history *,
+  .payment-history *::before,
+  .payment-history *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
