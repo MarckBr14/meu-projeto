@@ -1117,3 +1117,356 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* ============================================
+   CONTAS A RECEBER
+============================================ */
+
+.receivables-page {
+  min-width: 0;
+}
+
+/* ============================================
+   INDICADORES FINANCEIROS
+============================================ */
+
+.receivables-page .transaction-summary {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.receivables-page .transaction-summary article {
+  min-width: 0;
+}
+
+.receivables-page .transaction-summary strong {
+  font-variant-numeric: tabular-nums;
+}
+
+.receivables-page .transaction-summary p {
+  line-height: 1.5;
+}
+
+/* ============================================
+   FILTROS
+============================================ */
+
+.receivables-page .receivables-filters {
+  display: grid;
+  grid-template-columns:
+    minmax(180px, 1.5fr)
+    minmax(110px, 0.8fr)
+    minmax(120px, 1fr)
+    minmax(140px, 1fr)
+    minmax(140px, 1fr)
+    auto;
+
+  align-items: end;
+  gap: 12px;
+}
+
+.receivables-page .receivables-filters label {
+  min-width: 0;
+}
+
+.receivables-page .receivables-filters input,
+.receivables-page .receivables-filters select {
+  width: 100%;
+  min-width: 0;
+}
+
+.receivables-page .transaction-search {
+  min-width: 0;
+}
+
+.receivables-page .transaction-search input {
+  text-overflow: ellipsis;
+}
+
+.receivables-page .clear-filters {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+/* ============================================
+   TABELA
+============================================ */
+
+.receivables-page .transaction-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.receivables-page .transaction-table {
+  width: 100%;
+  min-width: 1080px;
+}
+
+.receivables-page .transaction-table th {
+  white-space: nowrap;
+}
+
+.receivables-page .transaction-table td {
+  vertical-align: middle;
+}
+
+/* Data de emissão e vencimento */
+
+.receivables-page .transaction-table th:nth-child(1),
+.receivables-page .transaction-table th:nth-child(2) {
+  min-width: 110px;
+}
+
+/* Descrição */
+
+.receivables-page .transaction-table th:nth-child(3) {
+  min-width: 190px;
+}
+
+.receivables-page .receivable-description {
+  display: block;
+  color: var(--finity-text, #252238);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* Categoria */
+
+.receivables-page .transaction-table th:nth-child(4) {
+  min-width: 120px;
+}
+
+.receivables-page .table-category {
+  white-space: nowrap;
+}
+
+/* ============================================
+   VALORES FINANCEIROS
+============================================ */
+
+.receivables-page .receivable-amount {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+
+.receivables-page .receivable-amount strong {
+  font-weight: 600;
+  color: var(--finity-text, #252238);
+}
+
+.receivables-page .receivable-amount.type-income {
+  color: var(--finity-success, #219653);
+  font-weight: 600;
+}
+
+.receivables-page td.type-expense {
+  color: var(--finity-error, #eb5757);
+}
+
+/* ============================================
+   STATUS DAS CONTAS
+============================================ */
+
+.receivables-page .table-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 5px 10px;
+  border-radius: 6px;
+
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Recebida */
+
+.receivables-page .table-status.received {
+  color: var(--finity-success, #219653);
+  background: var(--finity-success-soft, #e8f7ee);
+}
+
+/* Pendente e parcial */
+
+.receivables-page .table-status.pending {
+  color: var(--finity-warning, #d97706);
+  background: var(--finity-warning-soft, #fff4df);
+}
+
+/* Vencida */
+
+.receivables-page .table-status.overdue {
+  color: var(--finity-error, #eb5757);
+  background: var(--finity-error-soft, #feecec);
+}
+
+/* Cancelada */
+
+.receivables-page .table-status.cancelled {
+  color: #777487;
+  background: #eeedf3;
+}
+
+/* Não apurado */
+
+.receivables-page .table-status.unknown {
+  color: #777487;
+  background: #f3f2f6;
+}
+
+/* ============================================
+   AÇÕES DA TABELA
+============================================ */
+
+.receivables-page .transaction-table th:last-child,
+.receivables-page .transaction-table td:last-child {
+  text-align: center;
+}
+
+.receivables-page .finity-icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 34px;
+  height: 34px;
+
+  color: var(--finity-secondary, #777487);
+  border-radius: 8px;
+  text-decoration: none;
+
+  transition:
+    color 0.2s ease,
+    background 0.2s ease;
+}
+
+.receivables-page .finity-icon-button:hover {
+  color: var(--finity-primary, #4930c8);
+  background: var(--finity-primary-soft, #f3efff);
+}
+
+.receivables-page .finity-icon-button:focus-visible {
+  outline: 2px solid var(--finity-primary, #4930c8);
+  outline-offset: 2px;
+}
+
+/* ============================================
+   ESTADO VAZIO
+============================================ */
+
+.receivables-page .finity-empty-state {
+  padding: 48px 20px;
+}
+
+.receivables-page .finity-empty-state a {
+  text-decoration: none;
+}
+
+/* ============================================
+   RODAPÉ DA TABELA
+============================================ */
+
+.receivables-page .table-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  min-height: 48px;
+  padding: 12px 18px;
+
+  font-size: 12px;
+}
+
+/* ============================================
+   MENSAGENS DE VALIDAÇÃO
+============================================ */
+
+.receivables-page > .finity-form-error {
+  margin-bottom: 16px;
+}
+
+/* ============================================
+   RESPONSIVIDADE
+============================================ */
+
+@container transactions (max-width: 1150px) {
+  .receivables-page .receivables-filters {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .receivables-page .transaction-search {
+    grid-column: 1 / -1;
+  }
+}
+
+@container transactions (max-width: 1000px) {
+  .receivables-page .transaction-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container transactions (max-width: 650px) {
+  .receivables-page .receivables-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .receivables-page .transaction-search,
+  .receivables-page .clear-filters {
+    grid-column: 1 / -1;
+  }
+}
+
+@container transactions (max-width: 400px) {
+  .receivables-page .transaction-summary,
+  .receivables-page .receivables-filters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ============================================
+   COMPATIBILIDADE RESPONSIVA
+============================================ */
+
+@media (max-width: 1100px) {
+  .receivables-page .receivables-filters {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .receivables-page .transaction-search {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 760px) {
+  .receivables-page .transaction-summary,
+  .receivables-page .receivables-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .receivables-page .clear-filters {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 420px) {
+  .receivables-page .transaction-summary,
+  .receivables-page .receivables-filters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ============================================
+   ACESSIBILIDADE
+============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .receivables-page .finity-icon-button {
+    transition: none;
+  }
+}

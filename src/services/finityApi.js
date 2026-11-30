@@ -2,7 +2,7 @@ import { api } from "./api";
 import { getSession } from "./auth";
 
 // ============================================
-// VALIDAÇÃO DA SESSÃO
+// FUNÇÕES AUXILIARES
 // ============================================
 
 function isValidId(value) {
@@ -14,6 +14,28 @@ function isValidId(value) {
     id <= 2147483647
   );
 }
+
+function isValidDate(value) {
+  if (
+    typeof value !== "string" ||
+    !/^\d{4}-\d{2}-\d{2}$/.test(value)
+  ) {
+    return false;
+  }
+
+  const date = new Date(
+    `${value}T00:00:00Z`
+  );
+
+  return (
+    !Number.isNaN(date.getTime()) &&
+    date.toISOString().slice(0, 10) === value
+  );
+}
+
+// ============================================
+// VALIDAÇÃO DA SESSÃO
+// ============================================
 
 function getAuthenticatedSession() {
   const session = getSession();
@@ -51,10 +73,10 @@ function getAuthenticatedSession() {
 }
 
 // ============================================
-// TRATAMENTO DE ERROS DE PAGAMENTO
+// TRATAMENTO DE ERROS FINANCEIROS
 // ============================================
 
-async function paymentRequest(request) {
+async function financialRequest(request) {
   try {
     return await request();
   } catch (error) {
@@ -86,6 +108,108 @@ async function paymentRequest(request) {
 
     throw error;
   }
+}
+
+// ============================================
+// VALIDAÇÃO DE VALORES FINANCEIROS
+// ============================================
+
+function validateFinancialAmount(value) {
+  const amount = Number(value);
+
+  const cents = Math.round(
+    amount * 100
+  );
+
+  if (
+    !Number.isFinite(amount) ||
+    !Number.isSafeInteger(cents) ||
+    cents <= 0 ||
+    Math.abs(amount - cents / 100) >
+      0.0000001
+  ) {
+    throw new Error(
+      "Informe um valor financeiro válido."
+    );
+  }
+
+  return cents / 100;
+}
+
+// ============================================
+// VALIDAÇÃO DE CATEGORIA E CENTRO DE CUSTO
+// ============================================
+
+function validateFinancialRelations(data) {
+  const idCategoria = Number(
+    data?.idCategoria
+  );
+
+  if (!isValidId(idCategoria)) {
+    throw new Error(
+      "Categoria inválida."
+    );
+  }
+
+  const idCentroCusto =
+    data?.idCentroCusto === null ||
+    data?.idCentroCusto === undefined ||
+    data?.idCentroCusto === ""
+      ? null
+      : Number(data.idCentroCusto);
+
+  if (
+    idCentroCusto !== null &&
+    !isValidId(idCentroCusto)
+  ) {
+    throw new Error(
+      "Centro de custo inválido."
+    );
+  }
+
+  return {
+    idCategoria,
+    idCentroCusto,
+  };
+}
+
+// ============================================
+// CONSULTA DE HISTÓRICO FINANCEIRO
+// ============================================
+
+async function loadFinancialHistory(
+  endpoint,
+  accountId,
+  options
+) {
+  const { idEmpresa } =
+    getAuthenticatedSession();
+
+  if (!isValidId(accountId)) {
+    throw new Error(
+      "Identificação da conta inválida."
+    );
+  }
+
+  const params = new URLSearchParams({
+    idEmpresa: String(idEmpresa),
+  });
+
+  const response = await financialRequest(
+    () =>
+      api.get(
+        `${endpoint}/conta/${Number(accountId)}?${params.toString()}`,
+        options
+      )
+  );
+
+  if (!Array.isArray(response)) {
+    throw new Error(
+      "A API retornou um histórico em formato inesperado."
+    );
+  }
+
+  return response;
 }
 
 // ============================================
@@ -210,36 +334,12 @@ export const finityApi = {
   // PAGAMENTOS
   // ==========================================
 
-  payments: async (idContaPagar, options) => {
-    const { idEmpresa } =
-      getAuthenticatedSession();
-
-    if (!isValidId(idContaPagar)) {
-      throw new Error(
-        "Identificação da conta a pagar inválida."
-      );
-    }
-
-    const params = new URLSearchParams({
-      idEmpresa: String(idEmpresa),
-    });
-
-    const response = await paymentRequest(
-      () =>
-        api.get(
-          `/api/pagamentos/conta/${Number(idContaPagar)}?${params.toString()}`,
-          options
-        )
-    );
-
-    if (!Array.isArray(response)) {
-      throw new Error(
-        "A API retornou um histórico em formato inesperado."
-      );
-    }
-
-    return response;
-  },
+  payments: (idContaPagar, options) =>
+    loadFinancialHistory(
+      "/api/pagamentos",
+      idContaPagar,
+      options
+    ),
 
   registerPayment: async (
     idContaPagar,
@@ -257,83 +357,24 @@ export const finityApi = {
       );
     }
 
-    const idCategoria = Number(
-      data?.idCategoria
-    );
+    const {
+      idCategoria,
+      idCentroCusto,
+    } = validateFinancialRelations(data);
 
-    if (!isValidId(idCategoria)) {
-      throw new Error(
-        "Categoria do pagamento inválida."
+    const valorPago =
+      validateFinancialAmount(
+        data?.valorPago
       );
-    }
-
-    const idCentroCusto =
-      data?.idCentroCusto === null ||
-      data?.idCentroCusto === undefined ||
-      data?.idCentroCusto === ""
-        ? null
-        : Number(data.idCentroCusto);
-
-    if (
-      idCentroCusto !== null &&
-      !isValidId(idCentroCusto)
-    ) {
-      throw new Error(
-        "Centro de custo inválido."
-      );
-    }
-
-    const valorPago = Number(
-      data?.valorPago
-    );
-
-    const valorCentavos = Math.round(
-      valorPago * 100
-    );
-
-    if (
-      !Number.isFinite(valorPago) ||
-      !Number.isSafeInteger(valorCentavos) ||
-      valorCentavos <= 0 ||
-      Math.abs(
-        valorPago - valorCentavos / 100
-      ) > 0.0000001
-    ) {
-      throw new Error(
-        "Informe um valor de pagamento válido."
-      );
-    }
 
     const dataPagamento =
       data?.dataPagamento;
 
-    if (
-      typeof dataPagamento !== "string" ||
-      !/^\d{4}-\d{2}-\d{2}$/.test(
-        dataPagamento
-      )
-    ) {
+    if (!isValidDate(dataPagamento)) {
       throw new Error(
         "Informe uma data de pagamento válida."
       );
     }
-
-    const date = new Date(
-      `${dataPagamento}T00:00:00Z`
-    );
-
-    if (
-      Number.isNaN(date.getTime()) ||
-      date.toISOString().slice(0, 10) !==
-        dataPagamento
-    ) {
-      throw new Error(
-        "Informe uma data de pagamento válida."
-      );
-    }
-
-    // Monta o mesmo contrato utilizado
-    // pelo aplicativo mobile.
 
     const payload = {
       idEmpresa,
@@ -346,20 +387,17 @@ export const finityApi = {
 
       idUsuario,
 
-      valorPago:
-        valorCentavos / 100,
+      valorPago,
 
       dataPagamento,
     };
-
-    // O centro de custo é opcional.
 
     if (idCentroCusto !== null) {
       payload.idCentroCusto =
         idCentroCusto;
     }
 
-    return paymentRequest(
+    return financialRequest(
       () =>
         api.post(
           "/api/pagamentos",
@@ -373,17 +411,234 @@ export const finityApi = {
   // CONTAS A RECEBER
   // ==========================================
 
-  receivables: (options) =>
-    api.get(
-      "/api/contas-receber",
+  receivables: async (options) => {
+    const response =
+      await financialRequest(
+        () =>
+          api.get(
+            "/api/contas-receber",
+            options
+          )
+      );
+
+    if (!Array.isArray(response)) {
+      throw new Error(
+        "A API retornou uma lista de contas inválida."
+      );
+    }
+
+    return response;
+  },
+
+  // Endpoint existente no serviço web.
+  // A disponibilidade ainda será confirmada.
+
+  receivable: (id, options) =>
+    financialRequest(
+      () =>
+        api.get(
+          `/api/contas-receber/${id}`,
+          options
+        )
+    ),
+
+  createReceivable: async (
+    data,
+    options
+  ) => {
+    const { idEmpresa } =
+      getAuthenticatedSession();
+
+    const {
+      idCategoria,
+      idCentroCusto,
+    } = validateFinancialRelations(data);
+
+    const descricao = String(
+      data?.descricao ?? ""
+    ).trim();
+
+    if (!descricao) {
+      throw new Error(
+        "Informe a descrição da conta."
+      );
+    }
+
+    const valorOriginal =
+      validateFinancialAmount(
+        data?.valorOriginal
+      );
+
+    const dataEmissao =
+      data?.dataEmissao;
+
+    const dataVencimento =
+      data?.dataVencimento;
+
+    if (!isValidDate(dataEmissao)) {
+      throw new Error(
+        "Informe uma data de emissão válida."
+      );
+    }
+
+    if (!isValidDate(dataVencimento)) {
+      throw new Error(
+        "Informe uma data de vencimento válida."
+      );
+    }
+
+    if (dataVencimento < dataEmissao) {
+      throw new Error(
+        "O vencimento não pode ser anterior à emissão."
+      );
+    }
+
+    const payload = {
+      idEmpresa,
+
+      idCategoria,
+
+      tipoCategoria: "RECEITA",
+
+      idCentroCusto,
+
+      descricao,
+
+      valorOriginal,
+
+      dataEmissao,
+
+      dataVencimento,
+    };
+
+    return financialRequest(
+      () =>
+        api.post(
+          "/api/contas-receber",
+          payload,
+          options
+        )
+    );
+  },
+
+  async updateReceivable(id, data, options = {}) {
+  const accountId = Number(id);
+
+  if (
+    !Number.isSafeInteger(accountId) ||
+    accountId <= 0 ||
+    accountId > 2147483647
+  ) {
+    throw new Error(
+      "Identificação da conta inválida."
+    );
+  }
+
+  const payload = {
+    idCategoria: Number(data.idCategoria),
+
+    tipoCategoria: "RECEITA",
+
+    idCentroCusto:
+      data.idCentroCusto === null ||
+      data.idCentroCusto === undefined ||
+      data.idCentroCusto === ""
+        ? null
+        : Number(data.idCentroCusto),
+
+    descricao: String(
+      data.descricao ?? ""
+    ).trim(),
+
+    valorOriginal: Number(
+      data.valorOriginal
+    ),
+
+    dataEmissao: data.dataEmissao,
+
+    dataVencimento: data.dataVencimento,
+  };
+
+  return api.put(
+    `/api/contas-receber/${accountId}`,
+    payload,
+    options
+  );
+},
+
+  // ==========================================
+  // RECEBIMENTOS
+  // ==========================================
+
+  receipts: (idContaReceber, options) =>
+    loadFinancialHistory(
+      "/api/recebimentos",
+      idContaReceber,
       options
     ),
 
-  receivable: (id, options) =>
-    api.get(
-      `/api/contas-receber/${id}`,
-      options
-    ),
+  registerReceipt: async (
+    idContaReceber,
+    data,
+    options
+  ) => {
+    const {
+      idEmpresa,
+      idUsuario,
+    } = getAuthenticatedSession();
+
+    if (!isValidId(idContaReceber)) {
+      throw new Error(
+        "Identificação da conta a receber inválida."
+      );
+    }
+
+    const {
+      idCategoria,
+      idCentroCusto,
+    } = validateFinancialRelations(data);
+
+    const valorRecebido =
+      validateFinancialAmount(
+        data?.valorRecebido
+      );
+
+    const dataRecebimento =
+      data?.dataRecebimento;
+
+    if (!isValidDate(dataRecebimento)) {
+      throw new Error(
+        "Informe uma data de recebimento válida."
+      );
+    }
+
+    const payload = {
+      idEmpresa,
+
+      idContaReceber: Number(
+        idContaReceber
+      ),
+
+      idCategoria,
+
+      idCentroCusto,
+
+      idUsuario,
+
+      valorRecebido,
+
+      dataRecebimento,
+    };
+
+    return financialRequest(
+      () =>
+        api.post(
+          "/api/recebimentos",
+          payload,
+          options
+        )
+    );
+  },
 
   // ==========================================
   // MOVIMENTAÇÕES FINANCEIRAS

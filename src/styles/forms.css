@@ -2875,3 +2875,1197 @@
     animation: none !important;
   }
 }
+
+/* ============================================
+   NOVA CONTA A RECEBER
+============================================ */
+
+.new-receivable-page {
+  min-width: 0;
+
+  --receivable-color: #219653;
+  --receivable-soft: #e8f7ee;
+  --receivable-border: #cce8d6;
+}
+
+/* ============================================
+   IDENTIFICAÇÃO DA OPERAÇÃO
+============================================ */
+
+.new-receivable-page .receivable-identification {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  padding: 18px;
+
+  background: var(--receivable-soft);
+  border: 1px solid var(--receivable-border);
+  border-radius: 12px;
+}
+
+.new-receivable-page .receivable-identification-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+
+  color: var(--receivable-color);
+  background: #ffffff;
+  border-radius: 12px;
+}
+
+.new-receivable-page .receivable-identification > div:nth-child(2) {
+  flex: 1;
+  min-width: 0;
+}
+
+.new-receivable-page .receivable-identification strong {
+  display: block;
+
+  margin-bottom: 5px;
+
+  color: var(--receivable-color);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.new-receivable-page .receivable-identification p {
+  margin: 0;
+
+  color: #527760;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* ============================================
+   BADGE DE RECEITA
+============================================ */
+
+.new-receivable-page .receivable-type-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 6px 12px;
+
+  color: var(--receivable-color);
+  background: #ffffff;
+
+  border: 1px solid var(--receivable-border);
+  border-radius: 6px;
+
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ============================================
+   CAMPOS DO FORMULÁRIO
+============================================ */
+
+.new-receivable-page .receivable-fields {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 18px;
+}
+
+.new-receivable-page .receivable-fields label {
+  min-width: 0;
+}
+
+.new-receivable-page .receivable-fields input,
+.new-receivable-page .receivable-fields select {
+  width: 100%;
+  min-width: 0;
+}
+
+/* ============================================
+   CAMPO DE VALOR
+============================================ */
+
+.new-receivable-page .receivable-amount-field {
+  grid-column: 1 / -1;
+}
+
+.new-receivable-page .receivable-currency-input {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  min-height: 54px;
+  height: auto;
+
+  padding: 0 15px;
+
+  background: #ffffff;
+  border: 1px solid var(--finity-border, #e5e1ef);
+  border-radius: 8px;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.new-receivable-page .receivable-currency-input > span {
+  color: var(--receivable-color);
+
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.new-receivable-page .receivable-currency-input input {
+  flex: 1;
+
+  width: 100%;
+  min-width: 0;
+  height: 52px;
+
+  padding: 0;
+
+  color: var(--receivable-color);
+  background: transparent;
+
+  border: none;
+  outline: none;
+  box-shadow: none;
+
+  font-size: 22px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.new-receivable-page .receivable-currency-input input:focus {
+  border: none;
+  outline: none;
+  box-shadow: none;
+}
+
+.new-receivable-page .receivable-currency-input:focus-within {
+  border-color: var(--receivable-color);
+
+  box-shadow:
+    0 0 0 3px rgba(33, 150, 83, 0.1);
+}
+
+.new-receivable-page .receivable-currency-input:has(input:disabled) {
+  background: #f7f6fc;
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* ============================================
+   DESCRIÇÃO
+============================================ */
+
+.new-receivable-page .description-label {
+  grid-column: 1 / -1;
+}
+
+.new-receivable-page .description-label textarea {
+  width: 100%;
+  min-height: 110px;
+  resize: vertical;
+
+  line-height: 1.6;
+}
+
+.new-receivable-page .character-count {
+  display: block;
+
+  margin-top: 6px;
+
+  color: #9693a5;
+  font-size: 11px;
+  text-align: right;
+}
+
+/* ============================================
+   PRÉVIA FINANCEIRA
+============================================ */
+
+.new-receivable-page .receivable-preview {
+  padding: 16px;
+
+  background: #f1f9f4;
+
+  border: 1px solid var(--receivable-border);
+  border-radius: 10px;
+}
+
+.new-receivable-page .receivable-preview > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  padding: 12px 0;
+
+  border-bottom: 1px solid #deeee3;
+}
+
+.new-receivable-page .receivable-preview > div:first-child {
+  padding-top: 0;
+}
+
+.new-receivable-page .receivable-preview > div:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.new-receivable-page .receivable-preview > div > span {
+  color: #777487;
+
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.new-receivable-page .receivable-preview > div > strong {
+  min-width: 0;
+
+  color: var(--finity-text, #252238);
+
+  font-size: 12px;
+  font-weight: 600;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.new-receivable-page .receivable-preview .preview-type {
+  color: var(--receivable-color);
+}
+
+.new-receivable-page .receivable-preview .preview-amount {
+  color: var(--receivable-color);
+
+  font-size: clamp(18px, 2vw, 24px);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ============================================
+   PRÉVIA DA DESCRIÇÃO
+============================================ */
+
+.new-receivable-page .preview-description {
+  margin-top: 18px;
+}
+
+.new-receivable-page .preview-description > span {
+  display: block;
+
+  margin-bottom: 8px;
+
+  color: var(--finity-text, #252238);
+
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.new-receivable-page .preview-description p {
+  margin: 0;
+
+  color: #777487;
+
+  font-size: 12px;
+  line-height: 1.6;
+
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* ============================================
+   AVISO FINANCEIRO
+============================================ */
+
+.new-receivable-page .receivable-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+
+  padding: 16px;
+
+  color: #2563eb;
+  background: #eaf2ff;
+
+  border: 1px solid #d6e4ff;
+  border-radius: 10px;
+}
+
+.new-receivable-page .receivable-notice > svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.new-receivable-page .receivable-notice strong {
+  display: block;
+
+  margin-bottom: 6px;
+
+  color: #2563eb;
+
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.new-receivable-page .receivable-notice p {
+  margin: 0;
+
+  color: #46618a;
+
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* ============================================
+   DICAS ÚTEIS
+============================================ */
+
+.new-receivable-page .tips-card h2 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  margin-bottom: 18px;
+}
+
+.new-receivable-page .tips-card h2 svg {
+  color: #d97706;
+}
+
+.new-receivable-page .receivable-tip {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+
+  padding: 14px 0;
+
+  border-bottom: 1px solid #eeedf3;
+}
+
+.new-receivable-page .receivable-tip:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.new-receivable-page .receivable-tip > svg {
+  flex-shrink: 0;
+
+  margin-top: 2px;
+
+  color: var(--finity-primary, #4930c8);
+}
+
+.new-receivable-page .receivable-tip strong {
+  display: block;
+
+  margin-bottom: 5px;
+
+  color: var(--finity-text, #252238);
+
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.new-receivable-page .receivable-tip p {
+  margin: 0;
+
+  color: #777487;
+
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* ============================================
+   MENSAGENS DE VALIDAÇÃO
+============================================ */
+
+.new-receivable-page .transaction-form > .finity-form-error {
+  margin: 20px 24px 0;
+}
+
+.new-receivable-page .finity-form-error a {
+  color: inherit;
+
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+/* ============================================
+   RESPONSIVIDADE
+============================================ */
+
+@container finance-form (max-width: 800px) {
+  .new-receivable-page .new-transaction-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@container finance-form (max-width: 500px) {
+  .new-receivable-page .receivable-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .new-receivable-page .receivable-identification {
+    flex-wrap: wrap;
+    padding: 14px;
+    gap: 12px;
+  }
+
+  .new-receivable-page .receivable-identification-icon {
+    width: 44px;
+    height: 44px;
+  }
+
+  .new-receivable-page .receivable-type-badge {
+    margin-left: 56px;
+  }
+
+  .new-receivable-page .receivable-preview .preview-amount {
+    font-size: 19px;
+  }
+
+  .new-receivable-page .transaction-form > .finity-form-error {
+    margin: 16px 16px 0;
+  }
+}
+
+/* ============================================
+   COMPATIBILIDADE RESPONSIVA
+============================================ */
+
+@media (max-width: 900px) {
+  .new-receivable-page .new-transaction-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .new-receivable-page .receivable-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .new-receivable-page .receivable-identification {
+    flex-wrap: wrap;
+  }
+
+  .new-receivable-page .receivable-type-badge {
+    margin-left: auto;
+  }
+
+  .new-receivable-page .receivable-currency-input input {
+    font-size: 20px;
+  }
+}
+
+/* ============================================
+   ACESSIBILIDADE
+============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .new-receivable-page .receivable-currency-input {
+    transition: none;
+  }
+}
+
+/* ============================================
+   DETALHES DA CONTA A RECEBER
+============================================ */
+
+.receivable-details-page {
+  min-width: 0;
+
+  --receipt-color: #219653;
+  --receipt-soft: #e8f7ee;
+  --receipt-border: #cce8d6;
+}
+
+/* ============================================
+   RESUMO PRINCIPAL DA CONTA
+============================================ */
+
+.receivable-details-page .receivable-hero-icon {
+  color: var(--receipt-color);
+  background: var(--receipt-soft);
+}
+
+.receivable-details-page .detail-hero-value .receivable-hero-amount {
+  color: var(--receipt-color);
+  font-variant-numeric: tabular-nums;
+}
+
+.receivable-details-page .detail-hero-value > div:last-child {
+  min-width: 0;
+}
+
+.receivable-details-page .detail-hero-value p {
+  overflow-wrap: anywhere;
+}
+
+.receivable-details-page .detail-date {
+  min-width: 0;
+}
+
+.receivable-details-page .detail-date > div {
+  min-width: 0;
+}
+
+.receivable-details-page .detail-date strong {
+  overflow-wrap: anywhere;
+}
+
+/* ============================================
+   STATUS DA CONTA
+============================================ */
+
+.receivable-details-page .receivable-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  width: fit-content;
+
+  padding: 6px 10px;
+
+  border-radius: 6px;
+
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.receivable-details-page .receivable-status svg {
+  flex-shrink: 0;
+}
+
+/* RECEBIDA */
+
+.receivable-details-page .receivable-status.complete {
+  color: #219653;
+  background: #e8f7ee;
+}
+
+/* PENDENTE OU PARCIAL */
+
+.receivable-details-page .receivable-status.pending {
+  color: #b7791f;
+  background: #fff4df;
+}
+
+/* VENCIDA */
+
+.receivable-details-page .receivable-status.overdue {
+  color: #d64545;
+  background: #feecec;
+}
+
+/* CANCELADA OU INDISPONÍVEL */
+
+.receivable-details-page .receivable-status.cancelled,
+.receivable-details-page .receivable-status.unknown {
+  color: #777487;
+  background: #f0eff4;
+}
+
+/* ============================================
+   CARDS DE INFORMAÇÕES FINANCEIRAS
+============================================ */
+
+.receivable-details-page .receivable-financial-card,
+.receivable-details-page .receivable-receipt-history {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  min-width: 0;
+
+  padding: 24px;
+
+  background: #ffffff;
+
+  border: 1px solid var(--finity-border, #e5e1ef);
+  border-radius: 12px;
+}
+
+/* ============================================
+   CABEÇALHO DOS CARDS
+============================================ */
+
+.receivable-details-page .receivable-card-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+
+  min-width: 0;
+}
+
+.receivable-details-page .receivable-card-heading > svg {
+  flex-shrink: 0;
+
+  margin-top: 2px;
+
+  color: var(--finity-primary, #4930c8);
+}
+
+.receivable-details-page .receivable-card-heading > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.receivable-details-page .receivable-card-heading h2 {
+  margin: 0 0 5px;
+
+  color: var(--finity-text, #252238);
+
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.receivable-details-page .receivable-card-heading .form-hint {
+  margin: 0;
+
+  color: #777487;
+
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* ============================================
+   GRID FINANCEIRO
+============================================ */
+
+.receivable-details-page .receivable-financial-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 12px;
+}
+
+.receivable-details-page .receivable-financial-item {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+
+  min-width: 0;
+  min-height: 112px;
+
+  padding: 16px;
+
+  border: 1px solid transparent;
+  border-radius: 10px;
+}
+
+.receivable-details-page .receivable-financial-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.receivable-details-page .receivable-financial-label svg {
+  flex-shrink: 0;
+}
+
+.receivable-details-page .receivable-financial-item > strong {
+  display: block;
+
+  font-size: clamp(16px, 1.5vw, 22px);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+
+  overflow-wrap: anywhere;
+}
+
+/* VALOR ORIGINAL */
+
+.receivable-details-page .receivable-financial-item.original {
+  color: #4930c8;
+  background: #f3efff;
+  border-color: #e5ddff;
+}
+
+/* TOTAL RECEBIDO */
+
+.receivable-details-page .receivable-financial-item.received {
+  color: #219653;
+  background: #e8f7ee;
+  border-color: #cce8d6;
+}
+
+/* SALDO PENDENTE */
+
+.receivable-details-page .receivable-financial-item.pending {
+  color: #b7791f;
+  background: #fff4df;
+  border-color: #f3e2bb;
+}
+
+/* ============================================
+   HISTÓRICO DE RECEBIMENTOS
+============================================ */
+
+.receivable-details-page .receipt-history-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 28px;
+  height: 28px;
+
+  padding: 0 8px;
+
+  color: var(--finity-primary, #4930c8);
+  background: #f3efff;
+
+  border-radius: 7px;
+
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.receivable-details-page .receipt-history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ============================================
+   ITEM DO HISTÓRICO
+============================================ */
+
+.receivable-details-page .receipt-history-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  min-width: 0;
+
+  padding: 16px;
+
+  background: #ffffff;
+
+  border: 1px solid var(--finity-border, #e5e1ef);
+  border-radius: 10px;
+
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.receivable-details-page .receipt-history-item:hover {
+  background: #faf9fd;
+  border-color: #d9d2ef;
+}
+
+/* ============================================
+   ÍCONE DO RECEBIMENTO
+============================================ */
+
+.receivable-details-page .receipt-history-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 44px;
+  height: 44px;
+
+  flex-shrink: 0;
+
+  color: var(--receipt-color);
+  background: var(--receipt-soft);
+
+  border-radius: 10px;
+}
+
+/* ============================================
+   INFORMAÇÕES DO RECEBIMENTO
+============================================ */
+
+.receivable-details-page .receipt-history-information {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+
+  flex: 1;
+  min-width: 0;
+}
+
+.receivable-details-page .receipt-history-information > strong {
+  color: var(--finity-text, #252238);
+
+  font-size: 12px;
+  font-weight: 600;
+
+  overflow-wrap: anywhere;
+}
+
+.receivable-details-page .receipt-history-information > span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  color: #777487;
+
+  font-size: 11px;
+}
+
+.receivable-details-page .receipt-history-information > small {
+  display: inline-flex;
+  align-items: center;
+
+  padding: 4px 8px;
+
+  color: var(--receipt-color);
+  background: var(--receipt-soft);
+
+  border-radius: 5px;
+
+  font-size: 10px;
+  font-weight: 500;
+}
+
+/* ============================================
+   VALOR DO RECEBIMENTO
+============================================ */
+
+.receivable-details-page .receipt-history-value {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+
+  min-width: 0;
+}
+
+.receivable-details-page .receipt-history-value > strong {
+  color: var(--receipt-color);
+
+  font-size: 16px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.receivable-details-page .receipt-history-value > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+
+  color: var(--finity-primary, #4930c8);
+
+  font-size: 11px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.receivable-details-page .receipt-history-value > a:hover {
+  text-decoration: underline;
+}
+
+.receivable-details-page .receipt-history-value > a:focus-visible {
+  outline: 2px solid #4930c8;
+  outline-offset: 4px;
+  border-radius: 3px;
+}
+
+/* ============================================
+   HISTÓRICO VAZIO
+============================================ */
+
+.receivable-details-page .receipt-history-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  min-height: 210px;
+
+  padding: 28px 20px;
+
+  color: #777487;
+  background: #faf9fd;
+
+  border: 1px dashed #ddd8eb;
+  border-radius: 10px;
+
+  text-align: center;
+}
+
+.receivable-details-page .receipt-empty-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 58px;
+  height: 58px;
+
+  color: var(--receipt-color);
+  background: var(--receipt-soft);
+
+  border-radius: 50%;
+}
+
+.receivable-details-page .receipt-history-empty h3 {
+  margin: 0;
+
+  color: var(--finity-text, #252238);
+
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.receivable-details-page .receipt-history-empty p {
+  max-width: 280px;
+  margin: 0;
+
+  color: #777487;
+
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* ============================================
+   ERRO NO HISTÓRICO
+============================================ */
+
+.receivable-details-page .receipt-history-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+
+  min-height: 180px;
+
+  padding: 24px;
+
+  color: #d64545;
+  background: #fff8f8;
+
+  border: 1px solid #f4d6d6;
+  border-radius: 10px;
+
+  text-align: center;
+}
+
+.receivable-details-page .receipt-history-error p {
+  margin: 0;
+
+  font-size: 12px;
+  line-height: 1.6;
+
+  overflow-wrap: anywhere;
+}
+
+/* ============================================
+   AÇÕES RÁPIDAS
+============================================ */
+
+.receivable-details-page .quick-actions button.quick-action-receipt:not(:disabled) {
+  color: var(--receipt-color);
+  background: var(--receipt-soft);
+  border-color: var(--receipt-border);
+}
+
+.receivable-details-page .quick-actions button.quick-action-receipt:not(:disabled) strong {
+  color: var(--receipt-color);
+}
+
+.receivable-details-page .quick-actions button.quick-action-receipt:not(:disabled):hover {
+  background: #d9f1e2;
+  border-color: #b8dfc5;
+}
+
+.receivable-details-page .quick-actions button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* ============================================
+   AVISOS INFORMATIVOS
+============================================ */
+
+.receivable-details-page .detail-info-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+
+  padding: 14px 16px;
+
+  color: #2563eb;
+  background: #eaf2ff;
+
+  border: 1px solid #d6e4ff;
+  border-radius: 8px;
+}
+
+.receivable-details-page .detail-info-banner svg {
+  flex-shrink: 0;
+}
+
+.receivable-details-page .detail-info-banner p {
+  margin: 0;
+
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* ============================================
+   RESPONSIVIDADE POR CONTAINER
+============================================ */
+
+@container transaction-details (max-width: 1050px) {
+  .receivable-details-page .receivable-financial-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .receivable-details-page .receivable-financial-item.original {
+    grid-column: 1 / -1;
+  }
+}
+
+@container transaction-details (max-width: 500px) {
+  .receivable-details-page .receivable-financial-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .receivable-details-page .receivable-financial-card,
+  .receivable-details-page .receivable-receipt-history {
+    padding: 16px;
+  }
+
+  .receivable-details-page .receipt-history-item {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .receivable-details-page .receipt-history-value {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    width: 100%;
+
+    padding-top: 12px;
+
+    border-top: 1px solid #eeedf3;
+  }
+
+  .receivable-details-page .receivable-financial-item {
+    min-height: 96px;
+  }
+}
+
+/* ============================================
+   COMPATIBILIDADE RESPONSIVA
+============================================ */
+
+@media (max-width: 1100px) {
+  .receivable-details-page .receivable-financial-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .receivable-details-page .receivable-financial-item.original {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 600px) {
+  .receivable-details-page .receivable-financial-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .receivable-details-page .receivable-financial-card,
+  .receivable-details-page .receivable-receipt-history {
+    padding: 16px;
+  }
+
+  .receivable-details-page .receipt-history-item {
+    flex-wrap: wrap;
+  }
+
+  .receivable-details-page .receipt-history-value {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    width: 100%;
+
+    padding-top: 12px;
+
+    border-top: 1px solid #eeedf3;
+  }
+}
+
+/* ============================================
+   IMPRESSÃO
+============================================ */
+
+@media print {
+  .receivable-details-page .quick-actions,
+  .receivable-details-page .form-heading-actions,
+  .receivable-details-page .receipt-history-value > a,
+  .receivable-details-page .receipt-history-error button {
+    display: none !important;
+  }
+
+  .receivable-details-page .detail-grid {
+    display: block;
+  }
+
+  .receivable-details-page .detail-aside {
+    display: block;
+    margin-top: 16px;
+  }
+
+  .receivable-details-page .receivable-financial-grid {
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
+  }
+
+  .receivable-details-page .receivable-financial-item.original {
+    grid-column: auto;
+  }
+
+  .receivable-details-page .receipt-history-item,
+  .receivable-details-page .receivable-financial-card,
+  .receivable-details-page .history-card {
+    break-inside: avoid;
+  }
+
+  .receivable-details-page {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}
+
+/* ============================================
+   ACESSIBILIDADE
+============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .receivable-details-page .receipt-history-item,
+  .receivable-details-page .quick-actions button {
+    transition: none;
+  }
+}

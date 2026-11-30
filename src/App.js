@@ -1,4 +1,3 @@
-
 import {
   BrowserRouter,
   Navigate,
@@ -14,29 +13,50 @@ import AppLayout from "./components/layout/AppLayout";
 import RequireAuth from "./components/layout/RequireAuth";
 
 // ============================================
-// PÁGINAS
+// PÁGINAS PRINCIPAIS
 // ============================================
 
 import LoginPage from "./pages/LoginPage";
 import DashboardPage from "./pages/DashboardPage";
 
+// ============================================
+// MOVIMENTAÇÕES
+// ============================================
+
 import TransactionsPage from "./pages/TransactionsPage";
 import NewTransactionPage from "./pages/NewTransactionPage";
 import TransactionDetailsPage from "./pages/TransactionDetailsPage";
+
+// ============================================
+// CONTAS A PAGAR
+// ============================================
 
 import PayablesPage from "./pages/PayablesPage";
 import NewPayablePage from "./pages/NewPayablePage";
 import PayableDetailsPage from "./pages/PayableDetailsPage";
 
+// ============================================
+// CONTAS A RECEBER
+// ============================================
+
 import ReceivablesPage from "./pages/ReceivablesPage";
+import NewReceivablePage from "./pages/NewReceivablePage";
+import ReceivableDetailsPage from "./pages/ReceivableDetailsPage";
+
+// ============================================
+// ADMINISTRAÇÃO
+// ============================================
 
 import UsersPage from "./pages/UsersPage";
 import CategoriesPage from "./pages/CategoriesPage";
 import CostCentersPage from "./pages/CostCentersPage";
 
+// ============================================
+// CONFIGURAÇÕES
+// ============================================
+
 import SettingsPage from "./pages/SettingsPage";
 import ProfilePage from "./pages/ProfilePage";
-
 
 // ============================================
 // ESTILOS GLOBAIS
@@ -47,23 +67,29 @@ import "./styles/global.css";
 import "./styles/admin-pages.css";
 
 // ============================================
-// ROTAS DA APLICAÇÃO
+// APLICAÇÃO
 // ============================================
 
 export default function App() {
   return (
     <BrowserRouter>
       <Routes>
-        {/* ROTAS PÚBLICAS */}
+
+        {/* ==================================
+            ROTAS PÚBLICAS
+        ================================== */}
 
         <Route
           path="/login"
           element={<LoginPage />}
         />
 
-        {/* ROTAS AUTENTICADAS */}
+        {/* ==================================
+            ROTAS AUTENTICADAS
+        ================================== */}
 
         <Route element={<RequireAuth />}>
+
           <Route element={<AppLayout />}>
 
             {/* DASHBOARD */}
@@ -107,7 +133,7 @@ export default function App() {
               element={<PayableDetailsPage />}
             />
 
-            <Route  
+            <Route
               path="/contas-a-pagar/:id/editar"
               element={<NewPayablePage />}
             />
@@ -117,6 +143,21 @@ export default function App() {
             <Route
               path="/contas-a-receber"
               element={<ReceivablesPage />}
+            />
+
+            <Route
+              path="/contas-a-receber/nova"
+              element={<NewReceivablePage />}
+            />
+
+            <Route
+              path="/contas-a-receber/:id"
+              element={<ReceivableDetailsPage />}
+            />
+
+            <Route
+              path="/contas-a-receber/:id/editar"
+              element={<NewReceivablePage />}
             />
 
             {/* ADMINISTRAÇÃO */}
@@ -136,7 +177,7 @@ export default function App() {
               element={<CostCentersPage />}
             />
 
-            {/* CONFIGURAÇÕES E PERFIL */}
+            {/* CONFIGURAÇÕES */}
 
             <Route
               path="/configuracoes"
@@ -149,14 +190,23 @@ export default function App() {
             />
 
           </Route>
+
         </Route>
 
-        {/* ROTA NÃO ENCONTRADA */}
+        {/* ==================================
+            ROTA NÃO ENCONTRADA
+        ================================== */}
 
         <Route
           path="*"
-          element={<Navigate to="/login" replace />}
+          element={
+            <Navigate
+              to="/login"
+              replace
+            />
+          }
         />
+
       </Routes>
     </BrowserRouter>
   );

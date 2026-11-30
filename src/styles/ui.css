@@ -1508,3 +1508,553 @@ input::-webkit-calendar-picker-indicator {
     transition: none !important;
   }
 }
+
+/* ============================================
+   MODAL DE RECEBIMENTO
+============================================ */
+
+.receipt-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  --receipt-primary: #219653;
+  --receipt-soft: #e8f7ee;
+  --receipt-border: #cce8d6;
+}
+
+/* ============================================
+   RESUMO DA CONTA
+============================================ */
+
+.receipt-form .receipt-account-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  padding: 16px;
+
+  background: #f7f6fc;
+
+  border: 1px solid var(--finity-border, #e5e1ef);
+  border-radius: 12px;
+}
+
+.receipt-form .receipt-account-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.receipt-form .receipt-account-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 44px;
+  height: 44px;
+
+  flex-shrink: 0;
+
+  color: var(--receipt-primary);
+  background: var(--receipt-soft);
+
+  border-radius: 10px;
+}
+
+.receipt-form .receipt-account-heading > div:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+
+  min-width: 0;
+}
+
+.receipt-form .receipt-account-heading span {
+  color: var(--finity-secondary, #777487);
+
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.receipt-form .receipt-account-heading strong {
+  color: var(--finity-text, #252238);
+
+  font-size: 14px;
+  font-weight: 600;
+
+  overflow-wrap: anywhere;
+}
+
+/* ============================================
+   VALORES DA CONTA
+============================================ */
+
+.receipt-form .receipt-account-values {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 16px;
+
+  padding-top: 16px;
+
+  border-top: 1px solid var(--finity-border, #e5e1ef);
+}
+
+.receipt-form .receipt-account-values > div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  min-width: 0;
+}
+
+.receipt-form .receipt-account-values span {
+  color: #777487;
+
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.receipt-form .receipt-account-values strong {
+  color: var(--finity-text, #252238);
+
+  font-size: 18px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+
+  overflow-wrap: anywhere;
+}
+
+.receipt-form .receipt-account-values .receipt-pending-value {
+  color: #b7791f;
+}
+
+/* ============================================
+   CABEÇALHO DO CAMPO
+============================================ */
+
+.receipt-form .receipt-field-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+
+  flex-wrap: wrap;
+}
+
+.receipt-form .receipt-field-heading label {
+  margin: 0;
+}
+
+/* ============================================
+   BOTÃO RECEBER SALDO TOTAL
+============================================ */
+
+.receipt-form .receipt-fill-button {
+  padding: 4px 0;
+
+  color: var(--receipt-primary);
+  background: transparent;
+
+  border: none;
+
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: color 0.2s ease;
+}
+
+.receipt-form .receipt-fill-button:hover:not(:disabled) {
+  color: #18763f;
+
+  text-decoration: underline;
+}
+
+.receipt-form .receipt-fill-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.receipt-form .receipt-fill-button:focus-visible {
+  outline: 2px solid var(--receipt-primary);
+  outline-offset: 4px;
+
+  border-radius: 3px;
+}
+
+/* ============================================
+   CAMPO MONETÁRIO
+============================================ */
+
+.receipt-form .receipt-currency-input {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  min-height: 56px;
+
+  padding: 0 14px;
+
+  background: #ffffff;
+
+  border: 1px solid var(--finity-border, #e5e1ef);
+  border-radius: 8px;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.receipt-form .receipt-currency-input > span {
+  color: var(--receipt-primary);
+
+  font-size: 18px;
+  font-weight: 600;
+
+  flex-shrink: 0;
+}
+
+.receipt-form .receipt-currency-input input {
+  flex: 1;
+
+  width: 100%;
+  min-width: 0;
+  height: 54px;
+
+  padding: 0;
+
+  color: var(--receipt-primary);
+  background: transparent;
+
+  border: none;
+  border-radius: 0;
+
+  outline: none;
+  box-shadow: none;
+
+  font-family: inherit;
+  font-size: 22px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.receipt-form .receipt-currency-input input:focus {
+  border: none;
+  outline: none;
+  box-shadow: none;
+}
+
+.receipt-form .receipt-currency-input:focus-within {
+  border-color: var(--receipt-primary);
+
+  box-shadow:
+    0 0 0 3px rgba(33, 150, 83, 0.10);
+}
+
+/* ============================================
+   CAMPO DE DATA
+============================================ */
+
+.receipt-form .receipt-date-input {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  min-height: 44px;
+
+  padding: 0 12px;
+
+  background: #ffffff;
+
+  border: 1px solid var(--finity-border, #e5e1ef);
+  border-radius: 8px;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.receipt-form .receipt-date-input > svg {
+  color: #777487;
+
+  flex-shrink: 0;
+}
+
+.receipt-form .receipt-date-input input {
+  flex: 1;
+
+  width: 100%;
+  min-width: 0;
+  height: 42px;
+
+  padding: 0;
+
+  color: var(--finity-text, #252238);
+  background: transparent;
+
+  border: none;
+  border-radius: 0;
+
+  outline: none;
+  box-shadow: none;
+
+  font-family: inherit;
+  font-size: 13px;
+
+  color-scheme: light;
+}
+
+.receipt-form .receipt-date-input input:focus {
+  border: none;
+  outline: none;
+  box-shadow: none;
+}
+
+.receipt-form .receipt-date-input:focus-within {
+  border-color: var(--receipt-primary);
+
+  box-shadow:
+    0 0 0 3px rgba(33, 150, 83, 0.10);
+}
+
+/* ============================================
+   CAMPOS DESABILITADOS
+============================================ */
+
+.receipt-form .receipt-currency-input:has(input:disabled),
+.receipt-form .receipt-date-input:has(input:disabled) {
+  background: #f5f4f8;
+
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.receipt-form input:disabled {
+  cursor: not-allowed;
+}
+
+/* ============================================
+   PRÉVIA DO RECEBIMENTO
+============================================ */
+
+.receipt-form .receipt-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+  padding: 16px;
+
+  background: #f7f6fc;
+
+  border: 1px solid var(--finity-border, #e5e1ef);
+  border-radius: 12px;
+}
+
+.receipt-form .receipt-preview h3 {
+  margin: 0 0 2px;
+
+  color: var(--finity-text, #252238);
+
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.receipt-form .receipt-preview-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.receipt-form .receipt-preview-row > span:first-child {
+  color: #777487;
+
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.receipt-form .receipt-preview-row > strong {
+  color: var(--finity-text, #252238);
+
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.receipt-form .receipt-preview-row .receipt-preview-income {
+  color: var(--receipt-primary);
+}
+
+.receipt-form .receipt-preview-divider {
+  width: 100%;
+  height: 1px;
+
+  background: var(--finity-border, #e5e1ef);
+}
+
+/* ============================================
+   STATUS PREVISTO
+============================================ */
+
+.receipt-form .receipt-preview-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 5px 9px;
+
+  border-radius: 6px;
+
+  font-size: 11px;
+  font-weight: 600;
+
+  text-align: center;
+}
+
+/* RECEBIMENTO INTEGRAL */
+
+.receipt-form .receipt-preview-status.complete {
+  color: var(--receipt-primary);
+  background: var(--receipt-soft);
+}
+
+/* RECEBIMENTO PARCIAL */
+
+.receipt-form .receipt-preview-status.partial {
+  color: #b7791f;
+  background: #fff4df;
+}
+
+/* AGUARDANDO VALOR */
+
+.receipt-form .receipt-preview-status.neutral {
+  color: #777487;
+  background: #eeedf3;
+}
+
+/* ============================================
+   AVISO INFORMATIVO
+============================================ */
+
+.receipt-form .receipt-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+
+  padding: 12px 14px;
+
+  color: #2563eb;
+  background: #eaf2ff;
+
+  border: 1px solid #d6e4ff;
+  border-radius: 8px;
+}
+
+.receipt-form .receipt-notice > svg {
+  flex-shrink: 0;
+
+  margin-top: 1px;
+}
+
+.receipt-form .receipt-notice p {
+  margin: 0;
+
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+/* ============================================
+   MENSAGENS DE ERRO
+============================================ */
+
+.receipt-form .finity-form-error {
+  margin: 0;
+}
+
+/* ============================================
+   BOTÃO DE CONFIRMAÇÃO
+============================================ */
+
+.receipt-submit-button {
+  white-space: normal;
+}
+
+.receipt-submit-button > svg {
+  flex-shrink: 0;
+}
+
+/* ============================================
+   RESPONSIVIDADE
+============================================ */
+
+@media (max-width: 480px) {
+  .receipt-form {
+    gap: 16px;
+  }
+
+  .receipt-form .receipt-account-summary,
+  .receipt-form .receipt-preview {
+    padding: 14px;
+  }
+
+  .receipt-form .receipt-account-values {
+    gap: 12px;
+  }
+
+  .receipt-form .receipt-account-values strong {
+    font-size: 16px;
+  }
+
+  .receipt-form .receipt-currency-input input {
+    font-size: 20px;
+  }
+
+  .receipt-form .receipt-preview-row > span:first-child {
+    font-size: 11px;
+  }
+
+  .receipt-form .receipt-preview-row > strong {
+    font-size: 12px;
+  }
+
+  .receipt-submit-button {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 360px) {
+  .receipt-form .receipt-account-values {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .receipt-form .receipt-account-values > div + div {
+    padding-top: 12px;
+
+    border-top: 1px solid #e5e1ef;
+  }
+
+  .receipt-form .receipt-preview-row {
+    flex-wrap: wrap;
+  }
+}
+
+/* ============================================
+   ACESSIBILIDADE
+============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .receipt-form .receipt-currency-input,
+  .receipt-form .receipt-date-input,
+  .receipt-form .receipt-fill-button {
+    transition: none;
+  }
+}
