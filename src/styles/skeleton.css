@@ -1,0 +1,70 @@
+/* ============================================
+   FINITY — SKELETON LOADING
+   ============================================ */
+
+
+/* ============================================
+   01. ESTILO BASE
+   ============================================ */
+
+.finity-skeleton {
+  display: block;
+
+  flex-shrink: 0;
+
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+
+  background-color: var(--finity-skeleton-base);
+
+  pointer-events: none;
+  user-select: none;
+}
+
+
+/* ============================================
+   02. VARIANTE — TEXTO
+   ============================================ */
+
+.skeleton-text {
+  height: 12px;
+
+  border-radius: var(--finity-radius-xs);
+}
+
+
+/* ============================================
+   03. VARIANTE — RETANGULAR
+   ============================================ */
+
+.skeleton-rectangular {
+  height: 100px;
+
+  border-radius: var(--finity-radius-xs);
+}
+
+
+/* ============================================
+   04. VARIANTE — ARREDONDADA
+   ============================================ */
+
+.skeleton-rounded {
+  height: 40px;
+
+  border-radius: var(--finity-radius-lg);
+}
+
+
+/* ============================================
+   05. VARIANTE — CIRCULAR
+   ============================================ */
+
+.skeleton-circular {
+  width: 40px;
+  height: auto;
+
+  aspect-ratio: 1;
+
+  border-radius: var(--finity-radius-full);
+}

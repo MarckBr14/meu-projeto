@@ -1,0 +1,230 @@
+/* ============================================
+   FINITY — BIBLIOTECA DE ANIMAÇÕES
+   ============================================ */
+
+
+/* ============================================
+   01. FADE IN
+   ============================================ */
+
+@keyframes finity-fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-fade-in {
+  animation: finity-fade-in
+    var(--finity-duration-slow)
+    var(--finity-ease-out)
+    both;
+}
+
+
+/* ============================================
+   02. SLIDE UP
+   ============================================ */
+
+@keyframes finity-slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-up {
+  animation: finity-slide-up
+    400ms
+    var(--finity-ease-smooth)
+    both;
+
+  animation-delay: var(--animation-delay, 0ms);
+}
+
+
+/* ============================================
+   03. SCALE IN
+   ============================================ */
+
+@keyframes finity-scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-scale-in {
+  animation: finity-scale-in
+    var(--finity-duration-slow)
+    var(--finity-ease-smooth)
+    both;
+
+  animation-delay: var(--animation-delay, 0ms);
+}
+
+
+/* ============================================
+   04. SHIMMER — SKELETON LOADING
+   ============================================ */
+
+@keyframes finity-shimmer {
+  from {
+    background-position: 200% 0;
+  }
+
+  to {
+    background-position: -100% 0;
+  }
+}
+
+.animate-shimmer {
+  background-color: var(--finity-skeleton-base);
+
+  background-image: linear-gradient(
+    100deg,
+    var(--finity-skeleton-base) 20%,
+    var(--finity-skeleton-highlight) 50%,
+    var(--finity-skeleton-base) 80%
+  );
+
+  background-size: 250% 100%;
+
+  animation: finity-shimmer
+    1600ms
+    ease-in-out
+    infinite;
+}
+
+
+/* ============================================
+   05. CRESCIMENTO VERTICAL — GRÁFICOS
+   ============================================ */
+
+@keyframes finity-grow-y {
+  from {
+    transform: scaleY(0);
+  }
+
+  to {
+    transform: scaleY(1);
+  }
+}
+
+.animate-grow-y {
+  transform-origin: bottom;
+
+  animation: finity-grow-y
+    650ms
+    var(--finity-ease-smooth)
+    both;
+
+  animation-delay: var(--animation-delay, 0ms);
+}
+
+
+/* ============================================
+   06. CRESCIMENTO HORIZONTAL — PROGRESSO
+   ============================================ */
+
+@keyframes finity-grow-x {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.animate-grow-x {
+  transform-origin: left;
+
+  animation: finity-grow-x
+    500ms
+    var(--finity-ease-smooth)
+    both;
+
+  animation-delay: var(--animation-delay, 0ms);
+}
+
+
+/* ============================================
+   07. SPINNER — PROCESSAMENTO
+   ============================================ */
+
+@keyframes finity-spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin {
+  animation: finity-spin
+    800ms
+    linear
+    infinite;
+}
+
+
+/* ============================================
+   08. STAGGER — ENTRADA SEQUENCIAL
+   ============================================ */
+
+.animation-delay-1 {
+  --animation-delay: 70ms;
+}
+
+.animation-delay-2 {
+  --animation-delay: 140ms;
+}
+
+.animation-delay-3 {
+  --animation-delay: 210ms;
+}
+
+.animation-delay-4 {
+  --animation-delay: 280ms;
+}
+
+.animation-delay-5 {
+  --animation-delay: 350ms;
+}
+
+
+/* ============================================
+   09. ACESSIBILIDADE — MOVIMENTO REDUZIDO
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-in,
+  .animate-slide-up,
+  .animate-scale-in,
+  .animate-shimmer,
+  .animate-grow-y,
+  .animate-grow-x,
+  .animate-spin {
+    animation: none;
+  }
+
+  .animate-shimmer {
+    background-image: none;
+  }
+}

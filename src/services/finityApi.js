@@ -79,6 +79,7 @@ function getAuthenticatedSession() {
 async function financialRequest(request) {
   try {
     return await request();
+
   } catch (error) {
     if (error?.name === "AbortError") {
       throw error;
@@ -213,6 +214,46 @@ async function loadFinancialHistory(
 }
 
 // ============================================
+// CONSULTAS DO DASHBOARD
+// ============================================
+
+async function loadDashboardResource({
+  endpoint,
+  expectedType,
+  resourceName,
+  options,
+}) {
+  getAuthenticatedSession();
+
+  const response = await financialRequest(
+    () =>
+      api.get(
+        endpoint,
+        options
+      )
+  );
+
+  const isObject = (value) =>
+    value !== null &&
+    typeof value === "object" &&
+    !Array.isArray(value);
+
+  const isValidResponse =
+    expectedType === "array"
+      ? Array.isArray(response) &&
+        response.every(isObject)
+      : isObject(response);
+
+  if (!isValidResponse) {
+    throw new Error(
+      `A API retornou um formato inválido para ${resourceName}.`
+    );
+  }
+
+  return response;
+}
+
+// ============================================
 // SERVIÇOS DA API FINITY
 // ============================================
 
@@ -222,11 +263,60 @@ export const finityApi = {
   // DASHBOARD
   // ==========================================
 
+  // Resumo financeiro da empresa.
+
   dashboard: (options) =>
-    api.get(
-      "/api/dashboard",
-      options
-    ),
+    loadDashboardResource({
+      endpoint: "/api/dashboard",
+
+      expectedType: "object",
+
+      resourceName: "o resumo financeiro",
+
+      options,
+    }),
+
+  // Despesas agrupadas por categoria.
+
+  dashboardExpenseCategories: (options) =>
+    loadDashboardResource({
+      endpoint:
+        "/api/dashboard/despesas-por-categoria",
+
+      expectedType: "array",
+
+      resourceName: "as despesas por categoria",
+
+      options,
+    }),
+
+  // Últimas movimentações financeiras.
+
+  dashboardRecentMovements: (options) =>
+    loadDashboardResource({
+      endpoint:
+        "/api/dashboard/movimentacoes-recentes",
+
+      expectedType: "array",
+
+      resourceName: "as movimentações recentes",
+
+      options,
+    }),
+
+  // Evolução financeira por data.
+
+  dashboardCashFlow: (options) =>
+    loadDashboardResource({
+      endpoint:
+        "/api/dashboard/fluxo-de-caixa",
+
+      expectedType: "array",
+
+      resourceName: "o fluxo de caixa",
+
+      options,
+    }),
 
   // ==========================================
   // USUÁRIOS
@@ -430,9 +520,6 @@ export const finityApi = {
     return response;
   },
 
-  // Endpoint existente no serviço web.
-  // A disponibilidade ainda será confirmada.
-
   receivable: (id, options) =>
     financialRequest(
       () =>
@@ -521,50 +608,54 @@ export const finityApi = {
     );
   },
 
-  async updateReceivable(id, data, options = {}) {
-  const accountId = Number(id);
-
-  if (
-    !Number.isSafeInteger(accountId) ||
-    accountId <= 0 ||
-    accountId > 2147483647
+  async updateReceivable(
+    id,
+    data,
+    options = {}
   ) {
-    throw new Error(
-      "Identificação da conta inválida."
+    const accountId = Number(id);
+
+    if (!isValidId(accountId)) {
+      throw new Error(
+        "Identificação da conta inválida."
+      );
+    }
+
+    const payload = {
+      idCategoria: Number(
+        data.idCategoria
+      ),
+
+      tipoCategoria: "RECEITA",
+
+      idCentroCusto:
+        data.idCentroCusto === null ||
+        data.idCentroCusto === undefined ||
+        data.idCentroCusto === ""
+          ? null
+          : Number(data.idCentroCusto),
+
+      descricao: String(
+        data.descricao ?? ""
+      ).trim(),
+
+      valorOriginal: Number(
+        data.valorOriginal
+      ),
+
+      dataEmissao:
+        data.dataEmissao,
+
+      dataVencimento:
+        data.dataVencimento,
+    };
+
+    return api.put(
+      `/api/contas-receber/${accountId}`,
+      payload,
+      options
     );
-  }
-
-  const payload = {
-    idCategoria: Number(data.idCategoria),
-
-    tipoCategoria: "RECEITA",
-
-    idCentroCusto:
-      data.idCentroCusto === null ||
-      data.idCentroCusto === undefined ||
-      data.idCentroCusto === ""
-        ? null
-        : Number(data.idCentroCusto),
-
-    descricao: String(
-      data.descricao ?? ""
-    ).trim(),
-
-    valorOriginal: Number(
-      data.valorOriginal
-    ),
-
-    dataEmissao: data.dataEmissao,
-
-    dataVencimento: data.dataVencimento,
-  };
-
-  return api.put(
-    `/api/contas-receber/${accountId}`,
-    payload,
-    options
-  );
-},
+  },
 
   // ==========================================
   // RECEBIMENTOS

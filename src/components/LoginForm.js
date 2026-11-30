@@ -1,87 +1,270 @@
-import { useState } from "react";
-import { Eye, EyeOff } from "lucide-react";
+import { useRef, useState } from "react";
 
-function LoginForm({ onLogin }) {
+import {
+  Mail,
+  Lock,
+  LockKeyhole,
+  Eye,
+  EyeOff,
+  ArrowRight,
+  LoaderCircle,
+  AlertCircle,
+} from "lucide-react";
+
+// ============================================
+// MENSAGEM PADRÃO DE ERRO
+// ============================================
+
+const DEFAULT_ERROR_MESSAGE =
+  "Não foi possível entrar. Confira seus dados e tente novamente.";
+
+// ============================================
+// COMPONENTE PRINCIPAL
+// ============================================
+
+export default function LoginForm({ onLogin }) {
   const [mostrarSenha, setMostrarSenha] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
+  const submitLock = useRef(false);
+
+  // ============================================
+  // AUTENTICAÇÃO
+  // ============================================
+
   async function handleSubmit(event) {
     event.preventDefault();
+
+    if (submitLock.current) {
+      return;
+    }
+
+    const form = new FormData(event.currentTarget);
+
+    const email = String(form.get("email") ?? "").trim();
+    const senha = String(form.get("senha") ?? "");
+
+    if (!email || !senha) {
+      setError("Preencha seu e-mail e sua senha.");
+      return;
+    }
+
+    submitLock.current = true;
+
     setLoading(true);
     setError("");
-    const form = new FormData(event.currentTarget);
+
     try {
-      await onLogin({ email: form.get("email"), senha: form.get("senha") });
+      await onLogin({
+        email,
+        senha,
+      });
     } catch (requestError) {
-      setError(requestError.message || "Não foi possível entrar. Confira seus dados e tente novamente.");
+      setError(
+        requestError?.message || DEFAULT_ERROR_MESSAGE
+      );
     } finally {
+      submitLock.current = false;
       setLoading(false);
     }
   }
 
-  return (
-    <section className="login-card">
-      <header className="login-header">
-        <h2>Bem-vindo ao Finity</h2>
-        <p>Acesse sua conta para continuar.</p>
-      </header>
+  // ============================================
+  // CONTROLE DE VISIBILIDADE DA SENHA
+  // ============================================
 
-      <form onSubmit={handleSubmit}>
-        <div className="form-group">
-          <label htmlFor="email">Email</label>
-          <input
-            id="email"
-            name="email"
-            type="email"
-            autoComplete="email"
-            required
-          />
+  function togglePasswordVisibility() {
+    setMostrarSenha((visivel) => !visivel);
+  }
+
+  function clearError() {
+    if (error) {
+      setError("");
+    }
+  }
+
+  // ============================================
+  // INTERFACE
+  // ============================================
+
+  return (
+    <section
+      className="login-card"
+      aria-labelledby="login-title"
+    >
+      {/* CABEÇALHO */}
+
+      <header className="login-header">
+        <div
+          className="login-header-icon"
+          aria-hidden="true"
+        >
+          <LockKeyhole size={25} strokeWidth={1.8} />
         </div>
 
-        <div className="form-group">
-          <label htmlFor="senha">Senha</label>
+        <h2 id="login-title">
+          Bem-vindo ao Finity
+        </h2>
 
-          <div className="password-field">
+        <p>
+          Acesse sua conta para continuar.
+        </p>
+      </header>
+
+      {/* FORMULÁRIO */}
+
+      <form
+        className="login-form"
+        onSubmit={handleSubmit}
+        aria-busy={loading}
+        aria-describedby={
+          error ? "login-error-message" : undefined
+        }
+      >
+        {/* E-MAIL */}
+
+        <div className="form-group">
+          <label htmlFor="email">
+            E-mail
+          </label>
+
+          <div className="login-input-wrapper">
+            <Mail
+              className="login-input-icon"
+              size={18}
+              strokeWidth={1.8}
+              aria-hidden="true"
+            />
+
+            <input
+              id="email"
+              name="email"
+              type="email"
+              placeholder="Digite seu e-mail"
+              autoComplete="username"
+              autoCapitalize="none"
+              spellCheck={false}
+              disabled={loading}
+              onChange={clearError}
+              required
+            />
+          </div>
+        </div>
+
+        {/* SENHA */}
+
+        <div className="form-group">
+          <label htmlFor="senha">
+            Senha
+          </label>
+
+          <div className="login-input-wrapper password-field">
+            <Lock
+              className="login-input-icon"
+              size={18}
+              strokeWidth={1.8}
+              aria-hidden="true"
+            />
+
             <input
               id="senha"
               name="senha"
               type={mostrarSenha ? "text" : "password"}
+              placeholder="Digite sua senha"
               autoComplete="current-password"
+              disabled={loading}
+              onChange={clearError}
               required
             />
 
             <button
               className="toggle-password"
               type="button"
-              onClick={() => setMostrarSenha((visivel) => !visivel)}
-              aria-label={mostrarSenha ? "Ocultar senha" : "Mostrar senha"}
+              onClick={togglePasswordVisibility}
+              disabled={loading}
+              aria-label={
+                mostrarSenha
+                  ? "Ocultar senha"
+                  : "Mostrar senha"
+              }
+              aria-controls="senha"
             >
-              {mostrarSenha ? <EyeOff size={15} /> : <Eye size={15} />}
+              {mostrarSenha ? (
+                <EyeOff
+                  size={18}
+                  strokeWidth={1.8}
+                  aria-hidden="true"
+                />
+              ) : (
+                <Eye
+                  size={18}
+                  strokeWidth={1.8}
+                  aria-hidden="true"
+                />
+              )}
             </button>
           </div>
         </div>
 
-        <div className="forgot-password">
-          <a href="#recuperar-senha">Esqueceu sua senha?</a>
-        </div>
+        {/* MENSAGEM DE ERRO */}
 
-        {error && <p className="login-error" role="alert">{error}</p>}
+        {error && (
+          <div
+            id="login-error-message"
+            className="login-error"
+            role="alert"
+          >
+            <AlertCircle
+              size={18}
+              strokeWidth={1.8}
+              aria-hidden="true"
+            />
 
-        <button className="login-button" type="submit" disabled={loading}>
-          {loading ? "Entrando…" : "Entrar"}
+            <span>{error}</span>
+          </div>
+        )}
+
+        {/* BOTÃO DE AUTENTICAÇÃO */}
+
+        <button
+          className="login-button"
+          type="submit"
+          disabled={loading}
+        >
+          {loading ? (
+            <>
+              <LoaderCircle
+                className="login-button-spinner"
+                size={19}
+                aria-hidden="true"
+              />
+
+              <span>Entrando...</span>
+            </>
+          ) : (
+            <>
+              <span>Entrar na plataforma</span>
+
+              <ArrowRight
+                size={18}
+                strokeWidth={2}
+                aria-hidden="true"
+              />
+            </>
+          )}
         </button>
       </form>
 
+      {/* RODAPÉ */}
+
       <footer className="login-footer">
         <p>Ainda não possui uma conta?</p>
-        <a href="#cadastro">Entre em contato</a>
+
+        <span className="login-contact-text">
+          Solicite acesso ao seu administrador.
+        </span>
       </footer>
     </section>
   );
 }
-
-export default LoginForm;
-
-
-
