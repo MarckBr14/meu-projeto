@@ -36,12 +36,21 @@ export const finityApi = {
   updateCostCenter: (id, data, options) =>
     api.put(`/api/centros-custo/${id}`, data, options),
 
-  // Contas a pagar
+  // ============================================
+  // CONTAS A PAGAR
+  // ============================================
+
   payables: (options) =>
     api.get("/api/contas-pagar", options),
 
   payable: (id, options) =>
     api.get(`/api/contas-pagar/${id}`, options),
+
+  createPayable: (data, options) =>
+    api.post("/api/contas-pagar", data, options),
+
+  updatePayable: (id, data, options) =>
+    api.put(`/api/contas-pagar/${id}`, data, options),
 
   // Contas a receber
   receivables: (options) =>
