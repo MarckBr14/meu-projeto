@@ -18,6 +18,14 @@ import {
   AlertCircle,
 } from "lucide-react";
 
+import {
+  ROLES,
+  PERMISSIONS,
+  isAdmin,
+  hasPermission,
+  getRoleName,
+} from "../config/permissions";
+
 import UserModal from "../components/admin/UserModal";
 import Toast from "../components/ui/Toast";
 import Select from "../components/ui/Select";
@@ -34,8 +42,6 @@ import "../styles/users.css";
 // ============================================
 // CONSTANTES
 // ============================================
-
-const ADMIN_PROFILE_ID = 1;
 
 const DEFAULT_FILTERS = {
   query: "",
@@ -94,9 +100,7 @@ function belongsToCompany(user, companyId) {
   );
 }
 
-function isAdministrator(profileId) {
-  return Number(profileId) === ADMIN_PROFILE_ID;
-}
+
 
 function getInitials(name) {
   const parts = String(name ?? "")
@@ -176,37 +180,22 @@ function buildUsers(data, companyId) {
     return [];
   }
 
-  const profilesById = new Map(
-    asArray(data.profiles).map((profile) => [
-      String(profile.id),
-      profile,
-    ])
-  );
-
   return asArray(data.users)
     .filter(
       (user) =>
         isValidId(user?.id) &&
         belongsToCompany(user, companyId)
     )
-    .map((user) => {
-      const profile = profilesById.get(
-        String(user.idPerfil)
-      );
+    .map((user) => ({
+      ...user,
 
-      return {
-        ...user,
+      roleName: getRoleName(user.idPerfil),
 
-        roleName:
-          profile?.nome ?? "Perfil não informado",
+      statusLabel:
+        user.ativo ? "Ativo" : "Inativo",
 
-        statusLabel:
-          user.ativo ? "Ativo" : "Inativo",
-
-        isAdmin:
-          isAdministrator(user.idPerfil),
-      };
-    })
+      isAdmin: isAdmin(user.idPerfil),
+    }))
     .sort((a, b) =>
       String(a.nome ?? "").localeCompare(
         String(b.nome ?? ""),
@@ -1122,11 +1111,16 @@ export default function UsersPage() {
   const validUser = isValidId(currentUserId);
 
   const validSession =
-    validCompany && validUser;
+    Boolean(session?.token) &&
+    validCompany &&
+    validUser;
 
   const canManage =
     validSession &&
-    isAdministrator(currentProfileId);
+    hasPermission(
+      currentProfileId,
+      PERMISSIONS.USERS
+  );
 
   // ==========================================
   // CARREGAMENTO
@@ -1137,9 +1131,13 @@ export default function UsersPage() {
       const activeSession = getSession();
 
       const sameSession =
+        Boolean(activeSession?.token) &&
         Number(activeSession?.idEmpresa) === companyId &&
         Number(activeSession?.idUsuario) === currentUserId &&
-        isAdministrator(activeSession?.idPerfil);
+        hasPermission(
+          activeSession?.idPerfil,
+          PERMISSIONS.USERS
+        );
 
       if (!canManage || !sameSession) {
         return Promise.resolve(null);
@@ -1181,6 +1179,16 @@ export default function UsersPage() {
     () =>
       canManage
         ? asArray(data?.profiles)
+            .filter((profile) =>
+              [
+                ROLES.ADMIN,
+                ROLES.OPERATIONAL,
+              ].includes(Number(profile.id))
+            )
+            .map((profile) => ({
+              ...profile,
+              nome: getRoleName(profile.id),
+            }))
         : [],
     [data, canManage]
   );
@@ -1266,13 +1274,18 @@ export default function UsersPage() {
   // PERSISTÊNCIA DOS DADOS
   // ==========================================
 
-  async function handleSave(formData) {
+  
+async function handleSave(formData) {
     const activeSession = getSession();
 
     const sameSession =
+      Boolean(activeSession?.token) &&
       Number(activeSession?.idEmpresa) === companyId &&
       Number(activeSession?.idUsuario) === currentUserId &&
-      isAdministrator(activeSession?.idPerfil);
+      hasPermission(
+        activeSession?.idPerfil,
+        PERMISSIONS.USERS
+      );
 
     if (!canManage || !sameSession) {
       throw new Error(
@@ -1280,10 +1293,24 @@ export default function UsersPage() {
       );
     }
 
+    const profileId = Number(formData.idPerfil);
+
+    const validProfile = profiles.some(
+      (profile) =>
+        Number(profile.id) === profileId &&
+        profile.ativo === true
+    );
+
+    if (!validProfile) {
+      throw new Error(
+        "Selecione um perfil de acesso válido e ativo."
+      );
+    }
+
     const payload = {
       nome: formData.nome,
       email: formData.email,
-      idPerfil: Number(formData.idPerfil),
+      idPerfil: profileId,
     };
 
     if (selectedUser) {
@@ -1335,6 +1362,7 @@ export default function UsersPage() {
 
     reload();
   }
+
 
   // ==========================================
   // RESTRIÇÃO DE ACESSO

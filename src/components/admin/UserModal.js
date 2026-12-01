@@ -18,6 +18,12 @@ import {
   Info,
 } from "lucide-react";
 
+import {
+  ROLES,
+  isAdmin,
+  getRoleName,
+} from "../../config/permissions";
+
 import Modal from "../ui/Modal";
 import Select from "../ui/Select";
 
@@ -35,7 +41,7 @@ const MAX_PASSWORD_LENGTH = 100;
 const INITIAL_FORM = {
   nome: "",
   email: "",
-  idPerfil: "",
+  idPerfil: String(ROLES.OPERATIONAL),
   senha: "",
   confirmarSenha: "",
   ativo: true,
@@ -226,10 +232,12 @@ function validateForm(form, isEditing, profiles) {
   const profileId = Number(form.idPerfil);
 
   if (
-    !Number.isInteger(profileId) ||
-    profileId <= 0
+    ![
+      ROLES.ADMIN,
+      ROLES.OPERATIONAL,
+    ].includes(profileId)
   ) {
-    return "Selecione um perfil de acesso.";
+    return "Selecione um perfil de acesso válido.";
   }
 
   const selectedProfile = profiles.find(
@@ -285,6 +293,10 @@ function UserPreview({
       Number(item.id) === Number(form.idPerfil)
   );
 
+  const ProfileIcon = isAdmin(form.idPerfil)
+  ? ShieldCheck
+  : UserRound;
+
   return (
     <div className="user-modal-preview">
       <div
@@ -329,10 +341,11 @@ function UserPreview({
           </span>
 
           <div className="user-modal-preview-role">
-            <ShieldCheck size={14} />
+            <ProfileIcon size={14} />
 
-            {profile?.nome ||
-              "Perfil não definido"}
+            {profile
+              ? getRoleName(profile.id)
+              : "Perfil não definido"}
           </div>
         </div>
 
@@ -873,14 +886,28 @@ export default function UserModal({
 
   const submitLock = useRef(false);
 
-  const availableProfiles = profiles.filter(
-    (profile) =>
-      profile.ativo ||
-      (
-        isEditing &&
-        Number(profile.id) === Number(user.idPerfil)
-      )
-  );
+  const availableProfiles = profiles
+    .filter((profile) =>
+      [
+        ROLES.ADMIN,
+        ROLES.OPERATIONAL,
+      ].includes(Number(profile.id))
+    )
+    .filter(
+      (profile) =>
+        profile.ativo === true ||
+        (
+          isEditing &&
+          Number(profile.id) === Number(user.idPerfil)
+        )
+    )
+    .map((profile) => ({
+      ...profile,
+      nome: getRoleName(profile.id),
+    }))
+    .sort(
+      (a, b) => Number(a.id) - Number(b.id)
+    );
 
   // ==========================================
   // INICIALIZAÇÃO
@@ -894,7 +921,11 @@ export default function UserModal({
     setForm({
       nome: user?.nome ?? "",
       email: user?.email ?? "",
-      idPerfil: String(user?.idPerfil ?? ""),
+
+      idPerfil: String(
+        user?.idPerfil ?? ROLES.OPERATIONAL
+      ),
+
       senha: "",
       confirmarSenha: "",
       ativo: user?.ativo ?? true,

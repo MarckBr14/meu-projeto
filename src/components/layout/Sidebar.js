@@ -1,3 +1,4 @@
+
 import {
   Link,
   NavLink,
@@ -24,11 +25,11 @@ import {
   signOut,
 } from "../../services/auth";
 
-// ============================================
-// CONFIGURAÇÕES DE ACESSO
-// ============================================
-
-const ADMIN_PROFILE_ID = 1;
+import {
+  PERMISSIONS,
+  hasPermission,
+  getRoleName,
+} from "../../config/permissions";
 
 // ============================================
 // CONFIGURAÇÃO DO MENU
@@ -42,22 +43,26 @@ const MENU_GROUPS = [
         label: "Visão geral",
         to: "/",
         icon: LayoutDashboard,
+        permission: PERMISSIONS.DASHBOARD,
         end: true,
       },
       {
         label: "Movimentações",
         to: "/movimentacoes",
         icon: ArrowLeftRight,
+        permission: PERMISSIONS.TRANSACTIONS,
       },
       {
         label: "Contas a pagar",
         to: "/contas-a-pagar",
         icon: ArrowUpRight,
+        permission: PERMISSIONS.PAYABLES,
       },
       {
         label: "Contas a receber",
         to: "/contas-a-receber",
         icon: ArrowDownLeft,
+        permission: PERMISSIONS.RECEIVABLES,
       },
     ],
   },
@@ -68,17 +73,19 @@ const MENU_GROUPS = [
         label: "Usuários",
         to: "/usuarios",
         icon: UsersRound,
-        adminOnly: true,
+        permission: PERMISSIONS.USERS,
       },
       {
         label: "Categorias",
         to: "/categorias",
         icon: Layers,
+        permission: PERMISSIONS.CATEGORIES,
       },
       {
         label: "Centros de custo",
         to: "/centros-de-custo",
         icon: Network,
+        permission: PERMISSIONS.COST_CENTERS,
       },
     ],
   },
@@ -89,11 +96,13 @@ const MENU_GROUPS = [
         label: "Configurações",
         to: "/configuracoes",
         icon: Settings,
+        permission: PERMISSIONS.SETTINGS,
       },
       {
         label: "Meu perfil",
         to: "/perfil",
         icon: UserRound,
+        permission: PERMISSIONS.PROFILE,
       },
     ],
   },
@@ -111,18 +120,13 @@ function getUserInformation(session) {
     "pt-BR"
   );
 
-  const isAdmin =
-    Number(session?.idPerfil) === ADMIN_PROFILE_ID;
-
-  const profile = isAdmin
-    ? "Administrador"
-    : "Usuário";
+  const profileId = Number(session?.idPerfil);
 
   return {
     name,
     initial,
-    profile,
-    isAdmin,
+    profileId,
+    profile: getRoleName(profileId),
   };
 }
 
@@ -188,9 +192,10 @@ function SidebarNavItem({ item }) {
 // GRUPO DE NAVEGAÇÃO
 // ============================================
 
-function SidebarNavGroup({ group, isAdmin }) {
+function SidebarNavGroup({ group, profileId }) {
   const visibleItems = group.items.filter(
-    (item) => !item.adminOnly || isAdmin
+    (item) =>
+      hasPermission(profileId, item.permission)
   );
 
   if (visibleItems.length === 0) {
@@ -219,7 +224,7 @@ function SidebarNavGroup({ group, isAdmin }) {
 // NAVEGAÇÃO PRINCIPAL
 // ============================================
 
-function SidebarNavigation({ isAdmin }) {
+function SidebarNavigation({ profileId }) {
   return (
     <nav
       className="sidebar-nav"
@@ -229,7 +234,7 @@ function SidebarNavigation({ isAdmin }) {
         <SidebarNavGroup
           key={group.label}
           group={group}
-          isAdmin={isAdmin}
+          profileId={profileId}
         />
       ))}
     </nav>
@@ -241,13 +246,28 @@ function SidebarNavigation({ isAdmin }) {
 // ============================================
 
 function SidebarFooter({ user, onLogout }) {
+  const canAccessProfile = hasPermission(
+    user.profileId,
+    PERMISSIONS.PROFILE
+  );
+
+  const ProfileElement = canAccessProfile
+    ? Link
+    : "div";
+
+  const profileProps = canAccessProfile
+    ? {
+        to: "/perfil",
+        "aria-label": `Acessar perfil de ${user.name}`,
+      }
+    : {};
+
   return (
     <footer className="sidebar-footer">
       <div className="sidebar-user">
-        <Link
-          to="/perfil"
+        <ProfileElement
           className="sidebar-user-profile"
-          aria-label={`Acessar perfil de ${user.name}`}
+          {...profileProps}
         >
           <div
             className="sidebar-user-avatar"
@@ -268,7 +288,7 @@ function SidebarFooter({ user, onLogout }) {
               {user.profile}
             </span>
           </div>
-        </Link>
+        </ProfileElement>
 
         <button
           type="button"
@@ -313,7 +333,7 @@ export default function Sidebar() {
       </header>
 
       <SidebarNavigation
-        isAdmin={user.isAdmin}
+        profileId={user.profileId}
       />
 
       <SidebarFooter

@@ -13,11 +13,14 @@ import {
 import { ThemeProvider } from "./contexts/ThemeContext";
 
 // ============================================
-// LAYOUT E AUTENTICAÇÃO
+// LAYOUT E CONTROLE DE ACESSO
 // ============================================
 
 import AppLayout from "./components/layout/AppLayout";
 import RequireAuth from "./components/layout/RequireAuth";
+import RequirePermission from "./components/RequirePermission";
+
+import { PERMISSIONS } from "./config/permissions";
 
 // ============================================
 // PÁGINAS PRINCIPAIS
@@ -59,7 +62,7 @@ import CategoriesPage from "./pages/CategoriesPage";
 import CostCentersPage from "./pages/CostCentersPage";
 
 // ============================================
-// CONFIGURAÇÕES
+// CONFIGURAÇÕES E PERFIL
 // ============================================
 
 import SettingsPage from "./pages/SettingsPage";
@@ -99,101 +102,187 @@ export default function App() {
           <Route element={<RequireAuth />}>
             <Route element={<AppLayout />}>
 
-              {/* DASHBOARD */}
+              {/* ==================================
+                  DASHBOARD
+              ================================== */}
 
               <Route
-                path="/"
-                element={<DashboardPage />}
-              />
+                element={
+                  <RequirePermission
+                    permission={PERMISSIONS.DASHBOARD}
+                  />
+                }
+              >
+                <Route
+                  path="/"
+                  element={<DashboardPage />}
+                />
+              </Route>
 
-              {/* MOVIMENTAÇÕES */}
-
-              <Route
-                path="/movimentacoes"
-                element={<TransactionsPage />}
-              />
-
-              <Route
-                path="/movimentacoes/nova"
-                element={<NewTransactionPage />}
-              />
-
-              <Route
-                path="/movimentacoes/:id"
-                element={<TransactionDetailsPage />}
-              />
-
-              {/* CONTAS A PAGAR */}
+              {/* ==================================
+                  MOVIMENTAÇÕES
+              ================================== */}
 
               <Route
-                path="/contas-a-pagar"
-                element={<PayablesPage />}
-              />
+                element={
+                  <RequirePermission
+                    permission={PERMISSIONS.TRANSACTIONS}
+                  />
+                }
+              >
+                <Route
+                  path="/movimentacoes"
+                  element={<TransactionsPage />}
+                />
+
+                <Route
+                  path="/movimentacoes/nova"
+                  element={<NewTransactionPage />}
+                />
+
+                <Route
+                  path="/movimentacoes/:id"
+                  element={<TransactionDetailsPage />}
+                />
+              </Route>
+
+              {/* ==================================
+                  CONTAS A PAGAR
+              ================================== */}
 
               <Route
-                path="/contas-a-pagar/nova"
-                element={<NewPayablePage />}
-              />
+                element={
+                  <RequirePermission
+                    permission={PERMISSIONS.PAYABLES}
+                  />
+                }
+              >
+                <Route
+                  path="/contas-a-pagar"
+                  element={<PayablesPage />}
+                />
+
+                <Route
+                  path="/contas-a-pagar/nova"
+                  element={<NewPayablePage />}
+                />
+
+                <Route
+                  path="/contas-a-pagar/:id"
+                  element={<PayableDetailsPage />}
+                />
+
+                <Route
+                  path="/contas-a-pagar/:id/editar"
+                  element={<NewPayablePage />}
+                />
+              </Route>
+
+              {/* ==================================
+                  CONTAS A RECEBER
+              ================================== */}
 
               <Route
-                path="/contas-a-pagar/:id"
-                element={<PayableDetailsPage />}
-              />
+                element={
+                  <RequirePermission
+                    permission={PERMISSIONS.RECEIVABLES}
+                  />
+                }
+              >
+                <Route
+                  path="/contas-a-receber"
+                  element={<ReceivablesPage />}
+                />
 
-              <Route
-                path="/contas-a-pagar/:id/editar"
-                element={<NewPayablePage />}
-              />
+                <Route
+                  path="/contas-a-receber/nova"
+                  element={<NewReceivablePage />}
+                />
 
-              {/* CONTAS A RECEBER */}
+                <Route
+                  path="/contas-a-receber/:id"
+                  element={<ReceivableDetailsPage />}
+                />
 
-              <Route
-                path="/contas-a-receber"
-                element={<ReceivablesPage />}
-              />
+                <Route
+                  path="/contas-a-receber/:id/editar"
+                  element={<NewReceivablePage />}
+                />
+              </Route>
 
-              <Route
-                path="/contas-a-receber/nova"
-                element={<NewReceivablePage />}
-              />
-
-              <Route
-                path="/contas-a-receber/:id"
-                element={<ReceivableDetailsPage />}
-              />
-
-              <Route
-                path="/contas-a-receber/:id/editar"
-                element={<NewReceivablePage />}
-              />
-
-              {/* ADMINISTRAÇÃO */}
+              {/* ==================================
+                  ADMINISTRAÇÃO — USUÁRIOS
+              ================================== */}
 
               <Route
                 path="/usuarios"
-                element={<UsersPage />}
+                element={
+                  <RequirePermission
+                    permission={PERMISSIONS.USERS}
+                  >
+                    <UsersPage />
+                  </RequirePermission>
+                }
               />
+
+              {/* ==================================
+                  ADMINISTRAÇÃO — CATEGORIAS
+              ================================== */}
 
               <Route
                 path="/categorias"
-                element={<CategoriesPage />}
+                element={
+                  <RequirePermission
+                    permission={PERMISSIONS.CATEGORIES}
+                  >
+                    <CategoriesPage />
+                  </RequirePermission>
+                }
               />
+
+              {/* ==================================
+                  ADMINISTRAÇÃO — CENTROS DE CUSTO
+              ================================== */}
 
               <Route
                 path="/centros-de-custo"
-                element={<CostCentersPage />}
+                element={
+                  <RequirePermission
+                    permission={PERMISSIONS.COST_CENTERS}
+                  >
+                    <CostCentersPage />
+                  </RequirePermission>
+                }
               />
 
-              {/* CONFIGURAÇÕES */}
+              {/* ==================================
+                  CONFIGURAÇÕES
+              ================================== */}
 
               <Route
                 path="/configuracoes"
-                element={<SettingsPage />}
+                element={
+                  <RequirePermission
+                    permission={PERMISSIONS.SETTINGS}
+                  >
+                    <SettingsPage />
+                  </RequirePermission>
+                }
               />
+
+              {/* ==================================
+                  MEU PERFIL
+              ================================== */}
 
               <Route
                 path="/perfil"
-                element={<ProfilePage />}
+                element={
+                  <RequirePermission
+                    permission={PERMISSIONS.PROFILE}
+                  >
+                    <ProfilePage />
+                  </RequirePermission>
+                }
               />
 
             </Route>

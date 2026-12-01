@@ -1,0 +1,1282 @@
+
+/* ============================================
+   FINITY IDENTITY
+   Identidade digital e perfil profissional
+   ============================================ */
+
+.finity-identity-page {
+  --identity-gradient-start: #4930c8;
+  --identity-gradient-middle: #382399;
+  --identity-gradient-end: #21164e;
+
+  --identity-credential-text: #ffffff;
+  --identity-credential-muted: #d6c4ff;
+  --identity-credential-border: rgba(255, 255, 255, 0.18);
+  --identity-credential-surface: rgba(255, 255, 255, 0.1);
+
+  width: 100%;
+  max-width: 1120px;
+
+  margin: 0 auto;
+
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+
+  color: var(--finity-text);
+}
+
+/* ============================================
+   CABEÇALHO DA PÁGINA
+   ============================================ */
+
+.identity-page-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+}
+
+.identity-page-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+
+  color: var(--finity-primary);
+
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+.identity-page-heading h1 {
+  margin: 0;
+
+  color: var(--finity-text);
+
+  font-size: clamp(26px, 3vw, 32px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -1px;
+}
+
+.identity-page-heading p {
+  margin: 0;
+
+  color: var(--finity-secondary-text);
+
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* ============================================
+   ESTRUTURA DA PÁGINA
+   ============================================ */
+
+.identity-layout,
+.identity-loading {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+
+  min-width: 0;
+}
+
+.identity-details-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+/* ============================================
+   CREDENCIAL DIGITAL
+   ============================================ */
+
+.identity-credential {
+  position: relative;
+  isolation: isolate;
+
+  min-height: 320px;
+
+  overflow: hidden;
+
+  padding: 30px 34px;
+
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--finity-radius-2xl);
+
+  background:
+    radial-gradient(
+      ellipse at 10% 0%,
+      rgba(174, 145, 255, 0.2),
+      transparent 55%
+    ),
+    linear-gradient(
+      125deg,
+      var(--identity-gradient-start) 0%,
+      var(--identity-gradient-middle) 55%,
+      var(--identity-gradient-end) 100%
+    );
+
+  color: var(--identity-credential-text);
+
+  box-shadow:
+    0 12px 30px rgba(73, 48, 200, 0.14),
+    0 3px 8px rgba(33, 22, 78, 0.08);
+}
+
+.identity-credential-content {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+
+  min-width: 0;
+}
+
+/* ============================================
+   ELEMENTOS GEOMÉTRICOS
+   ============================================ */
+
+.identity-decoration {
+  position: absolute;
+  inset: 0;
+
+  z-index: -1;
+
+  overflow: hidden;
+
+  pointer-events: none;
+}
+
+.identity-decoration > span {
+  position: absolute;
+
+  top: 50%;
+  right: -100px;
+
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 50%;
+
+  transform: translateY(-50%);
+}
+
+.identity-decoration > span:nth-child(1) {
+  width: 260px;
+  height: 260px;
+}
+
+.identity-decoration > span:nth-child(2) {
+  width: 340px;
+  height: 340px;
+}
+
+.identity-decoration > span:nth-child(3) {
+  width: 420px;
+  height: 420px;
+}
+
+.identity-decoration > span:nth-child(4) {
+  width: 500px;
+  height: 500px;
+}
+
+.identity-decoration svg {
+  position: absolute;
+
+  right: -40px;
+  bottom: -60px;
+
+  width: 65%;
+  height: auto;
+
+  color: rgba(214, 196, 255, 0.2);
+}
+
+/* ============================================
+   CABEÇALHO DA CREDENCIAL
+   ============================================ */
+
+.identity-credential-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.identity-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.identity-brand strong {
+  color: var(--identity-credential-text);
+
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -1.8px;
+}
+
+.identity-brand > span {
+  padding-left: 12px;
+
+  border-left: 1px solid var(--identity-credential-border);
+
+  color: var(--identity-credential-muted);
+
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2.5px;
+}
+
+/* ============================================
+   STATUS DA CONTA
+   ============================================ */
+
+.identity-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  flex-shrink: 0;
+
+  padding: 8px 13px;
+
+  border: 1px solid var(--identity-credential-border);
+  border-radius: var(--finity-radius-full);
+
+  background: var(--identity-credential-surface);
+
+  color: var(--identity-credential-text);
+
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.identity-status > span {
+  width: 7px;
+  height: 7px;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+
+  background: #d6c4ff;
+}
+
+.identity-status.is-active > span {
+  background: #86efac;
+
+  box-shadow: 0 0 0 4px rgba(134, 239, 172, 0.12);
+}
+
+.identity-status.is-inactive > span {
+  background: #fca5a5;
+}
+
+.identity-status.is-unknown > span {
+  background: #fde68a;
+}
+
+/* ============================================
+   IDENTIFICAÇÃO PESSOAL
+   ============================================ */
+
+.identity-person {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+
+  min-width: 0;
+
+  padding: 8px 0;
+}
+
+.identity-avatar-wrapper {
+  position: relative;
+
+  flex-shrink: 0;
+}
+
+.identity-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 112px;
+  height: 112px;
+
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 30px;
+
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.2),
+    rgba(255, 255, 255, 0.07)
+  );
+
+  color: var(--identity-credential-text);
+
+  font-size: 38px;
+  font-weight: 600;
+  letter-spacing: -1.5px;
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 8px 20px rgba(0, 0, 0, 0.08);
+
+  user-select: none;
+}
+
+.identity-avatar-badge {
+  position: absolute;
+
+  right: -5px;
+  bottom: -5px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 30px;
+  height: 30px;
+
+  border: 3px solid var(--identity-gradient-middle);
+  border-radius: 50%;
+
+  background: #dcfce7;
+  color: #16743f;
+}
+
+/* ============================================
+   DADOS DO USUÁRIO
+   ============================================ */
+
+.identity-person-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 9px;
+
+  flex: 1;
+  min-width: 0;
+}
+
+.identity-person-eyebrow {
+  color: var(--identity-credential-muted);
+
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+}
+
+.identity-person-content h2 {
+  margin: 0;
+
+  color: var(--identity-credential-text);
+
+  font-size: clamp(25px, 3.5vw, 38px);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -1.2px;
+
+  overflow-wrap: anywhere;
+}
+
+.identity-person-email {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  max-width: 100%;
+
+  color: var(--identity-credential-muted);
+
+  font-size: 14px;
+}
+
+.identity-person-email svg {
+  flex-shrink: 0;
+}
+
+.identity-person-email span {
+  min-width: 0;
+
+  overflow-wrap: anywhere;
+}
+
+.identity-role-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+
+  max-width: 100%;
+
+  margin-top: 3px;
+  padding: 7px 12px;
+
+  border: 1px solid var(--identity-credential-border);
+  border-radius: var(--finity-radius-full);
+
+  background: var(--identity-credential-surface);
+
+  color: var(--identity-credential-text);
+
+  font-size: 12px;
+  font-weight: 500;
+
+  overflow-wrap: anywhere;
+}
+
+.identity-role-badge svg {
+  flex-shrink: 0;
+
+  color: var(--identity-credential-muted);
+}
+
+/* ============================================
+   RODAPÉ DA CREDENCIAL
+   ============================================ */
+
+.identity-credential-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+
+  padding-top: 22px;
+
+  border-top: 1px solid var(--identity-credential-border);
+}
+
+.identity-member-since,
+.identity-credential-signature {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  min-width: 0;
+}
+
+.identity-footer-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 40px;
+  height: 40px;
+
+  flex-shrink: 0;
+
+  border: 1px solid var(--identity-credential-border);
+  border-radius: var(--finity-radius-lg);
+
+  background: var(--identity-credential-surface);
+
+  color: var(--identity-credential-muted);
+}
+
+.identity-member-since > div:last-child,
+.identity-credential-signature > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.identity-member-since span,
+.identity-credential-signature span {
+  color: var(--identity-credential-muted);
+
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+
+.identity-member-since strong,
+.identity-credential-signature strong {
+  color: var(--identity-credential-text);
+
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.identity-credential-signature {
+  text-align: right;
+}
+
+.identity-credential-signature > svg {
+  flex-shrink: 0;
+
+  color: var(--identity-credential-muted);
+}
+
+/* ============================================
+   CARTÕES DE INFORMAÇÕES
+   ============================================ */
+
+.identity-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+
+  min-width: 0;
+
+  padding: 24px;
+
+  border: 1px solid var(--finity-border);
+  border-radius: var(--finity-radius-xl);
+
+  background: var(--finity-surface);
+
+  box-shadow: var(--finity-shadow-sm);
+
+  transition:
+    border-color var(--finity-transition),
+    box-shadow var(--finity-transition),
+    background var(--finity-transition);
+}
+
+@media (hover: hover) {
+  .identity-panel:hover {
+    border-color: var(--finity-border-hover);
+
+    box-shadow: var(--finity-shadow-md);
+  }
+}
+
+/* ============================================
+   CABEÇALHO DOS CARTÕES
+   ============================================ */
+
+.identity-section-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  min-width: 0;
+}
+
+.identity-section-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 44px;
+  height: 44px;
+
+  flex-shrink: 0;
+
+  border-radius: var(--finity-radius-lg);
+
+  background: var(--finity-primary-soft);
+
+  color: var(--finity-primary);
+}
+
+.identity-section-heading > div:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  min-width: 0;
+}
+
+.identity-section-heading h2 {
+  margin: 0;
+
+  color: var(--finity-text);
+
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.3px;
+}
+
+.identity-section-heading p {
+  margin: 0;
+
+  color: var(--finity-secondary-text);
+
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* ============================================
+   ORGANIZAÇÃO E PERFIL DE ACESSO
+   ============================================ */
+
+.identity-organization-content,
+.identity-access-content {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+
+  flex: 1;
+
+  min-width: 0;
+  min-height: 104px;
+
+  padding: 18px;
+
+  border: 1px solid var(--finity-border);
+  border-radius: var(--finity-radius-lg);
+
+  background: var(--finity-background);
+}
+
+.identity-organization-avatar,
+.identity-access-symbol {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 56px;
+  height: 56px;
+
+  flex-shrink: 0;
+
+  border: 1px solid var(--finity-border);
+  border-radius: var(--finity-radius-xl);
+
+  background: var(--finity-primary-soft);
+
+  color: var(--finity-primary);
+
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.identity-organization-name,
+.identity-access-info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+
+  flex: 1;
+  min-width: 0;
+}
+
+.identity-organization-name > span,
+.identity-access-info > span {
+  color: var(--finity-secondary-text);
+
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.identity-organization-name h3,
+.identity-access-info h3 {
+  margin: 0;
+
+  color: var(--finity-text);
+
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.5px;
+
+  overflow-wrap: anywhere;
+}
+
+.identity-access-info h3 {
+  color: var(--finity-primary);
+}
+
+.identity-organization-name p,
+.identity-access-info p {
+  margin: 0;
+
+  color: var(--finity-secondary-text);
+
+  font-size: 12px;
+  line-height: 1.5;
+
+  overflow-wrap: anywhere;
+}
+
+/* ============================================
+   RODAPÉ DOS CARTÕES
+   ============================================ */
+
+.identity-panel-footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  padding-top: 16px;
+
+  border-top: 1px solid var(--finity-divider);
+
+  color: var(--finity-secondary-text);
+
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.identity-panel-footer svg {
+  flex-shrink: 0;
+}
+
+.identity-panel-footer.is-active {
+  color: var(--finity-success-text);
+}
+
+.identity-panel-footer.is-inactive {
+  color: var(--finity-error-text);
+}
+
+.identity-panel-footer.is-unknown {
+  color: var(--finity-warning-text);
+}
+
+/* ============================================
+   PREFERÊNCIAS — DO SEU JEITO
+   ============================================ */
+
+.identity-preferences-card {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.identity-preferences-content {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+
+  flex: 1;
+  min-width: 0;
+}
+
+.identity-preferences-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 54px;
+  height: 54px;
+
+  flex-shrink: 0;
+
+  border-radius: var(--finity-radius-xl);
+
+  background: var(--finity-primary-soft);
+
+  color: var(--finity-primary);
+}
+
+.identity-preferences-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+
+  min-width: 0;
+}
+
+.identity-preferences-text h2 {
+  margin: 0;
+
+  color: var(--finity-text);
+
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.3px;
+}
+
+.identity-preferences-text p {
+  margin: 0;
+
+  color: var(--finity-secondary-text);
+
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.identity-current-theme {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  margin-top: 5px;
+  padding: 5px 9px;
+
+  border-radius: var(--finity-radius-md);
+
+  background: var(--finity-primary-soft);
+
+  color: var(--finity-primary);
+
+  font-size: 11px;
+  font-weight: 500;
+}
+
+/* ============================================
+   BOTÃO DE CONFIGURAÇÕES
+   ============================================ */
+
+.identity-settings-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  flex-shrink: 0;
+
+  min-height: 44px;
+
+  padding: 11px 17px;
+
+  border: 1px solid var(--finity-border);
+  border-radius: var(--finity-radius-lg);
+
+  background: var(--finity-surface);
+
+  color: var(--finity-primary);
+
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+
+  transition:
+    background var(--finity-transition),
+    border-color var(--finity-transition),
+    color var(--finity-transition),
+    transform var(--finity-transition);
+}
+
+.identity-settings-link svg {
+  flex-shrink: 0;
+
+  transition: transform var(--finity-transition);
+}
+
+@media (hover: hover) {
+  .identity-settings-link:hover {
+    border-color: var(--finity-primary);
+
+    background: var(--finity-primary-soft);
+
+    color: var(--finity-primary);
+
+    text-decoration: none;
+  }
+
+  .identity-settings-link:hover svg {
+    transform: translate(2px, -2px);
+  }
+}
+
+.identity-settings-link:active {
+  transform: scale(0.98);
+}
+
+.identity-settings-link:focus-visible {
+  outline: 2px solid var(--finity-primary);
+  outline-offset: 3px;
+}
+
+/* ============================================
+   SKELETONS
+   ============================================ */
+
+.identity-credential-skeleton {
+  border-color: var(--finity-border);
+
+  background: var(--finity-surface);
+
+  box-shadow: var(--finity-shadow-sm);
+}
+
+.identity-credential-skeleton
+.identity-credential-footer {
+  border-color: var(--finity-divider);
+}
+
+.identity-panel-skeleton
+.identity-section-heading > div:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  flex: 1;
+}
+
+.identity-loading .finity-skeleton {
+  max-width: 100%;
+}
+
+/* ============================================
+   ESTADO DE ERRO
+   ============================================ */
+
+.identity-error {
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  min-height: 300px;
+
+  padding: 40px 24px;
+
+  text-align: center;
+}
+
+.identity-error-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 64px;
+  height: 64px;
+
+  margin-bottom: 6px;
+
+  border-radius: var(--finity-radius-xl);
+
+  background: var(--finity-error-soft);
+
+  color: var(--finity-error-text);
+}
+
+.identity-error h2 {
+  margin: 0;
+
+  color: var(--finity-text);
+
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.identity-error p {
+  max-width: 420px;
+
+  margin: 0 0 10px;
+
+  color: var(--finity-secondary-text);
+
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* ============================================
+   RODAPÉ DA PÁGINA
+   ============================================ */
+
+.identity-page-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  padding: 4px 0 12px;
+
+  color: var(--finity-secondary-text);
+
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.identity-page-footer svg {
+  flex-shrink: 0;
+}
+
+/* ============================================
+   TEMA ESCURO
+   ============================================ */
+
+:root[data-theme="dark"] .finity-identity-page {
+  --identity-gradient-start: #4930b5;
+  --identity-gradient-middle: #342478;
+  --identity-gradient-end: #211b45;
+}
+
+:root[data-theme="dark"] .identity-credential {
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.18),
+    0 3px 8px rgba(0, 0, 0, 0.12);
+}
+
+:root[data-theme="dark"] .identity-credential-skeleton {
+  box-shadow: var(--finity-shadow-sm);
+}
+
+/* ============================================
+   RESPONSIVIDADE — NOTEBOOKS
+   ============================================ */
+
+@media (max-width: 1280px) {
+  .finity-identity-page {
+    gap: 20px;
+  }
+
+  .identity-layout,
+  .identity-loading,
+  .identity-details-grid {
+    gap: 20px;
+  }
+
+  .identity-credential {
+    padding: 26px 28px;
+  }
+
+  .identity-panel {
+    padding: 20px;
+  }
+}
+
+/* ============================================
+   RESPONSIVIDADE — TABLETS
+   ============================================ */
+
+@media (max-width: 1000px) {
+  .identity-details-grid {
+    gap: 16px;
+  }
+
+  .identity-panel {
+    padding: 18px;
+  }
+
+  .identity-organization-content,
+  .identity-access-content {
+    padding: 14px;
+    gap: 12px;
+  }
+
+  .identity-organization-avatar,
+  .identity-access-symbol {
+    width: 46px;
+    height: 46px;
+  }
+
+  .identity-organization-name h3,
+  .identity-access-info h3 {
+    font-size: 17px;
+  }
+}
+
+@media (max-width: 760px) {
+  .identity-details-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .identity-credential {
+    min-height: auto;
+
+    padding: 24px;
+  }
+
+  .identity-credential-content {
+    gap: 24px;
+  }
+
+  .identity-person {
+    gap: 20px;
+  }
+
+  .identity-avatar {
+    width: 90px;
+    height: 90px;
+
+    border-radius: 24px;
+
+    font-size: 30px;
+  }
+
+  .identity-brand strong {
+    font-size: 28px;
+  }
+
+  .identity-brand > span {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+  }
+
+  .identity-decoration svg {
+    width: 100%;
+  }
+
+  .identity-preferences-card {
+    flex-wrap: wrap;
+  }
+
+  .identity-preferences-content {
+    flex-basis: 100%;
+  }
+
+  .identity-settings-link {
+    width: 100%;
+  }
+}
+
+/* ============================================
+   RESPONSIVIDADE — CELULARES
+   ============================================ */
+
+@media (max-width: 520px) {
+  .finity-identity-page,
+  .identity-layout,
+  .identity-loading {
+    gap: 16px;
+  }
+
+  .identity-page-heading h1 {
+    font-size: 26px;
+  }
+
+  .identity-page-heading p {
+    font-size: 13px;
+  }
+
+  .identity-credential {
+    padding: 20px;
+
+    border-radius: var(--finity-radius-xl);
+  }
+
+  .identity-credential-header {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .identity-status {
+    padding: 6px 10px;
+
+    font-size: 10px;
+  }
+
+  .identity-person {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+
+    padding: 4px 0;
+  }
+
+  .identity-person-content {
+    width: 100%;
+  }
+
+  .identity-person-content h2 {
+    font-size: 27px;
+  }
+
+  .identity-person-email {
+    font-size: 12px;
+  }
+
+  .identity-person-eyebrow {
+    font-size: 9px;
+  }
+
+  .identity-credential-footer {
+    flex-wrap: wrap;
+    gap: 18px;
+
+    padding-top: 18px;
+  }
+
+  .identity-credential-signature {
+    text-align: left;
+  }
+
+  .identity-member-since strong,
+  .identity-credential-signature strong {
+    font-size: 12px;
+  }
+
+  .identity-decoration > span {
+    right: -230px;
+  }
+
+  .identity-panel {
+    gap: 18px;
+
+    padding: 18px;
+  }
+
+  .identity-preferences-content {
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .identity-preferences-icon {
+    width: 44px;
+    height: 44px;
+  }
+
+  .identity-page-footer {
+    font-size: 11px;
+  }
+
+  .identity-credential-skeleton
+  .identity-credential-footer > .finity-skeleton {
+    max-width: 100%;
+  }
+}
+
+/* ============================================
+   ACESSIBILIDADE — MOVIMENTO REDUZIDO
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .finity-identity-page .animate-slide-up {
+    animation: none;
+  }
+
+  .identity-panel,
+  .identity-settings-link,
+  .identity-settings-link svg {
+    transition: none;
+  }
+
+  .identity-settings-link:hover svg,
+  .identity-settings-link:active {
+    transform: none;
+  }
+}
+
+/* ============================================
+   FINITY SECURITY — SEGURANÇA DA CONTA
+   ============================================ */
+
+.identity-security-button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.identity-security-button > svg:first-child {
+  transition: none;
+}
+
+@media (hover: hover) {
+  .identity-security-button:hover > svg:first-child {
+    transform: none;
+  }
+}
+
+/* ============================================
+   ACESSIBILIDADE — MOVIMENTO REDUZIDO
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .identity-security-button,
+  .identity-security-button svg {
+    transition: none;
+  }
+
+  .identity-security-button:hover svg,
+  .identity-security-button:active {
+    transform: none;
+  }
+}

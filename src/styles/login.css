@@ -1377,3 +1377,69 @@
     margin-bottom: 18px;
   }
 }
+
+/* ============================================
+   FINITY SECURITY — RECUPERAÇÃO DE ACESSO
+   ============================================ */
+
+.login-password-support {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+
+  margin-top: 2px;
+}
+
+.login-forgot-password {
+  display: inline-flex;
+  align-items: center;
+
+  min-height: 28px;
+
+  padding: 4px 0;
+
+  border: 0;
+
+  background: transparent;
+
+  color: var(--finity-primary);
+
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+
+  cursor: pointer;
+
+  transition:
+    color var(--finity-transition),
+    opacity var(--finity-transition);
+}
+
+@media (hover: hover) {
+  .login-forgot-password:not(:disabled):hover {
+    color: var(--finity-primary-hover);
+
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
+
+.login-forgot-password:focus-visible {
+  outline: 2px solid var(--finity-primary);
+  outline-offset: 4px;
+
+  border-radius: var(--finity-radius-xs);
+}
+
+.login-forgot-password:disabled {
+  opacity: 0.5;
+
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .login-forgot-password {
+    transition: none;
+  }
+}
