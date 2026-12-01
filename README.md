@@ -447,6 +447,6 @@ necessidades reais de gestão financeira empresarial.
 
   Mais controle. Mais clareza. Melhores decisões.
 
-  Desenvolvido com dedicação pela equipe Finity.
+  Desenvolvido pela equipe Finity.
 
 </div>
