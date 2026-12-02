@@ -22,15 +22,11 @@ import {
   FileText,
   Pencil,
   Printer,
-  Banknote,
   CheckCircle2,
   Clock3,
   Ban,
   Info,
   SearchX,
-  Receipt,
-  ArrowUpRight,
-  RefreshCw,
   ArrowDownLeft,
   History,
 } from "lucide-react";
@@ -124,12 +120,6 @@ function toCents(value) {
   return Number.isSafeInteger(cents)
     ? cents
     : null;
-}
-
-function formatOptionalCurrency(value) {
-  return value === null || value === undefined
-    ? "—"
-    : formatCurrency(value);
 }
 
 function formatAccountCode(id) {

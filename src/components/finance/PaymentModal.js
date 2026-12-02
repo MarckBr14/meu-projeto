@@ -12,7 +12,6 @@ import {
   Check,
   CheckCircle2,
   Circle,
-  Banknote,
   Info,
   LoaderCircle,
   AlertCircle,

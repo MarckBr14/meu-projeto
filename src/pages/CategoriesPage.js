@@ -1127,7 +1127,7 @@ export default function CategoriesPage() {
       validCompany
         ? loadPageData({ signal })
         : Promise.resolve(null),
-    [validCompany, companyId]
+    [validCompany]
   );
 
   const {

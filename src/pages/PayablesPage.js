@@ -1585,7 +1585,7 @@ export default function PayablesPage() {
 
       return loadPageData({ signal });
     },
-    [validCompany, companyId]
+    [validCompany]
   );
 
   const {
