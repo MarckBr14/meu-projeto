@@ -1,0 +1,425 @@
+/* ============================================
+   FINITY — SELECT
+   ============================================ */
+
+/* ============================================
+   01. ESTRUTURA
+   ============================================ */
+
+.finity-select {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  min-width: 0;
+
+  gap: 7px;
+}
+
+.finity-select-control {
+  position: relative;
+
+  width: 100%;
+  min-width: 0;
+}
+
+.finity-select.is-open {
+  z-index: var(--finity-z-dropdown);
+}
+
+/* ============================================
+   02. LABEL
+   ============================================ */
+
+.finity-select-label {
+  display: flex;
+  align-items: center;
+
+  gap: 4px;
+
+  color: var(--finity-secondary-text);
+
+  font-size: var(--finity-font-xs);
+  font-weight: var(--finity-weight-medium);
+  line-height: var(--finity-line-normal);
+}
+
+.finity-select-required {
+  color: var(--finity-error-text);
+}
+
+/* ============================================
+   03. CAMPO PRINCIPAL
+   ============================================ */
+
+.finity-select-trigger {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  width: 100%;
+  min-width: 0;
+  min-height: var(--finity-control-md);
+
+  gap: var(--finity-space-3);
+  padding: 0 var(--finity-space-3);
+
+  border: 1px solid var(--finity-border);
+  border-radius: var(--finity-radius-md);
+
+  background: var(--finity-surface);
+  color: var(--finity-text);
+
+  font-family: inherit;
+  font-size: var(--finity-font-sm);
+  font-weight: var(--finity-weight-regular);
+
+  text-align: left;
+
+  cursor: pointer;
+
+  transition:
+    background-color var(--finity-transition),
+    border-color var(--finity-transition),
+    box-shadow var(--finity-transition);
+}
+
+.finity-select-trigger:hover:not(:disabled) {
+  border-color: var(--finity-border-hover);
+}
+
+.finity-select-trigger:focus-visible,
+.finity-select.is-open .finity-select-trigger {
+  border-color: var(--finity-primary);
+
+  outline: none;
+
+  box-shadow:
+    0 0 0 3px var(--finity-focus-ring);
+}
+
+/* ============================================
+   04. VALOR SELECIONADO
+   ============================================ */
+
+.finity-select-value {
+  display: block;
+
+  flex: 1;
+  min-width: 0;
+
+  overflow: hidden;
+
+  line-height: var(--finity-line-normal);
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.finity-select-value.is-placeholder {
+  color: var(--finity-placeholder);
+}
+
+/* ============================================
+   05. ÍCONE DO SELETOR
+   ============================================ */
+
+.finity-select-chevron {
+  flex-shrink: 0;
+
+  color: var(--finity-secondary-text);
+
+  transition:
+    transform var(--finity-transition-slow),
+    color var(--finity-transition);
+}
+
+.finity-select.is-open .finity-select-chevron {
+  transform: rotate(180deg);
+
+  color: var(--finity-primary);
+}
+
+/* ============================================
+   06. MENU DE OPÇÕES
+   ============================================ */
+
+.finity-select-menu {
+  position: absolute;
+
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+
+  z-index: var(--finity-z-dropdown);
+
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  min-width: 0;
+  max-height: 280px;
+
+  gap: 3px;
+
+  margin: 0;
+  padding: 5px;
+
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  border: 1px solid var(--finity-border);
+  border-radius: var(--finity-radius-lg);
+
+  background: var(--finity-surface);
+
+  box-shadow: var(--finity-shadow-lg);
+
+  list-style: none;
+
+  overscroll-behavior: contain;
+
+  transform-origin: top center;
+
+  animation:
+    finity-select-open
+    var(--finity-duration-normal)
+    var(--finity-ease-smooth)
+    both;
+}
+
+/* ============================================
+   07. OPÇÕES
+   ============================================ */
+
+.finity-select-option {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  min-width: 0;
+  min-height: 38px;
+
+  gap: var(--finity-space-3);
+  padding: 9px 10px;
+
+  border-radius: var(--finity-radius-sm);
+
+  background: transparent;
+  color: var(--finity-text);
+
+  font-size: var(--finity-font-sm);
+  font-weight: var(--finity-weight-regular);
+  line-height: var(--finity-line-normal);
+
+  cursor: pointer;
+  user-select: none;
+
+  transition:
+    background-color var(--finity-transition-fast),
+    color var(--finity-transition-fast);
+}
+
+.finity-select-option-label {
+  flex: 1;
+  min-width: 0;
+
+  overflow-wrap: anywhere;
+}
+
+/* ============================================
+   08. OPÇÃO ATIVA
+   ============================================ */
+
+.finity-select-option:hover:not(.is-disabled),
+.finity-select-option.is-active:not(.is-disabled) {
+  background: var(--finity-surface-hover);
+  color: var(--finity-primary);
+}
+
+/* ============================================
+   09. OPÇÃO SELECIONADA
+   ============================================ */
+
+.finity-select-option.is-selected,
+.finity-select-option.is-selected.is-active,
+.finity-select-option.is-selected:hover {
+  background: var(--finity-primary-soft);
+  color: var(--finity-primary);
+
+  font-weight: var(--finity-weight-semibold);
+}
+
+.finity-select-check {
+  flex-shrink: 0;
+
+  color: var(--finity-primary);
+
+  animation:
+    finity-select-check-in
+    var(--finity-duration-normal)
+    var(--finity-ease-smooth)
+    both;
+}
+
+/* ============================================
+   10. ESTADO DESABILITADO
+   ============================================ */
+
+.finity-select-trigger:disabled {
+  border-color: var(--finity-border);
+
+  background: var(--finity-surface-disabled);
+  color: var(--finity-secondary-text);
+
+  opacity: 0.75;
+
+  cursor: not-allowed;
+}
+
+.finity-select.is-disabled .finity-select-label {
+  opacity: 0.7;
+}
+
+.finity-select-option.is-disabled {
+  background: transparent;
+  color: var(--finity-secondary-text);
+
+  opacity: 0.5;
+
+  cursor: not-allowed;
+}
+
+/* ============================================
+   11. ESTADO DE ERRO
+   ============================================ */
+
+.finity-select.has-error .finity-select-trigger {
+  border-color: var(--finity-error);
+}
+
+.finity-select.has-error
+  .finity-select-trigger:focus-visible,
+.finity-select.has-error.is-open
+  .finity-select-trigger {
+  box-shadow: 0 0 0 3px var(--finity-error-soft);
+}
+
+.finity-select-error {
+  color: var(--finity-error-text);
+
+  font-size: var(--finity-font-xs);
+  line-height: var(--finity-line-normal);
+}
+
+/* ============================================
+   12. ESTADO VAZIO
+   ============================================ */
+
+.finity-select-empty {
+  padding: var(--finity-space-4);
+
+  color: var(--finity-secondary-text);
+
+  font-size: var(--finity-font-sm);
+  line-height: var(--finity-line-normal);
+
+  text-align: center;
+}
+
+/* ============================================
+   13. SCROLLBAR
+   ============================================ */
+
+.finity-select-menu {
+  scrollbar-width: thin;
+
+  scrollbar-color:
+    var(--finity-border-hover)
+    transparent;
+}
+
+.finity-select-menu::-webkit-scrollbar {
+  width: 5px;
+}
+
+.finity-select-menu::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.finity-select-menu::-webkit-scrollbar-thumb {
+  border-radius: var(--finity-radius-full);
+
+  background: var(--finity-border-hover);
+}
+
+/* ============================================
+   14. ANIMAÇÕES
+   ============================================ */
+
+@keyframes finity-select-open {
+  from {
+    opacity: 0;
+
+    transform: translateY(-5px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes finity-select-check-in {
+  from {
+    opacity: 0;
+
+    transform: scale(0.7);
+  }
+
+  to {
+    opacity: 1;
+
+    transform: scale(1);
+  }
+}
+
+/* ============================================
+   15. RESPONSIVIDADE
+   ============================================ */
+
+@media (max-width: 600px) {
+  .finity-select-trigger {
+    min-height: 44px;
+  }
+
+  .finity-select-option {
+    min-height: 44px;
+  }
+
+  .finity-select-menu {
+    max-height: 240px;
+  }
+}
+
+/* ============================================
+   16. ACESSIBILIDADE
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .finity-select-trigger,
+  .finity-select-chevron,
+  .finity-select-option {
+    transition: none;
+  }
+
+  .finity-select-menu,
+  .finity-select-check {
+    animation: none;
+  }
+}

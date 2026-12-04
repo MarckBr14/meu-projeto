@@ -1,0 +1,1557 @@
+
+/* ============================================
+   FINITY ORGANIZE
+   PÁGINA DE CATEGORIAS
+   ============================================ */
+
+.categories-page {
+  --category-gradient-start: #4930c8;
+  --category-gradient-end: #251b69;
+  --category-gradient-muted: #ded5ff;
+
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+
+  width: 100%;
+  min-width: 0;
+
+  container-name: categories;
+  container-type: inline-size;
+
+  color: var(--finity-text);
+}
+
+
+/* ============================================
+   CABEÇALHO DA PÁGINA
+   ============================================ */
+
+.categories-page .categories-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.categories-page .categories-heading-content {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  min-width: 0;
+}
+
+.categories-page .categories-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+
+  color: var(--finity-primary);
+
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.categories-page .categories-heading h1 {
+  margin: 0;
+
+  color: var(--finity-text);
+
+  font-size: clamp(26px, 3vw, 32px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -1px;
+}
+
+.categories-page .categories-heading p {
+  margin: 0;
+
+  color: var(--finity-secondary-text);
+
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+
+/* ============================================
+   BOTÃO NOVA CATEGORIA
+   ============================================ */
+
+.categories-page .categories-primary-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  flex-shrink: 0;
+
+  min-height: 44px;
+
+  padding: 12px 20px;
+
+  color: var(--finity-on-primary);
+  background: var(--finity-primary);
+
+  border: none;
+  border-radius: var(--finity-radius-lg);
+
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+
+  box-shadow: 0 4px 12px rgba(73, 48, 200, 0.18);
+
+  cursor: pointer;
+
+  transition:
+    background var(--finity-transition),
+    box-shadow var(--finity-transition),
+    transform var(--finity-transition-fast);
+}
+
+.categories-page .categories-primary-action:hover:not(:disabled) {
+  background: var(--finity-primary-hover);
+
+  box-shadow: 0 6px 18px rgba(73, 48, 200, 0.24);
+
+  transform: translateY(-2px);
+}
+
+.categories-page .categories-primary-action:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.categories-page .categories-primary-action:disabled {
+  opacity: 0.55;
+
+  cursor: not-allowed;
+}
+
+
+/* ============================================
+   INDICADORES SUPERIORES
+   ============================================ */
+
+.categories-page .categories-summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.categories-page .category-metric-card {
+  --metric-color: var(--finity-primary);
+  --metric-soft: var(--finity-primary-soft);
+
+  position: relative;
+  isolation: isolate;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 22px;
+
+  min-width: 0;
+  min-height: 172px;
+
+  padding: 20px;
+
+  overflow: hidden;
+
+  background: var(--finity-surface);
+
+  border: 1px solid var(--finity-border);
+  border-radius: var(--finity-radius-xl);
+
+  box-shadow: var(--finity-shadow-xs);
+
+  transition:
+    border-color var(--finity-transition),
+    box-shadow var(--finity-transition);
+}
+
+.categories-page .category-metric-card:hover {
+  border-color: var(--finity-border-hover);
+
+  box-shadow: var(--finity-shadow-sm);
+}
+
+
+/* ============================================
+   VARIAÇÕES DOS INDICADORES
+   ============================================ */
+
+.categories-page .metric-income {
+  --metric-color: var(--finity-success-text);
+  --metric-soft: var(--finity-success-soft);
+}
+
+.categories-page .metric-expense {
+  --metric-color: var(--finity-error-text);
+  --metric-soft: var(--finity-error-soft);
+}
+
+.categories-page .category-metric-card.is-featured {
+  --metric-color: #ffffff;
+  --metric-soft: rgba(255, 255, 255, 0.12);
+
+  color: #ffffff;
+
+  background:
+    radial-gradient(
+      ellipse at 100% 0%,
+      rgba(255, 255, 255, 0.12),
+      transparent 70%
+    ),
+    linear-gradient(
+      135deg,
+      var(--category-gradient-start),
+      var(--category-gradient-end)
+    );
+
+  border-color: transparent;
+
+  box-shadow: 0 8px 24px rgba(73, 48, 200, 0.16);
+}
+
+
+/* ============================================
+   DECORAÇÃO DO CARD PRINCIPAL
+   ============================================ */
+
+.categories-page .category-metric-decoration {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  overflow: hidden;
+
+  pointer-events: none;
+}
+
+.categories-page .category-metric-decoration > span {
+  position: absolute;
+
+  right: -100px;
+  bottom: -170px;
+
+  width: 290px;
+  height: 290px;
+
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 50%;
+}
+
+.categories-page .category-metric-decoration > span:nth-child(2) {
+  right: -80px;
+  bottom: -150px;
+
+  width: 250px;
+  height: 250px;
+}
+
+.categories-page .category-metric-decoration > span:nth-child(3) {
+  right: -60px;
+  bottom: -130px;
+
+  width: 210px;
+  height: 210px;
+}
+
+
+/* ============================================
+   CONTEÚDO DOS INDICADORES
+   ============================================ */
+
+.categories-page .category-metric-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.categories-page .category-metric-header h2 {
+  margin: 0;
+
+  color: var(--finity-secondary-text);
+
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.categories-page .category-metric-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 42px;
+  height: 42px;
+
+  flex-shrink: 0;
+
+  color: var(--metric-color);
+  background: var(--metric-soft);
+
+  border-radius: var(--finity-radius-lg);
+}
+
+.categories-page .category-metric-content {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+
+  min-width: 0;
+}
+
+.categories-page .category-metric-value {
+  display: block;
+
+  color: var(--finity-text);
+
+  font-size: clamp(28px, 3vw, 36px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -1.4px;
+  font-variant-numeric: tabular-nums;
+}
+
+.categories-page .metric-income .category-metric-value,
+.categories-page .metric-expense .category-metric-value {
+  color: var(--metric-color);
+}
+
+.categories-page .category-metric-content p {
+  margin: 0;
+
+  color: var(--finity-secondary-text);
+
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.categories-page .category-metric-card.has-text-value
+.category-metric-value {
+  display: -webkit-box;
+
+  overflow: hidden;
+
+  font-size: clamp(17px, 2vw, 21px);
+  line-height: 1.4;
+  letter-spacing: -0.5px;
+
+  overflow-wrap: anywhere;
+
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.categories-page .is-featured .category-metric-header h2,
+.categories-page .is-featured .category-metric-content p {
+  color: var(--category-gradient-muted);
+}
+
+.categories-page .is-featured .category-metric-value {
+  color: #ffffff;
+}
+
+.categories-page .is-featured .category-metric-icon {
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+
+/* ============================================
+   BARRAS DE PROGRESSO
+   ============================================ */
+
+.categories-page .category-progress {
+  --progress-color: var(--finity-primary);
+  --progress-track: var(--finity-primary-soft);
+
+  width: 100%;
+  height: 5px;
+
+  overflow: hidden;
+
+  background: var(--progress-track);
+  border-radius: var(--finity-radius-full);
+}
+
+.categories-page .category-progress.income {
+  --progress-color: var(--finity-success);
+  --progress-track: var(--finity-success-soft);
+}
+
+.categories-page .category-progress.expense {
+  --progress-color: var(--finity-error);
+  --progress-track: var(--finity-error-soft);
+}
+
+.categories-page .category-progress.neutral {
+  --progress-color: var(--finity-cancelled);
+  --progress-track: var(--finity-divider);
+}
+
+.categories-page .category-progress > span {
+  display: block;
+
+  height: 100%;
+
+  background: var(--progress-color);
+  border-radius: inherit;
+
+  transform-origin: left center;
+
+  animation:
+    category-progress-enter
+    750ms
+    var(--finity-ease-smooth)
+    both;
+
+  transition:
+    width 450ms var(--finity-ease-smooth),
+    background var(--finity-transition);
+}
+
+
+/* ============================================
+   PAINEL DE FILTROS
+   ============================================ */
+
+.categories-page .categories-filter-panel {
+  position: relative;
+  z-index: 5;
+
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  padding: 20px;
+
+  overflow: visible;
+
+  background: var(--finity-surface);
+
+  border: 1px solid var(--finity-border);
+  border-radius: var(--finity-radius-xl);
+
+  box-shadow: var(--finity-shadow-xs);
+}
+
+.categories-page .categories-filter-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.categories-page .categories-filter-heading > div {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.categories-page .categories-filter-heading svg {
+  color: var(--finity-primary);
+}
+
+.categories-page .categories-filter-heading h2 {
+  margin: 0;
+
+  color: var(--finity-text);
+
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.categories-page .categories-filter-heading > span {
+  color: var(--finity-secondary-text);
+
+  font-size: 12px;
+}
+
+
+/* ============================================
+   ORGANIZAÇÃO DOS FILTROS
+   ============================================ */
+
+.categories-page .categories-filter-grid {
+  display: grid;
+  grid-template-columns:
+    minmax(220px, 2fr)
+    minmax(140px, 1fr)
+    minmax(140px, 1fr)
+    auto;
+
+  align-items: end;
+  gap: 16px;
+}
+
+.categories-page .categories-search-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+
+  min-width: 0;
+}
+
+.categories-page .categories-search-field > label {
+  color: var(--finity-text);
+
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.categories-page .categories-search-control {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  min-width: 0;
+  min-height: 42px;
+
+  padding: 0 12px;
+
+  color: var(--finity-secondary-text);
+  background: var(--finity-surface);
+
+  border: 1px solid var(--finity-border);
+  border-radius: var(--finity-radius-md);
+
+  transition:
+    border-color var(--finity-transition),
+    box-shadow var(--finity-transition),
+    color var(--finity-transition);
+}
+
+.categories-page .categories-search-control > svg {
+  flex-shrink: 0;
+}
+
+.categories-page .categories-search-control:hover {
+  border-color: var(--finity-border-hover);
+}
+
+.categories-page .categories-search-control:focus-within {
+  color: var(--finity-primary);
+
+  border-color: var(--finity-primary);
+
+  box-shadow: 0 0 0 3px var(--finity-focus-ring);
+}
+
+.categories-page .categories-search-control > input {
+  flex: 1;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 40px;
+
+  margin: 0;
+  padding: 0;
+
+  color: var(--finity-text);
+  background: transparent;
+
+  border: none;
+  border-radius: 0;
+  outline: none;
+  box-shadow: none;
+
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.categories-page .categories-search-control > input::placeholder {
+  color: var(--finity-placeholder);
+}
+
+.categories-page .categories-search-control > input:focus,
+.categories-page .categories-search-control > input:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+
+/* ============================================
+   SELECT PERSONALIZADO
+   ============================================ */
+
+.categories-page .categories-filter-select {
+  width: 100%;
+  min-width: 0;
+}
+
+.categories-page .categories-filter-select
+.finity-select-trigger {
+  min-height: 42px;
+}
+
+.categories-page .categories-filter-select
+.finity-select-menu {
+  z-index: var(--finity-z-dropdown);
+}
+
+
+/* ============================================
+   BOTÃO LIMPAR FILTROS
+   ============================================ */
+
+.categories-page .categories-clear-filters {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  min-height: 42px;
+
+  padding: 0 14px;
+
+  color: var(--finity-primary);
+  background: var(--finity-surface);
+
+  border: 1px solid var(--finity-border);
+  border-radius: var(--finity-radius-md);
+
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+
+  white-space: nowrap;
+
+  cursor: pointer;
+
+  transition:
+    background var(--finity-transition),
+    border-color var(--finity-transition),
+    color var(--finity-transition);
+}
+
+.categories-page .categories-clear-filters:hover:not(:disabled) {
+  background: var(--finity-primary-soft);
+
+  border-color: var(--finity-primary);
+}
+
+.categories-page .categories-clear-filters > svg {
+  transition: transform var(--finity-transition-slow);
+}
+
+.categories-page .categories-clear-filters:hover:not(:disabled) > svg {
+  transform: rotate(-35deg);
+}
+
+.categories-page .categories-clear-filters:disabled {
+  opacity: 0.45;
+
+  color: var(--finity-secondary-text);
+
+  cursor: not-allowed;
+}
+
+
+/* ============================================
+   COLEÇÃO DE CATEGORIAS
+   ============================================ */
+
+.categories-page .categories-collection {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  min-width: 0;
+}
+
+.categories-page .categories-collection-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+
+  padding: 4px 0;
+}
+
+.categories-page .categories-collection-title {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+
+  min-width: 0;
+}
+
+.categories-page .categories-collection-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 46px;
+  height: 46px;
+
+  flex-shrink: 0;
+
+  color: var(--finity-primary);
+  background: var(--finity-primary-soft);
+
+  border-radius: var(--finity-radius-lg);
+}
+
+.categories-page .categories-collection-title > div:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+
+  min-width: 0;
+}
+
+.categories-page .categories-collection-title h2 {
+  margin: 0;
+
+  color: var(--finity-text);
+
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+}
+
+.categories-page .categories-collection-title p {
+  margin: 0;
+
+  color: var(--finity-secondary-text);
+
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.categories-page .categories-count {
+  flex-shrink: 0;
+
+  padding: 7px 12px;
+
+  color: var(--finity-primary);
+  background: var(--finity-primary-soft);
+
+  border-radius: var(--finity-radius-full);
+
+  font-size: 11px;
+  font-weight: 600;
+
+  white-space: nowrap;
+}
+
+
+/* ============================================
+   GRADE RESPONSIVA
+   ============================================ */
+
+.categories-page .categories-card-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+
+  align-items: stretch;
+  gap: 18px;
+}
+
+
+/* ============================================
+   CARD INDIVIDUAL
+   ============================================ */
+
+.categories-page .category-card {
+  --category-color: var(--finity-primary);
+  --category-soft: var(--finity-primary-soft);
+  --category-accent: var(--finity-primary);
+
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+
+  min-width: 0;
+  min-height: 290px;
+
+  padding: 20px;
+
+  background: var(--finity-surface);
+
+  border: 1px solid var(--finity-border);
+  border-radius: var(--finity-radius-xl);
+
+  box-shadow: var(--finity-shadow-xs);
+
+  transition:
+    border-color var(--finity-transition),
+    box-shadow var(--finity-transition),
+    translate var(--finity-transition);
+}
+
+
+/* ============================================
+   IDENTIDADE FINANCEIRA DOS CARDS
+   ============================================ */
+
+.categories-page .category-card.category-income {
+  --category-color: var(--finity-success-text);
+  --category-soft: var(--finity-success-soft);
+  --category-accent: var(--finity-success);
+}
+
+.categories-page .category-card.category-expense {
+  --category-color: var(--finity-error-text);
+  --category-soft: var(--finity-error-soft);
+  --category-accent: var(--finity-error);
+}
+
+.categories-page .category-card.category-neutral,
+.categories-page .category-card.is-inactive {
+  --category-color: var(--finity-secondary-text);
+  --category-soft: var(--finity-cancelled-soft);
+  --category-accent: var(--finity-cancelled);
+}
+
+
+/* ============================================
+   DETALHE SUPERIOR DO CARD
+   ============================================ */
+
+.categories-page .category-card:not(.category-card-skeleton)::before {
+  position: absolute;
+
+  top: 0;
+  left: 20px;
+  right: 20px;
+
+  height: 3px;
+
+  content: "";
+
+  background: var(--category-accent);
+
+  border-radius: 0 0 4px 4px;
+
+  opacity: 0.65;
+
+  transform: scaleX(0.24);
+  transform-origin: left center;
+
+  transition:
+    transform 350ms var(--finity-ease-smooth),
+    opacity var(--finity-transition);
+}
+
+@media (hover: hover) {
+  .categories-page .category-card:not(.category-card-skeleton):hover {
+    border-color: var(--finity-border-hover);
+
+    box-shadow: var(--finity-shadow-md);
+
+    translate: 0 -4px;
+  }
+
+  .categories-page .category-card:hover::before {
+    opacity: 1;
+
+    transform: scaleX(1);
+  }
+}
+
+.categories-page .category-card:focus-within {
+  border-color: var(--finity-border-hover);
+
+  box-shadow: var(--finity-shadow-sm);
+}
+
+
+/* ============================================
+   CABEÇALHO DO CARD
+   ============================================ */
+
+.categories-page .category-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.categories-page .category-card-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 52px;
+  height: 52px;
+
+  flex-shrink: 0;
+
+  color: var(--category-color);
+  background: var(--category-soft);
+
+  border-radius: 15px;
+
+  transition:
+    transform var(--finity-transition-slow),
+    background var(--finity-transition);
+}
+
+@media (hover: hover) {
+  .categories-page .category-card:hover
+  .category-card-icon {
+    transform: scale(1.06) rotate(-4deg);
+  }
+}
+
+.categories-page .category-card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 9px;
+
+  min-width: 0;
+}
+
+
+/* ============================================
+   STATUS DA CATEGORIA
+   ============================================ */
+
+.categories-page .category-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  padding: 5px 9px;
+
+  border: 1px solid transparent;
+  border-radius: var(--finity-radius-full);
+
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.4;
+
+  white-space: nowrap;
+}
+
+.categories-page .category-status > span {
+  width: 6px;
+  height: 6px;
+
+  flex-shrink: 0;
+
+  background: currentColor;
+  border-radius: 50%;
+}
+
+.categories-page .category-status.is-active {
+  color: var(--finity-success-text);
+  background: var(--finity-success-soft);
+
+  border-color: var(--finity-success-border);
+}
+
+.categories-page .category-status.is-inactive {
+  color: var(--finity-secondary-text);
+  background: var(--finity-cancelled-soft);
+
+  border-color: var(--finity-border);
+}
+
+
+/* ============================================
+   BOTÃO EDITAR
+   ============================================ */
+
+.categories-page .category-edit-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 36px;
+  height: 36px;
+
+  flex-shrink: 0;
+
+  padding: 0;
+
+  color: var(--finity-secondary-text);
+  background: var(--finity-surface);
+
+  border: 1px solid var(--finity-border);
+  border-radius: var(--finity-radius-md);
+
+  cursor: pointer;
+
+  transition:
+    color var(--finity-transition),
+    background var(--finity-transition),
+    border-color var(--finity-transition),
+    transform var(--finity-transition-fast);
+}
+
+.categories-page .category-edit-button:hover:not(:disabled) {
+  color: var(--finity-primary);
+  background: var(--finity-primary-soft);
+
+  border-color: var(--finity-primary);
+}
+
+.categories-page .category-edit-button:active:not(:disabled) {
+  transform: scale(0.92);
+}
+
+.categories-page .category-edit-button:disabled {
+  opacity: 0.45;
+
+  cursor: not-allowed;
+}
+
+
+/* ============================================
+   IDENTIFICAÇÃO DA CATEGORIA
+   ============================================ */
+
+.categories-page .category-card-identity {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 9px;
+
+  min-width: 0;
+}
+
+.categories-page .category-card-identity h3 {
+  margin: 0;
+
+  color: var(--finity-text);
+
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -0.4px;
+
+  overflow-wrap: anywhere;
+}
+
+
+/* ============================================
+   TIPO FINANCEIRO
+   ============================================ */
+
+.categories-page .category-type {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+
+  padding: 5px 8px;
+
+  border-radius: var(--finity-radius-sm);
+
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.categories-page .category-type.income {
+  color: var(--finity-success-text);
+  background: var(--finity-success-soft);
+}
+
+.categories-page .category-type.expense {
+  color: var(--finity-error-text);
+  background: var(--finity-error-soft);
+}
+
+.categories-page .category-type.neutral {
+  color: var(--finity-secondary-text);
+  background: var(--finity-cancelled-soft);
+}
+
+.categories-page .category-card.is-inactive
+.category-type {
+  color: var(--finity-secondary-text);
+  background: var(--finity-cancelled-soft);
+}
+
+
+/* ============================================
+   DESCRIÇÃO DA CATEGORIA
+   ============================================ */
+
+.categories-page .category-card-description {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  flex: 1;
+
+  min-width: 0;
+  min-height: 64px;
+}
+
+.categories-page .category-card-description p {
+  margin: 0;
+
+  color: var(--finity-secondary-text);
+
+  font-size: 12px;
+  line-height: 1.75;
+
+  overflow-wrap: anywhere;
+}
+
+
+/* ============================================
+   UTILIZAÇÃO DA CATEGORIA
+   ============================================ */
+
+.categories-page .category-usage {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+
+  min-width: 0;
+
+  margin-top: auto;
+  padding-top: 16px;
+
+  border-top: 1px solid var(--finity-divider);
+}
+
+.categories-page .category-usage-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.categories-page .category-usage-heading > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+
+  color: var(--finity-secondary-text);
+
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.categories-page .category-usage-heading > span > svg {
+  flex-shrink: 0;
+
+  color: var(--category-color);
+}
+
+.categories-page .category-usage-heading > strong {
+  color: var(--finity-text);
+
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.6px;
+  font-variant-numeric: tabular-nums;
+}
+
+.categories-page .category-usage .category-progress {
+  height: 6px;
+
+  background: var(--finity-divider);
+}
+
+.categories-page .category-usage-footer {
+  color: var(--finity-secondary-text);
+
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+
+/* ============================================
+   UTILIZAÇÃO INDISPONÍVEL
+   ============================================ */
+
+.categories-page .category-usage-unavailable {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+
+  min-height: 32px;
+
+  color: var(--finity-secondary-text);
+
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.categories-page .category-usage-unavailable > svg {
+  flex-shrink: 0;
+
+  margin-top: 1px;
+}
+
+
+/* ============================================
+   AVISO DE CARREGAMENTO PARCIAL
+   ============================================ */
+
+.categories-page .categories-information {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+
+  padding: 14px 16px;
+
+  color: var(--finity-info-text);
+  background: var(--finity-info-soft);
+
+  border: 1px solid var(--finity-info-border);
+  border-radius: var(--finity-radius-lg);
+}
+
+.categories-page .categories-information > svg {
+  flex-shrink: 0;
+
+  margin-top: 1px;
+}
+
+.categories-page .categories-information > p {
+  margin: 0;
+
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+
+/* ============================================
+   ESTADOS VAZIOS
+   ============================================ */
+
+.categories-page .categories-empty-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 310px;
+
+  padding: 40px 24px;
+
+  background: var(--finity-surface);
+
+  border: 1px dashed var(--finity-border-hover);
+  border-radius: var(--finity-radius-xl);
+}
+
+.categories-page .categories-empty-card
+.finity-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+
+  width: 100%;
+  max-width: 380px;
+
+  text-align: center;
+}
+
+.categories-page .categories-empty-card
+.finity-empty-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 68px;
+  height: 68px;
+
+  margin-bottom: 6px;
+
+  color: var(--finity-primary);
+  background: var(--finity-primary-soft);
+
+  border-radius: var(--finity-radius-2xl);
+}
+
+.categories-page .categories-empty-card h3 {
+  margin: 0;
+
+  color: var(--finity-text);
+
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+}
+
+.categories-page .categories-empty-card p {
+  margin: 0;
+
+  color: var(--finity-secondary-text);
+
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.categories-page .categories-empty-card button {
+  margin-top: 8px;
+}
+
+
+/* ============================================
+   SKELETONS
+   ============================================ */
+
+.categories-page .category-metric-skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.categories-page .is-featured .finity-skeleton {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.categories-page .is-featured .finity-skeleton::after {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.12),
+    transparent
+  );
+}
+
+.categories-page .category-card-skeleton {
+  pointer-events: none;
+}
+
+
+/* ============================================
+   RODAPÉ DA COLEÇÃO
+   ============================================ */
+
+.categories-page .categories-collection-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  padding: 14px 2px;
+
+  color: var(--finity-secondary-text);
+
+  border-top: 1px solid var(--finity-border);
+
+  font-size: 12px;
+}
+
+.categories-page .categories-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  color: var(--finity-primary);
+}
+
+.categories-page .categories-brand > strong {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.9px;
+}
+
+.categories-page .categories-brand > span {
+  padding-left: 8px;
+
+  border-left: 1px solid var(--finity-border-hover);
+
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+}
+
+
+/* ============================================
+   ANIMAÇÕES
+   ============================================ */
+
+@keyframes category-progress-enter {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+
+/* ============================================
+   ACESSIBILIDADE
+   ============================================ */
+
+.categories-page button:focus-visible {
+  outline: 2px solid var(--finity-primary);
+  outline-offset: 3px;
+}
+
+
+/* ============================================
+   RESPONSIVIDADE
+   CONTAINER QUERIES
+   ============================================ */
+
+@container categories (max-width: 1280px) {
+  .categories-page .categories-card-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@container categories (max-width: 1050px) {
+  .categories-page .categories-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .categories-page .categories-card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .categories-page .categories-filter-grid {
+    grid-template-columns:
+      minmax(0, 1fr)
+      minmax(0, 1fr)
+      auto;
+  }
+
+  .categories-page .categories-search-field {
+    grid-column: 1 / -1;
+  }
+}
+
+@container categories (max-width: 650px) {
+  .categories-page .categories-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .categories-page .categories-primary-action {
+    width: 100%;
+  }
+
+  .categories-page .categories-summary {
+    gap: 12px;
+  }
+
+  .categories-page .category-metric-card {
+    min-height: 150px;
+
+    padding: 16px;
+  }
+
+  .categories-page .category-metric-header {
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .categories-page .category-metric-header h2 {
+    font-size: 12px;
+  }
+
+  .categories-page .category-metric-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .categories-page .category-metric-icon > svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .categories-page .categories-filter-panel {
+    padding: 16px;
+  }
+
+  .categories-page .categories-filter-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .categories-page .categories-clear-filters {
+    grid-column: 1 / -1;
+  }
+
+  .categories-page .categories-card-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .categories-page .category-card {
+    min-height: 270px;
+  }
+
+  .categories-page .categories-collection-title h2 {
+    font-size: 16px;
+  }
+
+  .categories-page .categories-collection-title p {
+    font-size: 11px;
+  }
+}
+
+@container categories (max-width: 380px) {
+  .categories-page .categories-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .categories-page .category-metric-card {
+    min-height: 140px;
+  }
+
+  .categories-page .categories-filter-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .categories-page .categories-collection-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .categories-page .category-card {
+    padding: 16px;
+  }
+
+  .categories-page .categories-collection-footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+
+/* ============================================
+   REDUÇÃO DE MOVIMENTO
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .categories-page *,
+  .categories-page *::before,
+  .categories-page *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .categories-page .category-card:hover {
+    translate: none;
+  }
+
+  .categories-page .category-card:hover
+  .category-card-icon,
+  .categories-page .categories-primary-action:hover,
+  .categories-page .categories-primary-action:active,
+  .categories-page .category-edit-button:active,
+  .categories-page .categories-clear-filters:hover > svg {
+    transform: none;
+  }
+}

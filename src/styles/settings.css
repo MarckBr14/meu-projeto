@@ -1,0 +1,1732 @@
+
+/* ============================================
+   FINITY CONTROL
+   Central de configurações e preferências
+   ============================================ */
+
+.finity-control-page {
+  --control-padding: 26px;
+  --control-gap: 24px;
+
+  --control-gradient-start: #4930c8;
+  --control-gradient-end: #251b69;
+
+  --control-hero-text: #ffffff;
+  --control-hero-muted: #ded5ff;
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--control-gap);
+
+  width: 100%;
+  max-width: 1280px;
+
+  margin: 0 auto;
+
+  color: var(--finity-text);
+}
+
+.finity-control-page *,
+.finity-control-page *::before,
+.finity-control-page *::after {
+  box-sizing: border-box;
+}
+
+/* ============================================
+   CABEÇALHO DA PÁGINA
+   ============================================ */
+
+.finity-control-page .control-page-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.finity-control-page .control-page-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+
+  color: var(--finity-primary);
+
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.finity-control-page .control-page-heading h1 {
+  margin: 0;
+
+  color: var(--finity-text);
+
+  font-size: clamp(26px, 3vw, 32px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -1px;
+}
+
+.finity-control-page .control-page-heading p {
+  margin: 0;
+
+  color: var(--finity-secondary-text);
+
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* ============================================
+   LAYOUT PRINCIPAL
+   ============================================ */
+
+.finity-control-page .control-layout {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(0, 1fr);
+
+  align-items: stretch;
+
+  gap: var(--control-gap);
+}
+
+.finity-control-page .control-layout > * {
+  min-width: 0;
+}
+
+/* ============================================
+   CARDS COMPARTILHADOS
+   ============================================ */
+
+.finity-control-page .control-card {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+
+  min-width: 0;
+
+  padding: var(--control-padding);
+
+  background: var(--finity-surface);
+
+  border: 1px solid var(--finity-border);
+  border-radius: var(--finity-radius-xl);
+
+  box-shadow: var(--finity-shadow-sm);
+
+  transition:
+    border-color var(--finity-transition),
+    box-shadow var(--finity-transition);
+}
+
+/* ============================================
+   CABEÇALHO DAS SEÇÕES
+   ============================================ */
+
+.finity-control-page .control-section-heading {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.finity-control-page .control-section-icon {
+  display: grid;
+  place-items: center;
+
+  width: 46px;
+  height: 46px;
+
+  flex-shrink: 0;
+
+  border-radius: var(--finity-radius-lg);
+}
+
+.finity-control-page .control-section-icon.tone-purple {
+  color: var(--finity-primary);
+  background: var(--finity-primary-soft);
+}
+
+.finity-control-page .control-section-icon.tone-blue {
+  color: var(--finity-info-text);
+  background: var(--finity-info-soft);
+}
+
+.finity-control-page .control-section-title {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  min-width: 0;
+}
+
+.finity-control-page .control-section-title h2 {
+  margin: 0;
+
+  color: var(--finity-text);
+
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+}
+
+.finity-control-page .control-section-title p {
+  margin: 0;
+
+  color: var(--finity-secondary-text);
+
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* ============================================
+   CARD DA ORGANIZAÇÃO
+   ============================================ */
+
+.finity-control-page .control-organization-card {
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+/* ============================================
+   HERO FINITY CONTROL
+   ============================================ */
+
+.finity-control-page .control-hero {
+  position: relative;
+  isolation: isolate;
+
+  min-height: 206px;
+
+  padding: 26px;
+
+  overflow: hidden;
+
+  color: var(--control-hero-text);
+
+  background:
+    radial-gradient(
+      ellipse at top right,
+      rgba(179, 155, 255, 0.25),
+      transparent 65%
+    ),
+    linear-gradient(
+      135deg,
+      var(--control-gradient-start),
+      var(--control-gradient-end)
+    );
+}
+
+.finity-control-page .control-hero-content {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.finity-control-page .control-hero-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.finity-control-page .control-hero-brand {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+}
+
+.finity-control-page .control-hero-brand strong {
+  color: var(--control-hero-text);
+
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -2px;
+}
+
+.finity-control-page .control-hero-brand > span {
+  color: var(--control-hero-muted);
+
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+.finity-control-page .control-hero-icon {
+  display: grid;
+  place-items: center;
+
+  width: 46px;
+  height: 46px;
+
+  flex-shrink: 0;
+
+  color: var(--control-hero-text);
+  background: rgba(255, 255, 255, 0.12);
+
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: var(--finity-radius-lg);
+}
+
+.finity-control-page .control-hero-message {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.finity-control-page .control-hero-message h2 {
+  margin: 0;
+
+  color: var(--control-hero-text);
+
+  font-size: clamp(20px, 2vw, 25px);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.7px;
+}
+
+.finity-control-page .control-hero-message p {
+  max-width: 380px;
+
+  margin: 0;
+
+  color: var(--control-hero-muted);
+
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* ============================================
+   ELEMENTOS DECORATIVOS
+   ============================================ */
+
+.finity-control-page .control-hero-decoration {
+  position: absolute;
+  inset: 0;
+
+  z-index: 0;
+
+  overflow: hidden;
+  pointer-events: none;
+
+  color: rgba(255, 255, 255, 0.13);
+}
+
+.finity-control-page .control-hero-decoration > span {
+  position: absolute;
+
+  right: -115px;
+  bottom: -160px;
+
+  width: 340px;
+  height: 340px;
+
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 50%;
+}
+
+.finity-control-page .control-hero-decoration > span:nth-child(2) {
+  right: -92px;
+  bottom: -137px;
+
+  width: 294px;
+  height: 294px;
+}
+
+.finity-control-page .control-hero-decoration > span:nth-child(3) {
+  right: -69px;
+  bottom: -114px;
+
+  width: 248px;
+  height: 248px;
+}
+
+.finity-control-page .control-hero-decoration svg {
+  position: absolute;
+
+  right: -50px;
+  bottom: -25px;
+
+  width: 340px;
+  height: auto;
+
+  opacity: 0.65;
+}
+
+/* ============================================
+   INFORMAÇÕES DA ORGANIZAÇÃO
+   ============================================ */
+
+.finity-control-page .control-organization-content {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+
+  flex: 1;
+
+  padding: var(--control-padding);
+}
+
+.finity-control-page .control-organization-identity {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  min-width: 0;
+}
+
+.finity-control-page .control-organization-avatar {
+  display: grid;
+  place-items: center;
+
+  width: 58px;
+  height: 58px;
+
+  flex-shrink: 0;
+
+  color: var(--finity-primary);
+  background: var(--finity-primary-soft);
+
+  border: 1px solid var(--finity-border);
+  border-radius: var(--finity-radius-xl);
+
+  font-size: 27px;
+  font-weight: 700;
+}
+
+.finity-control-page .control-organization-name {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  flex: 1;
+  min-width: 0;
+}
+
+.finity-control-page .control-organization-name > span {
+  color: var(--finity-secondary-text);
+  font-size: 12px;
+}
+
+.finity-control-page .control-organization-name h3 {
+  margin: 0;
+
+  color: var(--finity-text);
+
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+
+  overflow-wrap: anywhere;
+}
+
+.finity-control-page .control-organization-name p {
+  margin: 0;
+
+  color: var(--finity-secondary-text);
+
+  font-size: 12px;
+  line-height: 1.5;
+
+  overflow-wrap: anywhere;
+}
+
+/* ============================================
+   STATUS DA ORGANIZAÇÃO
+   ============================================ */
+
+.finity-control-page .control-organization-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+
+  flex-shrink: 0;
+
+  padding: 6px 11px;
+
+  border: 1px solid transparent;
+  border-radius: var(--finity-radius-full);
+
+  font-size: 11px;
+  font-weight: 600;
+
+  white-space: nowrap;
+}
+
+.finity-control-page .control-organization-status > span {
+  width: 6px;
+  height: 6px;
+
+  border-radius: 50%;
+
+  background: currentColor;
+}
+
+.finity-control-page .control-organization-status.is-active {
+  color: var(--finity-success-text);
+  background: var(--finity-success-soft);
+  border-color: var(--finity-success-border);
+}
+
+.finity-control-page .control-organization-status.is-inactive,
+.finity-control-page .control-organization-status.is-unknown {
+  color: var(--finity-secondary-text);
+  background: var(--finity-surface-disabled);
+  border-color: var(--finity-border);
+}
+
+/* ============================================
+   DETALHES CADASTRAIS
+   ============================================ */
+
+.finity-control-page .control-organization-details {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+
+  margin: 0;
+  padding: 20px 0 0;
+
+  border-top: 1px solid var(--finity-divider);
+}
+
+.finity-control-page .control-organization-detail {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+
+  min-width: 0;
+}
+
+.finity-control-page .control-detail-icon {
+  display: grid;
+  place-items: center;
+
+  width: 36px;
+  height: 36px;
+
+  flex-shrink: 0;
+
+  color: var(--finity-secondary-text);
+  background: var(--finity-background);
+
+  border-radius: var(--finity-radius-md);
+}
+
+.finity-control-page .control-detail-content {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  flex: 1;
+  min-width: 0;
+}
+
+.finity-control-page .control-detail-content dt {
+  color: var(--finity-secondary-text);
+
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.finity-control-page .control-detail-content dd {
+  margin: 0;
+
+  color: var(--finity-text);
+
+  font-size: 13px;
+  font-weight: 600;
+
+  overflow-wrap: anywhere;
+}
+
+.finity-control-page .control-organization-footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  margin-top: auto;
+  padding-top: 16px;
+
+  border-top: 1px solid var(--finity-divider);
+
+  color: var(--finity-secondary-text);
+
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.finity-control-page .control-organization-footer svg {
+  flex-shrink: 0;
+  color: var(--finity-primary);
+}
+
+/* ============================================
+   ERRO DE CARREGAMENTO
+   ============================================ */
+
+.finity-control-page .control-organization-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  flex: 1;
+
+  min-height: 240px;
+
+  padding: 26px;
+
+  text-align: center;
+}
+
+.finity-control-page .control-error-icon {
+  display: grid;
+  place-items: center;
+
+  width: 48px;
+  height: 48px;
+
+  color: var(--finity-error-text);
+  background: var(--finity-error-soft);
+
+  border-radius: var(--finity-radius-lg);
+}
+
+.finity-control-page .control-organization-error h3 {
+  margin: 0;
+
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.finity-control-page .control-organization-error p {
+  max-width: 320px;
+
+  margin: 0;
+
+  color: var(--finity-secondary-text);
+
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.finity-control-page .control-organization-error button {
+  margin-top: 4px;
+}
+
+/* ============================================
+   APARÊNCIA
+   ============================================ */
+
+.finity-control-page .control-appearance-card {
+  gap: 26px;
+}
+
+.finity-control-page .control-theme-options {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 12px;
+}
+
+/* ============================================
+   OPÇÕES DE TEMA
+   ============================================ */
+
+.finity-control-page .control-theme-option {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  min-width: 0;
+
+  padding: 10px;
+
+  background: var(--finity-surface);
+
+  border: 1px solid var(--finity-border);
+  border-radius: var(--finity-radius-lg);
+
+  transition:
+    border-color var(--finity-transition),
+    background var(--finity-transition);
+}
+
+.finity-control-page .control-theme-option.is-selected {
+  background: var(--finity-primary-soft);
+
+  border-color: var(--finity-primary);
+
+  box-shadow: 0 0 0 1px var(--finity-primary);
+}
+
+.finity-control-page .control-theme-visual {
+  position: relative;
+  min-width: 0;
+}
+
+.finity-control-page .control-theme-check {
+  position: absolute;
+
+  top: 6px;
+  right: 6px;
+
+  display: grid;
+  place-items: center;
+
+  width: 23px;
+  height: 23px;
+
+  color: #ffffff;
+  background: #4930c8;
+
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+
+  box-shadow: 0 2px 6px rgba(37, 27, 105, 0.2);
+}
+
+.finity-control-page .control-theme-check svg {
+  width: 13px;
+  height: 13px;
+}
+
+.finity-control-page .control-theme-option-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.finity-control-page .control-theme-option-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  color: var(--finity-text);
+}
+
+.finity-control-page .control-theme-option-label svg {
+  flex-shrink: 0;
+  color: var(--finity-secondary-text);
+}
+
+.finity-control-page .control-theme-option-label strong {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.finity-control-page .control-theme-option.is-selected
+.control-theme-option-label,
+.finity-control-page .control-theme-option.is-selected
+.control-theme-option-label svg {
+  color: var(--finity-primary);
+}
+
+.finity-control-page .control-theme-option-info small {
+  min-height: 32px;
+
+  color: var(--finity-secondary-text);
+
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.finity-control-page .control-theme-availability {
+  display: block;
+
+  margin-top: auto;
+  padding-top: 10px;
+
+  border-top: 1px solid var(--finity-border);
+
+  color: var(--finity-secondary-text);
+
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.finity-control-page .control-theme-option.is-selected
+.control-theme-availability {
+  color: var(--finity-primary);
+  font-weight: 600;
+}
+
+/* ============================================
+   MINIATURAS DOS TEMAS
+
+   As cores são intencionalmente independentes
+   do tema global para representar cada modo.
+   ============================================ */
+
+.finity-control-page .control-theme-preview {
+  --preview-background: #f7f6fc;
+  --preview-sidebar: #ffffff;
+  --preview-surface: #ffffff;
+  --preview-border: #e5e1ef;
+  --preview-line: #d9d5e6;
+  --preview-sidebar-line: #d9d5e6;
+  --preview-selected: #f0ecff;
+  --preview-bar: #a995ef;
+
+  display: grid;
+  grid-template-columns: 25% minmax(0, 1fr);
+
+  width: 100%;
+  aspect-ratio: 1.25;
+
+  overflow: hidden;
+
+  background: var(--preview-background);
+
+  border: 1px solid var(--preview-border);
+  border-radius: var(--finity-radius-md);
+
+  user-select: none;
+}
+
+.finity-control-page .control-theme-preview.preview-dark {
+  --preview-background: #12111c;
+  --preview-sidebar: #201e2d;
+  --preview-surface: #201e2d;
+  --preview-border: #343143;
+  --preview-line: #484458;
+  --preview-sidebar-line: #484458;
+  --preview-selected: #30264d;
+  --preview-bar: #a995ff;
+}
+
+.finity-control-page .control-theme-preview.preview-system {
+  --preview-sidebar: #201e2d;
+  --preview-sidebar-line: #484458;
+  --preview-selected: #30264d;
+}
+
+/* ============================================
+   MINIATURA — SIDEBAR
+   ============================================ */
+
+.finity-control-page .control-mini-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+  min-width: 0;
+
+  padding: 9px 4px;
+
+  background: var(--preview-sidebar);
+
+  border-right: 1px solid var(--preview-border);
+}
+
+.finity-control-page .control-mini-logo {
+  width: 75%;
+  height: 5px;
+
+  margin: 0 auto;
+
+  background: #8c76e8;
+
+  border-radius: 2px;
+}
+
+.finity-control-page .control-mini-navigation {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.finity-control-page .control-mini-navigation > span {
+  position: relative;
+
+  width: 100%;
+  height: 7px;
+
+  border-radius: 2px;
+}
+
+.finity-control-page .control-mini-navigation > span::after {
+  content: "";
+
+  position: absolute;
+
+  top: 2px;
+  left: 3px;
+
+  width: 65%;
+  height: 3px;
+
+  background: var(--preview-sidebar-line);
+
+  border-radius: 2px;
+}
+
+.finity-control-page .control-mini-navigation > span.is-selected {
+  background: var(--preview-selected);
+}
+
+.finity-control-page .control-mini-navigation > span.is-selected::after {
+  background: #8c76e8;
+}
+
+/* ============================================
+   MINIATURA — CONTEÚDO
+   ============================================ */
+
+.finity-control-page .control-mini-content {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+
+  min-width: 0;
+  min-height: 0;
+
+  padding: 8px 6px;
+}
+
+.finity-control-page .control-mini-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.finity-control-page .control-mini-heading > span {
+  width: 65%;
+  height: 4px;
+
+  background: var(--preview-line);
+
+  border-radius: 2px;
+}
+
+.finity-control-page .control-mini-heading > span:last-child {
+  width: 40%;
+  height: 3px;
+}
+
+.finity-control-page .control-mini-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.finity-control-page .control-mini-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 5px;
+
+  min-height: 26px;
+
+  padding: 5px;
+
+  background: var(--preview-surface);
+
+  border: 1px solid var(--preview-border);
+  border-radius: 4px;
+}
+
+.finity-control-page .control-mini-card > span,
+.finity-control-page .control-mini-card > strong {
+  display: block;
+
+  width: 80%;
+  height: 3px;
+
+  background: var(--preview-line);
+
+  border-radius: 2px;
+}
+
+.finity-control-page .control-mini-card > strong {
+  width: 60%;
+  height: 5px;
+}
+
+.finity-control-page .control-mini-card.primary {
+  background: linear-gradient(
+    135deg,
+    #4930c8,
+    #251b69
+  );
+
+  border-color: transparent;
+}
+
+.finity-control-page .control-mini-card.primary > span {
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.finity-control-page .control-mini-card.primary > strong {
+  background: rgba(255, 255, 255, 0.9);
+}
+
+/* ============================================
+   MINIATURA — GRÁFICO
+   ============================================ */
+
+.finity-control-page .control-mini-chart {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  flex: 1;
+  min-height: 0;
+
+  padding: 6px;
+
+  background: var(--preview-surface);
+
+  border: 1px solid var(--preview-border);
+  border-radius: 4px;
+}
+
+.finity-control-page .control-mini-chart-heading {
+  width: 45%;
+  height: 3px;
+
+  flex-shrink: 0;
+
+  background: var(--preview-line);
+
+  border-radius: 2px;
+}
+
+.finity-control-page .control-mini-bars {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 3px;
+
+  flex: 1;
+  min-height: 0;
+}
+
+.finity-control-page .control-mini-bars > span {
+  flex: 1;
+
+  height: var(--bar-height, 50%);
+
+  background: linear-gradient(
+    180deg,
+    var(--preview-bar),
+    var(--preview-surface)
+  );
+
+  border-radius: 3px 3px 0 0;
+
+  transform-origin: bottom;
+
+  animation:
+    control-mini-bar-enter
+    700ms
+    var(--finity-ease-smooth)
+    both;
+}
+
+.finity-control-page .control-mini-bars > span:nth-child(2) {
+  animation-delay: 60ms;
+}
+
+.finity-control-page .control-mini-bars > span:nth-child(3) {
+  animation-delay: 120ms;
+}
+
+.finity-control-page .control-mini-bars > span:nth-child(4) {
+  animation-delay: 180ms;
+}
+
+.finity-control-page .control-mini-bars > span:nth-child(5) {
+  animation-delay: 240ms;
+}
+
+.finity-control-page .control-mini-bars > span:nth-child(6) {
+  animation-delay: 300ms;
+}
+
+/* ============================================
+   AVISO DE APARÊNCIA
+   ============================================ */
+
+.finity-control-page .control-appearance-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+
+  margin-top: auto;
+  padding: 14px;
+
+  background: var(--finity-primary-soft);
+
+  border: 1px solid var(--finity-border);
+  border-radius: var(--finity-radius-lg);
+}
+
+.finity-control-page .control-appearance-notice svg {
+  flex-shrink: 0;
+
+  margin-top: 1px;
+
+  color: var(--finity-primary);
+}
+
+.finity-control-page .control-appearance-notice p {
+  margin: 0;
+
+  color: var(--finity-secondary-text);
+
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* ============================================
+   PREFERÊNCIAS REGIONAIS
+   ============================================ */
+
+.finity-control-page .control-regional-list {
+  display: flex;
+  flex-direction: column;
+
+  margin: 0;
+}
+
+.finity-control-page .control-regional-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+
+  min-width: 0;
+
+  padding: 18px 0;
+
+  border-bottom: 1px solid var(--finity-divider);
+}
+
+.finity-control-page .control-regional-row:first-child {
+  padding-top: 0;
+}
+
+.finity-control-page .control-regional-row:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.finity-control-page .control-regional-identity {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  min-width: 0;
+}
+
+.finity-control-page .control-regional-icon {
+  display: grid;
+  place-items: center;
+
+  width: 38px;
+  height: 38px;
+
+  flex-shrink: 0;
+
+  color: var(--finity-secondary-text);
+  background: var(--finity-background);
+
+  border-radius: var(--finity-radius-md);
+}
+
+.finity-control-page .control-regional-identity > div:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.finity-control-page .control-regional-identity dt {
+  color: var(--finity-text);
+
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.finity-control-page .control-regional-identity small {
+  color: var(--finity-secondary-text);
+
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.finity-control-page .control-regional-value {
+  margin: 0;
+
+  color: var(--finity-text);
+
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+
+  text-align: right;
+}
+
+/* ============================================
+   SOBRE O FINITY
+   ============================================ */
+
+.finity-control-page .control-about-card {
+  gap: 22px;
+}
+
+.finity-control-page .control-about-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  min-height: 92px;
+
+  padding: 20px;
+
+  background:
+    radial-gradient(
+      ellipse at center,
+      var(--finity-primary-soft),
+      var(--finity-background)
+    );
+
+  border: 1px solid var(--finity-border);
+  border-radius: var(--finity-radius-lg);
+}
+
+.finity-control-page .control-product-label {
+  padding: 5px 9px;
+
+  color: var(--finity-primary);
+  background: var(--finity-surface);
+
+  border: 1px solid var(--finity-border);
+  border-radius: var(--finity-radius-full);
+
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.finity-control-page .control-about-description {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.finity-control-page .control-about-description h3 {
+  margin: 0;
+
+  color: var(--finity-text);
+
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+}
+
+.finity-control-page .control-about-description p {
+  margin: 0;
+
+  color: var(--finity-secondary-text);
+
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.finity-control-page .control-about-footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  margin-top: auto;
+  padding-top: 16px;
+
+  border-top: 1px solid var(--finity-divider);
+
+  color: var(--finity-primary);
+
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.finity-control-page .control-about-footer svg {
+  flex-shrink: 0;
+}
+
+/* ============================================
+   RODAPÉ DA PÁGINA
+   ============================================ */
+
+.finity-control-page .control-page-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  padding: 4px 0 12px;
+
+  color: var(--finity-secondary-text);
+
+  font-size: 11px;
+  line-height: 1.5;
+
+  text-align: center;
+}
+
+.finity-control-page .control-page-footer svg {
+  flex-shrink: 0;
+
+  color: var(--finity-primary);
+}
+
+/* ============================================
+   ANIMAÇÕES
+   ============================================ */
+
+@keyframes control-mini-bar-enter {
+  from {
+    opacity: 0;
+    transform: scaleY(0);
+  }
+
+  to {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+
+/* ============================================
+   RESPONSIVIDADE — DESKTOP COMPACTO
+   ============================================ */
+
+@media (max-width: 1280px) {
+  .finity-control-page {
+    --control-padding: 22px;
+    --control-gap: 20px;
+  }
+
+  .finity-control-page .control-theme-options {
+    gap: 9px;
+  }
+
+  .finity-control-page .control-theme-option {
+    padding: 8px;
+  }
+
+  .finity-control-page .control-regional-row {
+    gap: 10px;
+  }
+
+  .finity-control-page .control-regional-identity small {
+    max-width: 190px;
+  }
+}
+
+/* ============================================
+   RESPONSIVIDADE — TABLETS
+   ============================================ */
+
+@media (max-width: 1150px) {
+  .finity-control-page {
+    max-width: 760px;
+  }
+
+  .finity-control-page .control-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .finity-control-page .control-theme-options {
+    gap: 14px;
+  }
+
+  .finity-control-page .control-theme-option {
+    padding: 12px;
+  }
+
+  .finity-control-page .control-theme-preview {
+    aspect-ratio: 1.5;
+  }
+
+  .finity-control-page .control-mini-sidebar {
+    padding: 12px 6px;
+  }
+
+  .finity-control-page .control-mini-content {
+    gap: 10px;
+    padding: 10px 8px;
+  }
+
+  .finity-control-page .control-mini-card {
+    min-height: 32px;
+  }
+
+  .finity-control-page .control-regional-identity small {
+    max-width: none;
+  }
+}
+
+/* ============================================
+   RESPONSIVIDADE — CELULARES
+   ============================================ */
+
+@media (max-width: 600px) {
+  .finity-control-page {
+    --control-padding: 18px;
+    --control-gap: 18px;
+  }
+
+  .finity-control-page .control-page-heading h1 {
+    font-size: 26px;
+  }
+
+  .finity-control-page .control-page-heading p {
+    font-size: 13px;
+  }
+
+  .finity-control-page .control-hero {
+    min-height: 190px;
+    padding: 20px;
+  }
+
+  .finity-control-page .control-hero-content {
+    gap: 24px;
+  }
+
+  .finity-control-page .control-hero-brand strong {
+    font-size: 27px;
+  }
+
+  .finity-control-page .control-hero-message h2 {
+    font-size: 21px;
+  }
+
+  .finity-control-page .control-hero-message p {
+    font-size: 12px;
+  }
+
+  .finity-control-page .control-card {
+    gap: 20px;
+  }
+
+  .finity-control-page .control-organization-card {
+    gap: 0;
+  }
+
+  .finity-control-page .control-organization-identity {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .finity-control-page .control-organization-avatar {
+    width: 48px;
+    height: 48px;
+
+    font-size: 23px;
+  }
+
+  .finity-control-page .control-organization-name h3 {
+    font-size: 18px;
+  }
+
+  .finity-control-page .control-section-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .finity-control-page .control-section-title h2 {
+    font-size: 16px;
+  }
+
+  .finity-control-page .control-theme-options {
+    gap: 8px;
+  }
+
+  .finity-control-page .control-theme-option {
+    gap: 9px;
+    padding: 7px;
+  }
+
+  .finity-control-page .control-theme-preview {
+    aspect-ratio: 1.1;
+  }
+
+  .finity-control-page .control-mini-sidebar {
+    gap: 9px;
+    padding: 7px 3px;
+  }
+
+  .finity-control-page .control-mini-content {
+    gap: 5px;
+    padding: 6px 4px;
+  }
+
+  .finity-control-page .control-mini-card {
+    min-height: 20px;
+    padding: 3px;
+  }
+
+  .finity-control-page .control-mini-chart {
+    gap: 4px;
+    padding: 4px;
+  }
+
+  .finity-control-page .control-theme-option-label {
+    gap: 4px;
+  }
+
+  .finity-control-page .control-theme-option-label strong {
+    font-size: 12px;
+  }
+
+  .finity-control-page .control-theme-option-label svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .finity-control-page .control-theme-option-info small {
+    font-size: 10px;
+  }
+
+  .finity-control-page .control-regional-row {
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .finity-control-page .control-regional-identity {
+    gap: 8px;
+  }
+
+  .finity-control-page .control-regional-icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .finity-control-page .control-regional-value {
+    max-width: 45%;
+    font-size: 11px;
+  }
+}
+
+/* ============================================
+   RESPONSIVIDADE — TELAS ESTREITAS
+   ============================================ */
+
+@media (max-width: 420px) {
+  .finity-control-page {
+    --control-padding: 16px;
+  }
+
+  .finity-control-page .control-theme-options {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .finity-control-page .control-theme-option {
+    display: grid;
+
+    grid-template-columns:
+      minmax(0, 100px)
+      minmax(0, 1fr);
+
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 10px;
+  }
+
+  .finity-control-page .control-theme-visual {
+    grid-row: span 2;
+  }
+
+  .finity-control-page .control-theme-preview {
+    aspect-ratio: 1.25;
+  }
+
+  .finity-control-page .control-theme-option-info small {
+    min-height: 0;
+  }
+
+  .finity-control-page .control-theme-availability {
+    margin-top: 0;
+    padding-top: 0;
+
+    border-top: 0;
+  }
+
+  .finity-control-page .control-regional-row {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .finity-control-page .control-regional-value {
+    max-width: 100%;
+
+    padding-left: 40px;
+
+    text-align: left;
+  }
+
+  .finity-control-page .control-hero-brand {
+    gap: 6px;
+  }
+
+  .finity-control-page .control-hero-brand > span {
+    font-size: 8px;
+    letter-spacing: 1.5px;
+  }
+}
+
+/* ============================================
+   ACESSIBILIDADE — MOVIMENTO REDUZIDO
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .finity-control-page *,
+  .finity-control-page *::before,
+  .finity-control-page *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+
+/* ============================================
+   FINITY CONTROL — INTERAÇÃO DOS TEMAS
+   ============================================ */
+
+.finity-control-page button.control-theme-option {
+  appearance: none;
+
+  width: 100%;
+  min-width: 0;
+
+  font: inherit;
+  text-align: left;
+  color: var(--finity-text);
+
+  cursor: pointer;
+
+  transition:
+    background var(--finity-transition),
+    border-color var(--finity-transition),
+    box-shadow var(--finity-transition),
+    transform var(--finity-transition);
+}
+
+/* HOVER */
+
+@media (hover: hover) {
+  .finity-control-page
+  .control-theme-option:hover {
+    transform: translateY(-3px);
+
+    border-color: var(--finity-primary);
+    box-shadow: var(--finity-shadow-md);
+  }
+
+  .finity-control-page
+  .control-theme-option:not(.is-selected):hover {
+    background: var(--finity-surface-hover);
+  }
+}
+
+/* PRESSIONAMENTO */
+
+.finity-control-page .control-theme-option:active {
+  transform: scale(0.98);
+}
+
+/* FOCO PELO TECLADO */
+
+.finity-control-page .control-theme-option:focus-visible {
+  outline: 2px solid var(--finity-primary);
+  outline-offset: 4px;
+}
+
+/* TEMA SELECIONADO */
+
+.finity-control-page .control-theme-option.is-selected {
+  background: var(--finity-primary-soft);
+
+  border-color: var(--finity-primary);
+
+  box-shadow:
+    0 0 0 1px var(--finity-primary),
+    0 4px 14px var(--finity-focus-ring);
+}
+
+/* INDICADOR DE SELEÇÃO */
+
+.finity-control-page .control-theme-check {
+  animation:
+    control-theme-check-enter
+    220ms
+    var(--finity-ease-smooth)
+    both;
+}
+
+@keyframes control-theme-check-enter {
+  from {
+    opacity: 0;
+    transform: scale(0.65);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* TEXTO DAS OPÇÕES */
+
+.finity-control-page .control-theme-availability {
+  transition: color var(--finity-transition);
+}
+
+.finity-control-page
+.control-theme-option:not(.is-selected):hover
+.control-theme-availability {
+  color: var(--finity-primary);
+}
+
+/* AVISO DE PREFERÊNCIA */
+
+.finity-control-page .control-appearance-notice {
+  transition:
+    background var(--finity-transition),
+    border-color var(--finity-transition);
+}
+
+.finity-control-page .control-appearance-notice strong {
+  color: var(--finity-primary);
+  font-weight: 600;
+}
+
+/* ACESSIBILIDADE */
+
+@media (prefers-reduced-motion: reduce) {
+  .finity-control-page .control-theme-option {
+    transition: none;
+  }
+
+  .finity-control-page .control-theme-option:hover,
+  .finity-control-page .control-theme-option:active {
+    transform: none;
+  }
+
+  .finity-control-page .control-theme-check {
+    animation: none;
+  }
+}

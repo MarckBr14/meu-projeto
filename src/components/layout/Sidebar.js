@@ -1,92 +1,345 @@
 
-import { NavLink } from "react-router-dom";
-import { useNavigate } from "react-router-dom";
-import { signOut } from "../../services/auth";
+import {
+  Link,
+  NavLink,
+  useNavigate,
+} from "react-router-dom";
+
 import {
   LayoutDashboard,
-  ChartNoAxesCombined,
-  CalendarDays,
+  ArrowLeftRight,
+  ArrowUpRight,
+  ArrowDownLeft,
   UsersRound,
-  SlidersHorizontal,
+  Layers,
   Network,
   Settings,
   LogOut,
   UserRound,
 } from "lucide-react";
 
-const menuGroups = [
+import BrandLogo from "../ui/BrandLogo";
+
+import {
+  getSession,
+  signOut,
+} from "../../services/auth";
+
+import {
+  PERMISSIONS,
+  hasPermission,
+  getRoleName,
+} from "../../config/permissions";
+
+// ============================================
+// CONFIGURAÇÃO DO MENU
+// ============================================
+
+const MENU_GROUPS = [
   {
-    label: "MAIN MENU",
+    label: "Financeiro",
     items: [
-      { label: "Dashboard", to: "/", icon: LayoutDashboard, end: true },
-      { label: "Movimentações", to: "/movimentacoes", icon: ChartNoAxesCombined },
-      { label: "Contas a pagar", to: "/contas-a-pagar", icon: CalendarDays },
-      { label: "Contas a receber", to: "/contas-a-receber", icon: CalendarDays },
+      {
+        label: "Visão geral",
+        to: "/",
+        icon: LayoutDashboard,
+        permission: PERMISSIONS.DASHBOARD,
+        end: true,
+      },
+      {
+        label: "Movimentações",
+        to: "/movimentacoes",
+        icon: ArrowLeftRight,
+        permission: PERMISSIONS.TRANSACTIONS,
+      },
+      {
+        label: "Contas a pagar",
+        to: "/contas-a-pagar",
+        icon: ArrowUpRight,
+        permission: PERMISSIONS.PAYABLES,
+      },
+      {
+        label: "Contas a receber",
+        to: "/contas-a-receber",
+        icon: ArrowDownLeft,
+        permission: PERMISSIONS.RECEIVABLES,
+      },
     ],
   },
   {
-    label: "FEATURES",
+    label: "Administração",
     items: [
-      { label: "Usuários", to: "/usuarios", icon: UsersRound },
-      { label: "Categorias", to: "/categorias", icon: SlidersHorizontal },
-      { label: "Centro de custos", to: "/centros-de-custo", icon: Network },
+      {
+        label: "Usuários",
+        to: "/usuarios",
+        icon: UsersRound,
+        permission: PERMISSIONS.USERS,
+      },
+      {
+        label: "Categorias",
+        to: "/categorias",
+        icon: Layers,
+        permission: PERMISSIONS.CATEGORIES,
+      },
+      {
+        label: "Centros de custo",
+        to: "/centros-de-custo",
+        icon: Network,
+        permission: PERMISSIONS.COST_CENTERS,
+      },
     ],
   },
   {
-    label: "GENERAL",
+    label: "Preferências",
     items: [
-      { label: "Configurações", to: "/configuracoes", icon: Settings },
-      { label: "Perfil", to: "/perfil", icon: UserRound },
+      {
+        label: "Configurações",
+        to: "/configuracoes",
+        icon: Settings,
+        permission: PERMISSIONS.SETTINGS,
+      },
+      {
+        label: "Meu perfil",
+        to: "/perfil",
+        icon: UserRound,
+        permission: PERMISSIONS.PROFILE,
+      },
     ],
   },
 ];
 
+// ============================================
+// DADOS DO USUÁRIO
+// ============================================
+
+function getUserInformation(session) {
+  const name =
+    String(session?.nome ?? "").trim() || "Usuário";
+
+  const initial = Array.from(name)[0].toLocaleUpperCase(
+    "pt-BR"
+  );
+
+  const profileId = Number(session?.idPerfil);
+
+  return {
+    name,
+    initial,
+    profileId,
+    profile: getRoleName(profileId),
+  };
+}
+
+// ============================================
+// IDENTIDADE VISUAL
+// ============================================
+
+function SidebarBrand() {
+  return (
+    <Link
+      className="sidebar-brand"
+      to="/"
+      aria-label="Finity, página inicial"
+    >
+      <BrandLogo
+        size="medium"
+        showSubtitle
+      />
+    </Link>
+  );
+}
+
+// ============================================
+// ITEM DE NAVEGAÇÃO
+// ============================================
+
+function SidebarNavItem({ item }) {
+  const {
+    label,
+    to,
+    icon: Icon,
+    end,
+  } = item;
+
+  return (
+    <NavLink
+      to={to}
+      end={end}
+      className={({ isActive }) =>
+        `sidebar-link${isActive ? " active" : ""}`
+      }
+    >
+      <Icon
+        className="sidebar-link-icon"
+        size={19}
+        strokeWidth={1.8}
+        aria-hidden="true"
+      />
+
+      <span className="sidebar-link-label">
+        {label}
+      </span>
+
+      <span
+        className="sidebar-active-indicator"
+        aria-hidden="true"
+      />
+    </NavLink>
+  );
+}
+
+// ============================================
+// GRUPO DE NAVEGAÇÃO
+// ============================================
+
+function SidebarNavGroup({ group, profileId }) {
+  const visibleItems = group.items.filter(
+    (item) =>
+      hasPermission(profileId, item.permission)
+  );
+
+  if (visibleItems.length === 0) {
+    return null;
+  }
+
+  return (
+    <section className="sidebar-group">
+      <h2 className="sidebar-group-title">
+        {group.label}
+      </h2>
+
+      <div className="sidebar-group-items">
+        {visibleItems.map((item) => (
+          <SidebarNavItem
+            key={item.to}
+            item={item}
+          />
+        ))}
+      </div>
+    </section>
+  );
+}
+
+// ============================================
+// NAVEGAÇÃO PRINCIPAL
+// ============================================
+
+function SidebarNavigation({ profileId }) {
+  return (
+    <nav
+      className="sidebar-nav"
+      aria-label="Menu principal"
+    >
+      {MENU_GROUPS.map((group) => (
+        <SidebarNavGroup
+          key={group.label}
+          group={group}
+          profileId={profileId}
+        />
+      ))}
+    </nav>
+  );
+}
+
+// ============================================
+// USUÁRIO E ENCERRAMENTO DE SESSÃO
+// ============================================
+
+function SidebarFooter({ user, onLogout }) {
+  const canAccessProfile = hasPermission(
+    user.profileId,
+    PERMISSIONS.PROFILE
+  );
+
+  const ProfileElement = canAccessProfile
+    ? Link
+    : "div";
+
+  const profileProps = canAccessProfile
+    ? {
+        to: "/perfil",
+        "aria-label": `Acessar perfil de ${user.name}`,
+      }
+    : {};
+
+  return (
+    <footer className="sidebar-footer">
+      <div className="sidebar-user">
+        <ProfileElement
+          className="sidebar-user-profile"
+          {...profileProps}
+        >
+          <div
+            className="sidebar-user-avatar"
+            aria-hidden="true"
+          >
+            {user.initial}
+          </div>
+
+          <div className="sidebar-user-information">
+            <span
+              className="sidebar-user-name"
+              title={user.name}
+            >
+              {user.name}
+            </span>
+
+            <span className="sidebar-user-role">
+              {user.profile}
+            </span>
+          </div>
+        </ProfileElement>
+
+        <button
+          type="button"
+          className="sidebar-logout"
+          onClick={onLogout}
+          title="Sair da conta"
+          aria-label="Sair da conta"
+        >
+          <LogOut
+            size={19}
+            strokeWidth={1.8}
+            aria-hidden="true"
+          />
+        </button>
+      </div>
+    </footer>
+  );
+}
+
+// ============================================
+// COMPONENTE PRINCIPAL
+// ============================================
+
 export default function Sidebar() {
   const navigate = useNavigate();
 
+  const session = getSession();
+  const user = getUserInformation(session);
+
   function handleLogout() {
     signOut();
-    navigate("/login", { replace: true });
+
+    navigate("/login", {
+      replace: true,
+    });
   }
 
   return (
     <aside className="sidebar">
-      <a className="sidebar-brand" href="/" aria-label="Finity, página inicial">
-        <span className="brand-mark">F</span>
-        <span className="brand-name">finity</span>
-      </a>
+      <header className="sidebar-header">
+        <SidebarBrand />
+      </header>
 
-      <label className="sidebar-search">
-        <span aria-hidden="true">⌕</span>
-        <input type="search" placeholder="Search" />
-      </label>
+      <SidebarNavigation
+        profileId={user.profileId}
+      />
 
-      <nav className="sidebar-nav" aria-label="Menu principal">
-        {menuGroups.map((group) => (
-          <section className="sidebar-group" key={group.label}>
-            <h2>{group.label}</h2>
-
-            {group.items.map(({ label, to, icon: Icon, end }) => (
-              <NavLink
-                key={to}
-                to={to}
-                end={end}
-                className={({ isActive }) =>
-                  `sidebar-link${isActive ? " active" : ""}`
-                }
-              >
-                <Icon size={16} strokeWidth={1.8} />
-                <span>{label}</span>
-              </NavLink>
-            ))}
-          </section>
-        ))}
-      </nav>
-
-      <button type="button" onClick={handleLogout} className="sidebar-link sidebar-logout">
-        <LogOut size={16} strokeWidth={1.8} />
-        <span>Sair</span>
-      </button>
+      <SidebarFooter
+        user={user}
+        onLogout={handleLogout}
+      />
     </aside>
   );
 }

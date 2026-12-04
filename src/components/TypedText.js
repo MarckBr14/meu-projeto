@@ -1,25 +1,101 @@
-
 import { useEffect, useRef } from "react";
 import Typed from "typed.js";
 
-function TypedText() {
+// ============================================
+// CONFIGURAÇÕES DA ANIMAÇÃO
+// ============================================
+
+const TYPED_WORDS = [
+  "finanças.",
+  "contas.",
+  "despesas.",
+];
+
+const TYPED_OPTIONS = {
+  strings: TYPED_WORDS,
+  typeSpeed: 85,
+  backSpeed: 45,
+  backDelay: 2800,
+  startDelay: 500,
+  smartBackspace: true,
+  loop: true,
+  showCursor: false,
+  autoInsertCss: false,
+};
+
+// ============================================
+// COMPONENTE
+// ============================================
+
+export default function TypedText() {
   const typedElement = useRef(null);
 
   useEffect(() => {
-    const typingEffect = new Typed(typedElement.current, {
-      strings: ["Finanças", "Contas"],
-      loop: true,
-      typeSpeed: 100,
-      backSpeed: 80,
-      backDelay: 2000,
-    });
+    const element = typedElement.current;
+
+    if (!element) {
+      return;
+    }
+
+    const motionPreference = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    );
+
+    let typingEffect = null;
+
+    function configureAnimation() {
+      typingEffect?.destroy();
+      typingEffect = null;
+
+      element.textContent = "";
+
+      if (motionPreference.matches) {
+        element.textContent = TYPED_WORDS[0];
+        return;
+      }
+
+      typingEffect = new Typed(
+        element,
+        TYPED_OPTIONS
+      );
+    }
+
+    configureAnimation();
+
+    motionPreference.addEventListener(
+      "change",
+      configureAnimation
+    );
 
     return () => {
-      typingEffect.destroy();
+      typingEffect?.destroy();
+
+      motionPreference.removeEventListener(
+        "change",
+        configureAnimation
+      );
     };
   }, []);
 
-  return <span ref={typedElement} className="typedText"></span>;
-}
+  return (
+    <span className="typed-text-container">
+      <span className="login-sr-only">
+        finanças.
+      </span>
 
-export default TypedText;
+      <span
+        className="typed-text-visual"
+        aria-hidden="true"
+      >
+        <span
+          ref={typedElement}
+          className="login-typed-word"
+        />
+
+        <span className="login-typed-cursor">
+          |
+        </span>
+      </span>
+    </span>
+  );
+}

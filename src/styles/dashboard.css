@@ -1,351 +1,148 @@
-* {
-  box-sizing: border-box;
-  
-}
+/* ============================================
+   FINITY — DASHBOARD
+   Design System
+============================================ */
 
-body {
-  margin: 0;
-  font-family: "Poppins", sans-serif;
-  color: #252525;
-  background: #f7f7f7;
-}
-
-button,
-input {
-  font: inherit;
-}
-
-
-
-.dashboard-layout {
-  display: flex;
-  width: 100%;
-  min-height: 100vh;
-  background: #f7f7f7;
-}
-
-
-.dashboard-main {
-  flex: 1;
-  min-width: 0;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  background: #ffffff;
-}
-
-
-.sidebar {
-  flex:0 200px;
-  width: 200px;
-  min-width: 200px;
-  min-height: 100vh;
-  padding: 0px 14px;
-  background: #ffffff;
-  font-family: "Poppins", sans-serif;
-}
-
-/* Logo */
-
-.sidebar-logo {
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  padding: 8px 20px 24px;
-  
-}
-
-.sidebar-logo img {
-  display: block;
-  width: 140px;
-  height: 38px;
-  object-fit: contain;
-  object-position: left center;
-  border-radius: 8px;
-}
-
-.sidebar-logo h1 {
-  color:#1b0757;
-  padding: 15px;
-}
-
-/* Pesquisa do menu */
-
-.sidebar-search {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  height: 36px;
-  padding: 0 10px;
-  margin-bottom: 24px;
-  border: 1px solid #e5e5e5;
-  border-radius: 6px;
-  background: #fafafa;
-  color: #999999;
-}
-
-.sidebar-search input {
-  width: 100%;
-  min-width: 0;
-  padding: 0;
-  border: none;
-  outline: none;
-  background: transparent;
-  color: #333333;
-  font-size: 11px;
-}
-
-.sidebar-search input::placeholder {
-  color: #999999;
-}
-
-/* Grupos de navegação */
-
-.nav-section {
-  margin-bottom: 24px;
-}
-
-.nav-section-title {
-  margin: 0 0 10px;
-  color: #a5a5a5;
-  font-size: 9px;
-  font-weight: 500;
-  letter-spacing: 0.5px;
-}
-
-.nav-item {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 36px;
-  padding: 0 9px;
-  margin-bottom: 7px;
-  border-radius: 6px;
-  color: #333333;
-  text-decoration: none;
-  font-size: 12px;
-  transition:
-    background 0.2s ease,
-    color 0.2s ease;
-}
-
-.nav-item > span:first-child {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 18px;
-  flex-shrink: 0;
-  font-size: 17px;
-}
-
-.nav-item:hover {
-  background: #f1efff;
-  color: #4b1cff;
-}
-
-.nav-item.active {
-  background: linear-gradient(110deg, #21105f, #0d032c);
-  color: #ffffff;
-}
-
-.dashboard-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  min-height: 66px;
-  padding: 12px 24px;
-  background: #ffffff;
-}
-
-/* Breadcrumb */
-
-.header-breadcrumb {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-shrink: 0;
-  font-size: 13px;
-}
-
-.header-breadcrumb span {
-  color: #999999;
-}
-
-.header-breadcrumb strong {
-  color: #21105f;
-  font-weight: 600;
-}
-
-.breadcrumb-separator {
-  color: #cccccc !important;
-}
-
-/* Ações do cabeçalho */
-
-.header-actions {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 18px;
-  min-width: 0;
-}
-
-/* Campo de pesquisa */
-
-.header-search {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 9px 12px;
-  border: 1px solid #eeeeee;
-  border-radius: 8px;
-  background: #ffffff;
-  color: #888888;
-}
-
-.header-search input {
-  width: 140px;
-  min-width: 0;
-  padding: 0;
-  border: none;
-  outline: none;
-  background: transparent;
-  color: #333333;
-  font-size: 12px;
-}
-
-.header-search input::placeholder {
-  color: #999999;
-}
-
-/* Botão de notificações */
-
-.header-icon-button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  width: 36px;
-  height: 36px;
-  border: 1px solid #eeeeee;
-  border-radius: 50%;
-  background: #ffffff;
-  color: #21105f;
-  font-size: 20px;
-  cursor: pointer;
-  transition: background 0.2s ease;
-}
-
-.header-icon-button:hover {
-  background: #f1efff;
-}
-
-/* Perfil */
-
-.header-profile {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.profile-avatar {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  background: #eee8ff;
-  color: #4b1cff;
-  font-weight: 700;
-}
-
-.profile-info {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  font-size: 12px;
-}
-
-.profile-info strong {
-  color: #303030;
-  font-weight: 600;
-}
-
-.profile-info span {
-  color: #999999;
-  font-size: 10px;
-}
-
-.profile-arrow {
-  color: #777777;
-  
-}
-
+/* ============================================
+   01. ESTRUTURA DA PÁGINA
+============================================ */
 
 .dashboard-content {
-  flex: 1;
+  container-name: dashboard;
+  container-type: inline-size;
+
+  width: 100%;
   min-width: 0;
-  margin: 0 15px 10px;
-  padding: 24px;
-  background: #f2f2f2;
-  border-radius: 44px;
+  max-width: var(--finity-content-max-width);
+
+  margin: 0 auto;
+  padding: 0;
+
+  color: var(--finity-text);
+  background: transparent;
 }
 
-
-.page-heading {
-  margin-bottom: 24px;
-  
+.dashboard-content .page-heading {
+  margin-bottom: var(--finity-space-6);
 }
 
-.page-heading h1 {
+.dashboard-content .page-heading h1 {
   margin: 0 0 6px;
-  color: #303030;
-  font-size: 26px;
-  font-weight: 600;
+
+  color: var(--finity-text);
+
+  font-size: var(--finity-font-3xl);
+  font-weight: var(--finity-weight-bold);
+  line-height: var(--finity-line-tight);
+  letter-spacing: -0.6px;
 }
 
-.page-heading p {
+.dashboard-content .page-heading p {
   margin: 0;
-  color: #a0a0a0;
-  font-size: 13px;
-  line-height: 1.6;
-  
+
+  color: var(--finity-secondary-text);
+
+  font-size: var(--finity-font-sm);
+  line-height: var(--finity-line-normal);
 }
 
-.summary-grid {
+/* ============================================
+   02. GRID DOS INDICADORES
+============================================ */
+
+.dashboard-content .summary-grid {
   display: grid;
+
   grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: stretch;
-  gap: 34px;
+
+  gap: var(--finity-space-5);
 }
 
-.summary-card {
+/* ============================================
+   03. CARTÕES FINANCEIROS
+============================================ */
+
+.dashboard-content .summary-card {
+  position: relative;
+
   display: flex;
   flex-direction: column;
+
   min-width: 0;
+  min-height: 156px;
+
   overflow: hidden;
-  border: 1px solid #e1e1e1;
-  border-radius: 11px;
-  background: #ffffff;
-  box-shadow: 0 2px 8px rgba(20, 10, 50, 0.025);
+
+  background: var(--finity-surface);
+  color: var(--finity-text);
+
+  border: 1px solid var(--finity-border);
+  border-radius: var(--finity-radius-xl);
+
+  box-shadow: var(--finity-shadow-xs);
+
+  transition:
+    box-shadow var(--finity-transition),
+    border-color var(--finity-transition),
+    transform var(--finity-transition);
 }
 
-/* Conteúdo do cartão */
+.dashboard-content .summary-card:hover {
+  transform: translateY(-2px);
+
+  border-color: var(--finity-border-hover);
+  box-shadow: var(--finity-shadow-sm);
+}
 
 .summary-card-content {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
   flex: 1;
-  min-height: 110px;
-  padding: 14px;
+  flex-direction: column;
+  justify-content: space-between;
+
+  min-width: 0;
+
+  padding: var(--finity-space-5);
+  gap: var(--finity-space-4);
 }
 
 .summary-card-heading {
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin-bottom: 22px;
+  justify-content: space-between;
+
+  min-width: 0;
+
+  gap: var(--finity-space-3);
+}
+
+.summary-card-heading > div {
+  min-width: 0;
+}
+
+.summary-card h2,
+.summary-card-title {
+  margin: 0;
+
+  color: inherit;
+
+  font-size: var(--finity-font-sm);
+  font-weight: var(--finity-weight-medium);
+  line-height: var(--finity-line-normal);
+}
+
+.summary-card p,
+.summary-card-description {
+  margin: 0;
+
+  color: var(--finity-secondary-text);
+
+  font-size: var(--finity-font-xs);
+  line-height: var(--finity-line-normal);
 }
 
 /* Ícones */
@@ -354,801 +151,2102 @@ input {
   display: flex;
   align-items: center;
   justify-content: center;
+
   flex-shrink: 0;
-  width: 38px;
-  height: 38px;
-  border-radius: 8px;
-  background: #eeeeee;
-  font-size: 22px;
+
+  width: 42px;
+  height: 42px;
+
+  background: var(--finity-primary-soft);
+  color: var(--finity-primary);
+
+  border-radius: var(--finity-radius-lg);
+
+  transition: transform var(--finity-transition);
 }
 
-/* Títulos e descrições */
-
-.summary-card h2 {
-  margin: 0 0 3px;
-  color: inherit;
-  font-size: 14px;
-  font-weight: 400;
-}
-
-.summary-card p {
-  margin: 0;
-  color: #999999;
-  font-size: 10px;
-  line-height: 1.5;
+.summary-card:hover .summary-card-icon {
+  transform: scale(1.06);
 }
 
 /* Valores */
 
-.summary-card strong {
+.summary-card .summary-card-value {
   display: block;
+
+  max-width: 100%;
+
   color: inherit;
-  font-size: 20px;
-  font-weight: 500;
+
+  font-size: clamp(20px, 2.6cqi, 30px);
+  font-weight: var(--finity-weight-bold);
+  line-height: 1.25;
+
+  letter-spacing: -0.8px;
+  font-variant-numeric: tabular-nums;
+
   overflow-wrap: anywhere;
 }
 
-  /* Cartão de saldo */
+.summary-card-value-wrapper,
+.summary-card-value-container,
+.summary-card-body {
+  display: flex;
+  flex-direction: column;
 
-.summary-card.balance {
-  background: radial-gradient(
-    ellipse at 70% 40%,
-    #4d20d9,
-    #130747 75%
-  ) !important;
+  min-width: 0;
+
+  gap: 6px;
+}
+
+/* ============================================
+   04. VARIAÇÕES DOS CARTÕES
+============================================ */
+
+/* Saldo */
+
+.dashboard-content .summary-card.balance {
+  background: linear-gradient(
+    125deg,
+    #4930c8 0%,
+    #3b25ae 60%,
+    #302580 100%
+  );
+
   color: #ffffff;
-  
+
+  border-color: transparent;
+
+  box-shadow: 0 6px 18px rgba(73, 48, 200, 0.16);
+}
+
+.summary-card.balance::before,
+.summary-card.balance::after {
+  position: absolute;
+
+  content: "";
+
+  pointer-events: none;
+
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.summary-card.balance::before {
+  top: -85px;
+  right: -65px;
+
+  width: 240px;
+  height: 240px;
+}
+
+.summary-card.balance::after {
+  top: -55px;
+  right: -35px;
+
+  width: 180px;
+  height: 180px;
 }
 
 .summary-card.balance .summary-card-icon {
-  background: #ffffff;
-  color: #19084f;
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
 }
 
-/* Cartão de entradas */
+.summary-card.balance p,
+.summary-card.balance .summary-card-description {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+/* Receitas */
 
 .summary-card.income .summary-card-icon {
-  background: #e8f8ef;
-  color: #16a34a;
+  background: var(--finity-success-soft);
+  color: var(--finity-success);
 }
 
-/* Cartão de saídas */
+/* Despesas */
 
 .summary-card.expense .summary-card-icon {
-  background: #fff0f0;
-  color: #dc2626;
+  background: var(--finity-error-soft);
+  color: var(--finity-error);
 }
 
-/* Rodapé dos cartões */
+/* Compatibilidade com estados de carregamento */
 
-.summary-card > a {
+.summary-card-skeleton {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  width: 100%;
+  min-width: 0;
+
+  gap: var(--finity-space-4);
+}
+
+.summary-card-skeleton-heading {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  min-height: 42px;
-  padding: 10px 14px;
-  border-top: 1px solid #e5e5e5;
-  color: #888888;
-  text-decoration: none;
-  font-size: 12px;
-  transition: color 0.2s ease;
+
+  gap: var(--finity-space-3);
 }
 
-.summary-card > a:hover {
-  color: #4b1cff;
+.summary-card.balance .skeleton {
+  --finity-skeleton-base: rgba(255, 255, 255, 0.16);
+  --finity-skeleton-highlight: rgba(255, 255, 255, 0.28);
 }
 
-.summary-card > a span {
-  font-size: 20px;
-}
+/* ============================================
+   05. GRID DOS GRÁFICOS
+============================================ */
 
-.summary-card.balance > a {
-  border-top-color: rgba(255, 255, 255, 0.2);
-  color: #ffffff; 
-}
-
-
-.summary-card.balance > a {
-  background: #ffffff;
-  color: #888888;
-}
-
-/* ========================================
-   GRÁFICOS E MOVIMENTAÇÕES - FINITY V2
-======================================== */
-
-
-.dashboard-sections {
+.dashboard-content .dashboard-sections {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
-  margin-top: 24px;
-  align-items: start;
+
+  grid-template-columns:
+    minmax(0, 1.5fr)
+    minmax(0, 1fr);
+
+  align-items: stretch;
+
+  gap: var(--finity-space-5);
+  margin-top: var(--finity-space-5);
 }
 
-.transactions-panel {
+/* Painel compartilhado */
+
+.dashboard-content .dashboard-panel {
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  min-width: 0;
+
+  padding: var(--finity-space-5);
+
+  background: var(--finity-surface);
+
+  border: 1px solid var(--finity-border);
+  border-radius: var(--finity-radius-xl);
+
+  box-shadow: var(--finity-shadow-xs);
+}
+
+.dashboard-content .cashflow-panel {
+  grid-column: 1;
+  grid-row: 1;
+
+  container-name: cashflow;
+  container-type: inline-size;
+}
+
+.dashboard-content .expense-category-panel {
+  grid-column: 2;
+  grid-row: 1;
+
+  container-name: expense-chart;
+  container-type: inline-size;
+}
+
+.dashboard-content .transactions-panel,
+.dashboard-content .recent-transactions-panel {
   grid-column: 1 / -1;
-  width: 100%;
-  min-width: 0;
 }
 
-.dashboard-panel {
-  width: 100%;
-  min-width: 0;
-  padding: 22px;
-  background: #ffffff;
-  border: 1px solid #e8e8e8;
-  border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(20, 10, 50, 0.025);
-}
+/* ============================================
+   06. CABEÇALHOS DOS PAINÉIS
+============================================ */
 
-
-
-.panel-heading {
+.cashflow-panel-heading,
+.expense-chart-heading,
+.recent-transactions-heading {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 12px;
+
+  gap: var(--finity-space-3);
+  margin-bottom: var(--finity-space-5);
 }
 
-.panel-heading h2 {
+.dashboard-content .chart-title,
+.recent-transactions-title {
   margin: 0;
-  color: #303030;
-  font-size: 15px;
-  font-weight: 600;
+
+  color: var(--finity-text);
+
+  font-size: var(--finity-font-lg);
+  font-weight: var(--finity-weight-semibold);
+  line-height: 1.4;
+
+  letter-spacing: -0.2px;
 }
 
-.panel-heading p {
-  margin: 6px 0 0;
-  color: #999999;
-  font-size: 11px;
+.cashflow-subtitle,
+.expense-chart-subtitle,
+.recent-transactions-subtitle {
+  margin: 5px 0 0;
+
+  color: var(--finity-secondary-text);
+
+  font-size: var(--finity-font-xs);
+  line-height: var(--finity-line-normal);
 }
 
-/* Legenda do gráfico */
-
-.chart-legend {
-  display: flex;
-  gap: 18px;
-  margin-top: 22px;
-  color: #777777;
-  font-size: 11px;
-}
-
-.chart-legend span {
+.cashflow-heading-icon,
+.expense-chart-heading-icon {
   display: flex;
   align-items: center;
-  gap: 7px;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  width: 38px;
+  height: 38px;
+
+  background: var(--finity-primary-soft);
+  color: var(--finity-primary);
+
+  border-radius: var(--finity-radius-lg);
 }
 
-.legend-dot {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-}
+/* ============================================
+   07. FLUXO DE CAIXA — CONTEÚDO
+============================================ */
 
-.income-dot {
-  background: #4b1cff;
-}
-
-.expense-dot {
-  background: #c9c0fa;
-}
-
-/* Barras mensais */
-
-.chart-bars {
-  display: flex;
-  justify-content: space-around;
-  gap: 12px;
-  height: 190px;
-  margin-top: 22px;
-  padding-top: 12px;
-  border-bottom: 1px solid #eeeeee;
-}
-
-.chart-month {
+.cashflow-content {
   display: flex;
   flex: 1;
-  min-width: 0;
   flex-direction: column;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 9px;
-  color: #999999;
-  font-size: 11px;
+
+  width: 100%;
+  min-width: 0;
+
+  gap: var(--finity-space-5);
 }
 
-.bar-pair {
+.cashflow-summary {
+  display: flex;
+  flex-direction: column;
+
+  gap: var(--finity-space-3);
+}
+
+.cashflow-result {
+  display: flex;
+  flex-direction: column;
+
+  gap: 6px;
+}
+
+.cashflow-result-label {
+  color: var(--finity-secondary-text);
+
+  font-size: var(--finity-font-xs);
+  font-weight: var(--finity-weight-medium);
+}
+
+.cashflow-result-value {
+  display: block;
+
+  color: var(--finity-text);
+
+  font-size: clamp(24px, 5cqi, 34px);
+  font-weight: var(--finity-weight-bold);
+  line-height: 1.25;
+
+  letter-spacing: -1px;
+  font-variant-numeric: tabular-nums;
+
+  overflow-wrap: anywhere;
+}
+
+.cashflow-panel .positive {
+  color: var(--finity-success-text);
+}
+
+.cashflow-panel .negative {
+  color: var(--finity-error-text);
+}
+
+.cashflow-panel .neutral {
+  color: var(--finity-text);
+}
+
+.cashflow-panel .cashflow-result-value.positive {
+  color: var(--finity-text);
+}
+
+/* Resumo compacto */
+
+.cashflow-summary-grid {
+  display: grid;
+
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  gap: var(--finity-space-3);
+}
+
+.cashflow-summary-item {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+
+  padding: var(--finity-space-3);
+  gap: 6px;
+
+  background: var(--finity-background);
+
+  border: 1px solid var(--finity-divider);
+  border-radius: var(--finity-radius-md);
+}
+
+.cashflow-summary-item.income {
+  color: var(--finity-success-text);
+}
+
+.cashflow-summary-item.expense {
+  color: var(--finity-error-text);
+}
+
+.cashflow-summary-label {
+  display: flex;
+  align-items: center;
+
+  gap: 6px;
+
+  font-size: var(--finity-font-xs);
+}
+
+.cashflow-summary-item strong {
+  font-size: var(--finity-font-md);
+  font-weight: var(--finity-weight-semibold);
+
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+/* ============================================
+   08. FLUXO DE CAIXA — LEGENDA
+============================================ */
+
+.cashflow-visualization {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+
+  width: 100%;
+  min-width: 0;
+
+  gap: var(--finity-space-5);
+}
+
+.cashflow-legend {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+
+  gap: var(--finity-space-4);
+}
+
+.cashflow-legend-item {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 7px;
+
+  color: var(--finity-secondary-text);
+
+  font-size: var(--finity-font-xs);
+}
+
+.cashflow-legend-color {
+  display: block;
+
+  flex-shrink: 0;
+
+  width: 10px;
+  height: 10px;
+
+  border-radius: 3px;
+}
+
+.cashflow-legend-color.income {
+  background: var(--finity-primary);
+}
+
+.cashflow-legend-color.expense {
+  background: #b4a0ff;
+}
+
+/* ============================================
+   09. FLUXO DE CAIXA — ÁREA DO GRÁFICO
+============================================ */
+
+.cashflow-plot {
+  --cashflow-plot-height: 220px;
+  --cashflow-label-height: 34px;
+
+  display: grid;
+
+  grid-template-columns: 42px minmax(0, 1fr);
+
+  width: 100%;
+  min-width: 0;
+
+  gap: var(--finity-space-3);
+
+  padding-top: 8px;
+}
+
+.cashflow-axis-labels {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  height: var(--cashflow-plot-height);
+}
+
+.cashflow-axis-labels span {
+  display: block;
+
+  height: 0;
+
+  color: var(--finity-secondary-text);
+
+  font-size: 10px;
+  line-height: 0;
+
+  text-align: right;
+  white-space: nowrap;
+
+  font-variant-numeric: tabular-nums;
+}
+
+.cashflow-plot-content {
+  position: relative;
+
+  width: 100%;
+  min-width: 0;
+}
+
+/* Linhas discretas, sem poluição visual */
+
+.cashflow-grid-lines {
+  position: absolute;
+
+  inset: 0 0 auto;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  height: var(--cashflow-plot-height);
+
+  pointer-events: none;
+}
+
+.cashflow-grid-line {
+  width: 100%;
+  height: 0;
+
+  border-top: 1px solid transparent;
+}
+
+.cashflow-grid-line:last-child {
+  border-top-color: var(--finity-divider);
+}
+
+/* ============================================
+   10. FLUXO DE CAIXA — MESES
+============================================ */
+
+.cashflow-months {
+  position: relative;
+
+  display: grid;
+
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+
+  width: 100%;
+  min-width: 0;
+
+  gap: 6px;
+}
+
+.cashflow-month-button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  width: 100%;
+  min-width: 0;
+
+  margin: 0;
+  padding: 0;
+
+  background: transparent;
+
+  border: none;
+  border-radius: var(--finity-radius-md);
+
+  font: inherit;
+
+  cursor: pointer;
+
+  transition:
+    background-color var(--finity-transition),
+    box-shadow var(--finity-transition);
+}
+
+.cashflow-month-button:hover {
+  background: var(--finity-surface-hover);
+}
+
+.cashflow-month-button.selected,
+.cashflow-month-button[aria-pressed="true"] {
+  background: var(--finity-primary-soft);
+}
+
+.cashflow-month-button:focus-visible {
+  outline: 2px solid var(--finity-primary);
+  outline-offset: 3px;
+}
+
+.cashflow-month-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  height: var(--cashflow-label-height);
+
+  color: var(--finity-secondary-text);
+
+  font-size: var(--finity-font-xs);
+  font-weight: var(--finity-weight-medium);
+
+  transition: color var(--finity-transition);
+}
+
+.cashflow-month-button.selected .cashflow-month-label,
+.cashflow-month-button[aria-pressed="true"]
+  .cashflow-month-label {
+  color: var(--finity-primary);
+
+  font-weight: var(--finity-weight-semibold);
+}
+
+/* ============================================
+   11. FLUXO DE CAIXA — BARRAS EM DEGRADÊ
+============================================ */
+
+.cashflow-month-bars {
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  gap: 5px;
+
   width: 100%;
-  height: 100%;
+  height: var(--cashflow-plot-height);
+
+  padding: 0 5px;
+  gap: 5px;
 }
 
-.chart-bar {
-  width: min(15px, 40%);
-  min-height: 4px;
-  border-radius: 5px 5px 0 0;
-  transition: height 0.3s ease;
+.cashflow-data-bar {
+  display: block;
+
+  flex: 1 1 0;
+
+  width: 100%;
+  min-width: 0;
+  max-width: 32px;
+
+  border-radius: 7px 7px 0 0;
+
+  transform-origin: bottom;
+
+  animation:
+    dashboard-bar-grow
+    550ms
+    var(--finity-ease-smooth)
+    both;
+
+  animation-delay: var(--animation-delay, 0ms);
+
+  transition:
+    height var(--finity-transition-slow),
+    filter var(--finity-transition),
+    opacity var(--finity-transition);
 }
 
-.income-bar {
-  background: #4b1cff;
+/* Receita: roxo principal */
+
+.cashflow-data-bar.income {
+  background: linear-gradient(
+    180deg,
+    #4930c8 0%,
+    rgba(73, 48, 200, 0.70) 40%,
+    rgba(73, 48, 200, 0.25) 78%,
+    rgba(73, 48, 200, 0.025) 100%
+  );
 }
 
-.expense-bar {
-  background: #c9c0fa;
+/* Despesa: lavanda */
+
+.cashflow-data-bar.expense {
+  background: linear-gradient(
+    180deg,
+    #b4a0ff 0%,
+    rgba(180, 160, 255, 0.75) 40%,
+    rgba(180, 160, 255, 0.25) 78%,
+    rgba(180, 160, 255, 0.025) 100%
+  );
 }
 
-.chart-period {
-  padding: 7px 9px;
-  border: 1px solid #eeeeee;
-  border-radius: 7px;
-  color: #777777;
-  font-size: 10px;
-  white-space: nowrap;
+.cashflow-month-button:hover .cashflow-data-bar {
+  filter: saturate(1.15);
 }
 
-/* Lista de movimentações */
+/* ============================================
+   12. FLUXO DE CAIXA — DETALHAMENTO
+============================================ */
 
-.transactions-list {
-  margin-top: 18px;
+.cashflow-month-details {
+  margin-top: auto;
+
+  padding: var(--finity-space-4);
+
+  background: var(--finity-background);
+
+  border: 1px solid var(--finity-divider);
+  border-radius: var(--finity-radius-lg);
 }
 
-.transaction-row {
+.cashflow-month-details h3 {
+  margin: 0 0 var(--finity-space-3);
+
+  color: var(--finity-text);
+
+  font-size: var(--finity-font-sm);
+  font-weight: var(--finity-weight-semibold);
+  line-height: 1.5;
+}
+
+.cashflow-details-grid {
+  display: grid;
+
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  gap: var(--finity-space-3);
+}
+
+.cashflow-detail-item {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+
+  gap: 6px;
+}
+
+.cashflow-detail-item span {
+  color: var(--finity-secondary-text);
+
+  font-size: var(--finity-font-xs);
+  line-height: 1.4;
+}
+
+.cashflow-detail-item strong {
+  font-size: clamp(11px, 3cqi, 15px);
+  font-weight: var(--finity-weight-semibold);
+
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+/* ============================================
+   13. DESPESAS POR CATEGORIA — CONTEÚDO
+============================================ */
+
+.expense-chart-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+
+  width: 100%;
+  min-width: 0;
+
+  gap: var(--finity-space-5);
+}
+
+.expense-donut-container {
   display: flex;
   align-items: center;
-  gap: 11px;
-  padding: 14px 0;
-  border-bottom: 1px solid #f0f0f0;
+  justify-content: center;
+
+  width: 100%;
+  min-width: 0;
+
+  padding: 4px 0 8px;
 }
 
-.transaction-row:last-child {
-  padding-bottom: 0;
+/* ============================================
+   14. GRÁFICO DE ROSCA
+============================================ */
+
+.expense-donut {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  width: 210px;
+  max-width: 100%;
+
+  aspect-ratio: 1 / 1;
+
+  background: var(--finity-primary-soft);
+
+  border-radius: 50%;
+
+  animation:
+    dashboard-donut-enter
+    450ms
+    var(--finity-ease-smooth)
+    both;
+}
+
+.expense-donut-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  width: 78%;
+  height: 78%;
+
+  padding: var(--finity-space-3);
+  gap: 5px;
+
+  background: var(--finity-surface);
+
+  border-radius: 50%;
+
+  text-align: center;
+}
+
+.expense-donut-label {
+  color: var(--finity-secondary-text);
+
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.expense-donut-total {
+  display: block;
+
+  max-width: 100%;
+
+  color: var(--finity-text);
+
+  font-size: clamp(16px, 5cqi, 23px);
+  font-weight: var(--finity-weight-bold);
+  line-height: 1.3;
+
+  letter-spacing: -0.5px;
+  font-variant-numeric: tabular-nums;
+
+  overflow-wrap: anywhere;
+}
+
+.expense-donut-caption {
+  color: var(--finity-secondary-text);
+
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+/* ============================================
+   15. CATEGORIAS — LEGENDA
+============================================ */
+
+.expense-legend {
+  width: 100%;
+  min-width: 0;
+}
+
+.expense-legend-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: var(--finity-space-3);
+
+  padding-bottom: var(--finity-space-3);
+
+  border-bottom: 1px solid var(--finity-divider);
+
+  color: var(--finity-secondary-text);
+
+  font-size: var(--finity-font-xs);
+  font-weight: var(--finity-weight-medium);
+}
+
+.expense-legend-list {
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+.expense-legend-item {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  min-width: 0;
+  min-height: 58px;
+
+  padding: var(--finity-space-3) 4px;
+  gap: 8px;
+
+  border-bottom: 1px solid var(--finity-divider);
+
+  transition: background-color var(--finity-transition);
+}
+
+.expense-legend-item:last-child {
   border-bottom: none;
 }
 
-.transaction-icon {
-  display: flex;
-  flex-shrink: 0;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 9px;
-  background: #f1efff;
-  color: #4b1cff;
-  font-size: 20px;
+.expense-legend-item:hover {
+  background: var(--finity-surface-hover);
 }
 
-.transaction-info {
+.expense-legend-color {
+  display: block;
+
+  flex: 0 0 10px;
+
+  width: 10px;
+  height: 10px;
+
+  border-radius: 3px;
+}
+
+.expense-legend-info {
   display: flex;
   flex: 1;
-  min-width: 0;
   flex-direction: column;
+
+  min-width: 0;
+
   gap: 5px;
 }
 
-.transaction-info strong {
+.expense-legend-name {
+  display: block;
+
+  color: var(--finity-text);
+
+  font-size: var(--finity-font-xs);
+  font-weight: var(--finity-weight-medium);
+  line-height: 1.5;
+
   overflow: hidden;
-  color: #303030;
-  font-size: 12px;
-  font-weight: 500;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.transaction-info span {
-  color: #999999;
-  font-size: 10px;
+.expense-legend-percent {
+  color: var(--finity-secondary-text);
+
+  font-size: 11px;
+  line-height: 1.4;
+
+  font-variant-numeric: tabular-nums;
 }
 
-.transaction-amount {
+.expense-legend-value {
+  display: block;
+
   flex-shrink: 0;
-  font-size: 11px;
+
+  color: var(--finity-text);
+
+  font-size: var(--finity-font-xs);
+  font-weight: var(--finity-weight-semibold);
+
+  font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
-.transaction-amount.income {
-  color: #16a34a;
-}
+/* Estrutura das barras de participação */
 
-.transaction-amount.expense {
-  color: #dc2626;
-}
-
-.view-all-button {
-  padding: 7px 10px;
-  border: 1px solid #eeeeee;
-  border-radius: 7px;
-  background: #ffffff;
-  color: #4b1cff;
-  font-size: 11px;
-  cursor: pointer;
-}
-
-.view-all-button:hover {
-  background: #f1efff;
-}
-
-/* Gráfico de despesas por categoria */
-.expense-category-panel {
-  min-width: 0;
-}
-
-.category-chart-content {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 28px;
-  padding: 24px 8px 12px;
-}
-
-.category-donut {
-  width: 190px;
-  height: 190px;
-  min-width: 190px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.category-donut-center {
-  width: 124px;
-  height: 124px;
-  border-radius: 50%;
-  background: #ffffff;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  text-align: center;
-  padding: 8px;
-}
-
-.category-donut-center span {
-  color: #777777;
-  font-size: 11px;
-}
-
-.category-donut-center strong {
-  color: #252525;
-  font-size: 15px;
-  font-weight: 700;
-}
-
-.category-legend {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.category-legend-item {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-
-.category-legend-name,
-.category-legend-values {
+.expense-legend-row,
+.expense-legend-item-header,
+.expense-legend-item-heading,
+.expense-legend-item-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-}
 
-.category-legend-name {
-  justify-content: flex-start;
-  color: #555555;
-  font-size: 13px;
-}
-
-.category-color {
-  width: 10px;
-  height: 10px;
-  min-width: 10px;
-  border-radius: 3px;
-}
-
-.category-legend-values strong {
-  color: #252525;
-  font-size: 12px;
-  font-weight: 600;
-}
-
-.category-legend-values span {
-  color: #888888;
-  font-size: 11px;
-}
-
-@media (max-width: 1100px) {
-  .category-chart-content {
-    gap: 18px;
-  }
-
-  .category-donut {
-    width: 160px;
-    height: 160px;
-    min-width: 160px;
-  }
-
-  .category-donut-center {
-    width: 108px;
-    height: 108px;
-  }
-}
-
-@media (max-width: 520px) {
-  .category-chart-content {
-    flex-direction: column;
-  }
-
-  .category-legend {
-    width: 100%;
-  }
-}
-
-.dashboard-content {
   width: 100%;
-  max-width: 1600px;
-  margin: 0 auto;
-  padding: 0;
-  background: transparent;
-  border-radius: 0;
+  min-width: 0;
+
+  gap: var(--finity-space-2);
 }
 
-.page-heading {
-  margin-bottom: 18px;
-}
-
-.page-heading h1 {
-  margin: 0 0 3px;
-  color: #303039;
-  font-size: 20px;
-  font-weight: 600;
-}
-
-.page-heading p {
-  margin: 0;
-  color: #a5a5ad;
-  font-size: 11px;
-}
-
-.summary-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 34px;
-}
-
-.summary-card {
-  min-height: 126px;
-  border: 1px solid #dedee3;
-  border-radius: 9px;
-  box-shadow: none;
-}
-
-.summary-card-content {
-  min-height: 92px;
-  padding: 12px;
-}
-
-.summary-card-heading {
-  gap: 8px;
-  margin-bottom: 12px;
-}
-
-.summary-card-icon {
-  width: 27px;
-  height: 27px;
-  border-radius: 6px;
-}
-
-.summary-card h2 {
-  margin-bottom: 2px;
-  font-size: 12px;
-  font-weight: 500;
-}
-
-.summary-card p {
-  font-size: 8px;
-}
-
-.summary-card .summary-card-value {
-  font-size: 18px;
-  font-weight: 600;
-}
-
-.summary-card-footer {
-  display: flex;
-  min-height: 32px;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 11px;
-  border-top: 1px solid #e5e5e8;
-  color: #888890;
-  font-size: 10px;
-  text-decoration: none;
-}
-
-.summary-card.balance {
-  background: radial-gradient(ellipse at 72% 40%, #4220d4, #100747 75%);
-  color: white;
-}
-
-.summary-card.balance .summary-card-icon {
-  background: #fff;
-  color: #16075f;
-}
-
-.summary-card.balance .summary-card-footer {
-  background: #fff;
-  color: #888890;
-  border-top-color: #e5e5e8;
-}
-
-@media (max-width: 900px) {
-  .summary-grid {
-    gap: 12px;
-  }
-}
-
-@media (max-width: 620px) {
-  .summary-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-.dashboard-sections {
-  grid-template-columns: minmax(280px, 0.8fr) minmax(0, 1.2fr);
-  gap: 14px;
-  margin-top: 18px;
-}
-
-.dashboard-panel {
-  min-height: 232px;
-  padding: 14px;
-  border: 0;
-  border-radius: 0;
-  box-shadow: none;
-}
-
-.chart-title {
-  margin: 0;
-  font-size: 13px;
-  font-weight: 600;
-}
-
-.rings-content {
-  display: flex;
-  align-items: center;
-  justify-content: space-around;
-  gap: 12px;
-  height: 190px;
-}
-
-.rings-chart {
+.expense-legend-progress,
+.expense-legend-progress-track,
+.expense-progress-track {
   position: relative;
-  width: 162px;
-  height: 162px;
-  flex: 0 0 162px;
-}
 
-.ring-track {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background: conic-gradient(
-    var(--ring-color) var(--ring-progress),
-    #dedee1 0
-  );
-  transform: translate(-50%, -50%);
-}
+  flex: 0 0 100%;
 
-.ring-track span {
-  width: calc(100% - 10px);
-  height: calc(100% - 10px);
-  border-radius: 50%;
-  background: white;
-}
-
-.rings-legend {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  font-size: 8px;
-}
-
-.rings-legend-item {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.rings-legend-item > span {
-  width: 10px;
-  height: 10px;
-  border: 1px solid currentColor;
-  border-radius: 3px;
-}
-
-.cashflow-heading span,
-.cashflow-heading strong {
-  display: block;
-}
-
-.cashflow-heading span {
-  margin-bottom: 4px;
-  color: #92929a;
-  font-size: 10px;
-}
-
-.cashflow-heading strong {
-  font-size: 19px;
-  font-weight: 600;
-}
-
-.cashflow-chart {
-  display: flex;
-  height: 158px;
-  margin-top: 8px;
-}
-
-.chart-axis {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: 4px 8px 17px 0;
-  color: #a4a4aa;
-  font-size: 7px;
-}
-
-.cashflow-bars {
-  display: flex;
-  flex: 1;
-  justify-content: space-around;
-  gap: 10px;
-  border-bottom: 1px solid #eeeef1;
-}
-
-.cashflow-month {
-  display: flex;
-  flex: 1;
-  min-width: 0;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 8px;
-  color: #9999a0;
-  font-size: 8px;
-}
-
-.cashflow-bar-area {
-  display: flex;
   width: 100%;
+  height: 6px;
+
+  overflow: hidden;
+
+  background: var(--finity-divider);
+
+  border-radius: var(--finity-radius-full);
+}
+
+.expense-legend-progress-fill,
+.expense-progress-fill,
+.expense-legend-progress-bar {
+  display: block;
+
   height: 100%;
-  align-items: flex-end;
-  justify-content: center;
+
+  background: var(--finity-primary);
+
+  border-radius: inherit;
+
+  transform-origin: left;
+
+  animation:
+    dashboard-progress-enter
+    500ms
+    var(--finity-ease-smooth)
+    both;
+
+  animation-delay: var(--animation-delay, 0ms);
 }
 
-.cashflow-bar {
-  width: min(50px, 75%);
-  min-height: 12px;
-  border-radius: 9px 9px 0 0;
-  background: linear-gradient(180deg, #8874d7 0%, #eeeafa 100%);
-}
+/* ============================================
+   16. MOVIMENTAÇÕES — CABEÇALHO
+============================================ */
 
-.transactions-panel {
-  grid-column: 1 / -1;
-}
-
-@media (max-width: 760px) {
-  .dashboard-sections {
-    grid-template-columns: 1fr;
-  }
-
-  .rings-content {
-    justify-content: center;
-  }
-}
-
-.recent-heading {
-  display: flex;
+.recent-transactions-heading {
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 12px;
 }
 
-.recent-heading h2 {
-  margin: 0;
-  font-size: 13px;
-  font-weight: 600;
-}
-
-.recent-heading a {
+.recent-transactions-link {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  color: #4524e8;
-  font-size: 10px;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  min-height: 36px;
+
+  padding: 8px 12px;
+  gap: 7px;
+
+  background: transparent;
+  color: var(--finity-primary);
+
+  border: 1px solid transparent;
+  border-radius: var(--finity-radius-md);
+
+  font-size: var(--finity-font-xs);
+  font-weight: var(--finity-weight-semibold);
+
   text-decoration: none;
+  white-space: nowrap;
+
+  transition:
+    background-color var(--finity-transition),
+    border-color var(--finity-transition);
 }
 
-.recent-table-scroll {
-  overflow-x: auto;
+.recent-transactions-link:hover {
+  background: var(--finity-primary-soft);
 }
 
-.recent-table {
+.recent-transactions-link svg {
+  transition: transform var(--finity-transition);
+}
+
+.recent-transactions-link:hover svg {
+  transform: translateX(3px);
+}
+
+/* ============================================
+   17. MOVIMENTAÇÕES — TABELA
+============================================ */
+
+.recent-transactions-scroll {
   width: 100%;
-  min-width: 620px;
+  min-width: 0;
+
+  overflow-x: auto;
+
+  border: 1px solid var(--finity-border);
+  border-radius: var(--finity-radius-lg);
+
+  scrollbar-width: thin;
+  scrollbar-color: var(--finity-border-hover) transparent;
+}
+
+.recent-transactions-table {
+  width: 100%;
+  min-width: 650px;
+
   border-collapse: collapse;
-  font-size: 9px;
-}
+  table-layout: fixed;
 
-.recent-table thead {
-  background: #f6f6f8;
-  color: #898992;
-}
+  color: var(--finity-text);
 
-.recent-table th {
-  padding: 8px 10px;
-  font-weight: 500;
+  font-size: var(--finity-font-xs);
   text-align: left;
 }
 
-.recent-table td {
-  padding: 8px 10px;
-  border-bottom: 1px solid #eeeeF1;
+.recent-transactions-table thead {
+  background: var(--finity-background);
+}
+
+.recent-transactions-table th {
+  height: 42px;
+
+  padding: 10px 14px;
+
+  border-bottom: 1px solid var(--finity-border);
+
+  color: var(--finity-secondary-text);
+
+  font-size: var(--finity-font-xs);
+  font-weight: var(--finity-weight-medium);
+
+  text-align: left;
   white-space: nowrap;
 }
 
-.recent-table tbody tr:last-child td {
-  border-bottom: 0;
+/* Distribuição das cinco colunas */
+
+.recent-transactions-table th:nth-child(1) {
+  width: 36%;
 }
 
-.recent-date,
-.recent-category,
-.recent-type {
-  display: inline-flex;
+.recent-transactions-table th:nth-child(2) {
+  width: 22%;
+}
+
+.recent-transactions-table th:nth-child(3) {
+  width: 20%;
+}
+
+.recent-transactions-table th:nth-child(4) {
+  width: 15%;
+}
+
+.recent-transactions-table th:nth-child(5) {
+  width: 7%;
+}
+
+.recent-transactions-table td {
+  height: 64px;
+
+  padding: 10px 14px;
+
+  border-bottom: 1px solid var(--finity-divider);
+
+  vertical-align: middle;
+}
+
+.recent-transactions-table tbody tr {
+  transition: background-color var(--finity-transition);
+}
+
+.recent-transactions-table tbody tr:hover {
+  background: var(--finity-surface-hover);
+}
+
+.recent-transactions-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* ============================================
+   18. MOVIMENTAÇÕES — IDENTIFICAÇÃO
+============================================ */
+
+.recent-transaction-description {
+  display: flex;
   align-items: center;
+
+  min-width: 0;
+
+  gap: var(--finity-space-3);
+}
+
+.recent-transaction-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  width: 38px;
+  height: 38px;
+
+  border-radius: var(--finity-radius-md);
+
+  transition: transform var(--finity-transition);
+}
+
+.recent-transaction-row:hover .recent-transaction-icon {
+  transform: scale(1.06);
+}
+
+.recent-transaction-icon.income {
+  background: var(--finity-success-soft);
+  color: var(--finity-success);
+}
+
+.recent-transaction-icon.expense {
+  background: var(--finity-error-soft);
+  color: var(--finity-error);
+}
+
+.recent-transaction-icon.cancelled {
+  background: var(--finity-cancelled-soft);
+  color: var(--finity-cancelled);
+}
+
+.recent-transaction-info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+
+  min-width: 0;
+
   gap: 5px;
 }
 
-.recent-category .category-dot {
+.recent-transaction-name {
+  display: block;
+
+  max-width: 100%;
+
+  color: var(--finity-text);
+
+  font-size: var(--finity-font-sm);
+  font-weight: var(--finity-weight-medium);
+  line-height: 1.5;
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.recent-transaction-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 5px;
+
+  color: var(--finity-secondary-text);
+
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.recent-meta-separator {
+  color: var(--finity-secondary-text);
+}
+
+.recent-reversal-label {
+  display: inline-flex;
+  align-items: center;
+
+  padding: 2px 6px;
+
+  background: var(--finity-primary-soft);
+  color: var(--finity-primary);
+
+  border-radius: var(--finity-radius-xs);
+
+  font-size: 10px;
+  font-weight: var(--finity-weight-medium);
+}
+
+/* ============================================
+   19. MOVIMENTAÇÕES — CATEGORIA
+============================================ */
+
+.recent-transaction-category {
+  display: flex;
+  align-items: center;
+
+  min-width: 0;
+
+  gap: 7px;
+}
+
+.recent-category-indicator {
+  display: block;
+
+  flex-shrink: 0;
+
+  width: 7px;
+  height: 7px;
+
+  background: #9479e3;
+
+  border-radius: 50%;
+}
+
+.recent-transaction-category > span:last-child {
+  display: block;
+
+  min-width: 0;
+  max-width: 100%;
+
+  color: var(--finity-secondary-text);
+
+  font-size: var(--finity-font-xs);
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ============================================
+   20. MOVIMENTAÇÕES — VALORES
+============================================ */
+
+.recent-transaction-amount {
+  display: inline-block;
+
+  font-size: var(--finity-font-sm);
+  font-weight: var(--finity-weight-semibold);
+
+  font-variant-numeric: tabular-nums;
+
+  overflow-wrap: anywhere;
+}
+
+.recent-transaction-amount.income {
+  color: var(--finity-success-text);
+}
+
+.recent-transaction-amount.expense {
+  color: var(--finity-error-text);
+}
+
+.recent-transaction-amount.cancelled {
+  color: var(--finity-cancelled);
+
+  text-decoration: line-through;
+}
+
+/* ============================================
+   21. MOVIMENTAÇÕES — STATUS
+============================================ */
+
+.recent-transaction-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 24px;
+
+  padding: 4px 9px;
+  gap: 6px;
+
+  border-radius: var(--finity-radius-full);
+
+  font-size: 10px;
+  font-weight: var(--finity-weight-medium);
+
+  white-space: nowrap;
+}
+
+.recent-transaction-status.completed {
+  background: var(--finity-success-soft);
+  color: var(--finity-success-text);
+}
+
+.recent-transaction-status.cancelled {
+  background: var(--finity-cancelled-soft);
+  color: var(--finity-cancelled);
+}
+
+.recent-status-indicator {
+  display: block;
+
+  flex-shrink: 0;
+
   width: 6px;
   height: 6px;
+
+  background: currentColor;
+
   border-radius: 50%;
-  background: #d126cc;
 }
 
-.recent-type {
-  color: #e34747;
+.recent-row-cancelled {
+  background: var(--finity-surface-hover);
 }
 
-.recent-status {
-  display: inline-block;
-  padding: 3px 8px;
-  border-radius: 12px;
-  font-size: 8px;
+.recent-row-cancelled .recent-transaction-name {
+  color: var(--finity-secondary-text);
 }
 
-.recent-status.done {
-  background: #e4f5ee;
-  color: #359771;
+.recent-row-cancelled .recent-category-indicator {
+  background: var(--finity-cancelled);
 }
 
-.recent-status.pending {
-  background: #fff2d8;
-  color: #c48817;
+/* ============================================
+   22. MOVIMENTAÇÕES — AÇÕES
+============================================ */
+
+.recent-transactions-table .recent-action-cell {
+  min-width: 48px;
+
+  padding-right: 8px;
+  padding-left: 8px;
+
+  text-align: center;
 }
 
+.recent-transaction-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 32px;
+  height: 32px;
+
+  background: var(--finity-surface);
+  color: var(--finity-secondary-text);
+
+  border: 1px solid var(--finity-border);
+  border-radius: var(--finity-radius-md);
+
+  text-decoration: none;
+
+  transition:
+    background-color var(--finity-transition),
+    color var(--finity-transition),
+    border-color var(--finity-transition),
+    transform var(--finity-transition-fast);
+}
+
+.recent-transaction-action:hover {
+  background: var(--finity-primary-soft);
+  color: var(--finity-primary);
+
+  border-color: var(--finity-border-hover);
+}
+
+.recent-transaction-action:active {
+  transform: scale(0.95);
+}
+
+/* ============================================
+   23. MOVIMENTAÇÕES — RODAPÉ
+============================================ */
+
+.recent-transactions-footer {
+  display: flex;
+  align-items: center;
+
+  min-width: 0;
+
+  padding-top: var(--finity-space-4);
+
+  color: var(--finity-secondary-text);
+
+  font-size: var(--finity-font-xs);
+  line-height: 1.5;
+}
+
+/* ============================================
+   24. ESTADOS DE CARREGAMENTO
+============================================ */
+
+.cashflow-skeleton,
+.expense-chart-skeleton,
+.recent-transactions-skeleton {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+
+  width: 100%;
+  min-width: 0;
+
+  gap: var(--finity-space-4);
+}
+
+.cashflow-skeleton-summary,
+.cashflow-skeleton-content,
+.expense-skeleton-content,
+.expense-legend-skeleton {
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  min-width: 0;
+
+  gap: var(--finity-space-3);
+}
+
+.cashflow-skeleton-bars,
+.cashflow-bars-skeleton {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+
+  width: 100%;
+  height: 220px;
+
+  gap: var(--finity-space-2);
+}
+
+.cashflow-skeleton-month {
+  display: flex;
+  flex: 1;
+  align-items: flex-end;
+  justify-content: center;
+
+  min-width: 0;
+  height: 100%;
+
+  gap: 5px;
+}
+
+.expense-donut-skeleton,
+.expense-skeleton-donut {
+  align-self: center;
+
+  max-width: 100%;
+
+  margin: 4px auto 8px;
+}
+
+.expense-legend-skeleton-item,
+.expense-skeleton-item {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+
+  padding: var(--finity-space-3) 0;
+  gap: var(--finity-space-2);
+
+  border-bottom: 1px solid var(--finity-divider);
+}
+
+.recent-skeleton-row {
+  pointer-events: none;
+}
+
+.recent-skeleton-row:hover {
+  background: transparent !important;
+}
+
+.recent-status-skeleton {
+  border-radius: var(--finity-radius-full);
+}
+
+.recent-action-skeleton {
+  margin: 0 auto;
+}
+
+.recent-transactions-skeleton .recent-transactions-footer {
+  padding-top: 0;
+}
+
+/* ============================================
+   25. ESTADOS VAZIOS
+============================================ */
+
+.cashflow-empty,
+.expense-chart-empty,
+.recent-transactions-empty {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 280px;
+
+  padding: var(--finity-space-6);
+  gap: var(--finity-space-3);
+
+  text-align: center;
+}
+
+.cashflow-empty-icon,
+.expense-chart-empty-icon,
+.recent-empty-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 60px;
+  height: 60px;
+
+  margin-bottom: 4px;
+
+  background: var(--finity-primary-soft);
+  color: var(--finity-primary);
+
+  border-radius: var(--finity-radius-xl);
+}
+
+.cashflow-empty h3,
+.expense-chart-empty h3,
+.recent-transactions-empty h3 {
+  margin: 0;
+
+  color: var(--finity-text);
+
+  font-size: var(--finity-font-md);
+  font-weight: var(--finity-weight-semibold);
+}
+
+.cashflow-empty p,
+.expense-chart-empty p,
+.recent-transactions-empty p {
+  max-width: 300px;
+
+  margin: 0;
+
+  color: var(--finity-secondary-text);
+
+  font-size: var(--finity-font-xs);
+  line-height: var(--finity-line-relaxed);
+}
+
+.recent-transactions-empty .finity-btn {
+  margin-top: 4px;
+
+  text-decoration: none;
+}
+
+/* ============================================
+   26. ESTADOS DE ERRO
+============================================ */
+
+.cashflow-error,
+.expense-chart-error,
+.recent-transactions-error {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 180px;
+
+  padding: var(--finity-space-5);
+  gap: var(--finity-space-3);
+
+  background: var(--finity-error-soft);
+
+  border: 1px solid var(--finity-error-border);
+  border-radius: var(--finity-radius-lg);
+
+  text-align: center;
+}
+
+.cashflow-error p,
+.expense-chart-error p,
+.recent-transactions-error p {
+  margin: 0;
+
+  color: var(--finity-error-text);
+
+  font-size: var(--finity-font-sm);
+  line-height: var(--finity-line-normal);
+}
+
+/* ============================================
+   27. ACESSIBILIDADE
+============================================ */
+
+.dashboard-sr-only {
+  position: absolute;
+
+  width: 1px;
+  height: 1px;
+
+  margin: -1px;
+  padding: 0;
+
+  overflow: hidden;
+
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+
+  border: 0;
+
+  white-space: nowrap;
+}
+
+.dashboard-content a:focus-visible,
+.dashboard-content button:focus-visible {
+  outline: 2px solid var(--finity-primary);
+  outline-offset: 3px;
+}
+
+/* ============================================
+   28. ANIMAÇÕES ESPECÍFICAS DOS GRÁFICOS
+============================================ */
+
+@keyframes dashboard-bar-grow {
+  from {
+    opacity: 0;
+    transform: scaleY(0);
+  }
+
+  to {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+
+@keyframes dashboard-donut-enter {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes dashboard-progress-enter {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* ============================================
+   29. RESPONSIVIDADE — DASHBOARD
+============================================ */
+
+@container dashboard (max-width: 1000px) {
+  .dashboard-content .summary-grid,
+  .dashboard-content .dashboard-sections {
+    gap: var(--finity-space-4);
+  }
+
+  .summary-card-content {
+    padding: var(--finity-space-4);
+  }
+
+  .dashboard-content .dashboard-panel {
+    padding: var(--finity-space-4);
+  }
+
+  .summary-card .summary-card-value {
+    font-size: clamp(19px, 2.8cqi, 26px);
+  }
+}
+
+@container dashboard (max-width: 820px) {
+  .dashboard-content .dashboard-sections {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dashboard-content .cashflow-panel,
+  .dashboard-content .expense-category-panel {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .dashboard-content .summary-card {
+    min-height: 142px;
+  }
+
+  .summary-card-icon {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+@container dashboard (max-width: 600px) {
+  .dashboard-content .summary-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dashboard-content .summary-card {
+    min-height: 132px;
+  }
+
+  .summary-card .summary-card-value {
+    font-size: 26px;
+  }
+
+  .dashboard-content .page-heading h1 {
+    font-size: var(--finity-font-2xl);
+  }
+
+  .dashboard-content .page-heading {
+    margin-bottom: var(--finity-space-4);
+  }
+
+  .recent-transactions-heading {
+    align-items: flex-start;
+
+    gap: 8px;
+  }
+
+  .recent-transactions-link {
+    padding: 6px 8px;
+  }
+}
+
+/* ============================================
+   30. RESPONSIVIDADE — FLUXO DE CAIXA
+============================================ */
+
+@container cashflow (min-width: 600px) {
+  .cashflow-plot {
+    --cashflow-plot-height: 260px;
+  }
+
+  .cashflow-month-bars {
+    gap: 8px;
+  }
+
+  .cashflow-data-bar {
+    max-width: 38px;
+  }
+}
+
+@container cashflow (max-width: 400px) {
+  .cashflow-content {
+    gap: var(--finity-space-4);
+  }
+
+  .cashflow-plot {
+    --cashflow-plot-height: 180px;
+
+    grid-template-columns: 32px minmax(0, 1fr);
+
+    gap: 6px;
+  }
+
+  .cashflow-months {
+    gap: 3px;
+  }
+
+  .cashflow-month-bars {
+    padding: 0 3px;
+    gap: 3px;
+  }
+
+  .cashflow-data-bar {
+    border-radius: 5px 5px 0 0;
+  }
+
+  .cashflow-month-label {
+    font-size: 10px;
+  }
+
+  .cashflow-month-details {
+    padding: var(--finity-space-3);
+  }
+
+  .cashflow-details-grid {
+    gap: 8px;
+  }
+
+  .cashflow-legend {
+    gap: var(--finity-space-3);
+  }
+}
+
+@container cashflow (max-width: 280px) {
+  .cashflow-details-grid,
+  .cashflow-summary-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cashflow-detail-item {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+/* ============================================
+   31. RESPONSIVIDADE — CATEGORIAS
+============================================ */
+
+@container expense-chart (min-width: 560px) {
+  .expense-chart-content {
+    display: grid;
+
+    grid-template-columns:
+      minmax(0, 0.9fr)
+      minmax(0, 1.1fr);
+
+    align-items: center;
+
+    gap: var(--finity-space-6);
+  }
+}
+
+@container expense-chart (max-width: 320px) {
+  .expense-chart-content {
+    gap: var(--finity-space-4);
+  }
+
+  .expense-donut {
+    width: 185px;
+  }
+
+  .expense-donut-center {
+    padding: 8px;
+  }
+
+  .expense-donut-total {
+    font-size: 17px;
+  }
+
+  .expense-legend-name,
+  .expense-legend-value {
+    font-size: 11px;
+  }
+}
+
+/* ============================================
+   32. RESPONSIVIDADE — TELAS PEQUENAS
+============================================ */
+
+@media (max-width: 600px) {
+  .dashboard-content .dashboard-panel {
+    padding: var(--finity-space-3);
+  }
+
+  .dashboard-content .chart-title,
+  .recent-transactions-title {
+    font-size: var(--finity-font-md);
+  }
+
+  .cashflow-heading-icon,
+  .expense-chart-heading-icon {
+    width: 34px;
+    height: 34px;
+  }
+
+  .recent-transactions-table th,
+  .recent-transactions-table td {
+    padding-right: 10px;
+    padding-left: 10px;
+  }
+}
+
+/* ============================================
+   33. PREPARAÇÃO PARA O TEMA ESCURO
+============================================ */
+
+:root[data-theme="dark"] .cashflow-data-bar.income {
+  background: linear-gradient(
+    180deg,
+    #a995ff 0%,
+    rgba(169, 149, 255, 0.65) 45%,
+    rgba(169, 149, 255, 0.025) 100%
+  );
+}
+
+:root[data-theme="dark"] .cashflow-data-bar.expense {
+  background: linear-gradient(
+    180deg,
+    #7658e6 0%,
+    rgba(118, 88, 230, 0.65) 45%,
+    rgba(118, 88, 230, 0.025) 100%
+  );
+}
+
+/* ============================================
+   34. PREFERÊNCIAS DE MOVIMENTO
+============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-content *,
+  .dashboard-content *::before,
+  .dashboard-content *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .dashboard-content .summary-card:hover,
+  .summary-card:hover .summary-card-icon,
+  .recent-transaction-row:hover .recent-transaction-icon,
+  .recent-transactions-link:hover svg,
+  .recent-transaction-action:active {
+    transform: none;
+  }
+}
+
+/* ============================================
+   AJUSTE DOS CARTÕES FINANCEIROS
+============================================ */
+
+.dashboard-content .summary-card {
+  padding: var(--finity-space-5);
+  gap: var(--finity-space-4);
+}
+
+/* Cabeçalho do cartão */
+
+.summary-card-header {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  width: 100%;
+  gap: var(--finity-space-3);
+}
+
+/* Conteúdo financeiro */
+
+.dashboard-content .summary-card-content {
+  padding: 0;
+  gap: 6px;
+
+  justify-content: flex-end;
+}
+
+.dashboard-content .summary-card-title {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.dashboard-content .summary-card-value {
+  font-size: clamp(22px, 2.5cqi, 30px);
+  font-weight: 700;
+}
+
+.dashboard-content .summary-card-description {
+  font-size: 12px;
+}
+
+/* Ícone principal */
+
+.dashboard-content .summary-card-icon {
+  width: 42px;
+  height: 42px;
+
+  border-radius: var(--finity-radius-lg);
+}
+
+/* Botão de acesso às movimentações */
+
+.summary-card-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  width: 32px;
+  height: 32px;
+
+  background: transparent;
+  color: var(--finity-secondary-text);
+
+  border: 1px solid var(--finity-border);
+  border-radius: var(--finity-radius-md);
+
+  text-decoration: none;
+
+  transition:
+    background-color var(--finity-transition),
+    color var(--finity-transition),
+    transform var(--finity-transition);
+}
+
+.summary-card-action:hover {
+  background: var(--finity-primary-soft);
+  color: var(--finity-primary);
+
+  transform: translate(1px, -1px);
+}
+
+/* Variação do cartão de saldo */
+
+.summary-card.balance .summary-card-action {
+  color: #ffffff;
+
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.summary-card.balance .summary-card-action:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.summary-card.balance .summary-card-title {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* Skeleton */
+
+.summary-card-skeleton {
+  flex: 1;
+}
+
+.summary-card-skeleton-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.summary-card-skeleton-content {
+  display: flex;
+  flex-direction: column;
+
+  gap: 8px;
+}
+
+/* Acessibilidade */
+
+@media (prefers-reduced-motion: reduce) {
+  .summary-card-action:hover {
+    transform: none;
+  }
+}

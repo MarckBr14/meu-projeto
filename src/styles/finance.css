@@ -1,0 +1,1064 @@
+/* ============================================
+   MODAL DE REGISTRO DE PAGAMENTO
+   ============================================ */
+
+/* 01. FORMULÁRIO */
+
+.payment-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+/* 02. RESUMO DA CONTA */
+
+.payment-form .payment-account-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  padding: 16px;
+
+  background: var(--finity-background, #f7f6fc);
+
+  border: 1px solid var(--finity-border, #e5e1ef);
+  border-radius: 12px;
+}
+
+.payment-form .payment-account-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.payment-form .payment-account-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 44px;
+  height: 44px;
+
+  flex-shrink: 0;
+
+  border-radius: 10px;
+
+  background: var(--finity-primary-soft, #f3efff);
+  color: var(--finity-primary, #4930c8);
+}
+
+.payment-form .payment-account-heading > div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.payment-form .payment-account-heading small {
+  font-size: 11px;
+
+  color: var(--finity-secondary, #777487);
+}
+
+.payment-form .payment-account-heading strong {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+
+  overflow-wrap: anywhere;
+
+  color: var(--finity-text, #252238);
+}
+
+/* 03. VALORES DA CONTA */
+
+.payment-form .payment-account-values {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  gap: 16px;
+
+  padding-top: 16px;
+
+  border-top: 1px solid var(--finity-border, #e5e1ef);
+}
+
+.payment-form .payment-account-values > div {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+
+  min-width: 0;
+}
+
+.payment-form .payment-account-values small {
+  font-size: 11px;
+  font-weight: 500;
+
+  color: var(--finity-secondary, #777487);
+}
+
+.payment-form .payment-account-values strong {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.4;
+
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+
+  color: var(--finity-text, #252238);
+}
+
+.payment-form .payment-account-values .payment-pending-value {
+  color: var(--finity-warning, #d97706);
+}
+
+/* 04. CAMPOS DO FORMULÁRIO */
+
+.payment-form .finity-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.payment-form .finity-field > label {
+  font-size: 12px;
+  font-weight: 600;
+
+  color: var(--finity-text, #252238);
+}
+
+.payment-form .finity-field > label b {
+  color: var(--finity-error, #eb5757);
+}
+
+/* 05. CAMPO MONETÁRIO */
+
+.payment-form .payment-currency-input {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  min-height: 54px;
+
+  padding: 0 14px;
+
+  background: #ffffff;
+
+  border: 1px solid var(--finity-border, #e5e1ef);
+  border-radius: 8px;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.payment-form .payment-currency-input > span {
+  flex-shrink: 0;
+
+  font-size: 14px;
+  font-weight: 500;
+
+  color: var(--finity-secondary, #777487);
+}
+
+.payment-form .payment-currency-input input {
+  flex: 1;
+
+  width: 100%;
+  min-width: 0;
+  height: 52px;
+
+  padding: 0;
+
+  background: transparent;
+
+  border: none;
+  border-radius: 0;
+
+  outline: none;
+  box-shadow: none;
+
+  font-size: 22px;
+  font-weight: 600;
+
+  font-variant-numeric: tabular-nums;
+
+  color: var(--finity-text, #252238);
+}
+
+/* 06. PREENCHER SALDO TOTAL */
+
+.payment-form .payment-fill-balance {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+
+  gap: 6px;
+
+  padding: 4px 0;
+
+  background: transparent;
+  border: none;
+
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+
+  color: var(--finity-primary, #4930c8);
+
+  cursor: pointer;
+
+  transition: color 0.2s ease;
+}
+
+.payment-form .payment-fill-balance:hover:not(:disabled) {
+  color: var(--finity-primary-hover, #3c25ae);
+
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.payment-form .payment-fill-balance:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.payment-form .payment-fill-balance:focus-visible {
+  outline: 2px solid var(--finity-primary, #4930c8);
+  outline-offset: 4px;
+
+  border-radius: 4px;
+}
+
+/* 07. CAMPO DE DATA */
+
+.payment-form .payment-date-input {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  min-height: 44px;
+
+  padding: 0 12px;
+
+  background: #ffffff;
+
+  border: 1px solid var(--finity-border, #e5e1ef);
+  border-radius: 8px;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.payment-form .payment-date-input > svg {
+  flex-shrink: 0;
+
+  color: var(--finity-secondary, #777487);
+}
+
+.payment-form .payment-date-input input {
+  flex: 1;
+
+  width: 100%;
+  min-width: 0;
+  height: 42px;
+
+  padding: 0;
+
+  background: transparent;
+
+  border: none;
+  border-radius: 0;
+
+  outline: none;
+  box-shadow: none;
+
+  font-family: inherit;
+  font-size: 13px;
+
+  color: var(--finity-text, #252238);
+
+  color-scheme: light;
+}
+
+.payment-form .payment-date-input
+input::-webkit-calendar-picker-indicator {
+  opacity: 0.65;
+  cursor: pointer;
+}
+
+/* 08. ESTADOS DOS CAMPOS */
+
+.payment-form .payment-currency-input:hover,
+.payment-form .payment-date-input:hover {
+  border-color: #c9c2dc;
+}
+
+.payment-form .payment-currency-input:focus-within,
+.payment-form .payment-date-input:focus-within {
+  border-color: var(--finity-primary, #4930c8);
+
+  box-shadow: 0 0 0 3px rgba(73, 48, 200, 0.09);
+}
+
+.payment-form .payment-currency-input input:focus,
+.payment-form .payment-date-input input:focus {
+  outline: none;
+  border: none;
+  box-shadow: none;
+}
+
+.payment-form .payment-currency-input:has(input:disabled),
+.payment-form .payment-date-input:has(input:disabled) {
+  background: #f3f2f6;
+
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.payment-form input:disabled {
+  cursor: not-allowed;
+}
+
+.payment-form .finity-field-hint {
+  font-size: 11px;
+  line-height: 1.6;
+
+  color: var(--finity-secondary, #777487);
+}
+
+/* 09. RESUMO DO PAGAMENTO */
+
+.payment-form .payment-preview {
+  display: flex;
+  flex-direction: column;
+
+  gap: 14px;
+
+  padding: 16px;
+
+  background: var(--finity-background, #f7f6fc);
+
+  border: 1px solid var(--finity-border, #e5e1ef);
+  border-radius: 12px;
+}
+
+.payment-form .payment-preview h3 {
+  margin: 0 0 2px;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  color: var(--finity-text, #252238);
+}
+
+.payment-form .payment-preview-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 12px;
+}
+
+.payment-form .payment-preview-row > span {
+  font-size: 12px;
+  line-height: 1.5;
+
+  color: var(--finity-secondary, #777487);
+}
+
+.payment-form .payment-preview-row > strong {
+  min-width: 0;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  overflow-wrap: anywhere;
+
+  color: var(--finity-text, #252238);
+}
+
+.payment-form .payment-preview-divider {
+  width: 100%;
+  height: 1px;
+
+  background: var(--finity-border, #e5e1ef);
+}
+
+/* 10. TIPO DE PAGAMENTO */
+
+.payment-form .payment-preview-row
+.payment-status-success,
+.payment-form .payment-preview-row
+.payment-status-warning,
+.payment-form .payment-preview-row
+.payment-status-neutral {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 5px 10px;
+
+  border-radius: 6px;
+
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.payment-form .payment-preview-row .payment-status-success {
+  background: var(--finity-success-soft, #e8f7ee);
+  color: var(--finity-success, #219653);
+}
+
+.payment-form .payment-preview-row .payment-status-warning {
+  background: var(--finity-warning-soft, #fff4df);
+  color: var(--finity-warning, #d97706);
+}
+
+.payment-form .payment-preview-row .payment-status-neutral {
+  background: #eeedf3;
+  color: var(--finity-secondary, #777487);
+}
+
+/* 11. AVISO FINANCEIRO */
+
+.payment-form .payment-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+
+  padding: 12px 14px;
+
+  background: var(--finity-info-soft, #eaf2ff);
+
+  border: 1px solid #d5e3fa;
+  border-radius: 8px;
+
+  color: var(--finity-info, #2563eb);
+}
+
+.payment-form .payment-notice > svg {
+  flex-shrink: 0;
+
+  margin-top: 2px;
+}
+
+.payment-form .payment-notice > p {
+  margin: 0;
+
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+/* 12. MENSAGENS DE ERRO */
+
+.payment-form .finity-form-error {
+  margin: 0;
+
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* 13. RESPONSIVIDADE */
+
+@media (max-width: 480px) {
+  .payment-form {
+    gap: 16px;
+  }
+
+  .payment-form .payment-account-summary,
+  .payment-form .payment-preview {
+    padding: 14px;
+  }
+
+  .payment-form .payment-account-values {
+    gap: 10px;
+  }
+
+  .payment-form .payment-account-values strong {
+    font-size: 16px;
+  }
+
+  .payment-form .payment-currency-input input {
+    font-size: 20px;
+  }
+
+  .payment-form .payment-preview-row > span {
+    font-size: 11px;
+  }
+
+  .payment-form .payment-preview-row > strong {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 360px) {
+  .payment-form .payment-account-values {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* 14. ACESSIBILIDADE */
+
+@media (prefers-reduced-motion: reduce) {
+  .payment-form *,
+  .payment-form *::before,
+  .payment-form *::after {
+    transition: none !important;
+  }
+}
+
+/* ============================================
+   MODAL DE RECEBIMENTO
+============================================ */
+
+.receipt-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  --receipt-primary: #219653;
+  --receipt-soft: #e8f7ee;
+  --receipt-border: #cce8d6;
+}
+
+/* ============================================
+   RESUMO DA CONTA
+============================================ */
+
+.receipt-form .receipt-account-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  padding: 16px;
+
+  background: #f7f6fc;
+
+  border: 1px solid var(--finity-border, #e5e1ef);
+  border-radius: 12px;
+}
+
+.receipt-form .receipt-account-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.receipt-form .receipt-account-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 44px;
+  height: 44px;
+
+  flex-shrink: 0;
+
+  color: var(--receipt-primary);
+  background: var(--receipt-soft);
+
+  border-radius: 10px;
+}
+
+.receipt-form .receipt-account-heading > div:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+
+  min-width: 0;
+}
+
+.receipt-form .receipt-account-heading span {
+  color: var(--finity-secondary, #777487);
+
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.receipt-form .receipt-account-heading strong {
+  color: var(--finity-text, #252238);
+
+  font-size: 14px;
+  font-weight: 600;
+
+  overflow-wrap: anywhere;
+}
+
+/* ============================================
+   VALORES DA CONTA
+============================================ */
+
+.receipt-form .receipt-account-values {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 16px;
+
+  padding-top: 16px;
+
+  border-top: 1px solid var(--finity-border, #e5e1ef);
+}
+
+.receipt-form .receipt-account-values > div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  min-width: 0;
+}
+
+.receipt-form .receipt-account-values span {
+  color: #777487;
+
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.receipt-form .receipt-account-values strong {
+  color: var(--finity-text, #252238);
+
+  font-size: 18px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+
+  overflow-wrap: anywhere;
+}
+
+.receipt-form .receipt-account-values .receipt-pending-value {
+  color: #b7791f;
+}
+
+/* ============================================
+   CABEÇALHO DO CAMPO
+============================================ */
+
+.receipt-form .receipt-field-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+
+  flex-wrap: wrap;
+}
+
+.receipt-form .receipt-field-heading label {
+  margin: 0;
+}
+
+/* ============================================
+   BOTÃO RECEBER SALDO TOTAL
+============================================ */
+
+.receipt-form .receipt-fill-button {
+  padding: 4px 0;
+
+  color: var(--receipt-primary);
+  background: transparent;
+
+  border: none;
+
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: color 0.2s ease;
+}
+
+.receipt-form .receipt-fill-button:hover:not(:disabled) {
+  color: #18763f;
+
+  text-decoration: underline;
+}
+
+.receipt-form .receipt-fill-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.receipt-form .receipt-fill-button:focus-visible {
+  outline: 2px solid var(--receipt-primary);
+  outline-offset: 4px;
+
+  border-radius: 3px;
+}
+
+/* ============================================
+   CAMPO MONETÁRIO
+============================================ */
+
+.receipt-form .receipt-currency-input {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  min-height: 56px;
+
+  padding: 0 14px;
+
+  background: #ffffff;
+
+  border: 1px solid var(--finity-border, #e5e1ef);
+  border-radius: 8px;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.receipt-form .receipt-currency-input > span {
+  color: var(--receipt-primary);
+
+  font-size: 18px;
+  font-weight: 600;
+
+  flex-shrink: 0;
+}
+
+.receipt-form .receipt-currency-input input {
+  flex: 1;
+
+  width: 100%;
+  min-width: 0;
+  height: 54px;
+
+  padding: 0;
+
+  color: var(--receipt-primary);
+  background: transparent;
+
+  border: none;
+  border-radius: 0;
+
+  outline: none;
+  box-shadow: none;
+
+  font-family: inherit;
+  font-size: 22px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.receipt-form .receipt-currency-input input:focus {
+  border: none;
+  outline: none;
+  box-shadow: none;
+}
+
+.receipt-form .receipt-currency-input:focus-within {
+  border-color: var(--receipt-primary);
+
+  box-shadow:
+    0 0 0 3px rgba(33, 150, 83, 0.10);
+}
+
+/* ============================================
+   CAMPO DE DATA
+============================================ */
+
+.receipt-form .receipt-date-input {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  min-height: 44px;
+
+  padding: 0 12px;
+
+  background: #ffffff;
+
+  border: 1px solid var(--finity-border, #e5e1ef);
+  border-radius: 8px;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.receipt-form .receipt-date-input > svg {
+  color: #777487;
+
+  flex-shrink: 0;
+}
+
+.receipt-form .receipt-date-input input {
+  flex: 1;
+
+  width: 100%;
+  min-width: 0;
+  height: 42px;
+
+  padding: 0;
+
+  color: var(--finity-text, #252238);
+  background: transparent;
+
+  border: none;
+  border-radius: 0;
+
+  outline: none;
+  box-shadow: none;
+
+  font-family: inherit;
+  font-size: 13px;
+
+  color-scheme: light;
+}
+
+.receipt-form .receipt-date-input input:focus {
+  border: none;
+  outline: none;
+  box-shadow: none;
+}
+
+.receipt-form .receipt-date-input:focus-within {
+  border-color: var(--receipt-primary);
+
+  box-shadow:
+    0 0 0 3px rgba(33, 150, 83, 0.10);
+}
+
+/* ============================================
+   CAMPOS DESABILITADOS
+============================================ */
+
+.receipt-form .receipt-currency-input:has(input:disabled),
+.receipt-form .receipt-date-input:has(input:disabled) {
+  background: #f5f4f8;
+
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.receipt-form input:disabled {
+  cursor: not-allowed;
+}
+
+/* ============================================
+   PRÉVIA DO RECEBIMENTO
+============================================ */
+
+.receipt-form .receipt-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+  padding: 16px;
+
+  background: #f7f6fc;
+
+  border: 1px solid var(--finity-border, #e5e1ef);
+  border-radius: 12px;
+}
+
+.receipt-form .receipt-preview h3 {
+  margin: 0 0 2px;
+
+  color: var(--finity-text, #252238);
+
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.receipt-form .receipt-preview-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.receipt-form .receipt-preview-row > span:first-child {
+  color: #777487;
+
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.receipt-form .receipt-preview-row > strong {
+  color: var(--finity-text, #252238);
+
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.receipt-form .receipt-preview-row .receipt-preview-income {
+  color: var(--receipt-primary);
+}
+
+.receipt-form .receipt-preview-divider {
+  width: 100%;
+  height: 1px;
+
+  background: var(--finity-border, #e5e1ef);
+}
+
+/* ============================================
+   STATUS PREVISTO
+============================================ */
+
+.receipt-form .receipt-preview-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 5px 9px;
+
+  border-radius: 6px;
+
+  font-size: 11px;
+  font-weight: 600;
+
+  text-align: center;
+}
+
+/* RECEBIMENTO INTEGRAL */
+
+.receipt-form .receipt-preview-status.complete {
+  color: var(--receipt-primary);
+  background: var(--receipt-soft);
+}
+
+/* RECEBIMENTO PARCIAL */
+
+.receipt-form .receipt-preview-status.partial {
+  color: #b7791f;
+  background: #fff4df;
+}
+
+/* AGUARDANDO VALOR */
+
+.receipt-form .receipt-preview-status.neutral {
+  color: #777487;
+  background: #eeedf3;
+}
+
+/* ============================================
+   AVISO INFORMATIVO
+============================================ */
+
+.receipt-form .receipt-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+
+  padding: 12px 14px;
+
+  color: #2563eb;
+  background: #eaf2ff;
+
+  border: 1px solid #d6e4ff;
+  border-radius: 8px;
+}
+
+.receipt-form .receipt-notice > svg {
+  flex-shrink: 0;
+
+  margin-top: 1px;
+}
+
+.receipt-form .receipt-notice p {
+  margin: 0;
+
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+/* ============================================
+   MENSAGENS DE ERRO
+============================================ */
+
+.receipt-form .finity-form-error {
+  margin: 0;
+}
+
+/* ============================================
+   BOTÃO DE CONFIRMAÇÃO
+============================================ */
+
+.receipt-submit-button {
+  white-space: normal;
+}
+
+.receipt-submit-button > svg {
+  flex-shrink: 0;
+}
+
+/* ============================================
+   RESPONSIVIDADE
+============================================ */
+
+@media (max-width: 480px) {
+  .receipt-form {
+    gap: 16px;
+  }
+
+  .receipt-form .receipt-account-summary,
+  .receipt-form .receipt-preview {
+    padding: 14px;
+  }
+
+  .receipt-form .receipt-account-values {
+    gap: 12px;
+  }
+
+  .receipt-form .receipt-account-values strong {
+    font-size: 16px;
+  }
+
+  .receipt-form .receipt-currency-input input {
+    font-size: 20px;
+  }
+
+  .receipt-form .receipt-preview-row > span:first-child {
+    font-size: 11px;
+  }
+
+  .receipt-form .receipt-preview-row > strong {
+    font-size: 12px;
+  }
+
+  .receipt-submit-button {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 360px) {
+  .receipt-form .receipt-account-values {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .receipt-form .receipt-account-values > div + div {
+    padding-top: 12px;
+
+    border-top: 1px solid #e5e1ef;
+  }
+
+  .receipt-form .receipt-preview-row {
+    flex-wrap: wrap;
+  }
+}
+
+/* ============================================
+   ACESSIBILIDADE
+============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .receipt-form .receipt-currency-input,
+  .receipt-form .receipt-date-input,
+  .receipt-form .receipt-fill-button {
+    transition: none;
+  }
+}

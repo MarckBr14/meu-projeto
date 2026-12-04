@@ -1,0 +1,1447 @@
+/* ============================================
+   FINITY INSIGHT
+   Experiência de consulta financeira
+   ============================================ */
+
+/* ============================================
+   01. CONFIGURAÇÕES DA PÁGINA
+   ============================================ */
+
+.financial-insight-page {
+  --insight-gradient-start: #4930c8;
+  --insight-gradient-end: #251b69;
+
+  --insight-white: #ffffff;
+  --insight-muted: #d6c4ff;
+
+  --insight-panel-padding: 24px;
+
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  max-width: 1280px;
+  min-width: 0;
+
+  gap: var(--finity-space-6);
+  margin: 0 auto;
+
+  color: var(--finity-text);
+}
+
+/* ============================================
+   02. CABEÇALHO
+   ============================================ */
+
+.insight-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: var(--finity-space-4);
+}
+
+.insight-heading-content {
+  min-width: 0;
+}
+
+.insight-reference {
+  display: block;
+
+  margin-bottom: 8px;
+
+  color: var(--finity-primary);
+
+  font-size: 11px;
+  font-weight: var(--finity-weight-semibold);
+
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.insight-heading h1 {
+  margin: 0 0 6px;
+
+  color: var(--finity-text);
+
+  font-size: var(--finity-font-3xl);
+  font-weight: var(--finity-weight-bold);
+  line-height: var(--finity-line-tight);
+
+  letter-spacing: -0.8px;
+}
+
+.insight-heading p {
+  margin: 0;
+
+  color: var(--finity-secondary-text);
+
+  font-size: var(--finity-font-sm);
+  line-height: var(--finity-line-normal);
+}
+
+/* ============================================
+   03. BOTÃO DE IMPRESSÃO
+   ============================================ */
+
+.insight-print-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  min-height: 42px;
+
+  gap: 9px;
+  padding: 0 16px;
+
+  border: 1px solid var(--finity-border);
+  border-radius: var(--finity-radius-md);
+
+  background: var(--finity-surface);
+  color: var(--finity-primary);
+
+  font-family: inherit;
+  font-size: var(--finity-font-sm);
+  font-weight: var(--finity-weight-semibold);
+
+  cursor: pointer;
+
+  transition:
+    background-color var(--finity-transition),
+    border-color var(--finity-transition),
+    box-shadow var(--finity-transition),
+    transform var(--finity-transition-fast);
+}
+
+.insight-print-button:hover {
+  border-color: var(--finity-primary);
+
+  background: var(--finity-primary-soft);
+
+  box-shadow: var(--finity-shadow-sm);
+
+  transform: translateY(-1px);
+}
+
+.insight-print-button:active {
+  transform: scale(0.98);
+}
+
+/* ============================================
+   04. CARTÃO FINANCEIRO
+   ============================================ */
+
+.insight-hero {
+  --insight-type-color: #a7f3c5;
+  --insight-type-background: #e8f7ee;
+  --insight-type-icon: #16743f;
+
+  position: relative;
+  isolation: isolate;
+
+  min-width: 0;
+
+  padding: 28px 32px;
+
+  overflow: hidden;
+
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--finity-radius-2xl);
+
+  background:
+    radial-gradient(
+      ellipse at 100% 0%,
+      rgba(180, 160, 255, 0.22),
+      transparent 60%
+    ),
+    linear-gradient(
+      135deg,
+      var(--insight-gradient-start) 0%,
+      #382694 55%,
+      var(--insight-gradient-end) 100%
+    );
+
+  color: var(--insight-white);
+
+  box-shadow:
+    0 12px 28px rgba(48, 37, 128, 0.16);
+}
+
+.insight-hero.expense {
+  --insight-type-color: #ffc0c0;
+  --insight-type-background: #fdecec;
+  --insight-type-icon: #b42318;
+}
+
+.insight-hero.neutral {
+  --insight-type-color: #e0d5ff;
+  --insight-type-background: #f0ecff;
+  --insight-type-icon: #4930c8;
+}
+
+.insight-hero.cancelled {
+  --insight-type-color: #e1deeb;
+  --insight-type-background: #eeedf3;
+  --insight-type-icon: #514d65;
+  --insight-muted: #dedbe8;
+
+  background: linear-gradient(
+    135deg,
+    #625d78,
+    #393548
+  );
+
+  box-shadow:
+    0 10px 24px rgba(57, 53, 72, 0.14);
+}
+
+.insight-hero-content {
+  position: relative;
+  z-index: 1;
+
+  min-width: 0;
+}
+
+/* ============================================
+   05. GEOMETRIA DECORATIVA
+   ============================================ */
+
+.insight-decoration {
+  position: absolute;
+  inset: 0;
+
+  z-index: 0;
+
+  overflow: hidden;
+
+  pointer-events: none;
+}
+
+.insight-ring {
+  position: absolute;
+
+  display: block;
+
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+}
+
+.insight-ring.ring-one {
+  top: -210px;
+  right: -130px;
+
+  width: 500px;
+  height: 500px;
+}
+
+.insight-ring.ring-two {
+  top: -180px;
+  right: -100px;
+
+  width: 440px;
+  height: 440px;
+}
+
+.insight-symbol {
+  position: absolute;
+
+  right: 24px;
+  bottom: -52px;
+
+  width: 280px;
+  height: 280px;
+
+  color: #b4a0ff;
+
+  opacity: 0.16;
+
+  transform: rotate(-8deg);
+
+  transition:
+    transform 600ms var(--finity-ease-smooth);
+}
+
+.insight-hero:hover .insight-symbol {
+  transform: rotate(0deg) scale(1.04);
+}
+
+.insight-hero.cancelled .insight-symbol {
+  color: #d5d2df;
+}
+
+/* ============================================
+   06. IDENTIDADE DO CARTÃO
+   ============================================ */
+
+.insight-brand-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: var(--finity-space-4);
+  margin-bottom: 28px;
+}
+
+.insight-brand {
+  color: var(--insight-white);
+
+  font-size: 28px;
+  font-weight: var(--finity-weight-bold);
+  line-height: 1;
+
+  letter-spacing: -1.6px;
+}
+
+.insight-brand span {
+  color: #b4a0ff;
+}
+
+.insight-edition {
+  color: var(--insight-muted);
+
+  font-size: 11px;
+  font-weight: var(--finity-weight-semibold);
+
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+/* ============================================
+   07. CONTEÚDO FINANCEIRO
+   ============================================ */
+
+.insight-hero-body {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1.2fr)
+    minmax(0, 1fr);
+
+  align-items: center;
+
+  gap: 32px;
+}
+
+.insight-hero-main {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  min-width: 0;
+
+  gap: 16px;
+}
+
+.insight-type {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 10px;
+
+  color: var(--insight-type-color);
+
+  font-size: var(--finity-font-md);
+  font-weight: var(--finity-weight-medium);
+}
+
+.insight-type-icon {
+  display: grid;
+  place-items: center;
+
+  flex-shrink: 0;
+
+  width: 42px;
+  height: 42px;
+
+  border-radius: var(--finity-radius-lg);
+
+  background: var(--insight-type-background);
+  color: var(--insight-type-icon);
+}
+
+.insight-amount {
+  display: flex;
+  align-items: baseline;
+
+  min-width: 0;
+  max-width: 100%;
+
+  gap: 9px;
+
+  color: var(--insight-white);
+
+  font-variant-numeric: tabular-nums;
+}
+
+.insight-amount strong {
+  min-width: 0;
+
+  font-size: clamp(30px, 3.5vw, 48px);
+  font-weight: var(--finity-weight-bold);
+  line-height: 1.15;
+
+  letter-spacing: -1.8px;
+
+  overflow-wrap: anywhere;
+}
+
+.insight-amount-sign {
+  flex-shrink: 0;
+
+  font-size: 32px;
+  font-weight: var(--finity-weight-medium);
+}
+
+.insight-hero.cancelled .insight-amount strong {
+  opacity: 0.75;
+
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+}
+
+/* ============================================
+   08. STATUS E ESTORNO
+   ============================================ */
+
+.insight-status {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 7px;
+  padding: 6px 12px;
+
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--finity-radius-full);
+
+  background: rgba(255, 255, 255, 0.12);
+
+  font-size: var(--finity-font-xs);
+  font-weight: var(--finity-weight-medium);
+}
+
+.insight-status.complete {
+  color: #a7f3c5;
+}
+
+.insight-status.cancelled {
+  color: #f1eff8;
+}
+
+.insight-status-dot {
+  width: 7px;
+  height: 7px;
+
+  border-radius: 50%;
+
+  background: currentColor;
+}
+
+.insight-reversal-badge {
+  padding: 4px 9px;
+
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: var(--finity-radius-full);
+
+  background: rgba(255, 255, 255, 0.12);
+  color: #e0d5ff;
+
+  font-size: 11px;
+  font-weight: var(--finity-weight-medium);
+}
+
+/* ============================================
+   09. INFORMAÇÕES DO CARTÃO
+   ============================================ */
+
+.insight-hero-details {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+
+  gap: 24px;
+
+  margin: 0;
+  padding: 12px 0 12px 32px;
+
+  border-left: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.insight-hero-field {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+
+  gap: 8px;
+}
+
+.insight-hero-field dt {
+  display: flex;
+  align-items: center;
+
+  gap: 7px;
+
+  color: var(--insight-muted);
+
+  font-size: var(--finity-font-xs);
+  font-weight: var(--finity-weight-medium);
+}
+
+.insight-hero-field dt svg {
+  flex-shrink: 0;
+}
+
+.insight-hero-field dd {
+  margin: 0;
+
+  color: var(--insight-white);
+
+  font-size: var(--finity-font-lg);
+  font-weight: var(--finity-weight-semibold);
+  line-height: var(--finity-line-normal);
+
+  overflow-wrap: anywhere;
+}
+
+/* ============================================
+   10. LAYOUT DOS PAINÉIS
+   ============================================ */
+
+.insight-layout {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1.65fr)
+    minmax(300px, 1fr);
+
+  align-items: start;
+
+  gap: var(--finity-space-6);
+
+  min-width: 0;
+}
+
+.insight-main,
+.insight-aside {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+
+  gap: var(--finity-space-6);
+}
+
+.insight-panel {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+
+  gap: var(--finity-space-6);
+  padding: var(--insight-panel-padding);
+
+  border: 1px solid var(--finity-border);
+  border-radius: var(--finity-radius-xl);
+
+  background: var(--finity-surface);
+
+  box-shadow: var(--finity-shadow-xs);
+}
+
+/* ============================================
+   11. CABEÇALHO DOS PAINÉIS
+   ============================================ */
+
+.insight-panel-heading {
+  display: flex;
+  align-items: center;
+
+  min-width: 0;
+
+  gap: 12px;
+}
+
+.insight-panel-icon {
+  display: grid;
+  place-items: center;
+
+  flex-shrink: 0;
+
+  width: 40px;
+  height: 40px;
+
+  border-radius: var(--finity-radius-md);
+
+  background: var(--finity-primary-soft);
+  color: var(--finity-primary);
+}
+
+.insight-panel-heading h2 {
+  margin: 0 0 4px;
+
+  color: var(--finity-text);
+
+  font-size: var(--finity-font-lg);
+  font-weight: var(--finity-weight-semibold);
+
+  letter-spacing: -0.3px;
+}
+
+.insight-panel-heading p {
+  margin: 0;
+
+  color: var(--finity-secondary-text);
+
+  font-size: var(--finity-font-xs);
+  line-height: var(--finity-line-normal);
+}
+
+/* ============================================
+   12. DESCRIÇÃO
+   ============================================ */
+
+.insight-description {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+
+  gap: 8px;
+  padding: 18px;
+
+  border: 1px solid var(--finity-border);
+  border-radius: var(--finity-radius-lg);
+
+  background: var(--finity-background);
+}
+
+.insight-description > span {
+  color: var(--finity-secondary-text);
+
+  font-size: var(--finity-font-xs);
+  font-weight: var(--finity-weight-medium);
+}
+
+.insight-description p {
+  margin: 0;
+
+  color: var(--finity-text);
+
+  font-size: var(--finity-font-md);
+  font-weight: var(--finity-weight-medium);
+  line-height: var(--finity-line-relaxed);
+
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* ============================================
+   13. CAMPOS DE INFORMAÇÃO
+   ============================================ */
+
+.insight-detail-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 24px 20px;
+
+  margin: 0;
+}
+
+.insight-detail-field {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+
+  gap: 8px;
+}
+
+.insight-detail-field dt {
+  color: var(--finity-secondary-text);
+
+  font-size: var(--finity-font-xs);
+  font-weight: var(--finity-weight-medium);
+}
+
+.insight-detail-field dd {
+  display: flex;
+  align-items: flex-start;
+
+  min-width: 0;
+
+  gap: 8px;
+  margin: 0;
+
+  color: var(--finity-text);
+
+  font-size: var(--finity-font-md);
+  font-weight: var(--finity-weight-medium);
+  line-height: var(--finity-line-normal);
+}
+
+.insight-detail-field dd svg {
+  flex-shrink: 0;
+
+  margin-top: 2px;
+
+  color: var(--finity-secondary-text);
+}
+
+.insight-detail-field dd span {
+  min-width: 0;
+
+  overflow-wrap: anywhere;
+}
+
+/* ============================================
+   14. MOVIMENTAÇÃO VINCULADA
+   ============================================ */
+
+.insight-related {
+  display: flex;
+  align-items: flex-start;
+
+  gap: 12px;
+  padding: 16px;
+
+  border: 1px solid var(--finity-border);
+  border-radius: var(--finity-radius-lg);
+
+  background: var(--finity-primary-soft);
+}
+
+.insight-related-icon {
+  display: grid;
+  place-items: center;
+
+  flex-shrink: 0;
+
+  width: 36px;
+  height: 36px;
+
+  border-radius: var(--finity-radius-md);
+
+  background: var(--finity-surface);
+  color: var(--finity-primary);
+}
+
+.insight-related-content {
+  min-width: 0;
+}
+
+.insight-related-content strong {
+  color: var(--finity-primary);
+
+  font-size: var(--finity-font-sm);
+  font-weight: var(--finity-weight-semibold);
+}
+
+.insight-related-content p {
+  margin: 5px 0 10px;
+
+  color: var(--finity-secondary-text);
+
+  font-size: var(--finity-font-xs);
+  line-height: var(--finity-line-normal);
+}
+
+.insight-related-link {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 6px;
+
+  color: var(--finity-primary);
+
+  font-size: var(--finity-font-sm);
+  font-weight: var(--finity-weight-semibold);
+
+  text-decoration: none;
+}
+
+.insight-related-link:hover {
+  text-decoration: underline;
+}
+
+.insight-related-link svg {
+  flex-shrink: 0;
+
+  transition: transform var(--finity-transition);
+}
+
+.insight-related-link:hover svg {
+  transform: translate(2px, -2px);
+}
+
+/* ============================================
+   15. CANCELAMENTO
+   ============================================ */
+
+.insight-cancellation {
+  border-color: var(--finity-error-border);
+}
+
+.insight-cancellation .insight-panel-icon {
+  background: var(--finity-error-soft);
+  color: var(--finity-error-text);
+}
+
+.insight-cancellation-reason {
+  display: flex;
+  flex-direction: column;
+
+  gap: 8px;
+  padding: 16px;
+
+  border-radius: var(--finity-radius-md);
+
+  background: var(--finity-error-soft);
+}
+
+.insight-cancellation-reason > span {
+  color: var(--finity-error-text);
+
+  font-size: var(--finity-font-xs);
+  font-weight: var(--finity-weight-semibold);
+}
+
+.insight-cancellation-reason p {
+  margin: 0;
+
+  color: var(--finity-error-text);
+
+  font-size: var(--finity-font-sm);
+  line-height: var(--finity-line-relaxed);
+
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* ============================================
+   16. TIMELINE DO HISTÓRICO
+   ============================================ */
+
+.insight-timeline {
+  display: flex;
+  flex-direction: column;
+
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+.insight-timeline-item {
+  --timeline-color: var(--finity-success-text);
+  --timeline-background: var(--finity-success-soft);
+
+  position: relative;
+
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+
+  align-items: start;
+
+  gap: 14px;
+
+  padding-bottom: 28px;
+}
+
+.insight-timeline-item.error {
+  --timeline-color: var(--finity-error-text);
+  --timeline-background: var(--finity-error-soft);
+}
+
+.insight-timeline-item:last-child {
+  padding-bottom: 0;
+}
+
+/* Linha de conexão entre eventos */
+
+.insight-timeline-item:not(:last-child)::before {
+  position: absolute;
+
+  top: 36px;
+  bottom: 0;
+  left: 17px;
+
+  width: 2px;
+
+  background: var(--finity-border);
+
+  content: "";
+}
+
+/* Marcador */
+
+.insight-timeline-marker {
+  position: relative;
+  z-index: 1;
+
+  display: grid;
+  place-items: center;
+
+  width: 36px;
+  height: 36px;
+
+  border-radius: var(--finity-radius-full);
+
+  background: var(--timeline-background);
+  color: var(--timeline-color);
+}
+
+/* Conteúdo */
+
+.insight-timeline-content {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+
+  gap: 6px;
+  padding-top: 3px;
+}
+
+.insight-timeline-content h3 {
+  margin: 0;
+
+  color: var(--finity-text);
+
+  font-size: var(--finity-font-sm);
+  font-weight: var(--finity-weight-semibold);
+  line-height: var(--finity-line-normal);
+}
+
+.insight-timeline-date,
+.insight-timeline-user {
+  color: var(--finity-secondary-text);
+
+  font-size: var(--finity-font-xs);
+  line-height: var(--finity-line-normal);
+}
+
+.insight-timeline-description {
+  margin: 5px 0 0;
+  padding: 10px 12px;
+
+  border-radius: var(--finity-radius-md);
+
+  background: var(--timeline-background);
+  color: var(--timeline-color);
+
+  font-size: var(--finity-font-xs);
+  line-height: var(--finity-line-relaxed);
+
+  overflow-wrap: anywhere;
+}
+
+/* ============================================
+   17. RODAPÉ DO HISTÓRICO
+   ============================================ */
+
+.insight-history-footer {
+  display: flex;
+  align-items: flex-start;
+
+  gap: 8px;
+  padding-top: 16px;
+
+  border-top: 1px solid var(--finity-divider);
+
+  color: var(--finity-secondary-text);
+
+  font-size: var(--finity-font-xs);
+  line-height: var(--finity-line-normal);
+}
+
+.insight-history-footer svg {
+  flex-shrink: 0;
+
+  margin-top: 2px;
+}
+
+/* ============================================
+   18. AVISO DE DADOS PARCIAIS
+   ============================================ */
+
+.insight-partial-notice {
+  display: flex;
+  align-items: flex-start;
+
+  gap: 10px;
+  padding: 14px 16px;
+
+  border: 1px solid var(--finity-info-border);
+  border-radius: var(--finity-radius-lg);
+
+  background: var(--finity-info-soft);
+  color: var(--finity-info-text);
+}
+
+.insight-partial-notice svg {
+  flex-shrink: 0;
+}
+
+.insight-partial-notice p {
+  margin: 0;
+
+  font-size: var(--finity-font-sm);
+  line-height: var(--finity-line-normal);
+}
+
+/* ============================================
+   19. RODAPÉ DA PÁGINA
+   ============================================ */
+
+.insight-page-footer {
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+
+  color: var(--finity-secondary-text);
+
+  font-size: var(--finity-font-xs);
+}
+
+.insight-footer-dot {
+  width: 6px;
+  height: 6px;
+
+  border-radius: var(--finity-radius-full);
+
+  background: var(--finity-primary);
+}
+
+/* ============================================
+   20. SKELETON
+   ============================================ */
+
+.insight-loading {
+  display: flex;
+  flex-direction: column;
+
+  gap: var(--finity-space-6);
+}
+
+.insight-skeleton-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  min-height: 264px;
+
+  gap: 18px;
+  padding: 28px 32px;
+
+  border: 1px solid var(--finity-border);
+  border-radius: var(--finity-radius-2xl);
+
+  background: var(--finity-surface);
+}
+
+.insight-skeleton-field {
+  display: flex;
+  flex-direction: column;
+
+  gap: 10px;
+}
+
+.insight-skeleton-event {
+  display: flex;
+  align-items: flex-start;
+
+  gap: 14px;
+}
+
+.insight-skeleton-event > div {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+
+  min-width: 0;
+
+  gap: 10px;
+}
+
+/* ============================================
+   21. RESPONSIVIDADE — DESKTOP COMPACTO
+   ============================================ */
+
+@media (max-width: 1280px) {
+  .financial-insight-page {
+    --insight-panel-padding: 20px;
+  }
+
+  .insight-layout {
+    grid-template-columns:
+      minmax(0, 1.5fr)
+      minmax(280px, 1fr);
+
+    gap: 20px;
+  }
+
+  .insight-hero {
+    padding: 26px;
+  }
+
+  .insight-hero-body {
+    gap: 24px;
+  }
+
+  .insight-hero-details {
+    padding-left: 24px;
+  }
+
+  .insight-panel-heading {
+    gap: 10px;
+  }
+}
+
+/* ============================================
+   22. RESPONSIVIDADE — TABLET
+   ============================================ */
+
+@media (max-width: 1000px) {
+  .insight-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .insight-hero-body {
+    grid-template-columns:
+      minmax(0, 1.2fr)
+      minmax(0, 1fr);
+  }
+
+  .insight-amount strong {
+    font-size: 36px;
+  }
+
+  .insight-amount-sign {
+    font-size: 26px;
+  }
+
+  .insight-symbol {
+    width: 220px;
+    height: 220px;
+  }
+}
+
+/* ============================================
+   23. RESPONSIVIDADE — MOBILE
+   ============================================ */
+
+@media (max-width: 700px) {
+  .financial-insight-page {
+    --insight-panel-padding: 18px;
+
+    gap: 18px;
+  }
+
+  .insight-heading {
+    align-items: flex-start;
+  }
+
+  .insight-heading h1 {
+    font-size: var(--finity-font-2xl);
+  }
+
+  .insight-print-button {
+    width: 40px;
+    min-height: 40px;
+
+    padding: 0;
+  }
+
+  /* Mantém o texto disponível para leitores de tela */
+
+  .insight-print-button span {
+    position: absolute;
+
+    width: 1px;
+    height: 1px;
+
+    overflow: hidden;
+
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .insight-hero {
+    padding: 22px;
+  }
+
+  .insight-hero-body {
+    grid-template-columns: minmax(0, 1fr);
+
+    gap: 24px;
+  }
+
+  .insight-hero-details {
+    display: grid;
+
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: 16px;
+
+    padding: 20px 0 0;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
+    border-left: 0;
+  }
+
+  .insight-hero-field dd {
+    font-size: var(--finity-font-md);
+  }
+
+  .insight-symbol {
+    right: -24px;
+    bottom: -28px;
+
+    width: 200px;
+    height: 200px;
+  }
+
+  .insight-brand-header {
+    margin-bottom: 24px;
+  }
+
+  .insight-main,
+  .insight-aside {
+    gap: 18px;
+  }
+}
+
+@media (max-width: 420px) {
+  .financial-insight-page {
+    --insight-panel-padding: 16px;
+  }
+
+  .insight-hero {
+    padding: 18px;
+  }
+
+  .insight-amount strong {
+    font-size: 29px;
+  }
+
+  .insight-amount-sign {
+    font-size: 22px;
+  }
+
+  .insight-detail-grid,
+  .insight-hero-details {
+    grid-template-columns: minmax(0, 1fr);
+
+    gap: 18px;
+  }
+
+  .insight-panel-heading h2 {
+    font-size: var(--finity-font-md);
+  }
+
+  .insight-panel-icon {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+/* ============================================
+   24. ACESSIBILIDADE
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .financial-insight-page *,
+  .financial-insight-page *::before,
+  .financial-insight-page *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .insight-hero:hover .insight-symbol,
+  .insight-print-button:hover,
+  .insight-print-button:active,
+  .insight-related-link:hover svg {
+    transform: none;
+  }
+}
+
+/* ============================================
+   25. ESTILIZAÇÃO PARA IMPRESSÃO
+   ============================================ */
+
+@media print {
+  @page {
+    margin: 15mm;
+  }
+
+  body:has(.financial-insight-page) {
+    background: #ffffff !important;
+  }
+
+  body:has(.financial-insight-page) * {
+    visibility: hidden;
+  }
+
+  .financial-insight-page,
+  .financial-insight-page * {
+    visibility: visible !important;
+  }
+
+  .financial-insight-page {
+    position: absolute;
+    inset: 0 auto auto 0;
+
+    width: 100%;
+    max-width: none;
+
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+
+    color: #252238;
+  }
+
+  .financial-insight-page *,
+  .financial-insight-page *::before,
+  .financial-insight-page *::after {
+    animation: none !important;
+    transition: none !important;
+    box-shadow: none !important;
+  }
+
+  .insight-print-button,
+  .insight-decoration,
+  .insight-page-footer {
+    display: none !important;
+  }
+
+  .insight-heading h1 {
+    color: #252238 !important;
+
+    font-size: 24px;
+  }
+
+  .insight-heading p,
+  .insight-reference {
+    color: #514d65 !important;
+  }
+
+  .insight-hero {
+    --insight-white: #252238;
+    --insight-muted: #625d78;
+    --insight-type-color: #252238;
+
+    padding: 20px;
+
+    border: 1px solid #d5d2df;
+
+    background: #ffffff !important;
+
+    break-inside: avoid;
+  }
+
+  .insight-brand span,
+  .insight-edition {
+    color: #4930c8 !important;
+  }
+
+  .insight-hero-body {
+    grid-template-columns:
+      minmax(0, 1.2fr)
+      minmax(0, 1fr);
+  }
+
+  .insight-hero-details {
+    border-color: #e5e1ef;
+  }
+
+  .insight-amount strong {
+    font-size: 32px;
+  }
+
+  .insight-status.complete {
+    border-color: #cce8d6;
+
+    background: #e8f7ee !important;
+    color: #16743f !important;
+  }
+
+  .insight-status.cancelled {
+    border-color: #d5d2df;
+
+    background: #eeedf3 !important;
+    color: #514d65 !important;
+  }
+
+  .insight-reversal-badge {
+    border-color: #e5e1ef;
+
+    color: #4930c8 !important;
+  }
+
+  .insight-layout {
+    grid-template-columns: minmax(0, 1fr);
+
+    gap: 16px;
+  }
+
+  .insight-main,
+  .insight-aside {
+    gap: 16px;
+  }
+
+  .insight-panel {
+    gap: 18px;
+    padding: 18px;
+
+    border: 1px solid #d5d2df;
+
+    background: #ffffff !important;
+
+    break-inside: avoid;
+  }
+
+  .insight-panel-heading h2,
+  .insight-detail-field dd,
+  .insight-description p,
+  .insight-timeline-content h3 {
+    color: #252238 !important;
+  }
+
+  .insight-panel-heading p,
+  .insight-detail-field dt,
+  .insight-description > span,
+  .insight-timeline-date,
+  .insight-timeline-user,
+  .insight-history-footer {
+    color: #625d78 !important;
+  }
+
+  .insight-description {
+    border-color: #e5e1ef;
+
+    background: #f7f6fc !important;
+  }
+
+  .insight-detail-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .insight-timeline-item {
+    break-inside: avoid;
+  }
+
+  .insight-related-link {
+    color: #4930c8 !important;
+  }
+}

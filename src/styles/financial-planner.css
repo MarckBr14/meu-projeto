@@ -1,0 +1,1695 @@
+/* ============================================
+   FINITY PLANNER
+   Planejamento de compromissos financeiros
+   ============================================ */
+
+.financial-planner-page {
+  --planner-padding: 26px;
+  --planner-gap: 24px;
+  --planner-gradient-start: #4930c8;
+  --planner-gradient-end: #2d207d;
+  --planner-on-gradient: #ffffff;
+  --planner-muted-gradient: #ded5ff;
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--planner-gap);
+
+  width: 100%;
+  max-width: 1280px;
+  min-width: 0;
+
+  margin: 0 auto;
+
+  container-name: planner;
+  container-type: inline-size;
+}
+
+/* ============================================
+   CABEÇALHO DA PÁGINA
+   ============================================ */
+
+.financial-planner-page .planner-page-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.financial-planner-page .planner-page-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+
+  color: var(--finity-primary);
+
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+}
+
+.financial-planner-page .planner-page-heading h1 {
+  margin: 0;
+
+  color: var(--finity-text);
+
+  font-size: clamp(25px, 2.5vw, 32px);
+  font-weight: 700;
+  letter-spacing: -1.1px;
+  line-height: 1.25;
+}
+
+.financial-planner-page .planner-page-heading p {
+  margin: 0;
+
+  color: var(--finity-secondary-text);
+
+  font-size: var(--finity-font-sm);
+  line-height: 1.6;
+}
+
+/* ============================================
+   LAYOUT PRINCIPAL
+   ============================================ */
+
+.financial-planner-page .planner-layout {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1.6fr)
+    minmax(310px, 1fr);
+
+  align-items: start;
+  gap: var(--planner-gap);
+
+  min-width: 0;
+}
+
+.financial-planner-page .planner-aside {
+  position: sticky;
+  top: 88px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  min-width: 0;
+}
+
+/* ============================================
+   CARD DO FORMULÁRIO
+   ============================================ */
+
+.financial-planner-page .planner-form-card {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+
+  border: 1px solid var(--finity-border);
+  border-radius: var(--finity-radius-xl);
+
+  background: var(--finity-surface);
+
+  box-shadow: var(--finity-shadow-xs);
+}
+
+/* ============================================
+   SEÇÕES DO FORMULÁRIO
+   ============================================ */
+
+.financial-planner-page .planner-form-section {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+
+  min-width: 0;
+
+  padding: var(--planner-padding);
+}
+
+.financial-planner-page
+  .planner-form-section
+  + .planner-form-section {
+  border-top: 1px solid var(--finity-divider);
+}
+
+.financial-planner-page .planner-form-section-heading {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.financial-planner-page .planner-section-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  width: 42px;
+  height: 42px;
+
+  border: 1px solid transparent;
+  border-radius: var(--finity-radius-lg);
+
+  background: var(--finity-primary-soft);
+  color: var(--finity-primary);
+
+  font-size: var(--finity-font-md);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+
+  transition:
+    background var(--finity-transition-slow),
+    color var(--finity-transition-slow),
+    border-color var(--finity-transition-slow);
+}
+
+.financial-planner-page .planner-section-number.is-complete {
+  border-color: var(--finity-success-border);
+
+  background: var(--finity-success-soft);
+  color: var(--finity-success);
+}
+
+.financial-planner-page .planner-section-number.is-complete svg {
+  animation: planner-check-enter 250ms ease-out both;
+}
+
+@keyframes planner-check-enter {
+  from {
+    opacity: 0;
+    transform: scale(0.65);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.financial-planner-page .planner-section-heading-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  min-width: 0;
+}
+
+.financial-planner-page .planner-section-heading-text h2 {
+  margin: 0;
+
+  color: var(--finity-text);
+
+  font-size: var(--finity-font-lg);
+  font-weight: 700;
+  letter-spacing: -0.3px;
+}
+
+.financial-planner-page .planner-section-heading-text p {
+  margin: 0;
+
+  color: var(--finity-secondary-text);
+
+  font-size: var(--finity-font-xs);
+  line-height: 1.5;
+}
+
+/* ============================================
+   ORGANIZAÇÃO DOS CAMPOS
+   ============================================ */
+
+.financial-planner-page .planner-section-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.financial-planner-page .planner-fields-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+
+  align-items: start;
+}
+
+.financial-planner-page .planner-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  min-width: 0;
+}
+
+.financial-planner-page .planner-field > label,
+.financial-planner-page .planner-amount-heading label {
+  color: var(--finity-text);
+
+  font-size: var(--finity-font-sm);
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.financial-planner-page .planner-field label b,
+.financial-planner-page .planner-amount-heading b,
+.financial-planner-page .planner-required-note b {
+  color: var(--finity-error);
+}
+
+/* ============================================
+   INPUTS E TEXTAREA
+   ============================================ */
+
+.financial-planner-page .planner-description-input,
+.financial-planner-page .planner-date-input {
+  display: block;
+
+  width: 100%;
+  min-width: 0;
+
+  border: 1px solid var(--finity-border);
+  border-radius: var(--finity-radius-md);
+
+  background: var(--finity-surface);
+  color: var(--finity-text);
+
+  font-family: inherit;
+  font-size: var(--finity-font-sm);
+
+  transition:
+    border-color var(--finity-transition),
+    background var(--finity-transition),
+    box-shadow var(--finity-transition);
+}
+
+.financial-planner-page .planner-description-input {
+  min-height: 78px;
+
+  padding: 13px 14px;
+
+  line-height: 1.7;
+
+  resize: vertical;
+}
+
+.financial-planner-page .planner-date-input {
+  min-height: 46px;
+
+  padding: 0 13px;
+
+  font-variant-numeric: tabular-nums;
+}
+
+.financial-planner-page .planner-description-input::placeholder {
+  color: var(--finity-placeholder);
+}
+
+.financial-planner-page .planner-description-input:hover:not(:disabled),
+.financial-planner-page .planner-date-input:hover:not(:disabled) {
+  border-color: var(--finity-border-hover);
+}
+
+.financial-planner-page .planner-description-input:focus,
+.financial-planner-page .planner-date-input:focus {
+  border-color: var(--finity-primary);
+  outline: none;
+
+  box-shadow: 0 0 0 3px var(--finity-focus-ring);
+}
+
+.financial-planner-page .planner-date-input::-webkit-calendar-picker-indicator {
+  opacity: 0.6;
+
+  cursor: pointer;
+}
+
+.financial-planner-page .planner-description-input:disabled,
+.financial-planner-page .planner-date-input:disabled {
+  background: var(--finity-surface-disabled);
+
+  cursor: not-allowed;
+}
+
+/* ============================================
+   INFORMAÇÕES AUXILIARES
+   ============================================ */
+
+.financial-planner-page .planner-field-meta {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.financial-planner-page .planner-field-meta small,
+.financial-planner-page .planner-field-hint {
+  color: var(--finity-secondary-text);
+
+  font-size: var(--finity-font-xs);
+  line-height: 1.5;
+}
+
+.financial-planner-page .planner-character-count {
+  flex-shrink: 0;
+
+  font-variant-numeric: tabular-nums;
+}
+
+.financial-planner-page .planner-section-hint {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+
+  color: var(--finity-secondary-text);
+
+  font-size: var(--finity-font-xs);
+  line-height: 1.6;
+}
+
+.financial-planner-page .planner-section-hint svg {
+  flex-shrink: 0;
+
+  margin-top: 2px;
+
+  color: var(--finity-primary);
+}
+
+/* ============================================
+   CAMPO DE VALOR
+   ============================================ */
+
+.financial-planner-page .planner-amount-panel {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+  min-width: 0;
+
+  padding: 18px 20px;
+
+  overflow: hidden;
+
+  border: 1px solid var(--finity-border);
+  border-radius: var(--finity-radius-lg);
+
+  background:
+    linear-gradient(
+      110deg,
+      var(--finity-primary-soft),
+      var(--finity-background)
+    );
+
+  transition:
+    border-color var(--finity-transition),
+    box-shadow var(--finity-transition);
+}
+
+.financial-planner-page .planner-amount-panel:focus-within {
+  border-color: var(--finity-primary);
+
+  box-shadow: 0 0 0 3px var(--finity-focus-ring);
+}
+
+.financial-planner-page .planner-amount-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.financial-planner-page .planner-amount-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  width: 36px;
+  height: 36px;
+
+  border: 1px solid var(--finity-border);
+  border-radius: var(--finity-radius-md);
+
+  background: var(--finity-surface);
+  color: var(--finity-primary);
+}
+
+.financial-planner-page .planner-amount-control {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+
+  width: fit-content;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.financial-planner-page .planner-currency-symbol {
+  flex-shrink: 0;
+
+  color: var(--finity-primary);
+
+  font-size: 21px;
+  font-weight: 600;
+}
+
+.financial-planner-page .planner-amount-input {
+  max-width: 100%;
+  min-width: 0;
+
+  padding: 0;
+
+  border: none;
+  outline: none;
+
+  background: transparent;
+  color: var(--finity-primary);
+
+  font-family: inherit;
+  font-size: clamp(30px, 3vw, 40px);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+
+  letter-spacing: -1.6px;
+  line-height: 1.2;
+  text-align: left;
+}
+
+.financial-planner-page .planner-amount-input:focus-visible {
+  outline: none;
+}
+
+.financial-planner-page .planner-amount-input:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.financial-planner-page .planner-amount-hint {
+  color: var(--finity-secondary-text);
+
+  font-size: var(--finity-font-xs);
+  line-height: 1.5;
+}
+
+/* ============================================
+   SELECT PERSONALIZADO
+   ============================================ */
+
+.financial-planner-page .planner-field .finity-select {
+  width: 100%;
+  min-width: 0;
+}
+
+.financial-planner-page .planner-field .finity-select-trigger {
+  min-height: 46px;
+}
+
+.financial-planner-page .planner-field .finity-select-label {
+  color: var(--finity-text);
+
+  font-size: var(--finity-font-sm);
+  font-weight: 600;
+}
+
+/* Mantém o menu acima das próximas seções. */
+
+.financial-planner-page .planner-form-section:has(.finity-select.is-open) {
+  position: relative;
+  z-index: 5;
+}
+
+/* ============================================
+   ESTADOS DE ERRO
+   ============================================ */
+
+.financial-planner-page .planner-description-input.has-error,
+.financial-planner-page .planner-date-input.has-error,
+.financial-planner-page .planner-amount-panel.has-error {
+  border-color: var(--finity-error);
+}
+
+.financial-planner-page .planner-field-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+
+  color: var(--finity-error-text);
+
+  font-size: var(--finity-font-xs);
+  line-height: 1.5;
+
+  animation: planner-message-enter 180ms ease-out both;
+}
+
+.financial-planner-page .planner-field-error svg {
+  flex-shrink: 0;
+
+  margin-top: 2px;
+}
+
+@keyframes planner-message-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============================================
+   AÇÕES DO FORMULÁRIO
+   ============================================ */
+
+.financial-planner-page .planner-form-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+
+  padding: 20px var(--planner-padding);
+
+  border-top: 1px solid var(--finity-divider);
+  border-radius:
+    0 0
+    var(--finity-radius-xl)
+    var(--finity-radius-xl);
+
+  background: var(--finity-background);
+}
+
+.financial-planner-page .planner-required-note {
+  color: var(--finity-secondary-text);
+
+  font-size: var(--finity-font-xs);
+}
+
+.financial-planner-page .planner-action-buttons {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.financial-planner-page .planner-cancel-button,
+.financial-planner-page .planner-save-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  min-height: 44px;
+
+  padding: 0 17px;
+
+  border: 1px solid transparent;
+  border-radius: var(--finity-radius-lg);
+
+  font-family: inherit;
+  font-size: var(--finity-font-sm);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+
+  cursor: pointer;
+
+  transition:
+    background var(--finity-transition),
+    color var(--finity-transition),
+    border-color var(--finity-transition),
+    transform var(--finity-transition),
+    box-shadow var(--finity-transition);
+}
+
+.financial-planner-page .planner-cancel-button {
+  border-color: var(--finity-border);
+
+  background: var(--finity-surface);
+  color: var(--finity-secondary-text);
+}
+
+.financial-planner-page .planner-cancel-button:hover:not(.is-disabled) {
+  border-color: var(--finity-border-hover);
+
+  color: var(--finity-text);
+}
+
+.financial-planner-page .planner-save-button {
+  background: var(--finity-primary);
+  color: var(--finity-on-primary);
+
+  box-shadow: var(--finity-shadow-xs);
+}
+
+.financial-planner-page .planner-save-button:hover:not(:disabled) {
+  background: var(--finity-primary-hover);
+
+  box-shadow: var(--finity-shadow-sm);
+
+  transform: translateY(-2px);
+}
+
+.financial-planner-page .planner-save-button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.financial-planner-page .planner-save-arrow {
+  margin-left: 4px;
+
+  transition: transform var(--finity-transition);
+}
+
+.financial-planner-page
+  .planner-save-button:hover:not(:disabled)
+  .planner-save-arrow {
+  transform: translateX(3px);
+}
+
+.financial-planner-page .planner-save-button:disabled,
+.financial-planner-page .planner-cancel-button.is-disabled {
+  opacity: 0.65;
+
+  cursor: not-allowed;
+}
+
+/* ============================================
+   PLANNER — CARTÃO DE PRÉVIA
+   ============================================ */
+
+.financial-planner-page .planner-preview-card {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+
+  overflow: hidden;
+
+  border: 1px solid var(--finity-border);
+  border-radius: var(--finity-radius-2xl);
+
+  background: var(--finity-surface);
+
+  box-shadow: var(--finity-shadow-sm);
+}
+
+/* ============================================
+   CABEÇALHO ROXO DO PLANNER
+   ============================================ */
+
+.financial-planner-page .planner-preview-header {
+  position: relative;
+  isolation: isolate;
+
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+
+  min-width: 0;
+
+  padding: 24px;
+
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      ellipse at 100% 0%,
+      rgba(255, 255, 255, 0.13),
+      transparent 60%
+    ),
+    linear-gradient(
+      135deg,
+      var(--planner-gradient-start),
+      var(--planner-gradient-end)
+    );
+
+  color: var(--planner-on-gradient);
+}
+
+/* ============================================
+   DECORAÇÃO DA MARCA
+   ============================================ */
+
+.financial-planner-page .planner-decoration {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+
+  overflow: hidden;
+
+  color: rgba(255, 255, 255, 0.13);
+
+  pointer-events: none;
+}
+
+.financial-planner-page .planner-decoration-ring {
+  position: absolute;
+
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 50%;
+}
+
+.financial-planner-page .planner-decoration-ring.ring-one {
+  top: -100px;
+  right: -95px;
+
+  width: 250px;
+  height: 250px;
+}
+
+.financial-planner-page .planner-decoration-ring.ring-two {
+  top: -135px;
+  right: -125px;
+
+  width: 320px;
+  height: 320px;
+}
+
+.financial-planner-page .planner-decoration svg {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+
+  width: 65%;
+  height: 100%;
+}
+
+/* ============================================
+   MARCA DO CARTÃO
+   ============================================ */
+
+.financial-planner-page .planner-preview-brand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.financial-planner-page .planner-brand-name {
+  color: var(--planner-on-gradient);
+
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -1.5px;
+  line-height: 1;
+}
+
+.financial-planner-page .planner-brand-label {
+  padding: 6px 10px;
+
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: var(--finity-radius-sm);
+
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--planner-muted-gradient);
+
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.8px;
+}
+
+/* ============================================
+   INFORMAÇÕES FINANCEIRAS DA PRÉVIA
+   ============================================ */
+
+.financial-planner-page .planner-preview-financial {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+
+  min-width: 0;
+}
+
+.financial-planner-page .planner-preview-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  color: var(--planner-muted-gradient);
+
+  font-size: var(--finity-font-xs);
+  font-weight: 500;
+}
+
+.financial-planner-page .planner-preview-amount {
+  display: block;
+
+  color: var(--planner-on-gradient);
+
+  font-size: clamp(27px, 3vw, 38px);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+
+  letter-spacing: -1.4px;
+  line-height: 1.2;
+
+  overflow-wrap: anywhere;
+}
+
+.financial-planner-page .planner-preview-description {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+
+  min-height: 20px;
+
+  margin: 0;
+
+  overflow: hidden;
+
+  color: var(--planner-muted-gradient);
+
+  font-size: var(--finity-font-sm);
+  line-height: 1.6;
+
+  overflow-wrap: anywhere;
+}
+
+/* ============================================
+   CORPO DO CARTÃO
+   ============================================ */
+
+.financial-planner-page .planner-preview-body {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+
+  padding: 24px;
+}
+
+.financial-planner-page .planner-section-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  color: var(--finity-secondary-text);
+
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+/* ============================================
+   SEÇÃO DE VENCIMENTO
+   ============================================ */
+
+.financial-planner-page .planner-due-section {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.financial-planner-page .planner-due-content {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* ============================================
+   CALENDÁRIO PERSONALIZADO
+   ============================================ */
+
+.financial-planner-page .planner-calendar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  width: 76px;
+  min-height: 91px;
+
+  overflow: hidden;
+
+  border: 1px solid var(--finity-border);
+  border-radius: var(--finity-radius-lg);
+
+  background: var(--finity-primary-soft);
+  color: var(--finity-primary);
+
+  box-shadow: var(--finity-shadow-xs);
+}
+
+.financial-planner-page .planner-calendar-month {
+  width: 100%;
+
+  padding: 6px 4px;
+
+  background: var(--finity-primary);
+  color: var(--finity-on-primary);
+
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-align: center;
+}
+
+.financial-planner-page .planner-calendar-day {
+  margin-top: 6px;
+
+  font-size: 32px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+
+  letter-spacing: -1px;
+  line-height: 1.15;
+}
+
+.financial-planner-page .planner-calendar-year {
+  margin: 3px 0 8px;
+
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.financial-planner-page .planner-calendar.is-empty {
+  gap: 8px;
+
+  border-style: dashed;
+
+  background: var(--finity-background);
+  color: var(--finity-secondary-text);
+}
+
+.financial-planner-page .planner-calendar.is-empty span {
+  font-size: 10px;
+  font-weight: 500;
+}
+
+/* ============================================
+   STATUS DO VENCIMENTO
+   ============================================ */
+
+.financial-planner-page .planner-due-information {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  min-width: 0;
+}
+
+.financial-planner-page .planner-due-information strong {
+  color: var(--finity-text);
+
+  font-size: var(--finity-font-lg);
+  font-weight: 700;
+  letter-spacing: -0.4px;
+  line-height: 1.4;
+
+  overflow-wrap: anywhere;
+
+  transition: color var(--finity-transition);
+}
+
+.financial-planner-page .planner-due-information p {
+  margin: 0;
+
+  color: var(--finity-secondary-text);
+
+  font-size: var(--finity-font-xs);
+  line-height: 1.6;
+}
+
+.financial-planner-page .planner-due-information.upcoming strong {
+  color: var(--finity-primary);
+}
+
+.financial-planner-page .planner-due-information.warning strong {
+  color: var(--finity-warning-text);
+}
+
+.financial-planner-page .planner-due-information.overdue strong {
+  color: var(--finity-error-text);
+}
+
+.financial-planner-page .planner-due-information.neutral strong {
+  font-size: var(--finity-font-md);
+}
+
+.financial-planner-page .planner-due-information.upcoming p,
+.financial-planner-page .planner-due-information.warning p,
+.financial-planner-page .planner-due-information.overdue p {
+  text-transform: capitalize;
+}
+
+/* ============================================
+   LINHA DO TEMPO FINANCEIRA
+   ============================================ */
+
+.financial-planner-page .planner-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+
+  padding: 16px;
+
+  border: 1px solid var(--finity-border);
+  border-radius: var(--finity-radius-lg);
+
+  background: var(--finity-background);
+}
+
+.financial-planner-page .planner-timeline-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.financial-planner-page .planner-timeline-heading > span:first-child {
+  color: var(--finity-secondary-text);
+
+  font-size: var(--finity-font-xs);
+  font-weight: 500;
+}
+
+.financial-planner-page .planner-term-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+
+  padding: 5px 8px;
+
+  border-radius: var(--finity-radius-full);
+
+  background: var(--finity-surface);
+  color: var(--finity-secondary-text);
+
+  font-size: 10px;
+  font-weight: 600;
+
+  transition:
+    color var(--finity-transition),
+    background var(--finity-transition);
+}
+
+.financial-planner-page .planner-term-label svg {
+  flex-shrink: 0;
+}
+
+.financial-planner-page .planner-timeline.is-complete .planner-term-label {
+  background: var(--finity-primary-soft);
+  color: var(--finity-primary);
+}
+
+.financial-planner-page .planner-timeline.is-invalid .planner-term-label {
+  background: var(--finity-error-soft);
+  color: var(--finity-error-text);
+}
+
+/* ============================================
+   TRILHA E MARCADORES
+   ============================================ */
+
+.financial-planner-page .planner-timeline-track {
+  display: flex;
+  align-items: center;
+
+  padding: 3px 4px;
+}
+
+.financial-planner-page .planner-timeline-point {
+  position: relative;
+  z-index: 1;
+
+  flex-shrink: 0;
+
+  width: 13px;
+  height: 13px;
+
+  border: 2px solid var(--finity-border-hover);
+  border-radius: 50%;
+
+  background: var(--finity-surface);
+
+  transition:
+    background var(--finity-transition-slow),
+    border-color var(--finity-transition-slow),
+    box-shadow var(--finity-transition-slow);
+}
+
+.financial-planner-page .planner-timeline-point.is-active {
+  border-color: var(--finity-primary);
+
+  background: var(--finity-primary);
+
+  box-shadow: 0 0 0 4px var(--finity-primary-soft);
+}
+
+.financial-planner-page .planner-timeline-point:last-child.is-active {
+  background: var(--finity-surface);
+}
+
+.financial-planner-page .planner-timeline-line {
+  flex: 1;
+
+  height: 2px;
+
+  background-image:
+    linear-gradient(
+      to right,
+      var(--finity-border-hover) 50%,
+      transparent 50%
+    );
+
+  background-size: 9px 2px;
+}
+
+.financial-planner-page .planner-timeline.is-complete .planner-timeline-line {
+  background-image:
+    linear-gradient(
+      to right,
+      var(--finity-primary) 50%,
+      transparent 50%
+    );
+
+  animation: planner-timeline-enter 500ms ease-out both;
+
+  transform-origin: left center;
+}
+
+.financial-planner-page .planner-timeline.is-invalid .planner-timeline-line {
+  background-image:
+    linear-gradient(
+      to right,
+      var(--finity-error) 50%,
+      transparent 50%
+    );
+}
+
+@keyframes planner-timeline-enter {
+  from {
+    opacity: 0.4;
+    transform: scaleX(0);
+  }
+
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+/* ============================================
+   DATAS DA LINHA DO TEMPO
+   ============================================ */
+
+.financial-planner-page .planner-timeline-dates {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.financial-planner-page .planner-timeline-date {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+
+  min-width: 0;
+}
+
+.financial-planner-page .planner-timeline-date:last-child {
+  text-align: right;
+}
+
+.financial-planner-page .planner-timeline-date small {
+  color: var(--finity-secondary-text);
+
+  font-size: 11px;
+}
+
+.financial-planner-page .planner-timeline-date strong {
+  color: var(--finity-text);
+
+  font-size: var(--finity-font-xs);
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+/* ============================================
+   CLASSIFICAÇÃO FINANCEIRA
+   ============================================ */
+
+.financial-planner-page .planner-classification {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+  padding-top: 20px;
+
+  border-top: 1px solid var(--finity-divider);
+}
+
+.financial-planner-page .planner-details {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+  margin: 0;
+}
+
+.financial-planner-page .planner-detail {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+
+  min-width: 0;
+}
+
+.financial-planner-page .planner-detail-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  width: 36px;
+  height: 36px;
+
+  border-radius: var(--finity-radius-md);
+
+  background: var(--finity-primary-soft);
+  color: var(--finity-primary);
+}
+
+.financial-planner-page .planner-detail-content {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  min-width: 0;
+}
+
+.financial-planner-page .planner-detail dt {
+  color: var(--finity-secondary-text);
+
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.financial-planner-page .planner-detail dd {
+  margin: 0;
+
+  color: var(--finity-text);
+
+  font-size: var(--finity-font-sm);
+  font-weight: 600;
+  line-height: 1.5;
+
+  overflow-wrap: anywhere;
+}
+
+.financial-planner-page .planner-detail dd.is-empty {
+  color: var(--finity-secondary-text);
+
+  font-weight: 400;
+}
+
+/* ============================================
+   RODAPÉ DO CARTÃO
+   ============================================ */
+
+.financial-planner-page .planner-preview-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  padding: 13px 18px;
+
+  border-top: 1px solid var(--finity-divider);
+
+  background: var(--finity-background);
+  color: var(--finity-secondary-text);
+
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.financial-planner-page .planner-preview-live-dot {
+  flex-shrink: 0;
+
+  width: 7px;
+  height: 7px;
+
+  border-radius: 50%;
+
+  background: var(--finity-success);
+
+  box-shadow: 0 0 0 3px var(--finity-success-soft);
+}
+
+/* ============================================
+   PROGRESSO DO FORMULÁRIO
+   Reaproveitamento do FormProgress
+   ============================================ */
+
+.financial-planner-page .flow-progress-card {
+  width: 100%;
+  min-width: 0;
+
+  border: 1px solid var(--finity-border);
+  border-radius: var(--finity-radius-xl);
+
+  background: var(--finity-surface);
+
+  box-shadow: var(--finity-shadow-xs);
+}
+
+/* ============================================
+   AVISO INFORMATIVO
+   ============================================ */
+
+.financial-planner-page .planner-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+
+  padding: 16px;
+
+  border: 1px solid var(--finity-border);
+  border-radius: var(--finity-radius-lg);
+
+  background: var(--finity-surface);
+}
+
+.financial-planner-page .planner-notice-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  width: 34px;
+  height: 34px;
+
+  border-radius: var(--finity-radius-md);
+
+  background: var(--finity-primary-soft);
+  color: var(--finity-primary);
+}
+
+.financial-planner-page .planner-notice-content {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+
+  min-width: 0;
+}
+
+.financial-planner-page .planner-notice-content h3 {
+  margin: 0;
+
+  color: var(--finity-text);
+
+  font-size: var(--finity-font-sm);
+  font-weight: 600;
+}
+
+.financial-planner-page .planner-notice-content p {
+  margin: 0;
+
+  color: var(--finity-secondary-text);
+
+  font-size: var(--finity-font-xs);
+  line-height: 1.7;
+}
+
+/* ============================================
+   FEEDBACK DE SUCESSO E ERRO
+   ============================================ */
+
+.financial-planner-page .planner-feedback {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+
+  margin:
+    var(--planner-padding)
+    var(--planner-padding)
+    0;
+
+  padding: 13px 15px;
+
+  border: 1px solid transparent;
+  border-radius: var(--finity-radius-lg);
+
+  animation: planner-message-enter 200ms ease-out both;
+}
+
+.financial-planner-page .planner-feedback svg {
+  flex-shrink: 0;
+
+  margin-top: 1px;
+}
+
+.financial-planner-page .planner-feedback p {
+  margin: 0;
+
+  font-size: var(--finity-font-sm);
+  line-height: 1.6;
+}
+
+.financial-planner-page .planner-feedback.is-success {
+  border-color: var(--finity-success-border);
+
+  background: var(--finity-success-soft);
+  color: var(--finity-success-text);
+}
+
+.financial-planner-page .planner-feedback.is-error {
+  border-color: var(--finity-error-border);
+
+  background: var(--finity-error-soft);
+  color: var(--finity-error-text);
+}
+
+/* ============================================
+   ESTADO DE ERRO DA PÁGINA
+   ============================================ */
+
+.financial-planner-page .planner-error-state {
+  align-items: flex-start;
+  gap: 20px;
+
+  padding: var(--planner-padding);
+}
+
+/* ============================================
+   SKELETON
+   ============================================ */
+
+.financial-planner-page .planner-skeleton-text {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+
+  flex: 1;
+
+  min-width: 0;
+}
+
+/* ============================================
+   RESPONSIVIDADE
+   ============================================ */
+
+@container planner (max-width: 1100px) {
+  .financial-planner-page .planner-layout {
+    grid-template-columns:
+      minmax(0, 1.4fr)
+      minmax(300px, 1fr);
+
+    gap: 18px;
+  }
+
+  .financial-planner-page .planner-form-section {
+    padding: 22px;
+  }
+
+  .financial-planner-page .planner-preview-header,
+  .financial-planner-page .planner-preview-body {
+    padding: 20px;
+  }
+
+  .financial-planner-page .planner-form-actions {
+    flex-wrap: wrap;
+
+    padding: 18px 22px;
+  }
+
+  .financial-planner-page .planner-action-buttons {
+    margin-left: auto;
+  }
+}
+
+@container planner (max-width: 850px) {
+  .financial-planner-page .planner-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .financial-planner-page .planner-aside {
+    position: static;
+
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    align-items: start;
+  }
+
+  .financial-planner-page .planner-preview-card {
+    grid-row: span 2;
+  }
+}
+
+@container planner (max-width: 600px) {
+  .financial-planner-page .planner-fields-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .financial-planner-page .planner-aside {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .financial-planner-page .planner-aside > * {
+    width: 100%;
+  }
+
+  .financial-planner-page .planner-form-section {
+    gap: 18px;
+
+    padding: 20px;
+  }
+
+  .financial-planner-page .planner-form-actions {
+    align-items: stretch;
+    flex-direction: column;
+
+    padding: 18px 20px;
+  }
+
+  .financial-planner-page .planner-action-buttons {
+    width: 100%;
+
+    margin: 0;
+  }
+
+  .financial-planner-page .planner-save-button {
+    flex: 1;
+  }
+
+  .financial-planner-page .planner-feedback {
+    margin: 20px 20px 0;
+  }
+}
+
+@container planner (max-width: 380px) {
+  .financial-planner-page .planner-form-section {
+    padding: 16px;
+  }
+
+  .financial-planner-page .planner-amount-panel {
+    padding: 15px;
+  }
+
+  .financial-planner-page .planner-amount-input {
+    font-size: 29px;
+  }
+
+  .financial-planner-page .planner-action-buttons {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .financial-planner-page .planner-preview-header,
+  .financial-planner-page .planner-preview-body {
+    padding: 18px;
+  }
+
+  .financial-planner-page .planner-due-content {
+    gap: 12px;
+  }
+
+  .financial-planner-page .planner-calendar {
+    width: 65px;
+  }
+
+  .financial-planner-page .planner-due-information strong {
+    font-size: var(--finity-font-md);
+  }
+}
+
+/* ============================================
+   ACESSIBILIDADE
+   Respeita a preferência de movimento reduzido
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .financial-planner-page *,
+  .financial-planner-page *::before,
+  .financial-planner-page *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .financial-planner-page .planner-save-button:hover,
+  .financial-planner-page
+    .planner-save-button:hover
+    .planner-save-arrow {
+    transform: none;
+  }
+}
+
+/* ============================================
+   REFINAMENTO DE DENSIDADE VISUAL
+   ============================================ */
+
+.financial-planner-page {
+  --planner-padding: 22px;
+  --planner-gap: 20px;
+}
+
+.financial-planner-page .planner-form-section {
+  gap: 18px;
+}
+
+.financial-planner-page .planner-section-fields {
+  gap: 16px;
+}
+
+.financial-planner-page .planner-description-input {
+  min-height: 64px;
+}
+
+.financial-planner-page .planner-amount-panel {
+  gap: 10px;
+  padding: 16px 20px;
+}
+
+.financial-planner-page .planner-preview-header {
+  gap: 20px;
+  padding: 22px 24px;
+}
+
+.financial-planner-page .planner-preview-body {
+  gap: 18px;
+  padding: 20px 24px;
+}
+
+.financial-planner-page .planner-classification {
+  gap: 12px;
+  padding-top: 16px;
+}
+
+.financial-planner-page .planner-timeline {
+  gap: 12px;
+  padding: 14px;
+}

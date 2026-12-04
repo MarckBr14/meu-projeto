@@ -1,0 +1,103 @@
+/* ============================================
+   FINITY — IDENTIDADE VISUAL
+============================================ */
+
+.finity-brand {
+  --brand-size: 40px;
+  --brand-font-size: 28px;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+
+  min-width: 0;
+
+  user-select: none;
+}
+
+/* ============================================
+   TAMANHOS
+============================================ */
+
+.finity-brand--small {
+  --brand-size: 28px;
+  --brand-font-size: 22px;
+}
+
+.finity-brand--medium {
+  --brand-size: 40px;
+  --brand-font-size: 28px;
+}
+
+.finity-brand--large {
+  --brand-size: 48px;
+  --brand-font-size: 34px;
+}
+
+/* ============================================
+   SÍMBOLO
+============================================ */
+
+.finity-brand-symbol {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  width: var(--brand-size);
+  height: var(--brand-size);
+
+  overflow: hidden;
+}
+
+.finity-brand-symbol img {
+  display: block;
+
+  width: 196%;
+  height: 196%;
+  max-width: none;
+
+  flex-shrink: 0;
+
+  object-fit: contain;
+
+  pointer-events: none;
+}
+
+/* ============================================
+   CONTEÚDO
+============================================ */
+
+.finity-brand-content {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  min-width: 0;
+}
+
+.finity-brand-name {
+  color: var(--finity-text);
+
+  font-family: var(--finity-font-family);
+  font-size: var(--brand-font-size);
+  font-weight: var(--finity-weight-bold);
+
+  line-height: 1;
+  letter-spacing: -1.5px;
+}
+
+.finity-brand-name > span {
+  color: var(--finity-primary);
+}
+
+.finity-brand-subtitle {
+  color: var(--finity-secondary-text);
+
+  font-size: 11px;
+  font-weight: var(--finity-weight-medium);
+
+  line-height: 1.4;
+  white-space: nowrap;
+}

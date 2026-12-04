@@ -1,0 +1,1622 @@
+
+/* ============================================
+   FINITY TRACK
+   Acompanhamento financeiro
+   ============================================ */
+
+.financial-track-page {
+  --track-gradient-start: #4930c8;
+  --track-gradient-end: #281b70;
+  --track-on-gradient: #ffffff;
+  --track-on-gradient-muted: #dcd3ff;
+  --track-panel-padding: 24px;
+  --track-gap: 24px;
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--track-gap);
+
+  width: 100%;
+  max-width: 1280px;
+  min-width: 0;
+  margin: 0 auto;
+
+  color: var(--finity-text);
+}
+
+/* ============================================
+   CABEÇALHO DA PÁGINA
+   ============================================ */
+
+.track-page-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.track-heading-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.track-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  margin-bottom: 10px;
+
+  color: var(--finity-primary);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+.track-page-heading h1 {
+  margin: 0 0 8px;
+
+  font-size: clamp(24px, 2.4vw, 32px);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.9px;
+  overflow-wrap: anywhere;
+}
+
+.track-page-heading p {
+  margin: 0;
+
+  color: var(--finity-secondary-text);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.track-heading-actions {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 10px;
+}
+
+/* ============================================
+   BOTÕES SECUNDÁRIOS
+   ============================================ */
+
+.track-secondary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  min-height: 42px;
+  padding: 10px 16px;
+
+  border: 1px solid var(--finity-border);
+  border-radius: var(--finity-radius-lg);
+
+  background: var(--finity-surface);
+  color: var(--finity-text);
+
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+
+  cursor: pointer;
+
+  transition:
+    background var(--finity-transition),
+    border-color var(--finity-transition),
+    color var(--finity-transition),
+    transform var(--finity-transition);
+}
+
+.track-secondary-button svg {
+  flex-shrink: 0;
+  color: var(--finity-primary);
+}
+
+.track-secondary-button:hover:not(:disabled) {
+  border-color: var(--finity-primary);
+  background: var(--finity-primary-soft);
+  color: var(--finity-primary);
+}
+
+.track-secondary-button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.track-secondary-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ============================================
+   CARTÃO PRINCIPAL
+   ============================================ */
+
+.track-card {
+  position: relative;
+
+  min-width: 0;
+
+  overflow: hidden;
+
+  border: 1px solid var(--finity-border);
+  border-radius: var(--finity-radius-2xl);
+
+  background: var(--finity-surface);
+  box-shadow: var(--finity-shadow-sm);
+}
+
+.track-card-main {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  padding: 28px 32px;
+
+  background:
+    radial-gradient(
+      ellipse at 95% 0%,
+      rgba(192, 167, 255, 0.2),
+      transparent 48%
+    ),
+    linear-gradient(
+      120deg,
+      var(--track-gradient-start),
+      var(--track-gradient-end)
+    );
+
+  color: var(--track-on-gradient);
+}
+
+.track-card-content {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* ============================================
+   DECORAÇÃO DA IDENTIDADE
+   ============================================ */
+
+.track-decoration {
+  position: absolute;
+  inset: 0;
+
+  overflow: hidden;
+  pointer-events: none;
+
+  color: rgba(255, 255, 255, 0.1);
+}
+
+.track-ring {
+  position: absolute;
+
+  border: 1px solid currentColor;
+  border-radius: 50%;
+}
+
+.track-ring-one {
+  top: -180px;
+  right: -85px;
+
+  width: 420px;
+  height: 420px;
+}
+
+.track-ring-two {
+  top: -145px;
+  right: -50px;
+
+  width: 350px;
+  height: 350px;
+}
+
+.track-decoration svg {
+  position: absolute;
+  top: -20px;
+  right: -10px;
+
+  width: 320px;
+  height: 280px;
+}
+
+/* ============================================
+   MARCA FINITY TRACK
+   ============================================ */
+
+.track-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.track-brand {
+  font-size: 29px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -1.8px;
+}
+
+.track-brand-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 7px 12px;
+
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
+
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--track-on-gradient-muted);
+
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+}
+
+/* ============================================
+   VISÃO GERAL DO COMPROMISSO
+   ============================================ */
+
+.track-overview {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1.4fr)
+    minmax(0, 1fr);
+
+  align-items: center;
+  gap: 32px;
+}
+
+.track-balance {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+
+  min-width: 0;
+}
+
+.track-balance-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  color: var(--track-on-gradient-muted);
+
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.track-balance-value {
+  display: block;
+
+  max-width: 100%;
+
+  color: var(--track-on-gradient);
+
+  font-size: clamp(30px, 3.5vw, 46px);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  letter-spacing: -1.8px;
+  overflow-wrap: anywhere;
+
+  animation: track-value-enter 300ms ease-out both;
+}
+
+/* ============================================
+   STATUS FINANCEIRO
+   ============================================ */
+
+.track-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  width: fit-content;
+  max-width: 100%;
+  padding: 6px 10px;
+
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: var(--finity-radius-full);
+
+  background: rgba(255, 255, 255, 0.1);
+  color: #e8e0ff;
+
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.track-status svg {
+  flex-shrink: 0;
+}
+
+.track-status.partial {
+  border-color: rgba(255, 216, 153, 0.25);
+  background: rgba(255, 216, 153, 0.12);
+  color: #ffe0aa;
+}
+
+.track-status.success {
+  border-color: rgba(134, 239, 172, 0.25);
+  background: rgba(134, 239, 172, 0.12);
+  color: #a7f3c0;
+}
+
+.track-status.cancelled {
+  background: rgba(255, 255, 255, 0.1);
+  color: #e5e7eb;
+}
+
+.track-status.neutral {
+  color: #e2e0ea;
+}
+
+/* ============================================
+   CARTÃO DE VENCIMENTO
+   ============================================ */
+
+.track-due-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+
+  min-width: 0;
+  padding: 20px;
+
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: var(--finity-radius-xl);
+
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.track-due-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  width: 48px;
+  height: 48px;
+
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--finity-radius-lg);
+
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--track-on-gradient-muted);
+}
+
+.track-due-content {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+
+  min-width: 0;
+}
+
+.track-due-label {
+  color: var(--track-on-gradient-muted);
+
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.track-due-date {
+  color: var(--track-on-gradient);
+
+  font-size: clamp(19px, 2vw, 24px);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.5px;
+}
+
+.track-due-description {
+  color: var(--track-on-gradient-muted);
+
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+/* Vencimento atrasado */
+
+.track-due-card.overdue {
+  border-color: rgba(255, 170, 170, 0.24);
+  background: rgba(255, 170, 170, 0.07);
+}
+
+.track-due-card.overdue .track-due-icon {
+  background: rgba(255, 170, 170, 0.12);
+  color: #ffc1c1;
+}
+
+.track-due-card.overdue .track-due-description {
+  color: #ffc1c1;
+}
+
+/* Vencimento próximo */
+
+.track-due-card.warning .track-due-icon,
+.track-due-card.warning .track-due-description {
+  color: #ffe0aa;
+}
+
+/* Conta quitada */
+
+.track-due-card.success .track-due-icon,
+.track-due-card.success .track-due-description {
+  color: #a7f3c0;
+}
+
+/* ============================================
+   PROGRESSO FINANCEIRO
+   ============================================ */
+
+.track-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  padding-top: 22px;
+
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.track-progress-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.track-progress-heading > span {
+  color: var(--track-on-gradient-muted);
+
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.track-progress-heading > strong {
+  color: var(--track-on-gradient);
+
+  font-size: 19px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.track-progress-bar {
+  position: relative;
+
+  width: 100%;
+  height: 10px;
+
+  overflow: hidden;
+
+  border-radius: var(--finity-radius-full);
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.track-progress-fill {
+  position: relative;
+
+  height: 100%;
+  max-width: 100%;
+
+  border-radius: inherit;
+
+  background: linear-gradient(
+    90deg,
+    #a995ff,
+    #ded2ff
+  );
+
+  transform-origin: left center;
+
+  animation:
+    track-progress-enter
+    850ms
+    cubic-bezier(0.2, 0.8, 0.2, 1)
+    both;
+
+  transition:
+    width 500ms var(--finity-ease-smooth),
+    background var(--finity-transition);
+}
+
+.track-progress-fill::after {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  border-radius: inherit;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.25),
+    transparent
+  );
+
+  transform: translateX(-100%);
+
+  animation: track-progress-shine 1s 600ms ease-out both;
+}
+
+.track-progress.is-complete .track-progress-fill {
+  background: linear-gradient(
+    90deg,
+    #4ade80,
+    #bbf7d0
+  );
+}
+
+.track-progress.is-complete .track-progress-heading > strong {
+  color: #a7f3c0;
+}
+
+.track-progress-unavailable {
+  margin: 0;
+
+  color: var(--track-on-gradient-muted);
+  font-size: 12px;
+}
+
+/* ============================================
+   VALORES DO PROGRESSO
+   ============================================ */
+
+.track-progress-values {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.track-progress-item {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+
+  min-width: 0;
+}
+
+.track-progress-item.original {
+  align-items: flex-end;
+  text-align: right;
+}
+
+.track-progress-item > span {
+  color: var(--track-on-gradient-muted);
+
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.track-progress-item > strong {
+  color: var(--track-on-gradient);
+
+  font-size: clamp(17px, 1.8vw, 22px);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.4px;
+  overflow-wrap: anywhere;
+}
+
+/* ============================================
+   INFORMAÇÕES INDISPONÍVEIS
+   ============================================ */
+
+.track-information-notice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 12px 14px;
+
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: var(--finity-radius-md);
+
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--track-on-gradient-muted);
+
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.track-information-notice svg {
+  flex-shrink: 0;
+}
+
+/* ============================================
+   ESTADO CANCELADO
+   ============================================ */
+
+.track-card.is-cancelled .track-card-main {
+  --track-on-gradient-muted: #e2e0e9;
+
+  background: linear-gradient(
+    120deg,
+    #777487,
+    #454252
+  );
+}
+
+.track-card.is-cancelled .track-progress-fill {
+  background: #c8c5d1;
+}
+
+/* ============================================
+   ÁREA DE AÇÃO PRINCIPAL
+   ============================================ */
+
+.track-action {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+
+  padding: 20px 28px;
+
+  background: var(--finity-surface);
+}
+
+.track-action-information {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  min-width: 0;
+}
+
+.track-action-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  width: 44px;
+  height: 44px;
+
+  border-radius: var(--finity-radius-lg);
+
+  background: var(--finity-primary-soft);
+  color: var(--finity-primary);
+}
+
+.track-action-information strong {
+  display: block;
+
+  margin-bottom: 4px;
+
+  color: var(--finity-text);
+
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.track-action-information p {
+  margin: 0;
+
+  color: var(--finity-secondary-text);
+
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* ============================================
+   BOTÃO REGISTRAR PAGAMENTO
+   ============================================ */
+
+.track-payment-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  flex-shrink: 0;
+
+  min-height: 46px;
+  padding: 12px 20px;
+
+  border: 1px solid transparent;
+  border-radius: var(--finity-radius-lg);
+
+  background: var(--finity-primary);
+  color: var(--finity-on-primary);
+
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+
+  cursor: pointer;
+
+  transition:
+    background var(--finity-transition),
+    transform var(--finity-transition),
+    box-shadow var(--finity-transition);
+}
+
+.track-payment-button svg {
+  flex-shrink: 0;
+}
+
+.track-payment-button:hover:not(:disabled) {
+  background: var(--finity-primary-hover);
+
+  box-shadow:
+    0 6px 16px rgba(73, 48, 200, 0.2);
+
+  transform: translateY(-1px);
+}
+
+.track-payment-button:active:not(:disabled) {
+  transform: translateY(0) scale(0.98);
+}
+
+.track-button-arrow {
+  transition: transform var(--finity-transition);
+}
+
+.track-payment-button:hover:not(:disabled)
+.track-button-arrow {
+  transform: translateX(3px);
+}
+
+.track-payment-button:disabled {
+  border-color: var(--finity-border);
+
+  background: var(--finity-surface-disabled);
+  color: var(--finity-secondary-text);
+
+  cursor: not-allowed;
+}
+
+/* ============================================
+   GRID DE INFORMAÇÕES
+   ============================================ */
+
+.track-details-grid {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1.6fr)
+    minmax(290px, 1fr);
+
+  align-items: stretch;
+  gap: var(--track-gap);
+}
+
+/* ============================================
+   PAINÉIS
+   ============================================ */
+
+.track-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+
+  min-width: 0;
+  padding: var(--track-panel-padding);
+
+  border: 1px solid var(--finity-border);
+  border-radius: var(--finity-radius-xl);
+
+  background: var(--finity-surface);
+  box-shadow: var(--finity-shadow-xs);
+}
+
+.track-panel-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding-bottom: 20px;
+
+  border-bottom: 1px solid var(--finity-divider);
+}
+
+.track-panel-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  width: 42px;
+  height: 42px;
+
+  border-radius: var(--finity-radius-lg);
+
+  background: var(--finity-primary-soft);
+  color: var(--finity-primary);
+}
+
+.track-panel-heading h2 {
+  margin: 0 0 4px;
+
+  color: var(--finity-text);
+
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.track-panel-heading p {
+  margin: 0;
+
+  color: var(--finity-secondary-text);
+
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* ============================================
+   INFORMAÇÕES DA CONTA
+   ============================================ */
+
+.track-detail-fields {
+  display: grid;
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 24px 20px;
+
+  margin: 0;
+}
+
+.track-detail-field {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  min-width: 0;
+}
+
+.track-field-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  width: 38px;
+  height: 38px;
+
+  border: 1px solid var(--finity-border);
+  border-radius: var(--finity-radius-md);
+
+  background: var(--finity-background);
+  color: var(--finity-primary);
+
+  transition:
+    background var(--finity-transition),
+    border-color var(--finity-transition);
+}
+
+.track-detail-field:hover .track-field-icon {
+  border-color: var(--finity-border-hover);
+  background: var(--finity-primary-soft);
+}
+
+.track-field-content {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+
+  min-width: 0;
+}
+
+.track-field-content dt {
+  color: var(--finity-secondary-text);
+
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.track-field-content dd {
+  margin: 0;
+
+  color: var(--finity-text);
+
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* ============================================
+   TIMELINE
+   ============================================ */
+
+.track-timeline {
+  display: flex;
+  flex-direction: column;
+
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+.track-timeline-item {
+  position: relative;
+
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  align-items: start;
+  gap: 12px;
+
+  padding-bottom: 24px;
+}
+
+.track-timeline-item:not(:last-child)::before {
+  content: "";
+
+  position: absolute;
+  top: 34px;
+  bottom: 0;
+  left: 16px;
+
+  width: 1px;
+
+  background: var(--finity-border);
+}
+
+.track-timeline-item:last-child {
+  padding-bottom: 0;
+}
+
+.track-timeline-marker {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 34px;
+  height: 34px;
+
+  border: 1px solid var(--finity-success-border);
+  border-radius: 50%;
+
+  background: var(--finity-success-soft);
+  color: var(--finity-success);
+}
+
+.track-timeline-item.error .track-timeline-marker {
+  border-color: var(--finity-error-border);
+
+  background: var(--finity-error-soft);
+  color: var(--finity-error);
+}
+
+.track-timeline-content {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  min-width: 0;
+  padding-top: 3px;
+}
+
+.track-timeline-content > strong {
+  color: var(--finity-text);
+
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.track-timeline-content > span {
+  color: var(--finity-secondary-text);
+
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.track-timeline-content > p {
+  margin: 5px 0 0;
+  padding: 12px;
+
+  border: 1px solid var(--finity-border);
+  border-radius: var(--finity-radius-md);
+
+  background: var(--finity-background);
+  color: var(--finity-secondary-text);
+
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* ============================================
+   RODAPÉ DO HISTÓRICO
+   ============================================ */
+
+.track-history-footer {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+
+  margin-top: auto;
+  padding-top: 16px;
+
+  border-top: 1px solid var(--finity-divider);
+
+  color: var(--finity-secondary-text);
+
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.track-history-footer svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* ============================================
+   HISTÓRICO DE PAGAMENTOS
+   ============================================ */
+
+.track-payments-section {
+  min-width: 0;
+  width: 100%;
+}
+
+/*
+  O PaymentHistory mantém seus estilos
+  existentes para preservar a integração.
+
+  O refinamento interno será realizado
+  diretamente no componente, se necessário.
+*/
+
+.track-payments-section > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* ============================================
+   AVISOS CONTEXTUAIS
+   ============================================ */
+
+.track-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+
+  padding: 14px 16px;
+
+  border: 1px solid var(--finity-info-border);
+  border-radius: var(--finity-radius-lg);
+
+  background: var(--finity-info-soft);
+  color: var(--finity-info-text);
+
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.track-notice > svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.track-notice > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.track-notice strong {
+  display: block;
+  margin-bottom: 4px;
+
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.track-notice p {
+  margin: 0;
+}
+
+.track-notice.warning {
+  border-color: var(--finity-warning-border);
+
+  background: var(--finity-warning-soft);
+  color: var(--finity-warning-text);
+}
+
+.track-notice.cancelled {
+  border-color: var(--finity-border);
+
+  background: var(--finity-cancelled-soft);
+  color: var(--finity-secondary-text);
+}
+
+.track-review-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  margin-top: 12px;
+}
+
+.track-review-actions .track-secondary-button {
+  min-height: 36px;
+  padding: 8px 12px;
+
+  font-size: 12px;
+}
+
+/* ============================================
+   RODAPÉ DA PÁGINA
+   ============================================ */
+
+.track-page-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+
+  padding: 4px 0 12px;
+}
+
+.track-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  color: var(--finity-secondary-text);
+
+  font-size: 12px;
+  font-weight: 500;
+  text-decoration: none;
+
+  transition: color var(--finity-transition);
+}
+
+.track-back-link svg {
+  transition: transform var(--finity-transition);
+}
+
+.track-back-link:hover {
+  color: var(--finity-primary);
+}
+
+.track-back-link:hover svg {
+  transform: translateX(-3px);
+}
+
+.track-page-footer > span {
+  color: var(--finity-secondary-text);
+
+  font-size: 11px;
+}
+
+/* ============================================
+   SKELETON
+   ============================================ */
+
+.track-skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: var(--track-gap);
+}
+
+.track-skeleton-hero {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+
+  padding: 30px 32px;
+
+  border: 1px solid var(--finity-border);
+  border-radius: var(--finity-radius-2xl);
+
+  background: var(--finity-surface);
+}
+
+.track-skeleton-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.track-skeleton-overview {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1.4fr)
+    minmax(0, 1fr);
+
+  align-items: center;
+  gap: 32px;
+}
+
+.track-skeleton-overview > div {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  min-width: 0;
+}
+
+.track-skeleton-panel {
+  min-height: 180px;
+}
+
+.track-skeleton-field {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.track-skeleton-field > div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  flex: 1;
+  min-width: 0;
+}
+
+/* ============================================
+   ANIMAÇÕES
+   ============================================ */
+
+@keyframes track-value-enter {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes track-progress-enter {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes track-progress-shine {
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: translateX(100%);
+  }
+}
+
+/* ============================================
+   RESPONSIVIDADE
+   ============================================ */
+
+@media (max-width: 1200px) {
+  .financial-track-page {
+    --track-panel-padding: 22px;
+    --track-gap: 20px;
+  }
+
+  .track-card-main {
+    padding: 26px;
+  }
+
+  .track-overview {
+    gap: 24px;
+  }
+
+  .track-action {
+    padding: 18px 24px;
+  }
+
+  .track-details-grid {
+    grid-template-columns:
+      minmax(0, 1.4fr)
+      minmax(270px, 1fr);
+  }
+
+  .track-detail-fields {
+    gap: 20px 16px;
+  }
+}
+
+@media (max-width: 1000px) {
+  .track-details-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .track-page-heading {
+    align-items: flex-start;
+  }
+
+  .track-overview {
+    grid-template-columns:
+      minmax(0, 1.2fr)
+      minmax(0, 1fr);
+
+    gap: 20px;
+  }
+
+  .track-due-card {
+    gap: 12px;
+    padding: 16px;
+  }
+
+  .track-history-footer {
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .financial-track-page {
+    --track-gap: 18px;
+    --track-panel-padding: 18px;
+  }
+
+  .track-page-heading {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .track-heading-actions {
+    flex-wrap: wrap;
+  }
+
+  .track-card-main {
+    padding: 22px;
+  }
+
+  .track-card-content {
+    gap: 22px;
+  }
+
+  .track-overview {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .track-due-card {
+    width: 100%;
+  }
+
+  .track-action {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+
+    padding: 18px;
+  }
+
+  .track-payment-button {
+    width: 100%;
+  }
+
+  .track-page-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .track-skeleton-overview {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .track-skeleton-hero {
+    padding: 22px;
+  }
+}
+
+@media (max-width: 480px) {
+  .financial-track-page {
+    --track-panel-padding: 16px;
+    --track-gap: 16px;
+  }
+
+  .track-page-heading h1 {
+    font-size: 25px;
+  }
+
+  .track-heading-actions {
+    width: 100%;
+  }
+
+  .track-heading-actions .track-secondary-button {
+    flex: 1;
+    min-width: 0;
+    padding-inline: 10px;
+  }
+
+  .track-card-main {
+    padding: 20px;
+  }
+
+  .track-brand {
+    font-size: 26px;
+  }
+
+  .track-balance-value {
+    font-size: 32px;
+  }
+
+  .track-due-icon {
+    width: 42px;
+    height: 42px;
+  }
+
+  .track-due-date {
+    font-size: 21px;
+  }
+
+  .track-progress-values {
+    gap: 12px;
+  }
+
+  .track-progress-item > strong {
+    font-size: 17px;
+  }
+
+  .track-detail-fields {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .track-panel-heading {
+    align-items: flex-start;
+  }
+
+  .track-panel-icon {
+    width: 38px;
+    height: 38px;
+  }
+
+  .track-action-information {
+    align-items: flex-start;
+  }
+
+  .track-action-icon {
+    width: 38px;
+    height: 38px;
+  }
+
+  .track-review-actions {
+    flex-direction: column;
+  }
+}
+
+/* ============================================
+   ACESSIBILIDADE
+   REDUÇÃO DE MOVIMENTO
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .financial-track-page *,
+  .financial-track-page *::before,
+  .financial-track-page *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .track-progress-fill {
+    transform: none;
+  }
+
+  .track-progress-fill::after {
+    display: none;
+  }
+
+  .track-payment-button:hover:not(:disabled),
+  .track-secondary-button:active:not(:disabled),
+  .track-payment-button:active:not(:disabled),
+  .track-back-link:hover svg {
+    transform: none;
+  }
+}
+
+/* ============================================
+   IMPRESSÃO
+   ============================================ */
+
+@media print {
+  body:has(.financial-track-page) {
+    background: #ffffff !important;
+  }
+
+  .financial-track-page {
+    --track-gap: 16px;
+
+    width: 100%;
+    max-width: none;
+    margin: 0;
+
+    color: #222222;
+  }
+
+  .financial-track-page *,
+  .financial-track-page *::before,
+  .financial-track-page *::after {
+    animation: none !important;
+    transition: none !important;
+    box-shadow: none !important;
+  }
+
+  .financial-track-page .track-heading-actions,
+  .financial-track-page .track-action,
+  .financial-track-page .track-page-footer,
+  .financial-track-page .track-decoration,
+  .financial-track-page .track-review-actions,
+  .financial-track-page button {
+    display: none !important;
+  }
+
+  .track-card-main {
+    background: #ffffff !important;
+    color: #222222 !important;
+  }
+
+  .track-card-main * {
+    color: #222222 !important;
+  }
+
+  .track-card,
+  .track-panel {
+    border: 1px solid #dddddd;
+    background: #ffffff;
+
+    break-inside: avoid;
+  }
+
+  .track-due-card,
+  .track-status,
+  .track-brand-label {
+    border: 1px solid #dddddd;
+    background: #f5f5f5 !important;
+  }
+
+  .track-progress {
+    border-top-color: #dddddd;
+  }
+
+  .track-progress-bar {
+    background: #eeeeee !important;
+
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .track-progress-fill {
+    background: #4930c8 !important;
+
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .track-details-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .track-payments-section {
+    break-inside: auto;
+  }
+}
