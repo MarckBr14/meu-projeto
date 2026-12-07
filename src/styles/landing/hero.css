@@ -588,3 +588,31 @@
     margin-top: 40px;
   }
 }
+
+
+/* ============================================
+   INTEGRAÇÃO COM A LANDING TRANSITION
+============================================ */
+
+.fusion-hero-background::after {
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+  right: 0;
+  bottom: 0;
+
+  height: clamp(100px, 14vw, 220px);
+
+  z-index: 10;
+
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(16, 13, 27, 0.5) 45%,
+    #100d1b 100%
+  );
+
+  pointer-events: none;
+}

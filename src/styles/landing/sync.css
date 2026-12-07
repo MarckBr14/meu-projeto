@@ -1,0 +1,3749 @@
+
+/* ============================================
+   FINITY FUSION — SYNC
+   ============================================ */
+
+.fusion-sync {
+  --sync-background: #100d1b;
+  --sync-surface: #171322;
+  --sync-surface-raised: #201b31;
+  --sync-primary: #4930c8;
+  --sync-electric: #7955f5;
+  --sync-lavender: #a995ff;
+  --sync-text: #f7f6fc;
+  --sync-muted: #a5a1b5;
+  --sync-border: rgba(169, 149, 255, 0.15);
+  --sync-success: #4ade80;
+  --sync-warning: #fbbf24;
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  padding: 120px 24px 96px;
+
+  background: var(--sync-background);
+  color: var(--sync-text);
+
+  scroll-margin-top: 80px;
+}
+
+.fusion-sync *,
+.fusion-sync *::before,
+.fusion-sync *::after {
+  box-sizing: border-box;
+}
+
+.fusion-sync-container {
+  position: relative;
+  z-index: 2;
+
+  width: 100%;
+  max-width: 1320px;
+
+  margin-inline: auto;
+}
+
+.fusion-sync button {
+  font-family: inherit;
+}
+
+.fusion-sync button:focus-visible {
+  outline: 2px solid var(--sync-lavender);
+  outline-offset: 4px;
+}
+
+.fusion-sync button:disabled {
+  cursor: default;
+}
+
+.fusion-sync svg {
+  flex-shrink: 0;
+}
+
+.fusion-sync-sr-only {
+  position: absolute;
+
+  width: 1px;
+  height: 1px;
+
+  padding: 0;
+  margin: -1px;
+
+  overflow: hidden;
+
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ============================================
+   TRANSIÇÃO DE ENTRADA
+   ============================================ */
+
+.fusion-sync::before {
+  content: "";
+
+  position: absolute;
+  z-index: 3;
+
+  top: 0;
+  left: 0;
+  right: 0;
+
+  height: 64px;
+
+  background: linear-gradient(
+    180deg,
+    #f7f6fc 0%,
+    #d8d0ed 8%,
+    rgba(121, 85, 245, 0.15) 45%,
+    transparent 100%
+  );
+
+  pointer-events: none;
+}
+
+/* ============================================
+   BACKGROUND
+   ============================================ */
+
+.fusion-sync-background {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.fusion-sync-background-base {
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    180deg,
+    #100d1b 0%,
+    #151022 42%,
+    #100d1b 100%
+  );
+}
+
+.fusion-sync-background-lighting {
+  position: absolute;
+  inset: 0;
+}
+
+.fusion-sync-background-glow {
+  position: absolute;
+
+  border-radius: 50%;
+  filter: blur(60px);
+}
+
+.fusion-sync-background-glow--primary {
+  top: 20%;
+  left: 15%;
+
+  width: 70%;
+  height: 650px;
+
+  background: radial-gradient(
+    ellipse,
+    rgba(121, 85, 245, 0.2),
+    transparent 70%
+  );
+}
+
+.fusion-sync-background-glow--left {
+  top: 25%;
+  left: -20%;
+
+  width: 700px;
+  height: 700px;
+
+  background: radial-gradient(
+    circle,
+    rgba(73, 48, 200, 0.2),
+    transparent 70%
+  );
+}
+
+.fusion-sync-background-glow--right {
+  top: 30%;
+  right: -20%;
+
+  width: 700px;
+  height: 700px;
+
+  background: radial-gradient(
+    circle,
+    rgba(121, 85, 245, 0.16),
+    transparent 70%
+  );
+}
+
+.fusion-sync-background-glow--success {
+  top: 25%;
+  left: 25%;
+
+  width: 50%;
+  height: 600px;
+
+  background: radial-gradient(
+    circle,
+    rgba(74, 222, 128, 0.12),
+    transparent 70%
+  );
+}
+
+.fusion-sync-background-grid {
+  position: absolute;
+  inset: 0;
+
+  opacity: 0.3;
+}
+
+.fusion-sync-background-grid-plane {
+  position: absolute;
+  inset: 0;
+
+  background-image:
+    linear-gradient(
+      rgba(169, 149, 255, 0.06) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(169, 149, 255, 0.06) 1px,
+      transparent 1px
+    );
+
+  background-size: 64px 64px;
+
+  mask-image: radial-gradient(
+    ellipse at center,
+    black,
+    transparent 75%
+  );
+}
+
+.fusion-sync-background-grid-mask {
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    180deg,
+    var(--sync-background),
+    transparent 30%,
+    transparent 65%,
+    var(--sync-background)
+  );
+}
+
+/* ============================================
+   ÓRBITAS DO BACKGROUND
+   ============================================ */
+
+.fusion-sync-background-orbits {
+  position: absolute;
+  inset: 0;
+}
+
+.fusion-sync-background-orbit {
+  position: absolute;
+
+  top: 40%;
+  left: 50%;
+
+  border: 1px solid rgba(169, 149, 255, 0.08);
+  border-radius: 50%;
+
+  translate: -50% -50%;
+}
+
+.fusion-sync-background-orbit--inner {
+  width: 850px;
+  height: 420px;
+}
+
+.fusion-sync-background-orbit--middle {
+  width: 1100px;
+  height: 560px;
+}
+
+.fusion-sync-background-orbit--outer {
+  width: 1450px;
+  height: 700px;
+}
+
+/* ============================================
+   ONDAS DE ENERGIA
+   ============================================ */
+
+.fusion-sync-background-energy {
+  position: absolute;
+  inset: 0;
+}
+
+.fusion-sync-background-energy-wave {
+  position: absolute;
+
+  top: 40%;
+  left: 50%;
+
+  width: 650px;
+  height: 650px;
+
+  border: 1px solid rgba(169, 149, 255, 0.18);
+  border-radius: 50%;
+
+  translate: -50% -50%;
+}
+
+.fusion-sync-background-energy-wave--success {
+  border-color: rgba(74, 222, 128, 0.2);
+}
+
+/* ============================================
+   PARTÍCULAS
+   ============================================ */
+
+.fusion-sync-background-particles {
+  position: absolute;
+  inset: 0;
+}
+
+.fusion-sync-background-particle {
+  position: absolute;
+
+  width: 3px;
+  height: 3px;
+
+  border-radius: 50%;
+
+  background: var(--sync-lavender);
+
+  box-shadow:
+    0 0 8px rgba(169, 149, 255, 0.8);
+}
+
+/* ============================================
+   ILUMINAÇÃO DO PISO
+   ============================================ */
+
+.fusion-sync-background-floor {
+  position: absolute;
+
+  top: 550px;
+  left: 0;
+  right: 0;
+
+  height: 500px;
+
+  perspective: 500px;
+}
+
+.fusion-sync-background-floor-glow,
+.fusion-sync-background-floor-success {
+  position: absolute;
+  inset: 0;
+
+  background: radial-gradient(
+    ellipse at center,
+    rgba(121, 85, 245, 0.16),
+    transparent 65%
+  );
+}
+
+.fusion-sync-background-floor-success {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(74, 222, 128, 0.1),
+    transparent 65%
+  );
+}
+
+.fusion-sync-background-floor-grid {
+  position: absolute;
+  inset: 0;
+
+  background-image:
+    linear-gradient(
+      rgba(169, 149, 255, 0.08) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(169, 149, 255, 0.08) 1px,
+      transparent 1px
+    );
+
+  background-size: 48px 48px;
+
+  transform: rotateX(60deg);
+
+  mask-image: radial-gradient(
+    ellipse,
+    black,
+    transparent 70%
+  );
+}
+
+.fusion-sync-background-vignette {
+  position: absolute;
+  inset: 0;
+
+  background: radial-gradient(
+    ellipse at 50% 40%,
+    transparent 25%,
+    rgba(16, 13, 27, 0.7) 100%
+  );
+}
+
+/* ============================================
+   CABEÇALHO
+   ============================================ */
+
+.fusion-sync-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 24px;
+
+  max-width: 900px;
+
+  margin: 0 auto 64px;
+
+  text-align: center;
+}
+
+.fusion-sync-eyebrow {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 8px;
+
+  padding: 9px 16px;
+
+  border: 1px solid var(--sync-border);
+  border-radius: 999px;
+
+  background: rgba(121, 85, 245, 0.1);
+  color: var(--sync-lavender);
+
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.fusion-sync-title {
+  margin: 0;
+
+  color: var(--sync-text);
+
+  font-family:
+    var(--fusion-font-heading, "Space Grotesk"),
+    sans-serif;
+
+  font-size: clamp(38px, 5.6vw, 76px);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.055em;
+}
+
+.fusion-sync-title span {
+  display: block;
+}
+
+.fusion-sync-title-highlight {
+  background: linear-gradient(
+    100deg,
+    #d6c4ff,
+    #a995ff 50%,
+    #7955f5
+  );
+
+  background-clip: text;
+  -webkit-background-clip: text;
+
+  color: transparent;
+}
+
+.fusion-sync-description {
+  max-width: 680px;
+
+  margin: 0;
+
+  color: var(--sync-muted);
+
+  font-size: clamp(15px, 1.4vw, 18px);
+  line-height: 1.8;
+}
+
+.fusion-sync-description span {
+  display: block;
+}
+
+/* ============================================
+   PLATAFORMAS
+   ============================================ */
+
+.fusion-sync-platforms {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 14px;
+}
+
+.fusion-sync-platform {
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+
+  color: #d6c4ff;
+
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.fusion-sync-platform svg {
+  color: var(--sync-lavender);
+}
+
+.fusion-sync-platform-connection {
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+
+  color: var(--sync-electric);
+}
+
+.fusion-sync-platform-connection span {
+  width: 22px;
+  height: 1px;
+
+  background: var(--sync-border);
+}
+
+/* ============================================
+   EXPERIÊNCIA INTERATIVA
+   ============================================ */
+
+.fusion-sync-experience {
+  position: relative;
+
+  width: 100%;
+}
+
+.fusion-sync-experience-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 12px;
+
+  margin-bottom: 36px;
+
+  text-align: center;
+}
+
+.fusion-sync-experience-tag {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 7px;
+
+  color: var(--sync-lavender);
+
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.fusion-sync-experience-tag-dot {
+  width: 6px;
+  height: 6px;
+
+  border-radius: 50%;
+
+  background: var(--sync-lavender);
+
+  box-shadow: 0 0 12px var(--sync-electric);
+}
+
+.fusion-sync-experience-intro p {
+  max-width: 520px;
+
+  margin: 0;
+
+  color: var(--sync-muted);
+
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* ============================================
+   PALCO PRINCIPAL
+   ============================================ */
+
+.fusion-sync-stage {
+  position: relative;
+  isolation: isolate;
+
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1.8fr)
+    minmax(130px, 0.65fr)
+    minmax(0, 0.95fr);
+
+  align-items: center;
+
+  gap: 24px;
+
+  min-height: 660px;
+
+  padding: 32px 0 48px;
+}
+
+.fusion-sync-stage-glow {
+  position: absolute;
+  inset: 5% 0;
+
+  z-index: -1;
+
+  background: radial-gradient(
+    ellipse at center,
+    rgba(121, 85, 245, 0.15),
+    transparent 70%
+  );
+
+  pointer-events: none;
+}
+
+.fusion-sync-stage-web,
+.fusion-sync-stage-core,
+.fusion-sync-stage-mobile {
+  position: relative;
+  z-index: 2;
+
+  min-width: 0;
+}
+
+.fusion-sync-stage-core {
+  display: flex;
+  justify-content: center;
+}
+
+.fusion-sync-stage-mobile {
+  display: flex;
+  justify-content: center;
+}
+
+/* ============================================
+   CONEXÕES
+   ============================================ */
+
+.fusion-sync-stage-connections {
+  position: absolute;
+  inset: 0;
+
+  z-index: 1;
+
+  pointer-events: none;
+}
+
+.fusion-sync-connections {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  overflow: visible;
+
+  pointer-events: none;
+}
+
+.fusion-sync-connections svg,
+.fusion-sync-connections-svg {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  overflow: visible;
+}
+
+/* ============================================
+   SYNC CORE
+   ============================================ */
+
+.fusion-sync-core {
+  --core-color: #a995ff;
+  --core-glow: rgba(121, 85, 245, 0.35);
+
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 20px;
+
+  width: 100%;
+  max-width: 210px;
+
+  text-align: center;
+}
+
+.fusion-sync-core--success {
+  --core-color: #4ade80;
+  --core-glow: rgba(74, 222, 128, 0.2);
+}
+
+.fusion-sync-core-visual {
+  position: relative;
+  isolation: isolate;
+
+  display: grid;
+  place-items: center;
+
+  width: clamp(110px, 13vw, 180px);
+  aspect-ratio: 1;
+}
+
+.fusion-sync-core-lighting,
+.fusion-sync-core-pulses,
+.fusion-sync-core-orbits {
+  position: absolute;
+  inset: 0;
+
+  pointer-events: none;
+}
+
+.fusion-sync-core-halo {
+  position: absolute;
+  inset: -35%;
+
+  border-radius: 50%;
+
+  background: radial-gradient(
+    circle,
+    var(--core-glow),
+    transparent 65%
+  );
+
+  filter: blur(15px);
+}
+
+.fusion-sync-core-inner-glow {
+  position: absolute;
+  inset: 15%;
+
+  border-radius: 50%;
+
+  background: var(--core-glow);
+
+  filter: blur(22px);
+}
+
+.fusion-sync-core-pulse,
+.fusion-sync-core-static-ring,
+.fusion-sync-core-orbit {
+  position: absolute;
+  inset: 0;
+
+  border: 1px solid var(--core-color);
+  border-radius: 50%;
+}
+
+.fusion-sync-core-static-ring {
+  opacity: 0.15;
+}
+
+.fusion-sync-core-orbit--inner {
+  inset: 8%;
+
+  border-color: rgba(169, 149, 255, 0.35);
+}
+
+.fusion-sync-core-orbit--middle {
+  inset: -4%;
+
+  border-color: rgba(169, 149, 255, 0.22);
+}
+
+.fusion-sync-core-orbit--outer {
+  inset: -16%;
+
+  border-style: dashed;
+  border-color: rgba(169, 149, 255, 0.16);
+}
+
+.fusion-sync-core-orbit-particle {
+  position: absolute;
+
+  top: 0;
+  left: 50%;
+
+  width: 6px;
+  height: 6px;
+
+  border-radius: 50%;
+
+  background: var(--core-color);
+
+  box-shadow: 0 0 12px var(--core-color);
+}
+
+.fusion-sync-core-emblem {
+  position: relative;
+
+  display: grid;
+  place-items: center;
+
+  width: 70%;
+  aspect-ratio: 1;
+
+  border: 1px solid rgba(169, 149, 255, 0.5);
+  border-radius: 50%;
+
+  background: linear-gradient(
+    145deg,
+    #352653,
+    #1d172c 70%
+  );
+
+  box-shadow:
+    0 0 32px var(--core-glow),
+    inset 0 0 20px rgba(169, 149, 255, 0.1);
+}
+
+.fusion-sync-core-emblem-border {
+  position: absolute;
+  inset: -5px;
+
+  border: 1px solid var(--core-color);
+  border-radius: 50%;
+
+  opacity: 0.35;
+}
+
+.fusion-sync-core-emblem-surface {
+  position: absolute;
+  inset: 5px;
+
+  border-radius: 50%;
+
+  background: radial-gradient(
+    circle at 35% 20%,
+    rgba(169, 149, 255, 0.16),
+    transparent 65%
+  );
+}
+
+.fusion-sync-core-emblem-reflection {
+  position: absolute;
+  inset: 0;
+
+  border-radius: inherit;
+
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.07),
+    transparent 45%
+  );
+
+  pointer-events: none;
+}
+
+.fusion-sync-core-logo {
+  position: relative;
+
+  display: grid;
+  place-items: center;
+
+  width: 100%;
+  height: 100%;
+}
+
+.fusion-sync-core-logo img,
+img.fusion-sync-core-logo {
+  display: block;
+
+  width: 145%;
+  max-width: none;
+
+  object-fit: contain;
+}
+
+.fusion-sync-core-success {
+  position: absolute;
+
+  right: -4px;
+  bottom: -4px;
+
+  display: grid;
+  place-items: center;
+
+  width: 32px;
+  height: 32px;
+
+  border: 3px solid #171322;
+  border-radius: 50%;
+
+  background: #19382a;
+  color: #4ade80;
+}
+
+.fusion-sync-core-information {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 8px;
+}
+
+.fusion-sync-core-name {
+  margin: 0;
+
+  color: #e5ddff;
+
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.fusion-sync-core-status-container {
+  min-height: 32px;
+}
+
+.fusion-sync-core-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 6px;
+
+  color: var(--core-color);
+
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+/* ============================================
+   WEB — ESTRUTURA
+   ============================================ */
+
+.fusion-sync-web-preview {
+  display: flex;
+  flex-direction: column;
+
+  gap: 22px;
+
+  width: 100%;
+}
+
+.fusion-sync-web-device {
+  position: relative;
+  isolation: isolate;
+}
+
+.fusion-sync-web-glow {
+  position: absolute;
+  inset: -25px;
+
+  z-index: -1;
+
+  border-radius: 30px;
+
+  background: radial-gradient(
+    ellipse,
+    rgba(121, 85, 245, 0.45),
+    transparent 70%
+  );
+
+  filter: blur(25px);
+
+  pointer-events: none;
+}
+
+.fusion-sync-web-glow.is-success {
+  background: radial-gradient(
+    ellipse,
+    rgba(74, 222, 128, 0.25),
+    transparent 70%
+  );
+}
+
+.fusion-sync-web-frame {
+  position: relative;
+
+  overflow: hidden;
+
+  padding: 5px;
+
+  border: 1px solid rgba(169, 149, 255, 0.3);
+  border-radius: 18px;
+
+  background: #282337;
+
+  box-shadow:
+    0 30px 80px rgba(0, 0, 0, 0.4),
+    0 0 35px rgba(121, 85, 245, 0.08);
+}
+
+.fusion-sync-web-reflection {
+  position: absolute;
+  inset: 0;
+
+  border-radius: inherit;
+
+  background: linear-gradient(
+    130deg,
+    rgba(255, 255, 255, 0.045),
+    transparent 40%
+  );
+
+  pointer-events: none;
+}
+
+/* ============================================
+   WEB — NAVEGADOR
+   ============================================ */
+
+.fusion-sync-web-toolbar {
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  height: 34px;
+
+  padding: 0 9px;
+}
+
+.fusion-sync-web-window-controls {
+  display: flex;
+
+  gap: 4px;
+}
+
+.fusion-sync-web-window-controls span {
+  width: 7px;
+  height: 7px;
+
+  border-radius: 50%;
+}
+
+.fusion-sync-web-window-controls span:nth-child(1) {
+  background: #f87171;
+}
+
+.fusion-sync-web-window-controls span:nth-child(2) {
+  background: #fbbf24;
+}
+
+.fusion-sync-web-window-controls span:nth-child(3) {
+  background: #4ade80;
+}
+
+.fusion-sync-web-address {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+
+  gap: 5px;
+
+  min-width: 0;
+
+  padding: 5px 8px;
+
+  border-radius: 5px;
+
+  background: #171322;
+  color: #a5a1b5;
+
+  font-size: 9px;
+}
+
+.fusion-sync-web-address span {
+  overflow: hidden;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fusion-sync-web-toolbar-platform {
+  display: flex;
+  align-items: center;
+
+  gap: 5px;
+
+  color: #a995ff;
+
+  font-size: 10px;
+}
+
+/* ============================================
+   WEB — TELA
+   ============================================ */
+
+.fusion-sync-web-screen {
+  display: grid;
+  grid-template-columns: 125px minmax(0, 1fr);
+
+  min-height: 390px;
+
+  overflow: hidden;
+
+  border-radius: 10px;
+
+  background: #f7f6fc;
+  color: #252238;
+
+  color-scheme: light;
+}
+
+/* ============================================
+   WEB — SIDEBAR
+   ============================================ */
+
+.fusion-sync-web-sidebar {
+  display: flex;
+  flex-direction: column;
+
+  gap: 16px;
+
+  padding: 16px 9px;
+
+  border-right: 1px solid #e5e1ef;
+
+  background: #ffffff;
+}
+
+.fusion-sync-web-brand {
+  display: flex;
+  align-items: center;
+
+  gap: 5px;
+
+  padding: 0 4px;
+}
+
+.fusion-sync-web-brand-logo {
+  display: grid;
+  place-items: center;
+
+  width: 26px;
+  height: 26px;
+
+  overflow: hidden;
+}
+
+.fusion-sync-web-brand-logo img {
+  width: 196%;
+  max-width: none;
+
+  object-fit: contain;
+}
+
+.fusion-sync-web-brand strong {
+  color: #4930c8;
+
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.05em;
+}
+
+.fusion-sync-web-nav-label {
+  padding-left: 7px;
+
+  color: #9994a8;
+
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.fusion-sync-web-navigation {
+  display: flex;
+  flex-direction: column;
+
+  gap: 5px;
+}
+
+.fusion-sync-web-nav-item {
+  display: flex;
+  align-items: center;
+
+  gap: 7px;
+
+  min-height: 30px;
+
+  padding: 7px;
+
+  border-radius: 6px;
+
+  color: #777487;
+
+  font-size: 9px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.fusion-sync-web-nav-item.is-active {
+  background: #f0ecff;
+  color: #4930c8;
+}
+
+.fusion-sync-web-sidebar-footer {
+  display: flex;
+  align-items: center;
+
+  gap: 7px;
+
+  margin-top: auto;
+  padding-top: 12px;
+
+  border-top: 1px solid #e5e1ef;
+}
+
+.fusion-sync-web-avatar {
+  display: grid;
+  place-items: center;
+
+  flex-shrink: 0;
+
+  width: 24px;
+  height: 24px;
+
+  border-radius: 50%;
+
+  background: #f0ecff;
+  color: #4930c8;
+
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.fusion-sync-web-profile {
+  display: flex;
+  flex-direction: column;
+
+  gap: 3px;
+
+  min-width: 0;
+}
+
+.fusion-sync-web-profile strong {
+  color: #252238;
+
+  font-size: 8px;
+}
+
+.fusion-sync-web-profile span {
+  color: #777487;
+
+  font-size: 7px;
+}
+
+/* ============================================
+   WEB — DASHBOARD
+   ============================================ */
+
+.fusion-sync-web-dashboard {
+  display: flex;
+  flex-direction: column;
+
+  gap: 12px;
+
+  min-width: 0;
+
+  padding: 18px 14px;
+}
+
+.fusion-sync-web-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 8px;
+}
+
+.fusion-sync-web-heading {
+  display: flex;
+  flex-direction: column;
+
+  gap: 3px;
+}
+
+.fusion-sync-web-heading span {
+  color: #777487;
+
+  font-size: 9px;
+}
+
+.fusion-sync-web-heading strong {
+  color: #252238;
+
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+
+/* ============================================
+   WEB — STATUS
+   ============================================ */
+
+.fusion-sync-web-status {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 4px;
+
+  padding: 5px 7px;
+
+  border-radius: 999px;
+
+  background: #f0ecff;
+  color: #4930c8;
+
+  font-size: 8px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.fusion-sync-web-status-icon {
+  display: inline-flex;
+}
+
+.fusion-sync-web-status--success {
+  background: #e8f7ee;
+  color: #219653;
+}
+
+.fusion-sync-web-status--syncing {
+  background: #eee7ff;
+  color: #7955f5;
+}
+
+/* ============================================
+   WEB — SALDO
+   ============================================ */
+
+.fusion-sync-web-balance {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 9px;
+
+  overflow: hidden;
+
+  padding: 16px;
+
+  border-radius: 12px;
+
+  background: linear-gradient(
+    125deg,
+    #4930c8,
+    #6241df 65%,
+    #7955f5
+  );
+
+  color: #ffffff;
+}
+
+.fusion-sync-web-balance-decoration {
+  position: absolute;
+
+  top: -65px;
+  right: -40px;
+
+  width: 180px;
+  height: 180px;
+
+  border: 25px solid rgba(255, 255, 255, 0.045);
+  border-radius: 50%;
+
+  pointer-events: none;
+}
+
+.fusion-sync-web-balance-header {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  color: #ded5ff;
+
+  font-size: 11px;
+}
+
+.fusion-sync-web-currency {
+  display: block;
+
+  overflow: hidden;
+
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.fusion-sync-web-currency strong {
+  display: block;
+
+  font-size: inherit;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.fusion-sync-web-balance-value {
+  position: relative;
+
+  font-size: clamp(20px, 2.1vw, 30px);
+  letter-spacing: -0.045em;
+}
+
+.fusion-sync-web-growth-container {
+  position: relative;
+
+  min-height: 17px;
+}
+
+.fusion-sync-web-growth {
+  display: flex;
+  align-items: center;
+
+  gap: 5px;
+
+  color: #86efac;
+
+  font-size: 9px;
+  font-weight: 500;
+}
+
+.fusion-sync-web-balance-caption {
+  color: #ded5ff;
+
+  font-size: 9px;
+}
+
+/* ============================================
+   WEB — INDICADORES
+   ============================================ */
+
+.fusion-sync-web-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  gap: 8px;
+}
+
+.fusion-sync-web-metric {
+  display: flex;
+  flex-direction: column;
+
+  gap: 8px;
+
+  min-width: 0;
+
+  padding: 11px;
+
+  border: 1px solid #eeeaf5;
+  border-radius: 9px;
+
+  background: #ffffff;
+}
+
+.fusion-sync-web-metric-label {
+  display: flex;
+  align-items: center;
+
+  gap: 5px;
+
+  color: #777487;
+
+  font-size: 9px;
+}
+
+.fusion-sync-web-metric--income svg {
+  color: #219653;
+}
+
+.fusion-sync-web-metric--pending svg {
+  color: #e6a23c;
+}
+
+.fusion-sync-web-metric-value {
+  color: #252238;
+
+  font-size: clamp(12px, 1.25vw, 17px);
+}
+
+/* ============================================
+   WEB — GRÁFICO
+   ============================================ */
+
+.fusion-sync-web-chart {
+  display: flex;
+  flex-direction: column;
+
+  gap: 10px;
+
+  padding: 12px;
+
+  border: 1px solid #eeeaf5;
+  border-radius: 9px;
+
+  background: #ffffff;
+}
+
+.fusion-sync-web-chart-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 6px;
+}
+
+.fusion-sync-web-chart-header strong {
+  color: #252238;
+
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.fusion-sync-web-chart-header span {
+  color: #9994a8;
+
+  font-size: 8px;
+}
+
+.fusion-sync-web-chart-svg {
+  display: block;
+
+  width: 100%;
+  height: 90px;
+
+  overflow: visible;
+}
+
+/* ============================================
+   WEB — RECEBIMENTO
+   ============================================ */
+
+.fusion-sync-web-receipt {
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+
+  min-height: 54px;
+
+  padding: 9px;
+
+  border: 1px solid #eeeaf5;
+  border-radius: 9px;
+}
+
+.fusion-sync-web-receipt-icon {
+  display: grid;
+  place-items: center;
+
+  flex-shrink: 0;
+
+  width: 30px;
+  height: 30px;
+
+  border-radius: 8px;
+
+  background: #f0ecff;
+  color: #4930c8;
+}
+
+.fusion-sync-web-receipt-information {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+
+  gap: 4px;
+
+  min-width: 0;
+}
+
+.fusion-sync-web-receipt-information strong {
+  color: #252238;
+
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.fusion-sync-web-receipt-information span {
+  color: #777487;
+
+  font-size: 8px;
+}
+
+.fusion-sync-web-receipt-amount {
+  color: #252238;
+
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.fusion-sync-web-receipt.is-received {
+  border-color: rgba(33, 150, 83, 0.15);
+}
+
+.fusion-sync-web-receipt.is-received
+.fusion-sync-web-receipt-icon {
+  background: #219653;
+  color: #ffffff;
+}
+
+.fusion-sync-web-receipt.is-received
+.fusion-sync-web-receipt-amount,
+.fusion-sync-web-receipt.is-received
+.fusion-sync-web-receipt-information span {
+  color: #219653;
+}
+
+/* ============================================
+   MOBILE — ESTRUTURA
+   ============================================ */
+
+.fusion-sync-mobile-preview {
+  display: flex;
+  flex-direction: column;
+
+  gap: 22px;
+
+  width: 100%;
+  max-width: 300px;
+}
+
+.fusion-sync-mobile-device {
+  position: relative;
+  isolation: isolate;
+
+  width: 100%;
+}
+
+.fusion-sync-mobile-glow {
+  position: absolute;
+  inset: -35px;
+
+  z-index: -1;
+
+  border-radius: 50%;
+
+  background: radial-gradient(
+    ellipse,
+    rgba(121, 85, 245, 0.4),
+    transparent 70%
+  );
+
+  filter: blur(25px);
+
+  pointer-events: none;
+}
+
+.fusion-sync-mobile-glow.is-success {
+  background: radial-gradient(
+    ellipse,
+    rgba(74, 222, 128, 0.2),
+    transparent 70%
+  );
+}
+
+.fusion-sync-mobile-frame {
+  position: relative;
+
+  padding: 6px;
+
+  border: 1px solid #625477;
+  border-radius: 34px;
+
+  background: linear-gradient(
+    145deg,
+    #50465e,
+    #272331 45%,
+    #343143
+  );
+
+  box-shadow:
+    0 30px 80px rgba(0, 0, 0, 0.5),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+
+.fusion-sync-mobile-screen {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  overflow: hidden;
+
+  min-height: 540px;
+
+  border-radius: 28px;
+
+  background: #12111c;
+  color: #f1eff8;
+
+  color-scheme: dark;
+}
+
+.fusion-sync-mobile-reflection {
+  position: absolute;
+  inset: 0;
+
+  border-radius: inherit;
+
+  background: linear-gradient(
+    130deg,
+    rgba(255, 255, 255, 0.035),
+    transparent 35%
+  );
+
+  pointer-events: none;
+}
+
+/* ============================================
+   MOBILE — BOTÕES FÍSICOS
+   ============================================ */
+
+.fusion-sync-mobile-device-buttons {
+  position: absolute;
+  inset: 0;
+
+  pointer-events: none;
+}
+
+.fusion-sync-mobile-device-button {
+  position: absolute;
+
+  width: 3px;
+
+  border-radius: 3px;
+
+  background: #625477;
+}
+
+.fusion-sync-mobile-device-button--volume-up {
+  top: 19%;
+  left: -3px;
+
+  height: 30px;
+}
+
+.fusion-sync-mobile-device-button--volume-down {
+  top: 26%;
+  left: -3px;
+
+  height: 30px;
+}
+
+.fusion-sync-mobile-device-button--power {
+  top: 24%;
+  right: -3px;
+
+  height: 45px;
+}
+
+/* ============================================
+   MOBILE — STATUS BAR
+   ============================================ */
+
+.fusion-sync-mobile-status-bar {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  height: 34px;
+
+  padding: 0 15px;
+
+  color: #f1eff8;
+}
+
+.fusion-sync-mobile-time {
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.fusion-sync-mobile-island {
+  position: absolute;
+
+  top: 8px;
+  left: 50%;
+
+  width: 76px;
+  height: 20px;
+
+  border-radius: 999px;
+
+  background: #08070d;
+
+  transform: translateX(-50%);
+}
+
+.fusion-sync-mobile-camera {
+  position: absolute;
+
+  top: 6px;
+  right: 8px;
+
+  width: 8px;
+  height: 8px;
+
+  border-radius: 50%;
+
+  background: radial-gradient(
+    circle,
+    #30264d,
+    #10101b 60%
+  );
+}
+
+.fusion-sync-mobile-system-icons {
+  display: flex;
+  align-items: center;
+
+  gap: 3px;
+}
+
+/* ============================================
+   MOBILE — DASHBOARD
+   ============================================ */
+
+.fusion-sync-mobile-dashboard {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+
+  gap: 14px;
+
+  padding: 8px 13px 14px;
+}
+
+.fusion-sync-mobile-app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.fusion-sync-mobile-brand {
+  display: flex;
+  align-items: center;
+
+  gap: 6px;
+}
+
+.fusion-sync-mobile-brand-logo {
+  display: grid;
+  place-items: center;
+
+  width: 28px;
+  height: 28px;
+
+  overflow: hidden;
+}
+
+.fusion-sync-mobile-brand-logo img {
+  width: 196%;
+  max-width: none;
+}
+
+.fusion-sync-mobile-brand strong {
+  color: #f1eff8;
+
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+
+.fusion-sync-mobile-notification {
+  position: relative;
+
+  display: grid;
+  place-items: center;
+
+  width: 30px;
+  height: 30px;
+
+  border-radius: 50%;
+
+  background: #30264d;
+  color: #a995ff;
+}
+
+.fusion-sync-mobile-notification span {
+  position: absolute;
+
+  top: 6px;
+  right: 7px;
+
+  width: 5px;
+  height: 5px;
+
+  border: 1px solid #30264d;
+  border-radius: 50%;
+
+  background: #a995ff;
+}
+
+.fusion-sync-mobile-greeting {
+  display: flex;
+  flex-direction: column;
+
+  gap: 4px;
+}
+
+.fusion-sync-mobile-greeting span {
+  color: #a5a1b5;
+
+  font-size: 10px;
+}
+
+.fusion-sync-mobile-greeting strong {
+  color: #f1eff8;
+
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+
+/* ============================================
+   MOBILE — SALDO
+   ============================================ */
+
+.fusion-sync-mobile-balance {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 9px;
+
+  overflow: hidden;
+
+  padding: 15px;
+
+  border-radius: 14px;
+
+  background: linear-gradient(
+    135deg,
+    #4930c8,
+    #6241df 70%,
+    #7955f5
+  );
+
+  color: #ffffff;
+}
+
+.fusion-sync-mobile-balance-decoration {
+  position: absolute;
+
+  top: -45px;
+  right: -45px;
+
+  width: 150px;
+  height: 150px;
+
+  border: 22px solid rgba(255, 255, 255, 0.04);
+  border-radius: 50%;
+
+  pointer-events: none;
+}
+
+.fusion-sync-mobile-balance-header {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  color: #ded5ff;
+
+  font-size: 10px;
+}
+
+.fusion-sync-mobile-currency {
+  display: block;
+
+  overflow: hidden;
+
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.fusion-sync-mobile-currency strong {
+  display: block;
+
+  font-size: inherit;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.fusion-sync-mobile-balance-value {
+  position: relative;
+
+  font-size: clamp(20px, 2vw, 27px);
+  letter-spacing: -0.04em;
+}
+
+.fusion-sync-mobile-growth-container {
+  position: relative;
+
+  min-height: 16px;
+}
+
+.fusion-sync-mobile-growth {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 4px;
+
+  color: #86efac;
+
+  font-size: 8px;
+}
+
+.fusion-sync-mobile-balance-caption {
+  color: #ded5ff;
+
+  font-size: 9px;
+}
+
+.fusion-sync-mobile-chart {
+  position: relative;
+
+  display: block;
+
+  width: 100%;
+  height: 42px;
+}
+
+/* ============================================
+   MOBILE — INDICADORES
+   ============================================ */
+
+.fusion-sync-mobile-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  gap: 8px;
+}
+
+.fusion-sync-mobile-metric {
+  display: flex;
+  flex-direction: column;
+
+  gap: 6px;
+
+  min-width: 0;
+
+  padding: 10px;
+
+  border: 1px solid #343143;
+  border-radius: 11px;
+
+  background: #201e2d;
+}
+
+.fusion-sync-mobile-metric-icon {
+  display: flex;
+  align-items: center;
+
+  color: #4ade80;
+}
+
+.fusion-sync-mobile-metric--pending
+.fusion-sync-mobile-metric-icon {
+  color: #fbbf24;
+}
+
+.fusion-sync-mobile-metric-label {
+  color: #a5a1b5;
+
+  font-size: 9px;
+}
+
+.fusion-sync-mobile-metric-value {
+  color: #f1eff8;
+
+  font-size: 13px;
+}
+
+/* ============================================
+   MOBILE — RECEBIMENTO
+   ============================================ */
+
+.fusion-sync-mobile-receipt-section {
+  display: flex;
+  flex-direction: column;
+
+  gap: 10px;
+}
+
+.fusion-sync-mobile-section-title {
+  color: #f1eff8;
+
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.fusion-sync-mobile-receipt {
+  display: flex;
+  flex-direction: column;
+
+  gap: 12px;
+
+  padding: 12px;
+
+  border: 1px solid #343143;
+  border-radius: 13px;
+
+  background: #201e2d;
+}
+
+.fusion-sync-mobile-receipt-header {
+  display: flex;
+  align-items: center;
+
+  gap: 9px;
+}
+
+.fusion-sync-mobile-receipt-icon {
+  display: grid;
+  place-items: center;
+
+  flex-shrink: 0;
+
+  width: 34px;
+  height: 34px;
+
+  border-radius: 9px;
+
+  background: #30264d;
+  color: #a995ff;
+}
+
+.fusion-sync-mobile-receipt-information {
+  display: flex;
+  flex-direction: column;
+
+  gap: 4px;
+
+  min-width: 0;
+}
+
+.fusion-sync-mobile-receipt-information strong {
+  color: #f1eff8;
+
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.fusion-sync-mobile-receipt-information span {
+  color: #a5a1b5;
+
+  font-size: 9px;
+}
+
+.fusion-sync-mobile-receipt-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 6px;
+}
+
+.fusion-sync-mobile-receipt-amount {
+  color: #f1eff8;
+
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+}
+
+.fusion-sync-mobile-receipt-status {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 4px;
+
+  padding: 5px 7px;
+
+  border-radius: 999px;
+
+  font-size: 8px;
+  font-weight: 500;
+}
+
+.fusion-sync-mobile-receipt-status-dot {
+  width: 5px;
+  height: 5px;
+
+  border-radius: 50%;
+
+  background: currentColor;
+}
+
+.fusion-sync-mobile-receipt-status--pending {
+  background: #42351f;
+  color: #fbbf24;
+}
+
+.fusion-sync-mobile-receipt-status--processing {
+  background: #30264d;
+  color: #a995ff;
+}
+
+.fusion-sync-mobile-receipt-status--received {
+  background: rgba(74, 222, 128, 0.12);
+  color: #4ade80;
+}
+
+.fusion-sync-mobile-receipt.is-received
+.fusion-sync-mobile-receipt-icon {
+  background: rgba(74, 222, 128, 0.12);
+  color: #4ade80;
+}
+
+.fusion-sync-mobile-receipt.is-received
+.fusion-sync-mobile-receipt-amount {
+  color: #4ade80;
+}
+
+/* ============================================
+   MOBILE — BOTÃO DE RECEBIMENTO
+   ============================================ */
+
+.fusion-sync-mobile-receipt-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 7px;
+
+  width: 100%;
+  min-height: 44px;
+
+  padding: 10px 8px;
+
+  border: 1px solid transparent;
+  border-radius: 8px;
+
+  background: #7955f5;
+  color: #ffffff;
+
+  font-size: 11px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.fusion-sync-mobile-receipt-button:not(:disabled):hover {
+  background: #8968ff;
+
+  box-shadow: 0 4px 20px rgba(121, 85, 245, 0.3);
+}
+
+.fusion-sync-mobile-receipt-button-icon {
+  display: inline-flex;
+}
+
+.fusion-sync-mobile-receipt-button.is-processing {
+  background: #30264d;
+  color: #d6c4ff;
+}
+
+.fusion-sync-mobile-receipt-button.is-success {
+  background: rgba(74, 222, 128, 0.12);
+  color: #4ade80;
+}
+
+.fusion-sync-mobile-receipt-feedback {
+  min-height: 25px;
+}
+
+.fusion-sync-mobile-receipt-confirmation {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 5px;
+
+  color: #4ade80;
+
+  font-size: 9px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+/* ============================================
+   MOBILE — NAVEGAÇÃO INFERIOR
+   ============================================ */
+
+.fusion-sync-mobile-navigation {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+
+  gap: 4px;
+
+  padding: 12px 8px 8px;
+
+  border-top: 1px solid #343143;
+}
+
+.fusion-sync-mobile-nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 5px;
+
+  color: #777487;
+
+  font-size: 8px;
+  font-weight: 500;
+}
+
+.fusion-sync-mobile-nav-item.is-active {
+  color: #a995ff;
+}
+
+.fusion-sync-mobile-home-indicator {
+  display: flex;
+  justify-content: center;
+
+  padding: 7px 0 8px;
+}
+
+.fusion-sync-mobile-home-indicator span {
+  width: 85px;
+  height: 4px;
+
+  border-radius: 999px;
+
+  background: #a5a1b5;
+}
+
+/* ============================================
+   IDENTIFICAÇÃO DOS DISPOSITIVOS
+   ============================================ */
+
+.fusion-sync-web-device-label,
+.fusion-sync-mobile-device-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  color: var(--sync-lavender);
+
+  font-size: 12px;
+}
+
+.fusion-sync-web-device-label strong,
+.fusion-sync-mobile-device-label strong {
+  color: #e5ddff;
+
+  font-weight: 500;
+}
+
+.fusion-sync-web-device-divider,
+.fusion-sync-mobile-device-divider {
+  width: 1px;
+  height: 12px;
+
+  background: var(--sync-border);
+}
+
+.fusion-sync-web-device-status,
+.fusion-sync-mobile-device-status {
+  display: flex;
+  align-items: center;
+
+  gap: 5px;
+
+  color: var(--sync-muted);
+
+  font-size: 10px;
+}
+
+.fusion-sync-web-device-dot,
+.fusion-sync-mobile-device-dot {
+  width: 6px;
+  height: 6px;
+
+  border-radius: 50%;
+
+  background: var(--sync-lavender);
+}
+
+.fusion-sync-web-device-status.is-updated,
+.fusion-sync-mobile-device-status.is-updated {
+  color: var(--sync-success);
+}
+
+.fusion-sync-web-device-status.is-updated
+.fusion-sync-web-device-dot,
+.fusion-sync-mobile-device-status.is-updated
+.fusion-sync-mobile-device-dot {
+  background: var(--sync-success);
+
+  box-shadow: 0 0 10px rgba(74, 222, 128, 0.5);
+}
+
+/* ============================================
+   PAINEL INTERATIVO
+   ============================================ */
+
+.fusion-sync-interaction-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+
+  gap: 20px;
+
+  max-width: 1160px;
+
+  margin: 24px auto 0;
+}
+
+.fusion-sync-controls,
+.fusion-sync-timeline {
+  display: flex;
+  flex-direction: column;
+
+  gap: 24px;
+
+  min-width: 0;
+
+  padding: 26px;
+
+  border: 1px solid var(--sync-border);
+  border-radius: 22px;
+
+  background: linear-gradient(
+    145deg,
+    rgba(32, 27, 49, 0.9),
+    rgba(23, 19, 34, 0.95)
+  );
+
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+}
+
+/* ============================================
+   CONTROLES — CABEÇALHO
+   ============================================ */
+
+.fusion-sync-controls-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 12px;
+}
+
+.fusion-sync-controls-heading {
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+}
+
+.fusion-sync-controls-icon {
+  display: grid;
+  place-items: center;
+
+  flex-shrink: 0;
+
+  width: 44px;
+  height: 44px;
+
+  border: 1px solid rgba(169, 149, 255, 0.15);
+  border-radius: 12px;
+
+  background: #30264d;
+  color: #a995ff;
+}
+
+.fusion-sync-controls-title h3 {
+  margin: 0 0 5px;
+
+  color: #f1eff8;
+
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.fusion-sync-controls-title p {
+  margin: 0;
+
+  color: var(--sync-muted);
+
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.fusion-sync-demo-badge {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 5px;
+
+  padding: 6px 9px;
+
+  border: 1px solid var(--sync-border);
+  border-radius: 999px;
+
+  color: var(--sync-lavender);
+
+  font-size: 9px;
+  white-space: nowrap;
+}
+
+.fusion-sync-demo-dot {
+  width: 5px;
+  height: 5px;
+
+  border-radius: 50%;
+
+  background: var(--sync-lavender);
+}
+
+/* ============================================
+   CONTROLES — PROGRESSO
+   ============================================ */
+
+.fusion-sync-controls-progress {
+  display: flex;
+  flex-direction: column;
+
+  gap: 12px;
+}
+
+.fusion-sync-controls-progress-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 12px;
+}
+
+.fusion-sync-controls-status {
+  min-height: 22px;
+}
+
+.fusion-sync-controls-status-content {
+  display: flex;
+  align-items: center;
+
+  gap: 7px;
+
+  color: #d6c4ff;
+
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.fusion-sync-control-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fusion-sync-controls-percentage {
+  color: var(--sync-lavender);
+
+  font-size: 16px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.fusion-sync-controls-progress-track {
+  position: relative;
+
+  overflow: hidden;
+
+  height: 6px;
+
+  border-radius: 999px;
+
+  background: #343143;
+}
+
+.fusion-sync-controls-progress-fill {
+  position: relative;
+
+  overflow: hidden;
+
+  height: 100%;
+
+  border-radius: inherit;
+
+  background: linear-gradient(
+    90deg,
+    #4930c8,
+    #a995ff
+  );
+}
+
+.fusion-sync-controls-progress-shimmer {
+  position: absolute;
+  inset: 0;
+
+  width: 40%;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.45),
+    transparent
+  );
+}
+
+.fusion-sync-controls-description {
+  min-height: 38px;
+
+  margin: 0;
+
+  color: var(--sync-muted);
+
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.fusion-sync-controls-progress.is-success
+.fusion-sync-controls-progress-fill {
+  background: linear-gradient(
+    90deg,
+    #219653,
+    #4ade80
+  );
+}
+
+.fusion-sync-controls-progress.is-success
+.fusion-sync-controls-percentage,
+.fusion-sync-controls-progress.is-success
+.fusion-sync-controls-status-content {
+  color: var(--sync-success);
+}
+
+/* ============================================
+   CONTROLES — BOTÕES
+   ============================================ */
+
+.fusion-sync-controls-actions {
+  display: flex;
+
+  gap: 10px;
+}
+
+.fusion-sync-start-button,
+.fusion-sync-reset-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  min-height: 46px;
+
+  padding: 12px 16px;
+
+  border: 1px solid transparent;
+  border-radius: 10px;
+
+  font-size: 12px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background 200ms ease,
+    border-color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.fusion-sync-start-button {
+  flex: 1;
+
+  background: linear-gradient(
+    110deg,
+    #4930c8,
+    #7955f5
+  );
+
+  color: #ffffff;
+}
+
+.fusion-sync-start-button:not(:disabled):hover {
+  box-shadow: 0 6px 25px rgba(121, 85, 245, 0.3);
+}
+
+.fusion-sync-start-button.is-processing {
+  background: #30264d;
+  color: #d6c4ff;
+}
+
+.fusion-sync-start-button.is-success {
+  background: #19382a;
+  color: #4ade80;
+}
+
+.fusion-sync-reset-button {
+  border-color: var(--sync-border);
+
+  background: transparent;
+  color: #d6c4ff;
+}
+
+.fusion-sync-reset-button:not(:disabled):hover {
+  border-color: rgba(169, 149, 255, 0.5);
+
+  background: rgba(169, 149, 255, 0.06);
+}
+
+.fusion-sync-reset-button:disabled {
+  opacity: 0.4;
+}
+
+.fusion-sync-controls-disclaimer {
+  display: flex;
+  align-items: center;
+
+  gap: 7px;
+
+  color: var(--sync-muted);
+
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+/* ============================================
+   TIMELINE — CABEÇALHO
+   ============================================ */
+
+.fusion-sync-timeline-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 12px;
+}
+
+.fusion-sync-timeline-header {
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+
+  color: var(--sync-lavender);
+}
+
+.fusion-sync-timeline-header h3 {
+  margin: 0;
+
+  color: #f1eff8;
+
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.fusion-sync-timeline-summary {
+  display: flex;
+  align-items: center;
+
+  gap: 6px;
+
+  color: var(--sync-muted);
+
+  font-size: 10px;
+}
+
+.fusion-sync-timeline-summary-dot {
+  width: 6px;
+  height: 6px;
+
+  border-radius: 50%;
+
+  background: var(--sync-lavender);
+}
+
+.fusion-sync-timeline.is-success
+.fusion-sync-timeline-summary {
+  color: var(--sync-success);
+}
+
+.fusion-sync-timeline.is-success
+.fusion-sync-timeline-summary-dot {
+  background: var(--sync-success);
+}
+
+/* ============================================
+   TIMELINE — ETAPAS
+   ============================================ */
+
+.fusion-sync-timeline-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+
+  align-items: start;
+
+  gap: 0;
+
+  margin: auto 0;
+  padding: 18px 0;
+
+  list-style: none;
+}
+
+.fusion-sync-timeline-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 18px;
+
+  min-width: 0;
+
+  text-align: center;
+}
+
+.fusion-sync-timeline-step-visual {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+}
+
+.fusion-sync-timeline-step-symbol {
+  position: relative;
+
+  z-index: 2;
+
+  width: 48px;
+  height: 48px;
+}
+
+.fusion-sync-timeline-step-circle {
+  position: relative;
+
+  display: grid;
+  place-items: center;
+
+  width: 100%;
+  height: 100%;
+
+  border: 1px solid #49405d;
+  border-radius: 50%;
+
+  background: #201e2d;
+  color: #777487;
+
+  transition:
+    background 250ms ease,
+    border-color 250ms ease,
+    color 250ms ease;
+}
+
+.fusion-sync-timeline-step-icon,
+.fusion-sync-timeline-step-icon > span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fusion-sync-timeline-step-halo {
+  position: absolute;
+  inset: 0;
+
+  border: 1px solid #a995ff;
+  border-radius: 50%;
+
+  background: rgba(121, 85, 245, 0.15);
+}
+
+/* ============================================
+   TIMELINE — CONECTORES
+   ============================================ */
+
+.fusion-sync-timeline-connector {
+  position: absolute;
+
+  top: 50%;
+  left: 50%;
+
+  width: 100%;
+  height: 2px;
+
+  overflow: hidden;
+
+  background: #343143;
+
+  transform: translateY(-50%);
+}
+
+.fusion-sync-timeline-connector-fill {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  background: #7955f5;
+
+  transform-origin: left center;
+}
+
+.fusion-sync-timeline-connector.is-success
+.fusion-sync-timeline-connector-fill {
+  background: #4ade80;
+}
+
+/* ============================================
+   TIMELINE — INFORMAÇÕES
+   ============================================ */
+
+.fusion-sync-timeline-step-information {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 7px;
+
+  width: 100%;
+
+  padding: 0 4px;
+}
+
+.fusion-sync-timeline-step-title {
+  color: #a5a1b5;
+
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.fusion-sync-timeline-step-description {
+  min-height: 30px;
+
+  color: #8f899f;
+
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.fusion-sync-timeline-step-status {
+  padding: 4px 7px;
+
+  border-radius: 999px;
+
+  background: rgba(165, 161, 181, 0.06);
+  color: #8f899f;
+
+  font-size: 9px;
+}
+
+/* ============================================
+   TIMELINE — ESTADO ATIVO
+   ============================================ */
+
+.fusion-sync-timeline-step--active
+.fusion-sync-timeline-step-circle {
+  border-color: #a995ff;
+
+  background: #4930c8;
+  color: #ffffff;
+
+  box-shadow: 0 0 20px rgba(121, 85, 245, 0.25);
+}
+
+.fusion-sync-timeline-step--active
+.fusion-sync-timeline-step-title {
+  color: #e5ddff;
+}
+
+.fusion-sync-timeline-step--active
+.fusion-sync-timeline-step-status {
+  background: #30264d;
+  color: #a995ff;
+}
+
+/* ============================================
+   TIMELINE — ESTADO CONCLUÍDO
+   ============================================ */
+
+.fusion-sync-timeline-step--completed
+.fusion-sync-timeline-step-circle {
+  border-color: rgba(74, 222, 128, 0.4);
+
+  background: #19382a;
+  color: #4ade80;
+}
+
+.fusion-sync-timeline-step--completed
+.fusion-sync-timeline-step-title {
+  color: #4ade80;
+}
+
+.fusion-sync-timeline-step--completed
+.fusion-sync-timeline-step-status {
+  background: rgba(74, 222, 128, 0.08);
+  color: #4ade80;
+}
+
+/* ============================================
+   BENEFÍCIOS DO ECOSSISTEMA
+   ============================================ */
+
+.fusion-sync-benefits {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  gap: 36px;
+
+  max-width: 1080px;
+
+  margin: 76px auto 0;
+  padding: 42px 0;
+
+  border-top: 1px solid var(--sync-border);
+  border-bottom: 1px solid var(--sync-border);
+}
+
+.fusion-sync-benefit {
+  display: flex;
+  align-items: flex-start;
+
+  gap: 15px;
+}
+
+.fusion-sync-benefit-icon {
+  display: grid;
+  place-items: center;
+
+  flex-shrink: 0;
+
+  width: 48px;
+  height: 48px;
+
+  border: 1px solid var(--sync-border);
+  border-radius: 13px;
+
+  background: rgba(121, 85, 245, 0.1);
+  color: var(--sync-lavender);
+}
+
+.fusion-sync-benefit-content {
+  display: flex;
+  flex-direction: column;
+
+  gap: 8px;
+}
+
+.fusion-sync-benefit-content h3 {
+  margin: 0;
+
+  color: #f1eff8;
+
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.fusion-sync-benefit-content p {
+  margin: 0;
+
+  color: var(--sync-muted);
+
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* ============================================
+   AVISO FINAL
+   ============================================ */
+
+.fusion-sync-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 9px;
+
+  max-width: 760px;
+
+  margin: 32px auto 0;
+
+  color: var(--sync-muted);
+
+  text-align: center;
+}
+
+.fusion-sync-footer svg {
+  color: var(--sync-lavender);
+}
+
+.fusion-sync-footer p {
+  margin: 0;
+
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+/* ============================================
+   RESPONSIVIDADE — DESKTOP COMPACTO
+   ============================================ */
+
+@media (max-width: 1200px) {
+  .fusion-sync-stage {
+    grid-template-columns:
+      minmax(0, 1.6fr)
+      minmax(110px, 0.55fr)
+      minmax(0, 0.95fr);
+
+    gap: 18px;
+  }
+
+  .fusion-sync-web-screen {
+    grid-template-columns: 105px minmax(0, 1fr);
+  }
+
+  .fusion-sync-web-nav-item {
+    gap: 5px;
+
+    padding: 6px 4px;
+
+    font-size: 8px;
+  }
+
+  .fusion-sync-web-dashboard {
+    padding: 14px 10px;
+  }
+
+  .fusion-sync-controls,
+  .fusion-sync-timeline {
+    padding: 20px;
+  }
+}
+
+/* ============================================
+   RESPONSIVIDADE — TABLET
+   ============================================ */
+
+@media (max-width: 1000px) {
+  .fusion-sync {
+    padding-top: 100px;
+    padding-bottom: 80px;
+  }
+
+  .fusion-sync-stage {
+    grid-template-columns:
+      minmax(0, 1.5fr)
+      minmax(95px, 0.5fr)
+      minmax(0, 1fr);
+
+    gap: 12px;
+
+    min-height: 590px;
+  }
+
+  .fusion-sync-web-screen {
+    grid-template-columns: 42px minmax(0, 1fr);
+  }
+
+  .fusion-sync-web-sidebar {
+    align-items: center;
+
+    padding: 14px 5px;
+  }
+
+  .fusion-sync-web-brand strong,
+  .fusion-sync-web-nav-label,
+  .fusion-sync-web-nav-item span,
+  .fusion-sync-web-profile {
+    display: none;
+  }
+
+  .fusion-sync-web-navigation {
+    width: 100%;
+  }
+
+  .fusion-sync-web-nav-item {
+    justify-content: center;
+  }
+
+  .fusion-sync-web-sidebar-footer {
+    justify-content: center;
+  }
+
+  .fusion-sync-web-growth {
+    flex-wrap: wrap;
+  }
+
+  .fusion-sync-mobile-dashboard {
+    gap: 11px;
+
+    padding-inline: 10px;
+  }
+
+  .fusion-sync-mobile-receipt {
+    padding: 10px;
+  }
+
+  .fusion-sync-mobile-receipt-amount {
+    font-size: 16px;
+  }
+
+  .fusion-sync-interaction-panel {
+    grid-template-columns: minmax(0, 1fr);
+
+    max-width: 720px;
+  }
+
+  .fusion-sync-timeline-steps {
+    padding: 24px 0 10px;
+  }
+
+  .fusion-sync-benefits {
+    gap: 20px;
+  }
+
+  .fusion-sync-benefit {
+    flex-direction: column;
+  }
+}
+
+/* ============================================
+   RESPONSIVIDADE — MOBILE
+   ============================================ */
+
+@media (max-width: 768px) {
+  .fusion-sync {
+    padding: 88px 20px 64px;
+  }
+
+  .fusion-sync::before {
+    height: 42px;
+  }
+
+  .fusion-sync-header {
+    gap: 20px;
+
+    margin-bottom: 48px;
+  }
+
+  .fusion-sync-title {
+    font-size: clamp(34px, 7vw, 52px);
+  }
+
+  .fusion-sync-description {
+    font-size: 14px;
+  }
+
+  .fusion-sync-description span {
+    display: inline;
+  }
+
+  .fusion-sync-stage {
+    grid-template-columns: minmax(0, 1fr);
+
+    justify-items: center;
+
+    gap: 44px;
+
+    min-height: auto;
+
+    padding: 12px 0 24px;
+  }
+
+  .fusion-sync-stage-mobile {
+    grid-row: 1;
+
+    width: 100%;
+  }
+
+  .fusion-sync-stage-core {
+    grid-row: 2;
+
+    width: 100%;
+
+    padding: 12px 0;
+  }
+
+  .fusion-sync-stage-web {
+    grid-row: 3;
+
+    width: 100%;
+    max-width: 540px;
+  }
+
+  .fusion-sync-stage-connections {
+    display: none;
+  }
+
+  .fusion-sync-stage-core::before,
+  .fusion-sync-stage-core::after {
+    content: "";
+
+    position: absolute;
+
+    left: 50%;
+
+    width: 1px;
+    height: 36px;
+
+    background: linear-gradient(
+      180deg,
+      transparent,
+      #a995ff,
+      transparent
+    );
+
+    pointer-events: none;
+  }
+
+  .fusion-sync-stage-core::before {
+    top: -38px;
+  }
+
+  .fusion-sync-stage-core::after {
+    bottom: -38px;
+  }
+
+  .fusion-sync-core-visual {
+    width: 140px;
+  }
+
+  .fusion-sync-mobile-preview {
+    max-width: 290px;
+  }
+
+  .fusion-sync-mobile-dashboard {
+    padding-inline: 14px;
+  }
+
+  .fusion-sync-mobile-balance-value {
+    font-size: 26px;
+  }
+
+  .fusion-sync-web-screen {
+    grid-template-columns: 105px minmax(0, 1fr);
+  }
+
+  .fusion-sync-web-sidebar {
+    align-items: stretch;
+
+    padding: 14px 8px;
+  }
+
+  .fusion-sync-web-brand strong,
+  .fusion-sync-web-nav-label,
+  .fusion-sync-web-nav-item span {
+    display: block;
+  }
+
+  .fusion-sync-web-profile {
+    display: flex;
+  }
+
+  .fusion-sync-web-nav-item {
+    justify-content: flex-start;
+  }
+
+  .fusion-sync-web-balance-value {
+    font-size: 25px;
+  }
+
+  .fusion-sync-web-metric-value {
+    font-size: 15px;
+  }
+
+  .fusion-sync-interaction-panel {
+    margin-top: 36px;
+  }
+
+  .fusion-sync-benefits {
+    grid-template-columns: minmax(0, 1fr);
+
+    gap: 28px;
+
+    margin-top: 48px;
+    padding: 32px 0;
+  }
+
+  .fusion-sync-benefit {
+    flex-direction: row;
+  }
+}
+
+/* ============================================
+   RESPONSIVIDADE — SMARTPHONES
+   ============================================ */
+
+@media (max-width: 480px) {
+  .fusion-sync {
+    padding-inline: 16px;
+  }
+
+  .fusion-sync-title {
+    font-size: clamp(32px, 8vw, 42px);
+  }
+
+  .fusion-sync-header {
+    margin-bottom: 40px;
+  }
+
+  .fusion-sync-experience-intro p {
+    font-size: 13px;
+  }
+
+  .fusion-sync-web-screen {
+    grid-template-columns: 38px minmax(0, 1fr);
+  }
+
+  .fusion-sync-web-sidebar {
+    align-items: center;
+
+    padding: 12px 4px;
+  }
+
+  .fusion-sync-web-brand strong,
+  .fusion-sync-web-nav-label,
+  .fusion-sync-web-nav-item span,
+  .fusion-sync-web-profile {
+    display: none;
+  }
+
+  .fusion-sync-web-nav-item {
+    justify-content: center;
+  }
+
+  .fusion-sync-web-brand-logo {
+    width: 22px;
+    height: 22px;
+  }
+
+  .fusion-sync-web-dashboard {
+    gap: 9px;
+
+    padding: 12px 9px;
+  }
+
+  .fusion-sync-web-heading strong {
+    font-size: 15px;
+  }
+
+  .fusion-sync-web-balance {
+    padding: 12px;
+  }
+
+  .fusion-sync-web-balance-value {
+    font-size: 23px;
+  }
+
+  .fusion-sync-web-metric {
+    padding: 9px;
+  }
+
+  .fusion-sync-web-metric-value {
+    font-size: 13px;
+  }
+
+  .fusion-sync-web-receipt-information strong {
+    font-size: 9px;
+  }
+
+  .fusion-sync-web-receipt-amount {
+    font-size: 9px;
+  }
+
+  .fusion-sync-web-receipt-icon {
+    width: 25px;
+    height: 25px;
+  }
+
+  .fusion-sync-controls,
+  .fusion-sync-timeline {
+    gap: 22px;
+
+    padding: 18px;
+
+    border-radius: 18px;
+  }
+
+  .fusion-sync-controls-header {
+    align-items: flex-start;
+  }
+
+  .fusion-sync-controls-heading {
+    gap: 9px;
+  }
+
+  .fusion-sync-controls-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .fusion-sync-controls-title h3 {
+    font-size: 14px;
+  }
+
+  .fusion-sync-demo-badge {
+    display: none;
+  }
+
+  .fusion-sync-controls-actions {
+    flex-wrap: wrap;
+  }
+
+  .fusion-sync-start-button {
+    flex-basis: 100%;
+  }
+
+  .fusion-sync-reset-button {
+    width: 100%;
+  }
+
+  .fusion-sync-timeline-heading {
+    flex-direction: column;
+    align-items: flex-start;
+
+    gap: 10px;
+  }
+
+  .fusion-sync-timeline-steps {
+    grid-template-columns: minmax(0, 1fr);
+
+    gap: 0;
+
+    padding: 6px 0;
+  }
+
+  .fusion-sync-timeline-step {
+    flex-direction: row;
+    align-items: flex-start;
+
+    gap: 16px;
+
+    min-height: 90px;
+
+    text-align: left;
+  }
+
+  .fusion-sync-timeline-step:last-child {
+    min-height: 48px;
+  }
+
+  .fusion-sync-timeline-step-visual {
+    flex-shrink: 0;
+
+    width: 48px;
+    height: 48px;
+  }
+
+  .fusion-sync-timeline-step-information {
+    align-items: flex-start;
+
+    gap: 5px;
+
+    padding: 2px 0 16px;
+  }
+
+  .fusion-sync-timeline-step-description {
+    min-height: 0;
+  }
+
+  .fusion-sync-timeline-connector {
+    top: 50%;
+    left: 50%;
+
+    width: 2px;
+    height: 90px;
+
+    transform: translateX(-50%);
+  }
+
+  .fusion-sync-timeline-connector-fill {
+    transform-origin: top center;
+  }
+
+  .fusion-sync-footer {
+    align-items: flex-start;
+
+    text-align: left;
+  }
+}
+
+/* ============================================
+   RESPONSIVIDADE — TELAS MUITO PEQUENAS
+   ============================================ */
+
+@media (max-width: 360px) {
+  .fusion-sync {
+    padding-inline: 12px;
+  }
+
+  .fusion-sync-mobile-preview {
+    max-width: 270px;
+  }
+
+  .fusion-sync-web-balance-value {
+    font-size: 20px;
+  }
+
+  .fusion-sync-web-status {
+    font-size: 7px;
+  }
+
+  .fusion-sync-web-toolbar {
+    gap: 6px;
+  }
+
+  .fusion-sync-web-toolbar-platform span {
+    display: none;
+  }
+
+  .fusion-sync-web-receipt-amount {
+    white-space: normal;
+
+    text-align: right;
+  }
+
+  .fusion-sync-controls,
+  .fusion-sync-timeline {
+    padding: 15px;
+  }
+}
+
+/* ============================================
+   ACESSIBILIDADE — MOVIMENTO REDUZIDO
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .fusion-sync *,
+  .fusion-sync *::before,
+  .fusion-sync *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+
+    transition-duration: 0.01ms !important;
+
+    scroll-behavior: auto !important;
+  }
+
+  .fusion-sync-background-particles,
+  .fusion-sync-background-energy,
+  .fusion-sync-timeline-step-halo {
+    display: none;
+  }
+}
+
+
+/* ============================================
+   FINITY SYNC — CORREÇÕES VISUAIS
+   ============================================ */
+
+/* Impede a renderização simultânea das redes */
+
+.fusion-sync-connections
+.fusion-sync-network--desktop {
+  display: block;
+}
+
+.fusion-sync-connections
+.fusion-sync-network--mobile {
+  display: none;
+}
+
+/* Mantém as conexões dentro do palco */
+
+.fusion-sync-stage-connections {
+  overflow: hidden;
+}
+
+/* Centralização do logo no Sync Core */
+
+.fusion-sync-core-emblem-surface {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+img.fusion-sync-core-logo {
+  position: absolute;
+
+  top: 50%;
+  left: 50%;
+
+  width: 145%;
+  height: auto;
+  max-width: none;
+
+  transform: translate(-50%, -50%);
+
+  object-fit: contain;
+
+  pointer-events: none;
+}
+
+/* Centralização dos logos dos dispositivos */
+
+.fusion-sync-web-brand-logo,
+.fusion-sync-mobile-brand-logo {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.fusion-sync-web-brand-logo img,
+.fusion-sync-mobile-brand-logo img {
+  position: absolute;
+
+  top: 50%;
+  left: 50%;
+
+  width: 196%;
+  height: auto;
+  max-width: none;
+
+  transform: translate(-50%, -50%);
+
+  object-fit: contain;
+}
+
+/* Proteção da versão mobile */
+
+@media (max-width: 768px) {
+  .fusion-sync-stage-connections {
+    display: none;
+  }
+}

@@ -1,0 +1,545 @@
+
+/* ============================================
+   FINITY FUSION — FINITY FLOW
+============================================ */
+
+.fusion-landing-transition.fusion-flow {
+  --flow-dark: #100d1b;
+  --flow-light: #f7f6fc;
+  --flow-primary: #4930c8;
+  --flow-electric: #7955f5;
+  --flow-lavender: #a995ff;
+
+  --flow-height: clamp(260px, 25vw, 340px);
+  --flow-core-size: 88px;
+  --flow-light-height: 76px;
+
+  position: relative;
+  isolation: isolate;
+
+  width: 100%;
+  height: calc(
+    var(--flow-height) + var(--flow-light-height)
+  );
+
+  margin-top: -1px;
+
+  overflow: hidden;
+
+  background: linear-gradient(
+    to bottom,
+    var(--flow-dark) 0,
+    var(--flow-dark) var(--flow-height),
+    var(--flow-light) var(--flow-height),
+    var(--flow-light) 100%
+  );
+}
+
+/* ============================================
+   ILUMINAÇÃO AMBIENTE
+============================================ */
+
+.fusion-flow-glow {
+  position: absolute;
+
+  top: 0;
+  left: 0;
+  right: 0;
+
+  height: var(--flow-height);
+
+  z-index: -1;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 100%,
+      rgba(121, 85, 245, 0.28) 0%,
+      rgba(73, 48, 200, 0.12) 32%,
+      transparent 70%
+    );
+
+  pointer-events: none;
+}
+
+/* ============================================
+   CONTAINER DOS FLUXOS
+============================================ */
+
+.fusion-flow-container {
+  position: relative;
+
+  width: calc(100% - 48px);
+  max-width: 1200px;
+
+  height: var(--flow-height);
+
+  margin-inline: auto;
+}
+
+/* ============================================
+   REDE DE CAMINHOS
+============================================ */
+
+.fusion-flow-network {
+  position: absolute;
+
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  overflow: visible;
+
+  pointer-events: none;
+}
+
+.fusion-flow-network path {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ============================================
+   ORIGENS DAS INFORMAÇÕES
+============================================ */
+
+.fusion-flow-sources {
+  position: absolute;
+
+  top: 36px;
+  left: 50%;
+
+  z-index: 2;
+
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  align-items: center;
+  justify-items: center;
+
+  gap: 24px;
+
+  width: 88%;
+
+  transform: translateX(-50%);
+}
+
+.fusion-flow-source {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 9px;
+
+  min-height: 42px;
+
+  padding: 10px 18px;
+
+  border: 1px solid rgba(
+    169, 149, 255, 0.18
+  );
+
+  border-radius: 100px;
+
+  background: rgba(32, 27, 49, 0.92);
+
+  color: #d6c4ff;
+
+  font-size: 12px;
+  font-weight: 500;
+
+  white-space: nowrap;
+
+  box-shadow:
+    0 6px 24px rgba(0, 0, 0, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+
+  backdrop-filter: blur(12px);
+
+  transition:
+    background 220ms ease,
+    border-color 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.fusion-flow-source svg {
+  flex-shrink: 0;
+}
+
+/* Receitas */
+
+.fusion-flow-source--income svg {
+  color: #4ade80;
+}
+
+/* Movimentações */
+
+.fusion-flow-source--movements svg {
+  color: #a995ff;
+}
+
+/* Despesas */
+
+.fusion-flow-source--expenses svg {
+  color: #f87171;
+}
+
+/* ============================================
+   INTERAÇÃO DAS ORIGENS
+============================================ */
+
+@media (hover: hover) and (pointer: fine) {
+  .fusion-flow-source:hover {
+    border-color: rgba(
+      169, 149, 255, 0.45
+    );
+
+    background: rgba(45, 36, 69, 0.95);
+
+    box-shadow:
+      0 0 24px rgba(121, 85, 245, 0.15);
+  }
+}
+
+/* ============================================
+   MENSAGEM CENTRAL
+============================================ */
+
+.fusion-flow-message {
+  position: absolute;
+
+  left: 0;
+  right: 0;
+
+  bottom: calc(
+    var(--flow-core-size) / 2 + 32px
+  );
+
+  z-index: 2;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  pointer-events: none;
+}
+
+.fusion-flow-message span {
+  display: inline-block;
+
+  padding: 8px 18px;
+
+  border-radius: 100px;
+
+  background: rgba(16, 13, 27, 0.88);
+
+  color: #d6c4ff;
+
+  font-size: 11px;
+  font-weight: 600;
+
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+
+  backdrop-filter: blur(8px);
+}
+
+/* ============================================
+   DIVISÃO ENTRE OS AMBIENTES
+============================================ */
+
+.fusion-flow-boundary {
+  position: absolute;
+
+  top: var(--flow-height);
+  left: 0;
+  right: 0;
+
+  z-index: 1;
+
+  height: 1px;
+
+  background: linear-gradient(
+    90deg,
+    rgba(121, 85, 245, 0.08) 0%,
+    rgba(169, 149, 255, 0.4) 25%,
+    #c4b5fd 50%,
+    rgba(169, 149, 255, 0.4) 75%,
+    rgba(121, 85, 245, 0.08) 100%
+  );
+
+  pointer-events: none;
+}
+
+/* ============================================
+   NÚCLEO FINITY
+============================================ */
+
+.fusion-flow-core {
+  position: absolute;
+
+  top: var(--flow-height);
+  left: 50%;
+
+  z-index: 5;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: var(--flow-core-size);
+  height: var(--flow-core-size);
+
+  transform: translate(-50%, -50%);
+}
+
+/* ============================================
+   HALO LUMINOSO
+============================================ */
+
+.fusion-flow-core-halo {
+  position: absolute;
+
+  inset: -24px;
+
+  border-radius: 50%;
+
+  background: radial-gradient(
+    circle,
+    rgba(121, 85, 245, 0.45) 0%,
+    rgba(169, 149, 255, 0.18) 40%,
+    transparent 72%
+  );
+
+  filter: blur(10px);
+
+  pointer-events: none;
+}
+
+/* ============================================
+   ANEL EXTERNO
+============================================ */
+
+.fusion-flow-core-ring {
+  position: absolute;
+
+  inset: -8px;
+
+  border: 1px solid rgba(
+    169, 149, 255, 0.5
+  );
+
+  border-radius: 50%;
+
+  background: rgba(169, 149, 255, 0.06);
+
+  box-shadow:
+    0 0 22px rgba(121, 85, 245, 0.2);
+
+  pointer-events: none;
+}
+
+/* ============================================
+   EMBLEMA DA MARCA
+============================================ */
+
+.fusion-flow-core-emblem {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  height: 100%;
+
+  overflow: hidden;
+
+  border: 1px solid rgba(
+    214, 196, 255, 0.65
+  );
+
+  border-radius: 50%;
+
+  background: linear-gradient(
+    145deg,
+    #30234e 0%,
+    #20182f 45%,
+    #171121 100%
+  );
+
+  box-shadow:
+    0 0 28px rgba(121, 85, 245, 0.3),
+    0 12px 28px rgba(37, 34, 56, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+/* Compensação das margens transparentes da logo */
+
+.fusion-flow-core-emblem img {
+  position: absolute;
+
+  top: 50%;
+  left: 50%;
+
+  display: block;
+
+  width: 145%;
+  height: 145%;
+
+  max-width: none;
+  max-height: none;
+
+  transform: translate(-50%, -50%);
+
+  object-fit: contain;
+
+  user-select: none;
+  pointer-events: none;
+}
+
+/* ============================================
+   CONEXÃO COM A FINITY VISION
+============================================ */
+
+.fusion-flow-connection {
+  position: absolute;
+
+  top: calc(
+    var(--flow-height) +
+    var(--flow-core-size) / 2 +
+    8px
+  );
+
+  bottom: 0;
+  left: 50%;
+
+  width: 1px;
+
+  transform: translateX(-50%);
+
+  background: linear-gradient(
+    180deg,
+    rgba(73, 48, 200, 0.55),
+    rgba(169, 149, 255, 0.3),
+    transparent
+  );
+
+  pointer-events: none;
+}
+
+/* ============================================
+   RESPONSIVIDADE — TABLET
+============================================ */
+
+@media (max-width: 900px) {
+  .fusion-landing-transition.fusion-flow {
+    --flow-height: 280px;
+    --flow-core-size: 76px;
+    --flow-light-height: 68px;
+  }
+
+  .fusion-flow-container {
+    width: calc(100% - 32px);
+  }
+
+  .fusion-flow-sources {
+    width: 96%;
+
+    gap: 16px;
+  }
+
+  .fusion-flow-source {
+    padding: 10px 14px;
+  }
+}
+
+/* ============================================
+   RESPONSIVIDADE — MOBILE
+============================================ */
+
+@media (max-width: 600px) {
+  .fusion-landing-transition.fusion-flow {
+    --flow-height: 240px;
+    --flow-core-size: 68px;
+    --flow-light-height: 60px;
+  }
+
+  .fusion-flow-container {
+    width: calc(100% - 24px);
+  }
+
+  .fusion-flow-sources {
+    top: 28px;
+
+    width: 100%;
+
+    gap: 6px;
+  }
+
+  .fusion-flow-source {
+    gap: 5px;
+
+    min-height: 34px;
+
+    padding: 8px 9px;
+
+    font-size: 10px;
+  }
+
+  .fusion-flow-source svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  .fusion-flow-message span {
+    font-size: 9px;
+
+    letter-spacing: 0.16em;
+  }
+
+  .fusion-flow-core-ring {
+    inset: -6px;
+  }
+
+  .fusion-flow-core-halo {
+    inset: -18px;
+  }
+}
+
+/* ============================================
+   DISPOSITIVOS COM TELAS MENORES
+============================================ */
+
+@media (max-width: 360px) {
+  .fusion-flow-sources {
+    gap: 4px;
+  }
+
+  .fusion-flow-source {
+    gap: 4px;
+
+    padding: 7px 6px;
+
+    font-size: 9px;
+  }
+
+  .fusion-flow-source svg {
+    width: 11px;
+    height: 11px;
+  }
+}
+
+/* ============================================
+   ACESSIBILIDADE
+============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .fusion-flow-source {
+    transition: none;
+  }
+
+  .fusion-flow-core-halo {
+    animation: none !important;
+    transition: none !important;
+  }
+}
