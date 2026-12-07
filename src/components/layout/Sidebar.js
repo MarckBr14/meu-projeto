@@ -41,7 +41,7 @@ const MENU_GROUPS = [
     items: [
       {
         label: "Visão geral",
-        to: "/",
+        to: "/dashboard",
         icon: LayoutDashboard,
         permission: PERMISSIONS.DASHBOARD,
         end: true,
@@ -138,8 +138,8 @@ function SidebarBrand() {
   return (
     <Link
       className="sidebar-brand"
-      to="/"
-      aria-label="Finity, página inicial"
+      to="/dashboard"
+      aria-label="Finity, visão geral"
     >
       <BrandLogo
         size="medium"

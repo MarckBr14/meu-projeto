@@ -42,7 +42,7 @@ export default function RequirePermission({
 
     return (
       <Navigate
-        to={canAccessDashboard ? "/" : "/login"}
+        to={canAccessDashboard ? "/dashboard" : "/login"}
         replace
       />
     );

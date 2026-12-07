@@ -17,7 +17,7 @@ import {
 
 const PAGE_ROUTES = [
   {
-    path: "/",
+    path: "/dashboard",
     label: "Visão geral",
   },
   {
@@ -187,10 +187,10 @@ function Breadcrumb({ page }) {
       <ol className="breadcrumb-list">
         <li className="breadcrumb-item">
           <Link
-            to="/"
+            to="/dashboard"
             className="breadcrumb-home"
-            title="Página inicial"
-            aria-label="Página inicial"
+            title="Visão geral"
+            aria-label="Visão geral"
           >
             <House
               size={18}

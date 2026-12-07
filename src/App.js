@@ -23,10 +23,16 @@ import RequirePermission from "./components/RequirePermission";
 import { PERMISSIONS } from "./config/permissions";
 
 // ============================================
+// PÁGINAS PÚBLICAS
+// ============================================
+
+import LandingPage from "./pages/LandingPage";
+import LoginPage from "./pages/LoginPage";
+
+// ============================================
 // PÁGINAS PRINCIPAIS
 // ============================================
 
-import LoginPage from "./pages/LoginPage";
 import DashboardPage from "./pages/DashboardPage";
 
 // ============================================
@@ -91,6 +97,11 @@ export default function App() {
           ================================== */}
 
           <Route
+            path="/"
+            element={<LandingPage />}
+          />
+
+          <Route
             path="/login"
             element={<LoginPage />}
           />
@@ -114,7 +125,7 @@ export default function App() {
                 }
               >
                 <Route
-                  path="/"
+                  path="/dashboard"
                   element={<DashboardPage />}
                 />
               </Route>
@@ -296,7 +307,7 @@ export default function App() {
             path="*"
             element={
               <Navigate
-                to="/login"
+                to="/"
                 replace
               />
             }

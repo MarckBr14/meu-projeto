@@ -271,7 +271,7 @@ export default function LoginPage() {
   async function handleLogin(credentials) {
     await signIn(credentials);
 
-    navigate("/", {
+    navigate("/dashboard", {
       replace: true,
     });
   }
