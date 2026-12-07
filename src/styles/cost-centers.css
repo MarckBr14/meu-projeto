@@ -1,0 +1,1483 @@
+
+/* ============================================
+   FINITY STRUCTURE
+   Centros de custo
+   ============================================ */
+
+.structure-page {
+  --structure-accent: var(--finity-primary);
+  --structure-accent-soft: var(--finity-primary-soft);
+
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+
+  width: 100%;
+  min-width: 0;
+
+  color: var(--finity-text);
+}
+
+.structure-page *,
+.structure-page *::before,
+.structure-page *::after {
+  box-sizing: border-box;
+}
+
+/* ============================================
+   CABEÇALHO
+   ============================================ */
+
+.structure-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.structure-heading-content {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.structure-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+
+  color: var(--finity-primary);
+
+  font-size: var(--finity-font-xs);
+  font-weight: 600;
+}
+
+.structure-heading h1 {
+  margin: 0;
+
+  font-size: clamp(25px, 2.4vw, 32px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.9px;
+}
+
+.structure-heading p {
+  margin: 0;
+
+  color: var(--finity-secondary-text);
+  font-size: var(--finity-font-md);
+  line-height: 1.6;
+}
+
+/* ============================================
+   BOTÃO PRINCIPAL
+   ============================================ */
+
+.structure-primary-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  min-height: 44px;
+  padding: 0 20px;
+
+  border: 1px solid transparent;
+  border-radius: var(--finity-radius-lg);
+
+  background: var(--finity-primary);
+  color: var(--finity-on-primary);
+
+  font-family: inherit;
+  font-size: var(--finity-font-sm);
+  font-weight: 600;
+  white-space: nowrap;
+
+  cursor: pointer;
+
+  box-shadow: 0 4px 12px rgba(73, 48, 200, 0.15);
+
+  transition:
+    background var(--finity-transition),
+    transform var(--finity-transition),
+    box-shadow var(--finity-transition);
+}
+
+.structure-primary-action:hover:not(:disabled) {
+  background: var(--finity-primary-hover);
+
+  transform: translateY(-2px);
+
+  box-shadow: 0 7px 18px rgba(73, 48, 200, 0.2);
+}
+
+.structure-primary-action:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.structure-primary-action:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* ============================================
+   INDICADORES
+   ============================================ */
+
+.structure-summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.structure-metric-card {
+  position: relative;
+  isolation: isolate;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 22px;
+
+  min-width: 0;
+  min-height: 176px;
+  padding: 20px;
+
+  overflow: hidden;
+
+  border: 1px solid var(--finity-border);
+  border-radius: var(--finity-radius-xl);
+
+  background: var(--finity-surface);
+
+  box-shadow: var(--finity-shadow-sm);
+
+  transition:
+    border-color var(--finity-transition),
+    box-shadow var(--finity-transition);
+}
+
+.structure-metric-card:hover {
+  border-color: var(--finity-border-hover);
+  box-shadow: var(--finity-shadow-md);
+}
+
+.structure-metric-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.structure-metric-header h2 {
+  margin: 0;
+
+  color: var(--finity-secondary-text);
+
+  font-size: var(--finity-font-sm);
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.structure-metric-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+
+  border-radius: var(--finity-radius-lg);
+
+  background: var(--finity-primary-soft);
+  color: var(--finity-primary);
+}
+
+.structure-metric-card.metric-blue
+.structure-metric-icon {
+  background: var(--finity-info-soft);
+  color: var(--finity-info-text);
+}
+
+.structure-metric-card.metric-yellow
+.structure-metric-icon {
+  background: var(--finity-warning-soft);
+  color: var(--finity-warning-text);
+}
+
+.structure-metric-content {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  min-width: 0;
+}
+
+.structure-metric-value {
+  display: block;
+
+  color: var(--finity-text);
+
+  font-size: clamp(24px, 2.4vw, 34px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -1.3px;
+
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.structure-metric-card.has-text-value
+.structure-metric-value {
+  font-size: clamp(16px, 1.5vw, 21px);
+  line-height: 1.4;
+  letter-spacing: -0.4px;
+
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+
+  overflow: hidden;
+}
+
+.structure-metric-content p {
+  margin: 0;
+
+  color: var(--finity-secondary-text);
+
+  font-size: var(--finity-font-xs);
+  line-height: 1.5;
+}
+
+.structure-metric-skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ============================================
+   INDICADOR PRINCIPAL — STRUCTURE
+   ============================================ */
+
+.structure-metric-card.is-featured {
+  border-color: transparent;
+
+  background:
+    radial-gradient(
+      ellipse at 100% 0%,
+      rgba(255, 255, 255, 0.14),
+      transparent 65%
+    ),
+    linear-gradient(
+      135deg,
+      #4930c8 0%,
+      #3826a0 55%,
+      #251b69 100%
+    );
+
+  box-shadow: 0 8px 20px rgba(73, 48, 200, 0.16);
+}
+
+.structure-metric-card.is-featured
+.structure-metric-header h2,
+.structure-metric-card.is-featured
+.structure-metric-content p {
+  color: #e4ddff;
+}
+
+.structure-metric-card.is-featured
+.structure-metric-value {
+  color: #ffffff;
+}
+
+.structure-metric-card.is-featured
+.structure-metric-icon {
+  background: rgba(255, 255, 255, 0.13);
+  color: #ffffff;
+
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.structure-metric-decoration {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  overflow: hidden;
+  pointer-events: none;
+
+  color: rgba(255, 255, 255, 0.13);
+}
+
+.structure-metric-decoration span {
+  position: absolute;
+  right: -85px;
+  bottom: -110px;
+
+  width: 240px;
+  height: 240px;
+
+  border: 1px solid currentColor;
+  border-radius: 50%;
+}
+
+.structure-metric-decoration span:nth-child(2) {
+  width: 280px;
+  height: 280px;
+  right: -105px;
+  bottom: -130px;
+}
+
+.structure-metric-decoration span:nth-child(3) {
+  width: 320px;
+  height: 320px;
+  right: -125px;
+  bottom: -150px;
+}
+
+.structure-metric-decoration svg {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+
+  width: 60%;
+  height: 80%;
+
+  opacity: 0.6;
+}
+
+/* ============================================
+   PAINEL DE FILTROS
+   ============================================ */
+
+.structure-filter-panel {
+  position: relative;
+  z-index: 2;
+
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  padding: 20px;
+
+  overflow: visible;
+
+  border: 1px solid var(--finity-border);
+  border-radius: var(--finity-radius-xl);
+
+  background: var(--finity-surface);
+
+  box-shadow: var(--finity-shadow-sm);
+}
+
+.structure-filter-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.structure-filter-heading > div {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.structure-filter-heading > div > svg {
+  color: var(--finity-primary);
+}
+
+.structure-filter-heading h2 {
+  margin: 0;
+
+  font-size: var(--finity-font-md);
+  font-weight: 600;
+}
+
+.structure-filter-heading > span {
+  color: var(--finity-secondary-text);
+  font-size: var(--finity-font-xs);
+}
+
+.structure-filter-grid {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 2fr)
+    minmax(180px, 1fr)
+    auto;
+
+  align-items: end;
+  gap: 16px;
+}
+
+.structure-search-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+
+  min-width: 0;
+}
+
+.structure-search-field label {
+  color: var(--finity-text);
+
+  font-size: var(--finity-font-xs);
+  font-weight: 500;
+}
+
+.structure-search-control {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  height: 42px;
+  padding: 0 13px;
+
+  border: 1px solid var(--finity-border);
+  border-radius: var(--finity-radius-md);
+
+  background: var(--finity-surface);
+
+  transition:
+    border-color var(--finity-transition),
+    box-shadow var(--finity-transition);
+}
+
+.structure-search-control > svg {
+  flex-shrink: 0;
+  color: var(--finity-secondary-text);
+}
+
+.structure-search-control:focus-within {
+  border-color: var(--finity-primary);
+  box-shadow: 0 0 0 3px var(--finity-focus-ring);
+}
+
+.structure-search-control input {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+
+  padding: 0;
+
+  border: 0;
+  outline: none;
+
+  background: transparent;
+  color: var(--finity-text);
+
+  font-family: inherit;
+  font-size: var(--finity-font-sm);
+}
+
+.structure-search-control input:focus-visible {
+  outline: none;
+}
+
+.structure-search-control input::placeholder {
+  color: var(--finity-placeholder);
+}
+
+.structure-filter-select {
+  width: 100%;
+  min-width: 0;
+}
+
+.structure-filter-select .finity-select-trigger {
+  min-height: 42px;
+}
+
+/* ============================================
+   LIMPAR FILTROS
+   ============================================ */
+
+.structure-clear-filters {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  min-height: 42px;
+  padding: 0 16px;
+
+  border: 1px solid var(--finity-border);
+  border-radius: var(--finity-radius-md);
+
+  background: var(--finity-surface);
+  color: var(--finity-primary);
+
+  font-family: inherit;
+  font-size: var(--finity-font-sm);
+  font-weight: 500;
+  white-space: nowrap;
+
+  cursor: pointer;
+
+  transition:
+    background var(--finity-transition),
+    border-color var(--finity-transition);
+}
+
+.structure-clear-filters:hover:not(:disabled) {
+  background: var(--finity-primary-soft);
+  border-color: var(--finity-primary);
+}
+
+.structure-clear-filters svg {
+  transition: transform var(--finity-transition-slow);
+}
+
+.structure-clear-filters:hover:not(:disabled) svg {
+  transform: rotate(-35deg);
+}
+
+.structure-clear-filters:disabled {
+  opacity: 0.45;
+  color: var(--finity-secondary-text);
+  cursor: not-allowed;
+}
+
+/* ============================================
+   COLEÇÃO DE CENTROS DE CUSTO
+   ============================================ */
+
+.structure-collection {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  min-width: 0;
+}
+
+.structure-collection-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+
+  padding: 4px 0;
+}
+
+.structure-collection-title {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+
+  min-width: 0;
+}
+
+.structure-collection-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+
+  border-radius: var(--finity-radius-lg);
+
+  background: var(--finity-primary-soft);
+  color: var(--finity-primary);
+}
+
+.structure-collection-title h2 {
+  margin: 0 0 4px;
+
+  font-size: var(--finity-font-xl);
+  font-weight: 700;
+  letter-spacing: -0.4px;
+}
+
+.structure-collection-title p {
+  margin: 0;
+
+  color: var(--finity-secondary-text);
+  font-size: var(--finity-font-sm);
+  line-height: 1.5;
+}
+
+.structure-count {
+  display: inline-flex;
+  align-items: center;
+
+  padding: 7px 13px;
+
+  border-radius: var(--finity-radius-full);
+
+  background: var(--finity-primary-soft);
+  color: var(--finity-primary);
+
+  font-size: var(--finity-font-xs);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.structure-card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* ============================================
+   IDENTIDADE VISUAL POR CENTRO
+   ============================================ */
+
+.structure-card {
+  --structure-accent: var(--finity-primary);
+  --structure-accent-soft: var(--finity-primary-soft);
+}
+
+.structure-card.structure-purple {
+  --structure-accent: var(--finity-primary);
+  --structure-accent-soft: var(--finity-primary-soft);
+}
+
+.structure-card.structure-blue {
+  --structure-accent: var(--finity-info-text);
+  --structure-accent-soft: var(--finity-info-soft);
+}
+
+.structure-card.structure-green {
+  --structure-accent: var(--finity-success-text);
+  --structure-accent-soft: var(--finity-success-soft);
+}
+
+.structure-card.structure-yellow {
+  --structure-accent: var(--finity-warning-text);
+  --structure-accent-soft: var(--finity-warning-soft);
+}
+
+.structure-card.structure-pink {
+  --structure-accent: var(--finity-error-text);
+  --structure-accent-soft: var(--finity-error-soft);
+}
+
+.structure-card.is-inactive {
+  --structure-accent: var(--finity-cancelled);
+  --structure-accent-soft: var(--finity-cancelled-soft);
+}
+
+/* ============================================
+   CARD EMPRESARIAL
+   ============================================ */
+
+.structure-card {
+  position: relative;
+
+  min-width: 0;
+
+  overflow: hidden;
+
+  border: 1px solid var(--finity-border);
+  border-radius: var(--finity-radius-xl);
+
+  background: var(--finity-surface);
+
+  box-shadow: var(--finity-shadow-sm);
+
+  transition:
+    border-color var(--finity-transition),
+    box-shadow var(--finity-transition);
+}
+
+.structure-card:not(.structure-card-skeleton):hover {
+  border-color: var(--finity-border-hover);
+  box-shadow: var(--finity-shadow-md);
+}
+
+.structure-card-accent {
+  height: 4px;
+
+  background: linear-gradient(
+    90deg,
+    var(--structure-accent),
+    var(--structure-accent-soft)
+  );
+}
+
+.structure-card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+
+  padding: 24px;
+}
+
+/* ============================================
+   CABEÇALHO DO CARD
+   ============================================ */
+
+.structure-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.structure-card-identity {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+
+  min-width: 0;
+}
+
+.structure-card-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 58px;
+  height: 58px;
+  flex-shrink: 0;
+
+  border-radius: var(--finity-radius-xl);
+
+  background: var(--structure-accent-soft);
+  color: var(--structure-accent);
+
+  transition:
+    transform var(--finity-transition-slow),
+    background var(--finity-transition);
+}
+
+.structure-card:hover .structure-card-icon {
+  transform: translateY(-2px);
+}
+
+.structure-card-name {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+
+  min-width: 0;
+}
+
+.structure-card-name > span {
+  color: var(--finity-secondary-text);
+
+  font-size: var(--finity-font-xs);
+  font-weight: 500;
+}
+
+.structure-card-name h3 {
+  margin: 0;
+
+  font-size: clamp(17px, 1.8vw, 22px);
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.5px;
+
+  overflow-wrap: anywhere;
+}
+
+.structure-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  flex-shrink: 0;
+}
+
+/* ============================================
+   STATUS
+   ============================================ */
+
+.structure-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+
+  min-height: 27px;
+  padding: 5px 11px;
+
+  border: 1px solid transparent;
+  border-radius: var(--finity-radius-full);
+
+  font-size: var(--finity-font-xs);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.structure-status > span {
+  width: 6px;
+  height: 6px;
+
+  border-radius: 50%;
+
+  background: currentColor;
+}
+
+.structure-status.is-active {
+  border-color: var(--finity-success-border);
+
+  background: var(--finity-success-soft);
+  color: var(--finity-success-text);
+}
+
+.structure-status.is-inactive {
+  background: var(--finity-cancelled-soft);
+  color: var(--finity-cancelled);
+}
+
+/* ============================================
+   BOTÃO DE EDIÇÃO
+   ============================================ */
+
+.structure-edit-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+
+  padding: 0;
+
+  border: 1px solid var(--finity-border);
+  border-radius: var(--finity-radius-md);
+
+  background: var(--finity-surface);
+  color: var(--finity-secondary-text);
+
+  cursor: pointer;
+
+  transition:
+    color var(--finity-transition),
+    background var(--finity-transition),
+    border-color var(--finity-transition),
+    transform var(--finity-transition);
+}
+
+.structure-edit-button:hover:not(:disabled) {
+  border-color: var(--finity-primary);
+
+  background: var(--finity-primary-soft);
+  color: var(--finity-primary);
+
+  transform: translateY(-2px);
+}
+
+.structure-edit-button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.structure-edit-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ============================================
+   CORPO DO CARD
+   ============================================ */
+
+.structure-card-body {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1.2fr)
+    minmax(0, 1fr);
+
+  align-items: stretch;
+  gap: 28px;
+
+  padding: 22px 0;
+
+  border-top: 1px solid var(--finity-divider);
+  border-bottom: 1px solid var(--finity-divider);
+}
+
+.structure-card-description {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  min-width: 0;
+}
+
+.structure-card-description > span {
+  color: var(--finity-text);
+
+  font-size: var(--finity-font-xs);
+  font-weight: 600;
+}
+
+.structure-card-description p {
+  margin: 0;
+
+  color: var(--finity-secondary-text);
+
+  font-size: var(--finity-font-sm);
+  line-height: 1.8;
+
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+/* ============================================
+   INFORMAÇÕES FINANCEIRAS
+   ============================================ */
+
+.structure-card-financials {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+
+  min-width: 0;
+}
+
+.structure-financial-item {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 9px;
+
+  min-width: 0;
+  min-height: 112px;
+
+  padding: 16px;
+
+  border: 1px solid var(--finity-border);
+  border-radius: var(--finity-radius-lg);
+
+  background: var(--finity-background);
+}
+
+.structure-financial-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  color: var(--finity-secondary-text);
+
+  font-size: var(--finity-font-xs);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.structure-financial-label svg {
+  flex-shrink: 0;
+  color: var(--structure-accent);
+}
+
+.structure-financial-item strong {
+  color: var(--finity-text);
+
+  font-size: clamp(20px, 2vw, 27px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.8px;
+
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.structure-financial-item small {
+  color: var(--finity-secondary-text);
+
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* ============================================
+   PARTICIPAÇÃO FINANCEIRA
+   ============================================ */
+
+.structure-participation {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.structure-participation-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.structure-participation-heading > span {
+  color: var(--finity-secondary-text);
+
+  font-size: var(--finity-font-xs);
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.structure-participation-heading strong {
+  color: var(--structure-accent);
+
+  font-size: var(--finity-font-sm);
+  font-weight: 700;
+
+  font-variant-numeric: tabular-nums;
+}
+
+.structure-progress {
+  width: 100%;
+  height: 7px;
+
+  overflow: hidden;
+
+  border-radius: var(--finity-radius-full);
+
+  background: var(--finity-border);
+}
+
+.structure-progress > span {
+  display: block;
+
+  height: 100%;
+
+  border-radius: inherit;
+
+  background: linear-gradient(
+    90deg,
+    var(--structure-accent),
+    color-mix(
+      in srgb,
+      var(--structure-accent) 75%,
+      var(--structure-accent-soft)
+    )
+  );
+
+  transform-origin: left center;
+
+  animation: structure-progress-grow 750ms
+    var(--finity-ease-smooth) both;
+
+  transition: width 400ms var(--finity-ease-smooth);
+}
+
+.structure-participation > small {
+  color: var(--finity-secondary-text);
+
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.structure-participation-unavailable {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 12px;
+
+  border-radius: var(--finity-radius-md);
+
+  background: var(--finity-info-soft);
+  color: var(--finity-info-text);
+
+  font-size: var(--finity-font-xs);
+}
+
+/* ============================================
+   RODAPÉ DO CARD
+   ============================================ */
+
+.structure-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+
+  min-height: 49px;
+  padding: 12px 24px;
+
+  border-top: 1px solid var(--finity-divider);
+
+  background: var(--finity-surface-hover);
+}
+
+.structure-card-footer-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  color: var(--finity-secondary-text);
+
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.structure-card-footer-label svg {
+  flex-shrink: 0;
+  color: var(--structure-accent);
+}
+
+.structure-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  white-space: nowrap;
+}
+
+.structure-brand strong {
+  color: var(--finity-primary);
+
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -1.2px;
+  line-height: 1;
+}
+
+.structure-brand > span {
+  color: var(--finity-secondary-text);
+
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 1.4px;
+}
+
+/* ============================================
+   RODAPÉ DA COLEÇÃO
+   ============================================ */
+
+.structure-collection-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+
+  padding: 2px 0 8px;
+
+  color: var(--finity-secondary-text);
+
+  font-size: var(--finity-font-xs);
+  line-height: 1.5;
+}
+
+.structure-collection-footer > div {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.structure-collection-footer svg {
+  color: var(--finity-primary);
+}
+
+/* ============================================
+   AVISOS
+   ============================================ */
+
+.structure-information {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+
+  padding: 14px 16px;
+
+  border: 1px solid var(--finity-info-border);
+  border-radius: var(--finity-radius-lg);
+
+  background: var(--finity-info-soft);
+  color: var(--finity-info-text);
+}
+
+.structure-information svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.structure-information p {
+  margin: 0;
+
+  font-size: var(--finity-font-sm);
+  line-height: 1.6;
+}
+
+/* ============================================
+   ESTADO VAZIO
+   ============================================ */
+
+.structure-empty-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 300px;
+  padding: 32px 24px;
+
+  border: 1px dashed var(--finity-border-hover);
+  border-radius: var(--finity-radius-xl);
+
+  background: var(--finity-surface);
+}
+
+.structure-empty-card .finity-empty-state {
+  width: 100%;
+  max-width: 440px;
+}
+
+.structure-empty-card .finity-empty-state h3 {
+  font-size: var(--finity-font-xl);
+  line-height: 1.4;
+}
+
+.structure-empty-card .finity-empty-state p {
+  line-height: 1.7;
+}
+
+/* ============================================
+   SKELETON
+   ============================================ */
+
+.structure-card-skeleton {
+  pointer-events: none;
+}
+
+.structure-card-skeleton .structure-card-accent {
+  background: var(--finity-skeleton-base);
+}
+
+.structure-card-skeleton .structure-card-description {
+  gap: 12px;
+}
+
+.structure-card-skeleton .structure-financial-item {
+  gap: 12px;
+}
+
+/* ============================================
+   ANIMAÇÕES
+   ============================================ */
+
+@keyframes structure-progress-grow {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* ============================================
+   RESPONSIVIDADE POR CONTAINER
+   ============================================ */
+
+.structure-page {
+  container-name: structure;
+  container-type: inline-size;
+}
+
+@container structure (max-width: 1150px) {
+  .structure-summary {
+    gap: 14px;
+  }
+
+  .structure-metric-card {
+    padding: 17px;
+    min-height: 164px;
+  }
+
+  .structure-metric-icon {
+    width: 38px;
+    height: 38px;
+  }
+
+  .structure-card-body {
+    grid-template-columns:
+      minmax(0, 1fr)
+      minmax(0, 1.2fr);
+
+    gap: 20px;
+  }
+
+  .structure-financial-item {
+    padding: 13px;
+  }
+}
+
+@container structure (max-width: 950px) {
+  .structure-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .structure-card-body {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .structure-card-financials {
+    gap: 16px;
+  }
+
+  .structure-metric-card {
+    min-height: 155px;
+    padding: 20px;
+  }
+
+  .structure-metric-value {
+    font-size: 30px;
+  }
+
+  .structure-metric-card.has-text-value
+  .structure-metric-value {
+    font-size: 20px;
+  }
+}
+
+@container structure (max-width: 650px) {
+  .structure-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .structure-primary-action {
+    width: 100%;
+  }
+
+  .structure-filter-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .structure-filter-panel {
+    padding: 16px;
+  }
+
+  .structure-filter-heading {
+    flex-wrap: wrap;
+  }
+
+  .structure-search-control,
+  .structure-clear-filters {
+    min-height: 44px;
+  }
+
+  .structure-filter-select .finity-select-trigger {
+    min-height: 44px;
+  }
+
+  .structure-card-content {
+    padding: 18px;
+    gap: 20px;
+  }
+
+  .structure-card-header {
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  .structure-card-identity {
+    flex: 1 1 220px;
+  }
+
+  .structure-card-actions {
+    margin-left: auto;
+  }
+
+  .structure-card-icon {
+    width: 50px;
+    height: 50px;
+  }
+
+  .structure-card-icon svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .structure-card-footer {
+    padding: 12px 18px;
+  }
+
+  .structure-collection-heading {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .structure-collection-title h2 {
+    font-size: 17px;
+  }
+
+  .structure-collection-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+}
+
+@container structure (max-width: 420px) {
+  .structure-summary {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .structure-metric-card {
+    min-height: 140px;
+    padding: 18px;
+    gap: 16px;
+  }
+
+  .structure-card-financials {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .structure-financial-item {
+    min-height: 100px;
+    padding: 14px;
+  }
+
+  .structure-card-content {
+    padding: 16px;
+  }
+
+  .structure-card-name h3 {
+    font-size: 17px;
+  }
+
+  .structure-card-footer {
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 12px 16px;
+  }
+
+  .structure-card-footer-label {
+    font-size: 10px;
+  }
+
+  .structure-brand {
+    margin-left: auto;
+  }
+
+  .structure-collection-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .structure-collection-title {
+    align-items: flex-start;
+  }
+}
+
+/* ============================================
+   ACESSIBILIDADE — MOVIMENTO REDUZIDO
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .structure-page *,
+  .structure-page *::before,
+  .structure-page *::after {
+    animation-duration: 0ms !important;
+    transition-duration: 0ms !important;
+  }
+
+  .structure-primary-action:hover:not(:disabled),
+  .structure-edit-button:hover:not(:disabled),
+  .structure-card:hover .structure-card-icon,
+  .structure-clear-filters:hover:not(:disabled) svg {
+    transform: none;
+  }
+}

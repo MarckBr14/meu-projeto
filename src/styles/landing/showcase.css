@@ -1,0 +1,1144 @@
+
+/* ============================================
+   FINITY FUSION — PRODUCT SHOWCASE
+============================================ */
+
+.fusion-product-showcase {
+  position: relative;
+  isolation: isolate;
+
+  width: 100%;
+  max-width: 1280px;
+
+  margin-inline: auto;
+  padding: 32px 24px 0;
+
+  --showcase-purple: #7955f5;
+  --showcase-lavender: #a995ff;
+  --showcase-success: #4ade80;
+  --showcase-muted: #b5aec8;
+  --showcase-border: rgba(169, 149, 255, 0.24);
+}
+
+/* ============================================
+   ATMOSFERA VISUAL
+============================================ */
+
+.fusion-showcase-atmosphere {
+  position: absolute;
+  inset: 0;
+
+  z-index: -1;
+
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.fusion-showcase-glow {
+  position: absolute;
+
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.fusion-showcase-glow--primary {
+  top: -10%;
+  left: 5%;
+
+  width: 90%;
+  height: 95%;
+
+  background: radial-gradient(
+    ellipse at center,
+    rgba(121, 85, 245, 0.30) 0%,
+    rgba(73, 48, 200, 0.14) 35%,
+    transparent 72%
+  );
+}
+
+.fusion-showcase-glow--secondary {
+  top: 20%;
+  right: -10%;
+
+  width: 60%;
+  height: 80%;
+
+  background: radial-gradient(
+    ellipse at center,
+    rgba(169, 149, 255, 0.14),
+    transparent 70%
+  );
+}
+
+/* Malha tecnológica */
+
+.fusion-showcase-grid {
+  position: absolute;
+  inset: 0;
+
+  background-image:
+    linear-gradient(
+      rgba(169, 149, 255, 0.045) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(169, 149, 255, 0.045) 1px,
+      transparent 1px
+    );
+
+  background-size: 48px 48px;
+
+  mask-image: radial-gradient(
+    ellipse at center,
+    black,
+    transparent 75%
+  );
+}
+
+/* Linhas orbitais */
+
+.fusion-showcase-orbit {
+  position: absolute;
+
+  top: 50%;
+  left: 50%;
+
+  border: 1px solid rgba(
+    169, 149, 255, 0.12
+  );
+
+  border-radius: 50%;
+
+  transform:
+    translate(-50%, -50%)
+    rotate(-12deg);
+}
+
+.fusion-showcase-orbit--first {
+  width: 100%;
+  height: 55%;
+}
+
+.fusion-showcase-orbit--second {
+  width: 115%;
+  height: 72%;
+
+  border-color: rgba(
+    169, 149, 255, 0.06
+  );
+}
+
+/* Reflexo inferior */
+
+.fusion-showcase-floor {
+  position: absolute;
+
+  bottom: 5%;
+  left: 10%;
+
+  width: 80%;
+  height: 20%;
+
+  border-radius: 50%;
+
+  background: radial-gradient(
+    ellipse,
+    rgba(121, 85, 245, 0.22),
+    transparent 70%
+  );
+
+  filter: blur(24px);
+}
+
+/* ============================================
+   PERSPECTIVA 3D
+============================================ */
+
+.fusion-showcase-perspective {
+  position: relative;
+
+  width: 100%;
+
+  perspective: 1800px;
+  perspective-origin: center center;
+}
+
+.fusion-showcase-stage {
+  position: relative;
+
+  width: 100%;
+
+  aspect-ratio: 1.75 / 1;
+
+  transform-style: preserve-3d;
+  transform-origin: center center;
+}
+
+/* ============================================
+   POSICIONAMENTO DOS DISPOSITIVOS
+============================================ */
+
+.fusion-showcase-web {
+  position: absolute;
+
+  top: 5%;
+  left: 5%;
+
+  width: 82%;
+
+  z-index: 1;
+
+  transform: translateZ(0);
+}
+
+.fusion-showcase-mobile {
+  position: absolute;
+
+  top: 16%;
+  right: 3%;
+
+  width: 23%;
+
+  z-index: 3;
+
+  transform: translateZ(45px);
+}
+
+/* ============================================
+   WEB PREVIEW
+============================================ */
+
+.fusion-web-preview {
+  position: relative;
+
+  width: 100%;
+}
+
+.fusion-web-glow {
+  position: absolute;
+
+  inset: -32px;
+
+  z-index: -1;
+
+  border-radius: 32px;
+
+  background: radial-gradient(
+    ellipse,
+    rgba(121, 85, 245, 0.24),
+    transparent 75%
+  );
+
+  filter: blur(24px);
+
+  pointer-events: none;
+}
+
+/* Moldura do navegador */
+
+.fusion-browser-frame {
+  position: relative;
+
+  overflow: hidden;
+
+  padding: 5px;
+
+  border: 1px solid var(--showcase-border);
+  border-radius: 18px;
+
+  background: linear-gradient(
+    145deg,
+    #514666 0%,
+    #292438 30%,
+    #1b1728 65%,
+    #3d3452 100%
+  );
+
+  box-shadow:
+    0 40px 90px rgba(0, 0, 0, 0.42),
+    0 12px 32px rgba(0, 0, 0, 0.28),
+    0 0 60px rgba(121, 85, 245, 0.10),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+/* ============================================
+   BARRA DO NAVEGADOR
+============================================ */
+
+.fusion-browser-toolbar {
+  display: grid;
+
+  grid-template-columns: 1fr 2fr 1fr;
+
+  align-items: center;
+
+  gap: 12px;
+
+  min-height: 42px;
+
+  padding: 8px 14px;
+
+  border-radius: 12px 12px 0 0;
+
+  background: #211d2e;
+}
+
+.fusion-browser-controls {
+  display: flex;
+  align-items: center;
+
+  gap: 6px;
+}
+
+.fusion-browser-controls span {
+  width: 9px;
+  height: 9px;
+
+  border-radius: 50%;
+}
+
+.fusion-browser-controls span:nth-child(1) {
+  background: #ff605c;
+}
+
+.fusion-browser-controls span:nth-child(2) {
+  background: #ffbd44;
+}
+
+.fusion-browser-controls span:nth-child(3) {
+  background: #00ca4e;
+}
+
+/* Barra de endereço */
+
+.fusion-browser-address {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 7px;
+
+  min-width: 0;
+
+  padding: 6px 12px;
+
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 7px;
+
+  background: rgba(0, 0, 0, 0.20);
+
+  color: var(--showcase-muted);
+
+  font-size: 10px;
+  font-weight: 500;
+}
+
+.fusion-browser-address span {
+  overflow: hidden;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fusion-browser-address svg {
+  flex-shrink: 0;
+
+  color: #8f86a5;
+}
+
+.fusion-browser-platform {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+
+  gap: 6px;
+
+  color: var(--showcase-muted);
+
+  font-size: 11px;
+}
+
+.fusion-browser-platform svg {
+  color: var(--showcase-lavender);
+}
+
+/* ============================================
+   TELA DO NAVEGADOR
+============================================ */
+
+.fusion-browser-screen {
+  position: relative;
+
+  overflow: hidden;
+
+  border-radius: 0 0 12px 12px;
+
+  background: #f7f6fc;
+}
+
+.fusion-web-image {
+  display: block;
+
+  width: 100%;
+  height: auto;
+
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.fusion-browser-reflection {
+  position: absolute;
+  inset: 0;
+
+  border-radius: inherit;
+
+  background: linear-gradient(
+    125deg,
+    rgba(255, 255, 255, 0.055),
+    transparent 35%,
+    transparent 75%,
+    rgba(169, 149, 255, 0.035)
+  );
+
+  pointer-events: none;
+}
+
+/* ============================================
+   MOBILE PREVIEW
+============================================ */
+
+.fusion-mobile-preview {
+  position: relative;
+
+  width: 100%;
+}
+
+.fusion-mobile-floating {
+  position: relative;
+}
+
+.fusion-mobile-glow {
+  position: absolute;
+
+  inset: -30px;
+
+  z-index: -1;
+
+  border-radius: 50%;
+
+  background: radial-gradient(
+    ellipse,
+    rgba(121, 85, 245, 0.35),
+    transparent 75%
+  );
+
+  filter: blur(22px);
+
+  pointer-events: none;
+}
+
+/* ============================================
+   MOLDURA DO SMARTPHONE
+============================================ */
+
+.fusion-mobile-device {
+  position: relative;
+
+  width: 100%;
+}
+
+.fusion-mobile-frame {
+  position: relative;
+
+  overflow: hidden;
+
+  padding: 5px;
+
+  border: 1px solid rgba(
+    169, 149, 255, 0.38
+  );
+
+  border-radius: clamp(18px, 2.6vw, 36px);
+
+  background: linear-gradient(
+    145deg,
+    #84779e 0%,
+    #42394f 20%,
+    #201c2b 45%,
+    #30293f 75%,
+    #73658d 100%
+  );
+
+  box-shadow:
+    0 35px 65px rgba(0, 0, 0, 0.55),
+    0 12px 24px rgba(0, 0, 0, 0.32),
+    0 0 40px rgba(121, 85, 245, 0.14),
+    inset 0 1px 1px rgba(255, 255, 255, 0.20);
+}
+
+.fusion-mobile-screen {
+  position: relative;
+
+  overflow: hidden;
+
+  border-radius: clamp(14px, 2.3vw, 31px);
+
+  background: #15131e;
+}
+
+.fusion-mobile-image {
+  display: block;
+
+  width: 100%;
+  height: auto;
+
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* ============================================
+   BOTÕES LATERAIS
+============================================ */
+
+.fusion-mobile-buttons {
+  position: absolute;
+  inset: 0;
+
+  pointer-events: none;
+}
+
+.fusion-mobile-button {
+  position: absolute;
+
+  width: 3px;
+
+  border-radius: 2px;
+
+  background: linear-gradient(
+    180deg,
+    #817393,
+    #40364f
+  );
+}
+
+.fusion-mobile-volume-up {
+  top: 19%;
+  left: -2px;
+
+  height: 7%;
+}
+
+.fusion-mobile-volume-down {
+  top: 28%;
+  left: -2px;
+
+  height: 7%;
+}
+
+.fusion-mobile-power {
+  top: 25%;
+  right: -2px;
+
+  height: 11%;
+}
+
+/* Reflexo sobre o vidro */
+
+.fusion-mobile-reflection {
+  position: absolute;
+  inset: 0;
+
+  border-radius: inherit;
+
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.055),
+    transparent 32%,
+    transparent 75%,
+    rgba(169, 149, 255, 0.04)
+  );
+
+  pointer-events: none;
+}
+
+/* ============================================
+   CARDS FLUTUANTES — POSICIONAMENTO
+============================================ */
+
+.fusion-showcase-cards {
+  position: absolute;
+  inset: 0;
+
+  z-index: 5;
+
+  transform-style: preserve-3d;
+
+  pointer-events: none;
+}
+
+.fusion-floating-card {
+  position: absolute;
+
+  width: clamp(175px, 19vw, 240px);
+}
+
+.fusion-floating-card--income {
+  top: 46%;
+  left: 0%;
+}
+
+.fusion-floating-card--balance {
+  bottom: 7%;
+  left: 32%;
+}
+
+.fusion-floating-card--sync {
+  top: 0%;
+  right: 0%;
+
+  width: clamp(155px, 17vw, 210px);
+}
+
+/* ============================================
+   CARDS — GLASSMORPHISM
+============================================ */
+
+.fusion-finance-card {
+  position: relative;
+
+  overflow: hidden;
+
+  padding: 16px;
+
+  border: 1px solid rgba(
+    169, 149, 255, 0.28
+  );
+
+  border-radius: 16px;
+
+  background: linear-gradient(
+    135deg,
+    rgba(43, 35, 66, 0.96),
+    rgba(25, 21, 40, 0.96)
+  );
+
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+
+  box-shadow:
+    0 16px 40px rgba(0, 0, 0, 0.30),
+    0 0 30px rgba(121, 85, 245, 0.10),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+.fusion-finance-card-shine {
+  position: absolute;
+
+  top: 0;
+  left: 10%;
+
+  width: 80%;
+  height: 1px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(169, 149, 255, 0.7),
+    transparent
+  );
+
+  pointer-events: none;
+}
+
+.fusion-finance-card-main {
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+}
+
+/* Ícones */
+
+.fusion-finance-card-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  width: 42px;
+  height: 42px;
+
+  border: 1px solid rgba(
+    169, 149, 255, 0.12
+  );
+
+  border-radius: 12px;
+
+  background: rgba(121, 85, 245, 0.13);
+
+  color: var(--showcase-lavender);
+}
+
+.fusion-finance-card--success
+.fusion-finance-card-icon {
+  border-color: rgba(74, 222, 128, 0.10);
+
+  background: rgba(74, 222, 128, 0.10);
+
+  color: var(--showcase-success);
+}
+
+/* Conteúdo */
+
+.fusion-finance-card-content {
+  display: flex;
+  flex-direction: column;
+
+  gap: 5px;
+
+  min-width: 0;
+}
+
+.fusion-finance-card-label {
+  color: var(--showcase-muted);
+
+  font-size: 11px;
+  font-weight: 500;
+
+  line-height: 1.4;
+}
+
+.fusion-finance-card-value {
+  color: #ffffff;
+
+  font-family: var(
+    --fusion-font-heading,
+    inherit
+  );
+
+  font-size: clamp(16px, 1.8vw, 22px);
+  font-weight: 600;
+
+  letter-spacing: -0.04em;
+
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.fusion-finance-card--success
+.fusion-finance-card-value {
+  color: var(--showcase-success);
+}
+
+/* ============================================
+   SPARKLINE
+============================================ */
+
+.fusion-finance-sparkline {
+  display: block;
+
+  width: 100%;
+  height: 32px;
+
+  margin-top: 12px;
+
+  overflow: visible;
+
+  color: var(--showcase-success);
+
+  opacity: 0.85;
+}
+
+/* ============================================
+   RODAPÉ DO CARD
+============================================ */
+
+.fusion-finance-card-footer {
+  display: flex;
+  align-items: center;
+
+  gap: 6px;
+
+  margin-top: 12px;
+  padding-top: 10px;
+
+  border-top: 1px solid rgba(
+    255, 255, 255, 0.07
+  );
+
+  color: var(--showcase-muted);
+
+  font-size: 10px;
+}
+
+.fusion-finance-card-footer svg {
+  flex-shrink: 0;
+
+  color: var(--showcase-lavender);
+}
+
+/* ============================================
+   FINITY SYNC
+============================================ */
+
+.fusion-floating-card--sync
+.fusion-finance-card-label {
+  color: #ffffff;
+
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.fusion-finance-sync-status {
+  display: flex;
+  align-items: center;
+
+  gap: 6px;
+
+  color: var(--showcase-muted);
+
+  font-size: 10px;
+}
+
+.fusion-finance-status-dot {
+  position: relative;
+
+  flex-shrink: 0;
+
+  width: 6px;
+  height: 6px;
+
+  border-radius: 50%;
+
+  background: var(--showcase-success);
+
+  box-shadow: 0 0 10px rgba(
+    74, 222, 128, 0.45
+  );
+}
+
+/* ============================================
+   LEGENDA DO SHOWCASE
+============================================ */
+
+.fusion-showcase-caption {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 20px;
+
+  margin-top: 28px;
+  padding: 0 16px;
+
+  color: var(--showcase-muted);
+
+  font-size: 13px;
+  font-weight: 400;
+
+  line-height: 1.6;
+  text-align: center;
+}
+
+.fusion-showcase-caption-line {
+  flex: 1;
+
+  max-width: 100px;
+  height: 1px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(169, 149, 255, 0.30),
+    transparent
+  );
+}
+
+/* ============================================
+   RESPONSIVIDADE — NOTEBOOKS
+============================================ */
+
+@media (max-width: 1100px) {
+  .fusion-product-showcase {
+    padding-inline: 12px;
+  }
+
+  .fusion-showcase-stage {
+    aspect-ratio: 1.6 / 1;
+  }
+
+  .fusion-showcase-web {
+    left: 3%;
+
+    width: 85%;
+  }
+
+  .fusion-showcase-mobile {
+    right: 1%;
+
+    width: 25%;
+  }
+
+  .fusion-finance-card {
+    padding: 13px;
+  }
+
+  .fusion-finance-card-icon {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+/* ============================================
+   RESPONSIVIDADE — TABLETS
+============================================ */
+
+@media (max-width: 768px) {
+  .fusion-product-showcase {
+    padding: 16px 0 0;
+  }
+
+  .fusion-showcase-stage {
+    aspect-ratio: 1.4 / 1;
+  }
+
+  .fusion-showcase-web {
+    top: 8%;
+    left: 0;
+
+    width: 88%;
+  }
+
+  .fusion-showcase-mobile {
+    top: 25%;
+    right: 1%;
+
+    width: 28%;
+
+    transform: translateZ(20px);
+  }
+
+  .fusion-browser-frame {
+    padding: 3px;
+
+    border-radius: 12px;
+  }
+
+  .fusion-browser-toolbar {
+    min-height: 30px;
+
+    padding: 5px 8px;
+
+    border-radius: 8px 8px 0 0;
+  }
+
+  .fusion-browser-controls {
+    gap: 4px;
+  }
+
+  .fusion-browser-controls span {
+    width: 6px;
+    height: 6px;
+  }
+
+  .fusion-browser-address {
+    padding: 4px 6px;
+
+    font-size: 8px;
+  }
+
+  .fusion-browser-platform {
+    font-size: 9px;
+  }
+
+  .fusion-browser-screen {
+    border-radius: 0 0 8px 8px;
+  }
+
+  .fusion-mobile-frame {
+    padding: 4px;
+  }
+
+  .fusion-floating-card--balance {
+    display: none;
+  }
+
+  .fusion-floating-card--income {
+    top: auto;
+    bottom: 5%;
+    left: 3%;
+  }
+
+  .fusion-floating-card--sync {
+    top: 0;
+    right: 0;
+  }
+
+  .fusion-finance-card {
+    padding: 10px;
+
+    border-radius: 12px;
+  }
+
+  .fusion-finance-card-main {
+    gap: 8px;
+  }
+
+  .fusion-finance-card-icon {
+    width: 32px;
+    height: 32px;
+
+    border-radius: 9px;
+  }
+
+  .fusion-finance-card-icon svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .fusion-finance-sparkline {
+    height: 24px;
+
+    margin-top: 8px;
+  }
+
+  .fusion-showcase-caption {
+    margin-top: 24px;
+
+    font-size: 12px;
+  }
+}
+
+/* ============================================
+   RESPONSIVIDADE — SMARTPHONES
+============================================ */
+
+@media (max-width: 480px) {
+  .fusion-showcase-stage {
+    aspect-ratio: 1 / 1;
+  }
+
+  .fusion-showcase-web {
+    top: 12%;
+
+    width: 91%;
+  }
+
+  .fusion-showcase-mobile {
+    top: 28%;
+    right: 0;
+
+    width: 34%;
+
+    transform: none;
+  }
+
+  .fusion-browser-toolbar {
+    grid-template-columns: auto 1fr;
+
+    gap: 6px;
+  }
+
+  .fusion-browser-platform {
+    display: none;
+  }
+
+  .fusion-browser-address {
+    font-size: 7px;
+  }
+
+  .fusion-browser-address svg {
+    width: 9px;
+    height: 9px;
+  }
+
+  .fusion-mobile-frame {
+    padding: 3px;
+
+    border-radius: 18px;
+  }
+
+  .fusion-mobile-screen {
+    border-radius: 14px;
+  }
+
+  .fusion-floating-card {
+    width: 145px;
+  }
+
+  .fusion-floating-card--income {
+    bottom: 8%;
+    left: 0;
+  }
+
+  .fusion-floating-card--sync {
+    width: 132px;
+  }
+
+  .fusion-finance-card {
+    padding: 9px;
+  }
+
+  .fusion-finance-card-icon {
+    width: 28px;
+    height: 28px;
+  }
+
+  .fusion-finance-card-label {
+    font-size: 9px;
+  }
+
+  .fusion-finance-card-value {
+    font-size: 15px;
+  }
+
+  .fusion-floating-card--sync
+  .fusion-finance-card-label {
+    font-size: 12px;
+  }
+
+  .fusion-finance-sync-status {
+    font-size: 9px;
+  }
+
+  .fusion-finance-sparkline {
+    height: 18px;
+  }
+
+  .fusion-showcase-caption {
+    gap: 10px;
+
+    margin-top: 16px;
+
+    font-size: 11px;
+  }
+
+  .fusion-showcase-caption-line {
+    max-width: 24px;
+  }
+
+  .fusion-showcase-orbit--second {
+    display: none;
+  }
+}
+
+/* ============================================
+   MOVIMENTO REDUZIDO
+============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .fusion-showcase-stage,
+  .fusion-showcase-web,
+  .fusion-showcase-mobile {
+    transform: none !important;
+  }
+
+  .fusion-product-showcase *,
+  .fusion-product-showcase *::before,
+  .fusion-product-showcase *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

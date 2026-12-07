@@ -1,23 +1,37 @@
+
+/* ============================================
+   FINITY — ESTILOS GLOBAIS
+============================================ */
+
 @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap");
+@import "./tokens.css";
+@import "./animations.css";
+
+/* ============================================
+   01. CONFIGURAÇÕES PRINCIPAIS
+============================================ */
 
 :root {
-  font-family: "DM Sans", Arial, sans-serif;
-  color: #17171c;
-  background: #f6f7fb;
+  font-family: var(--finity-font-family);
+  font-weight: var(--finity-weight-regular);
+
+  color: var(--finity-text);
+  background: var(--finity-background);
+
   font-synthesis: none;
   text-rendering: optimizeLegibility;
+
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-
-  --finity-purple: #2810c5;
-  --finity-dark-purple: #100747;
-  --finity-muted: #858592;
-  --finity-border: #e6e7ec;
-  --finity-surface: #ffffff;
-  --finity-background: #f6f7fb;
 }
 
-* {
+/* ============================================
+   02. RESET GLOBAL
+============================================ */
+
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
@@ -31,8 +45,15 @@ body,
 
 body {
   min-height: 100vh;
+  min-height: 100dvh;
+
   background: var(--finity-background);
+  color: var(--finity-text);
 }
+
+/* ============================================
+   03. ELEMENTOS INTERATIVOS
+============================================ */
 
 button,
 input,
@@ -45,22 +66,74 @@ button {
   cursor: pointer;
 }
 
+button:disabled {
+  cursor: not-allowed;
+}
+
 a {
   color: inherit;
 }
 
+input,
+textarea,
+select {
+  accent-color: var(--finity-primary);
+}
+
+/* ============================================
+   04. SELEÇÃO DE TEXTO
+============================================ */
+
+::selection {
+  background: var(--finity-primary-soft);
+  color: var(--finity-primary);
+}
+
+/* ============================================
+   05. ACESSIBILIDADE
+============================================ */
+
+:focus-visible {
+  outline: 2px solid var(--finity-primary);
+  outline-offset: 3px;
+}
+
+/* ============================================
+   06. ESTRUTURA DA APLICAÇÃO
+
+   Mantida temporariamente neste arquivo.
+   Será transferida durante a revisão do layout.
+============================================ */
+
 .app-layout {
   min-height: 100vh;
+  min-height: 100dvh;
 }
 
 .app-main {
   min-height: calc(100vh - 52px);
-  padding: 24px 13px;
+
+  padding: var(--finity-space-6) 13px;
+
   background: var(--finity-background);
 }
 
+/* ============================================
+   07. RESPONSIVIDADE
+============================================ */
+
 @media (max-width: 700px) {
   .app-main {
-    padding: 16px 10px;
+    padding: var(--finity-space-4) 10px;
+  }
+}
+
+/* ============================================
+   08. PREFERÊNCIAS DE MOVIMENTO
+============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }

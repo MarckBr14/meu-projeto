@@ -1,0 +1,371 @@
+/* ============================================
+   FINITY — DESIGN SYSTEM
+   Propriedades visuais compartilhadas
+============================================ */
+
+/* ============================================
+   01. TEMA CLARO
+============================================ */
+
+:root {
+  color-scheme: light;
+
+  /* CORES PRINCIPAIS */
+
+  --finity-primary: #4930c8;
+  --finity-primary-hover: #3c25ae;
+  --finity-on-primary: #ffffff;
+  --finity-primary-soft: #f0ecff;
+
+  /* SUPERFÍCIES */
+
+  --finity-background: #f7f6fc;
+  --finity-surface: #ffffff;
+  --finity-surface-hover: #faf9ff;
+  --finity-surface-disabled: #f3f2f6;
+
+  /* TEXTOS */
+
+  --finity-text: #252238;
+  --finity-secondary-text: #777487;
+  --finity-placeholder: #9693a5;
+
+  /* BORDAS */
+
+  --finity-border: #e5e1ef;
+  --finity-border-hover: #c9c2dc;
+  --finity-divider: #eeedf3;
+
+  /* SUCESSO */
+
+  --finity-success: #219653;
+  --finity-success-hover: #18763f;
+  --finity-success-text: #16743f;
+  --finity-success-soft: #e8f7ee;
+  --finity-success-border: #cce8d6;
+
+  /* ERRO */
+
+  --finity-error: #eb5757;
+  --finity-error-text: #b42318;
+  --finity-error-soft: #fdecec;
+  --finity-error-border: #f5c5c5;
+
+  /* ALERTA */
+
+  --finity-warning: #e6a23c;
+  --finity-warning-text: #946000;
+  --finity-warning-soft: #fff4df;
+  --finity-warning-border: #f2dfb6;
+
+  /* INFORMAÇÃO */
+
+  --finity-info: #2d9cdb;
+  --finity-info-text: #17689b;
+  --finity-info-soft: #e8f4fd;
+  --finity-info-border: #d5e3fa;
+
+  /* CANCELAMENTO */
+
+  --finity-cancelled: #777487;
+  --finity-cancelled-soft: #eeedf3;
+
+  /* AÇÕES DESTRUTIVAS */
+
+  --finity-danger: #dc2626;
+  --finity-danger-hover: #b91c1c;
+  --finity-on-danger: #ffffff;
+
+  /* SKELETON LOADING */
+
+  --finity-skeleton-base: #e5e1ef;
+  --finity-skeleton-highlight: #f5f3fa;
+
+  /* ELEMENTOS AUXILIARES */
+
+  --finity-switch-off: #d1cddb;
+  --finity-switch-thumb: #ffffff;
+  --finity-overlay: rgba(24, 19, 50, 0.45);
+  --finity-focus-ring: rgba(73, 48, 200, 0.12);
+  --finity-success-ring: rgba(33, 150, 83, 0.12);
+
+  /* CORES FIXAS */
+
+  --finity-white: #ffffff;
+  --finity-black: #000000;
+}
+
+/* ============================================
+   02. TEMA ESCURO
+============================================ */
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* CORES PRINCIPAIS */
+
+  --finity-primary: #a995ff;
+  --finity-primary-hover: #bbaaff;
+  --finity-on-primary: #211b60;
+  --finity-primary-soft: #30264d;
+
+  /* SUPERFÍCIES */
+
+  --finity-background: #12111c;
+  --finity-surface: #201e2d;
+  --finity-surface-hover: #292637;
+  --finity-surface-disabled: #282635;
+
+  /* TEXTOS */
+
+  --finity-text: #f1eff8;
+  --finity-secondary-text: #a5a1b5;
+  --finity-placeholder: #8c889d;
+
+  /* BORDAS */
+
+  --finity-border: #343143;
+  --finity-border-hover: #504b63;
+  --finity-divider: #343143;
+
+  /* SUCESSO */
+
+  --finity-success: #4ade80;
+  --finity-success-hover: #86efac;
+  --finity-success-text: #4ade80;
+  --finity-success-soft: #19382a;
+  --finity-success-border: #28523b;
+
+  /* ERRO */
+
+  --finity-error: #f87171;
+  --finity-error-text: #fca5a5;
+  --finity-error-soft: #42252d;
+  --finity-error-border: #64343e;
+
+  /* ALERTA */
+
+  --finity-warning: #fbbf24;
+  --finity-warning-text: #fbbf24;
+  --finity-warning-soft: #42351f;
+  --finity-warning-border: #65502c;
+
+  /* INFORMAÇÃO */
+
+  --finity-info: #60a5fa;
+  --finity-info-text: #93c5fd;
+  --finity-info-soft: #20334d;
+  --finity-info-border: #304968;
+
+  /* CANCELAMENTO */
+
+  --finity-cancelled: #a5a1b5;
+  --finity-cancelled-soft: #343143;
+
+  /* AÇÕES DESTRUTIVAS */
+
+  --finity-danger: #f87171;
+  --finity-danger-hover: #fca5a5;
+  --finity-on-danger: #42252d;
+
+  /* SKELETON LOADING */
+
+  --finity-skeleton-base: #343143;
+  --finity-skeleton-highlight: #484458;
+
+  /* ELEMENTOS AUXILIARES */
+
+  --finity-switch-off: #504b63;
+  --finity-switch-thumb: #f1eff8;
+  --finity-overlay: rgba(0, 0, 0, 0.65);
+  --finity-focus-ring: rgba(169, 149, 255, 0.18);
+  --finity-success-ring: rgba(74, 222, 128, 0.15);
+}
+
+/* ============================================
+   03. TIPOGRAFIA
+============================================ */
+
+:root {
+  --finity-font-family: "DM Sans", Arial, sans-serif;
+
+  /* TAMANHOS */
+
+  --finity-font-xs: 12px;
+  --finity-font-sm: 13px;
+  --finity-font-md: 14px;
+  --finity-font-lg: 16px;
+  --finity-font-xl: 18px;
+  --finity-font-2xl: 22px;
+  --finity-font-3xl: 26px;
+  --finity-font-4xl: 30px;
+
+  /* PESOS */
+
+  --finity-weight-regular: 400;
+  --finity-weight-medium: 500;
+  --finity-weight-semibold: 600;
+  --finity-weight-bold: 700;
+
+  /* ALTURA DE LINHA */
+
+  --finity-line-tight: 1.2;
+  --finity-line-normal: 1.5;
+  --finity-line-relaxed: 1.7;
+}
+
+/* ============================================
+   04. ESPAÇAMENTOS
+============================================ */
+
+:root {
+  --finity-space-1: 4px;
+  --finity-space-2: 8px;
+  --finity-space-3: 12px;
+  --finity-space-4: 16px;
+  --finity-space-5: 20px;
+  --finity-space-6: 24px;
+  --finity-space-8: 32px;
+  --finity-space-10: 40px;
+  --finity-space-12: 48px;
+  --finity-space-16: 64px;
+}
+
+/* ============================================
+   05. ARREDONDAMENTOS
+============================================ */
+
+:root {
+  --finity-radius-xs: 4px;
+  --finity-radius-sm: 6px;
+  --finity-radius-md: 8px;
+  --finity-radius-lg: 12px;
+  --finity-radius-xl: 16px;
+  --finity-radius-2xl: 20px;
+  --finity-radius-full: 9999px;
+}
+
+/* ============================================
+   06. SOMBRAS
+============================================ */
+
+:root {
+  --finity-shadow-xs:
+    0 1px 2px rgba(37, 34, 56, 0.04);
+
+  --finity-shadow-sm:
+    0 2px 8px rgba(37, 34, 56, 0.06);
+
+  --finity-shadow-md:
+    0 4px 16px rgba(37, 34, 56, 0.08);
+
+  --finity-shadow-lg:
+    0 8px 32px rgba(37, 34, 56, 0.12);
+
+  --finity-shadow-xl:
+    0 24px 80px rgba(24, 19, 50, 0.18);
+}
+
+:root[data-theme="dark"] {
+  --finity-shadow-xs:
+    0 1px 2px rgba(0, 0, 0, 0.12);
+
+  --finity-shadow-sm:
+    0 2px 8px rgba(0, 0, 0, 0.18);
+
+  --finity-shadow-md:
+    0 4px 16px rgba(0, 0, 0, 0.22);
+
+  --finity-shadow-lg:
+    0 8px 32px rgba(0, 0, 0, 0.30);
+
+  --finity-shadow-xl:
+    0 24px 80px rgba(0, 0, 0, 0.40);
+}
+
+/* ============================================
+   07. ANIMAÇÕES E TRANSIÇÕES
+============================================ */
+
+:root {
+  --finity-duration-fast: 150ms;
+  --finity-duration-normal: 200ms;
+  --finity-duration-slow: 300ms;
+
+  --finity-ease-standard: ease;
+  --finity-ease-in: ease-in;
+  --finity-ease-out: ease-out;
+
+  --finity-ease-smooth:
+    cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  --finity-transition:
+    var(--finity-duration-normal)
+    var(--finity-ease-standard);
+
+  --finity-transition-fast:
+    var(--finity-duration-fast)
+    var(--finity-ease-standard);
+
+  --finity-transition-slow:
+    var(--finity-duration-slow)
+    var(--finity-ease-smooth);
+}
+
+/* ============================================
+   08. DIMENSÕES DOS COMPONENTES
+============================================ */
+
+:root {
+  --finity-control-sm: 36px;
+  --finity-control-md: 40px;
+  --finity-control-lg: 48px;
+
+  --finity-icon-sm: 16px;
+  --finity-icon-md: 20px;
+  --finity-icon-lg: 24px;
+
+  --finity-modal-width: 520px;
+  --finity-toast-width: 320px;
+
+  --finity-content-max-width: 1600px;
+}
+
+/* ============================================
+   09. CAMADAS DA INTERFACE
+============================================ */
+
+:root {
+  --finity-z-dropdown: 100;
+  --finity-z-sticky: 200;
+  --finity-z-header: 300;
+  --finity-z-sidebar: 400;
+  --finity-z-overlay: 500;
+  --finity-z-modal: 600;
+  --finity-z-toast: 9999;
+}
+
+/* ============================================
+   10. COMPATIBILIDADE COM ESTILOS ANTIGOS
+
+   Manter durante a migração das telas.
+============================================ */
+
+:root {
+  --finity-purple: var(--finity-primary);
+  --finity-dark-purple: #100747;
+  --finity-muted: var(--finity-secondary-text);
+  --finity-secondary: var(--finity-secondary-text);
+}
+
+/* ============================================
+   11. ACESSIBILIDADE
+============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --finity-duration-fast: 0ms;
+    --finity-duration-normal: 0ms;
+    --finity-duration-slow: 0ms;
+  }
+}

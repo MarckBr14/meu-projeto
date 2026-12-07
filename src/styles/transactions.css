@@ -1,306 +1,907 @@
+
+/* ============================================
+   01. ESTRUTURA DA PÁGINA
+   ============================================ */
+
 .transactions-page {
   width: 100%;
+  min-width: 0;
   max-width: 1600px;
   margin: 0 auto;
-  color: #25252d;
+
+  color: var(--finity-text, #252238);
+
+  container-name: transactions;
+  container-type: inline-size;
 }
+
+/* ============================================
+   02. CABEÇALHO
+   ============================================ */
 
 .transactions-heading {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
-  gap: 18px;
-  margin-bottom: 18px;
+  gap: 20px;
+  margin-bottom: 24px;
 }
 
 .transactions-heading h1 {
-  margin: 0 0 4px;
-  font-size: 23px;
+  margin: 0 0 6px;
+  font-size: 24px;
   font-weight: 600;
+  letter-spacing: -0.5px;
+  color: var(--finity-text, #252238);
 }
 
 .transactions-heading p {
   margin: 0;
-  color: #9696a2;
-  font-size: 11px;
+  color: var(--finity-secondary, #777487);
+  font-size: 12px;
+  line-height: 1.6;
 }
+
+/* ============================================
+   03. BOTÕES DE AÇÃO
+   ============================================ */
 
 .primary-action {
   display: inline-flex;
-  min-height: 34px;
+  min-height: 38px;
   align-items: center;
   justify-content: center;
-  gap: 7px;
-  padding: 0 13px;
-  border: 0;
-  border-radius: 6px;
-  background: linear-gradient(100deg, #6427f5, #4518db);
+  gap: 8px;
+
+  padding: 0 16px;
+
+  border: 1px solid transparent;
+  border-radius: 8px;
+
+  background: var(--finity-primary, #4930c8);
   color: #fff;
-  font-size: 10px;
+
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
   text-decoration: none;
   white-space: nowrap;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.primary-action:hover:not(:disabled) {
+  background: var(--finity-primary-hover, #3c25ae);
+  box-shadow: 0 3px 10px rgba(73, 48, 200, 0.16);
+}
+
+.primary-action:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.primary-action:focus-visible {
+  outline: 2px solid var(--finity-primary, #4930c8);
+  outline-offset: 3px;
 }
 
 .primary-action:disabled,
 .secondary-action:disabled,
 .outline-action:disabled {
   cursor: not-allowed;
-  opacity: 0.62;
+  opacity: 0.6;
 }
+
+.primary-action svg {
+  flex-shrink: 0;
+}
+
+/* ============================================
+   04. INDICADORES FINANCEIROS
+   ============================================ */
 
 .transaction-summary {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 14px;
-  margin-bottom: 16px;
+  gap: 16px;
+  margin-bottom: 20px;
 }
 
 .transaction-summary article {
   display: flex;
   min-width: 0;
-  min-height: 90px;
+  min-height: 108px;
   align-items: flex-start;
   gap: 12px;
-  padding: 14px;
-  border: 1px solid #e9e9ef;
-  border-radius: 8px;
-  background: #fff;
+
+  padding: 16px;
+
+  border: 1px solid var(--finity-border, #e5e1ef);
+  border-radius: 12px;
+
+  background: var(--finity-white, #fff);
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
-.summary-icon {
-  display: grid;
-  width: 34px;
-  height: 34px;
-  flex: 0 0 34px;
-  place-items: center;
-  border-radius: 8px;
+.transaction-summary article:hover {
+  border-color: #d5cdec;
+  box-shadow: 0 3px 12px rgba(37, 34, 56, 0.04);
 }
 
-.summary-icon.green { background: #dcf5eb; color: #11a77b; }
-.summary-icon.red { background: #ffe8e8; color: #e3333c; }
-.summary-icon.purple { background: #eee9ff; color: #6235ec; }
-.summary-icon.blue { background: #e4f0ff; color: #3988ee; }
+.transaction-summary article > div {
+  flex: 1;
+  min-width: 0;
+}
 
 .transaction-summary article small {
   display: block;
-  margin-bottom: 4px;
-  color: #777b89;
-  font-size: 9px;
+  margin-bottom: 6px;
+
+  color: var(--finity-secondary, #777487);
+
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.4;
 }
 
 .transaction-summary article strong {
   display: block;
-  font-size: 16px;
+
+  color: var(--finity-text, #252238);
+
+  font-size: clamp(16px, 1.4vw, 22px);
   font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.5px;
+
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
 }
 
 .transaction-summary article p {
   margin: 6px 0 0;
-  color: #9396a0;
-  font-size: 8px;
+
+  color: var(--finity-secondary, #777487);
+
+  font-size: 10px;
+  line-height: 1.5;
 }
+
+/* ============================================
+   05. ÍCONES DOS INDICADORES
+   ============================================ */
+
+.summary-icon {
+  display: grid;
+
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+
+  place-items: center;
+
+  border-radius: 10px;
+}
+
+.summary-icon svg {
+  flex-shrink: 0;
+}
+
+.summary-icon.green {
+  background: var(--finity-success-soft, #e8f7ee);
+  color: var(--finity-success, #219653);
+}
+
+.summary-icon.red {
+  background: var(--finity-error-soft, #feecec);
+  color: var(--finity-error, #eb5757);
+}
+
+.summary-icon.purple {
+  background: var(--finity-primary-soft, #f3efff);
+  color: var(--finity-primary, #4930c8);
+}
+
+.summary-icon.blue {
+  background: var(--finity-info-soft, #eaf2ff);
+  color: var(--finity-info, #2563eb);
+}
+
+.summary-icon.yellow {
+  background: var(--finity-warning-soft, #fff4df);
+  color: var(--finity-warning, #d97706);
+}
+
+/* ============================================
+   06. CONTAINER DOS FILTROS
+   ============================================ */
 
 .transaction-filters {
   display: grid;
-  grid-template-columns: minmax(180px, 1.7fr) repeat(3, minmax(85px, 0.65fr)) minmax(140px, 1fr) auto;
+
+  grid-template-columns:
+    minmax(180px, 1.5fr)
+    repeat(3, minmax(105px, 1fr))
+    repeat(2, minmax(135px, 1fr))
+    auto;
+
   align-items: end;
   gap: 12px;
-  margin-bottom: 14px;
-  padding: 12px;
-  border: 1px solid #ececf1;
-  border-radius: 8px;
-  background: #fff;
+
+  margin-bottom: 20px;
+  padding: 16px;
+
+  border: 1px solid var(--finity-border, #e5e1ef);
+  border-radius: 12px;
+
+  background: var(--finity-white, #fff);
+}
+
+.transaction-filters > label {
+  min-width: 0;
 }
 
 .transaction-filters > label:not(.transaction-search) {
   display: grid;
-  gap: 5px;
-  color: #737786;
-  font-size: 9px;
+  gap: 7px;
+
+  color: var(--finity-secondary, #777487);
+
+  font-size: 11px;
+  font-weight: 500;
 }
+
+/* ============================================
+   07. SELECTS E CAMPOS DE DATA
+   ============================================ */
 
 .transaction-filters select,
 .transaction-filters .period-filter input {
+  box-sizing: border-box;
+
   width: 100%;
-  height: 30px;
-  padding: 0 9px;
-  border: 1px solid #e5e6ed;
-  border-radius: 5px;
-  outline-color: #7352ef;
-  background: #fff;
-  color: #676b77;
-  font-size: 9px;
+  min-width: 0;
+  height: 38px;
+
+  padding: 0 10px;
+
+  border: 1px solid var(--finity-border, #e5e1ef);
+  border-radius: 8px;
+
+  outline: none;
+
+  background: var(--finity-white, #fff);
+  color: var(--finity-text, #252238);
+
+  font-family: inherit;
+  font-size: 11px;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
+.transaction-filters select {
+  cursor: pointer;
+}
+
+.transaction-filters select:hover,
+.transaction-filters .period-filter input:hover {
+  border-color: #c9c1dd;
+}
+
+.transaction-filters select:focus,
+.transaction-filters .period-filter input:focus {
+  border-color: var(--finity-primary, #4930c8);
+  box-shadow: 0 0 0 3px rgba(73, 48, 200, 0.08);
+}
+
+.transaction-filters input[type="date"] {
+  color-scheme: light;
+  font-variant-numeric: tabular-nums;
+}
+
+.transaction-filters
+  input[type="date"]::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  opacity: 0.55;
+}
+
+.transaction-filters
+  input[type="date"]::-webkit-calendar-picker-indicator:hover {
+  opacity: 1;
+}
+
+/* ============================================
+   08. CAMPO DE BUSCA
+   ============================================ */
+
 .transaction-search {
+  box-sizing: border-box;
+
   display: flex;
-  height: 30px;
+  min-width: 0;
+  height: 38px;
+
   align-items: center;
-  gap: 7px;
-  padding: 0 9px;
-  border: 1px solid #e5e6ed;
-  border-radius: 5px;
-  color: #a0a2ac;
+  gap: 9px;
+
+  padding: 0 12px;
+
+  border: 1px solid var(--finity-border, #e5e1ef);
+  border-radius: 8px;
+
+  background: var(--finity-white, #fff);
+  color: var(--finity-secondary, #777487);
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.transaction-search:hover {
+  border-color: #c9c1dd;
+}
+
+.transaction-search:focus-within {
+  border-color: var(--finity-primary, #4930c8);
+  box-shadow: 0 0 0 3px rgba(73, 48, 200, 0.08);
+}
+
+.transaction-search svg {
+  flex-shrink: 0;
 }
 
 .transaction-search input {
   width: 100%;
   min-width: 0;
+
+  padding: 0;
+
   border: 0;
   outline: 0;
-  color: #353640;
-  font-size: 9px;
+
+  background: transparent;
+  color: var(--finity-text, #252238);
+
+  font-family: inherit;
+  font-size: 11px;
 }
 
 .transaction-search input::placeholder {
-  color: #a4a6b0;
+  color: var(--finity-placeholder, #9693a5);
 }
+
+/* ============================================
+   09. BOTÃO LIMPAR FILTROS
+   ============================================ */
 
 .clear-filters {
-  height: 30px;
-  padding: 0 9px;
-  border: 1px solid #e5e6ed;
-  border-radius: 5px;
-  background: #fff;
-  color: #4321d2;
-  font-size: 9px;
+  display: inline-flex;
+  height: 38px;
+
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+
+  padding: 0 12px;
+
+  border: 1px solid var(--finity-border, #e5e1ef);
+  border-radius: 8px;
+
+  background: var(--finity-white, #fff);
+  color: var(--finity-primary, #4930c8);
+
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 500;
+
   white-space: nowrap;
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
 }
 
-.transaction-table-wrap {
-  overflow: hidden;
-  border: 1px solid #ececf1;
-  border-radius: 8px;
-  background: #fff;
+.clear-filters:hover {
+  border-color: var(--finity-primary, #4930c8);
+  background: var(--finity-primary-soft, #f3efff);
 }
+
+.clear-filters:focus-visible {
+  outline: 2px solid var(--finity-primary, #4930c8);
+  outline-offset: 2px;
+}
+
+.clear-filters svg {
+  flex-shrink: 0;
+}
+
+/* ============================================
+   10. CONTAINER DA TABELA
+   ============================================ */
+
+.transaction-table-wrap {
+  width: 100%;
+  min-width: 0;
+
+  overflow-x: auto;
+
+  border: 1px solid var(--finity-border, #e5e1ef);
+  border-radius: 12px;
+
+  background: var(--finity-white, #fff);
+
+  scrollbar-width: thin;
+  scrollbar-color: #d6d0e5 transparent;
+}
+
+.transaction-table-wrap::-webkit-scrollbar {
+  height: 6px;
+}
+
+.transaction-table-wrap::-webkit-scrollbar-thumb {
+  border-radius: 8px;
+  background: #d6d0e5;
+}
+
+/* ============================================
+   11. ESTRUTURA DA TABELA
+   ============================================ */
 
 .transaction-table {
   width: 100%;
+  min-width: 820px;
+
   border-collapse: collapse;
-  font-size: 9px;
+
+  font-size: 11px;
 }
 
 .transaction-table thead {
-  background: #f7f7f9;
-  color: #7f8290;
+  background: #f8f7fb;
+  color: var(--finity-secondary, #777487);
 }
 
 .transaction-table th {
-  height: 37px;
-  padding: 0 8px;
+  height: 44px;
+
+  padding: 0 14px;
+
+  font-size: 11px;
   font-weight: 500;
   text-align: left;
   white-space: nowrap;
 }
 
 .transaction-table td {
-  height: 38px;
-  padding: 0 8px;
-  border-top: 1px solid #f0f0f3;
-  color: #606371;
+  height: 54px;
+
+  padding: 10px 14px;
+
+  border-top: 1px solid var(--finity-divider, #eeedf3);
+
+  color: var(--finity-text, #252238);
+
+  vertical-align: middle;
   white-space: nowrap;
 }
 
-.transaction-table td:first-child,
-.transaction-table th:first-child {
-  width: 34px;
-  padding-left: 12px;
+.transaction-table tbody tr {
+  transition: background 0.15s ease;
 }
 
-.transaction-table input[type="checkbox"] {
-  width: 13px;
-  height: 13px;
-  accent-color: #5e35e8;
+.transaction-table tbody tr:hover {
+  background: #faf9fd;
 }
+
+.transaction-table th:first-child,
+.transaction-table td:first-child {
+  padding-left: 18px;
+}
+
+.transaction-table th:last-child,
+.transaction-table td:last-child {
+  padding-right: 18px;
+  text-align: center;
+}
+
+/* Links de descrição */
 
 .transaction-table td a {
-  color: #5c6070;
+  color: var(--finity-text, #252238);
+
+  font-weight: 500;
   text-decoration: none;
+
+  transition: color 0.2s ease;
 }
 
 .transaction-table td a:hover {
-  color: #4e24df;
+  color: var(--finity-primary, #4930c8);
 }
 
-.table-category,
-.type-income,
-.type-expense {
+.transaction-table td a:focus-visible {
+  outline: 2px solid var(--finity-primary, #4930c8);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ============================================
+   12. COLUNAS DE MOVIMENTAÇÕES
+   ============================================ */
+
+/*
+ * Aplicação específica na tabela com oito colunas.
+ * Evita alterar a largura das colunas de outras telas.
+ */
+
+.transaction-table th:first-child:nth-last-child(8),
+.transaction-table th:first-child:nth-last-child(8)
+  ~ th:nth-child(1) {
+  min-width: 100px;
+}
+
+.transaction-table th:nth-child(2) {
+  min-width: 150px;
+}
+
+/* ============================================
+   13. CATEGORIAS
+   ============================================ */
+
+.table-category {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 7px;
 }
 
 .table-category i {
+  display: inline-block;
+
   width: 7px;
   height: 7px;
+  flex-shrink: 0;
+
   border-radius: 50%;
-  background: #cf22c8;
+
+  background: var(--finity-primary, #4930c8);
 }
 
-.type-income { color: #16a780 !important; }
-.type-expense { color: #e13f49 !important; }
+/* ============================================
+   14. TIPOS DE MOVIMENTAÇÃO
+   ============================================ */
+
+.type-income {
+  color: var(--finity-success, #219653) !important;
+  font-weight: 500;
+}
+
+.type-expense {
+  color: var(--finity-error, #eb5757) !important;
+  font-weight: 500;
+}
+
+/*
+ * Mantém as células como table-cell.
+ * O flex diretamente no td pode desalinhá-las.
+ */
+
+.transaction-table td.type-income,
+.transaction-table td.type-expense {
+  display: table-cell;
+  vertical-align: middle;
+}
+
+.type-income svg,
+.type-expense svg {
+  display: inline-block;
+
+  margin-right: 5px;
+
+  vertical-align: -3px;
+}
+
+/* ============================================
+   15. STATUS FINANCEIROS
+   ============================================ */
 
 .table-status {
-  display: inline-block;
-  padding: 3px 8px;
-  border-radius: 12px;
-  font-size: 8px;
+  display: inline-flex;
+  min-height: 24px;
+
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+
+  padding: 3px 10px;
+
+  border-radius: 20px;
+
+  font-size: 10px;
+  font-weight: 500;
+
+  white-space: nowrap;
 }
 
-.table-status.complete {
-  background: #def4ed;
-  color: #319c7b;
+.table-status.complete,
+.table-status.received {
+  background: var(--finity-success-soft, #e8f7ee);
+  color: var(--finity-success, #219653);
 }
 
 .table-status.pending {
-  background: #fff0cf;
-  color: #c18713;
+  background: var(--finity-warning-soft, #fff4df);
+  color: var(--finity-warning, #d97706);
 }
+
+.table-status.overdue {
+  background: var(--finity-error-soft, #feecec);
+  color: var(--finity-error, #eb5757);
+}
+
+.table-status.cancelled {
+  background: #f0eef4;
+  color: var(--finity-secondary, #777487);
+}
+
+/* ============================================
+   16. AÇÕES DA TABELA
+   ============================================ */
+
+.transaction-table .finity-icon-button {
+  display: inline-flex;
+
+  width: 32px;
+  height: 32px;
+
+  align-items: center;
+  justify-content: center;
+
+  padding: 0;
+
+  border: 1px solid var(--finity-border, #e5e1ef);
+  border-radius: 8px;
+
+  background: var(--finity-white, #fff);
+  color: var(--finity-secondary, #777487);
+
+  text-decoration: none;
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.transaction-table .finity-icon-button:hover {
+  border-color: #d8cef7;
+
+  background: var(--finity-primary-soft, #f3efff);
+  color: var(--finity-primary, #4930c8);
+}
+
+.transaction-table .finity-icon-button svg {
+  flex-shrink: 0;
+}
+
+/* Compatibilidade com outras tabelas */
 
 .row-menu {
+  display: inline-flex;
+
+  width: 32px;
+  height: 32px;
+
+  align-items: center;
+  justify-content: center;
+
+  padding: 0;
+
   border: 0;
+  border-radius: 8px;
+
   background: transparent;
-  color: #4d2bd8;
+  color: var(--finity-primary, #4930c8);
+
   font-size: 18px;
+
+  cursor: pointer;
 }
 
-.empty-results {
-  height: 80px !important;
-  text-align: center;
-  color: #9696a2 !important;
+.row-menu:hover {
+  background: var(--finity-primary-soft, #f3efff);
 }
+
+.transaction-table input[type="checkbox"] {
+  width: 14px;
+  height: 14px;
+
+  accent-color: var(--finity-primary, #4930c8);
+
+  cursor: pointer;
+}
+
+/* ============================================
+   17. ESTADOS VAZIOS
+   ============================================ */
+
+.empty-results {
+  height: 100px !important;
+
+  text-align: center;
+
+  color: var(--finity-secondary, #777487) !important;
+}
+
+.transaction-table td[colspan] {
+  padding: 0;
+  white-space: normal;
+}
+
+.transaction-table td[colspan] .finity-empty-state {
+  min-height: 220px;
+  padding: 32px 20px;
+}
+
+.transaction-table
+  td[colspan]
+  .finity-btn-primary {
+  color: #fff;
+}
+
+.transaction-table
+  td[colspan]
+  .finity-btn-primary:hover {
+  color: #fff;
+}
+
+.transaction-table tbody tr:has(td[colspan]):hover {
+  background: transparent;
+}
+
+.transactions-page > .finity-form-error {
+  margin-bottom: 16px;
+}
+
+/* ============================================
+   18. RODAPÉ DA TABELA
+   ============================================ */
 
 .table-footer {
   display: flex;
-  min-height: 44px;
+  min-height: 48px;
+
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  padding: 0 12px;
-  color: #999ba5;
-  font-size: 9px;
+  gap: 12px;
+
+  padding: 10px 18px;
+
+  border-top: 1px solid var(--finity-divider, #eeedf3);
+
+  color: var(--finity-secondary, #777487);
+
+  font-size: 11px;
 }
+
+/* Paginação compartilhada com outras telas */
 
 .table-footer div {
   display: flex;
-  gap: 5px;
+  align-items: center;
+  gap: 6px;
 }
 
 .table-footer button {
-  min-width: 23px;
-  height: 23px;
-  border: 1px solid #e7e7ed;
-  border-radius: 5px;
-  background: #fff;
-  color: #666979;
-  font-size: 9px;
+  min-width: 28px;
+  height: 28px;
+
+  border: 1px solid var(--finity-border, #e5e1ef);
+  border-radius: 6px;
+
+  background: var(--finity-white, #fff);
+  color: var(--finity-secondary, #777487);
+
+  font-size: 11px;
+
+  cursor: pointer;
 }
 
 .table-footer button.selected {
-  border-color: #5428e7;
-  background: #5428e7;
+  border-color: var(--finity-primary, #4930c8);
+  background: var(--finity-primary, #4930c8);
   color: #fff;
 }
+
+.table-footer button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ============================================
+   19. RESPONSIVIDADE POR CONTAINER
+   ============================================ */
+
+/*
+ * Considera a largura disponível na página,
+ * inclusive quando existe uma sidebar.
+ */
+
+@container transactions (max-width: 1250px) {
+  .transaction-filters {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .transaction-search {
+    grid-column: span 2;
+  }
+}
+
+@container transactions (max-width: 1000px) {
+  .transaction-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .transaction-filters {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .transaction-search {
+    grid-column: 1 / -1;
+  }
+}
+
+@container transactions (max-width: 650px) {
+  .transaction-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .transaction-search,
+  .clear-filters {
+    grid-column: 1 / -1;
+  }
+
+  .transactions-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 14px;
+  }
+}
+
+@container transactions (max-width: 400px) {
+  .transaction-summary,
+  .transaction-filters {
+    grid-template-columns: 1fr;
+  }
+
+  .transaction-summary article {
+    min-height: 94px;
+  }
+
+  .transaction-search,
+  .clear-filters {
+    grid-column: auto;
+  }
+
+  .transactions-heading .primary-action {
+    box-sizing: border-box;
+    width: 100%;
+  }
+}
+
+/* ============================================
+   20. RESPONSIVIDADE COMPARTILHADA
+   ============================================ */
 
 @media (max-width: 1100px) {
   .transaction-filters {
@@ -308,7 +909,7 @@
   }
 
   .transaction-search {
-    grid-column: span 2;
+    grid-column: 1 / -1;
   }
 }
 
@@ -317,53 +918,555 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .transaction-table-wrap {
-    overflow-x: auto;
+  .transaction-summary article {
+    padding: 14px;
   }
 
-  .transaction-table {
-    min-width: 850px;
+  .transaction-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .clear-filters {
+    grid-column: 1 / -1;
+  }
+
+  .transaction-table-wrap {
+    overflow-x: auto;
   }
 }
 
 @media (max-width: 520px) {
   .transactions-heading {
     flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .transactions-heading h1 {
+    font-size: 22px;
   }
 
   .transaction-summary {
     grid-template-columns: 1fr;
+    gap: 10px;
   }
 
   .transaction-filters {
-    grid-template-columns: 1fr 1fr;
+    padding: 12px;
+    gap: 10px;
   }
 
-  .transaction-search {
+  .transaction-table th,
+  .transaction-table td {
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+}
+
+@media (max-width: 360px) {
+  .transaction-filters {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ============================================
+   21. ACESSIBILIDADE E MOVIMENTO REDUZIDO
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .primary-action,
+  .transaction-summary article,
+  .transaction-filters select,
+  .transaction-filters input,
+  .transaction-search,
+  .clear-filters,
+  .transaction-table tbody tr,
+  .transaction-table td a,
+  .transaction-table .finity-icon-button {
+    transition: none;
+  }
+
+  .primary-action:active {
+    transform: none;
+  }
+}
+
+/* ============================================
+   CONTAS A PAGAR
+   ============================================ */
+
+/* 01. FILTROS */
+
+.payables-page .payables-filters {
+  grid-template-columns:
+    minmax(180px, 1.5fr)
+    minmax(110px, 1fr)
+    minmax(120px, 1fr)
+    minmax(140px, 1fr)
+    minmax(140px, 1fr)
+    auto;
+
+  align-items: end;
+  gap: 12px;
+}
+
+/* 02. AVISO FINANCEIRO */
+
+.payables-page .payables-notice {
+  display: flex;
+
+  align-items: flex-start;
+  gap: 10px;
+
+  margin-bottom: 20px;
+  padding: 14px 16px;
+
+  border: 1px solid #d8e5fc;
+  border-radius: 8px;
+
+  background: var(--finity-info-soft, #eaf2ff);
+  color: var(--finity-info, #2563eb);
+
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.payables-page .payables-notice svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* 03. TABELA */
+
+.payables-page .transaction-table {
+  min-width: 920px;
+}
+
+.payables-page .transaction-table th:nth-child(3) {
+  min-width: 180px;
+}
+
+.payables-page .payable-description {
+  color: var(--finity-text, #252238);
+
+  font-size: 12px;
+  font-weight: 500;
+
+  overflow-wrap: anywhere;
+}
+
+.payables-page .transaction-table td:nth-child(5),
+.payables-page .transaction-table td:nth-child(6) {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* 04. STATUS */
+
+.payables-page .table-status.unknown,
+.payables-page .table-status.cancelled {
+  background: #eeedf3;
+  color: var(--finity-secondary, #777487);
+}
+
+.payables-page .table-status {
+  white-space: nowrap;
+}
+
+/* 05. BOTÕES */
+
+.payables-page .finity-icon-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.payables-page .finity-icon-button:disabled:hover {
+  background: transparent;
+  color: var(--finity-secondary, #777487);
+}
+
+/* 06. VALIDAÇÃO */
+
+.payables-page > .finity-form-error {
+  margin-bottom: 16px;
+}
+
+/* 07. RESPONSIVIDADE */
+
+@container transactions (max-width: 1150px) {
+  .payables-page .payables-filters {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .payables-page .transaction-search {
     grid-column: 1 / -1;
   }
+}
 
-  .clear-filters {
+@container transactions (max-width: 650px) {
+  .payables-page .payables-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .payables-page .clear-filters {
     grid-column: 1 / -1;
   }
 }
 
-.summary-icon.yellow {
-  background: #fff3d7;
-  color: #eaa820;
+@container transactions (max-width: 400px) {
+  .payables-page .payables-filters {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
-.table-status.overdue {
-  background: #ffe3e3;
-  color: #d9444d;
+/* ============================================
+   CONTAS A RECEBER
+============================================ */
+
+.receivables-page {
+  min-width: 0;
 }
 
-.table-status.received {
-  background: #def4ed;
-  color: #319c7b;
+/* ============================================
+   INDICADORES FINANCEIROS
+============================================ */
+
+.receivables-page .transaction-summary {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
-.summary-icon.blue {
-  background: #e4f0ff;
-  color: #3988ee;
+.receivables-page .transaction-summary article {
+  min-width: 0;
+}
+
+.receivables-page .transaction-summary strong {
+  font-variant-numeric: tabular-nums;
+}
+
+.receivables-page .transaction-summary p {
+  line-height: 1.5;
+}
+
+/* ============================================
+   FILTROS
+============================================ */
+
+.receivables-page .receivables-filters {
+  display: grid;
+  grid-template-columns:
+    minmax(180px, 1.5fr)
+    minmax(110px, 0.8fr)
+    minmax(120px, 1fr)
+    minmax(140px, 1fr)
+    minmax(140px, 1fr)
+    auto;
+
+  align-items: end;
+  gap: 12px;
+}
+
+.receivables-page .receivables-filters label {
+  min-width: 0;
+}
+
+.receivables-page .receivables-filters input,
+.receivables-page .receivables-filters select {
+  width: 100%;
+  min-width: 0;
+}
+
+.receivables-page .transaction-search {
+  min-width: 0;
+}
+
+.receivables-page .transaction-search input {
+  text-overflow: ellipsis;
+}
+
+.receivables-page .clear-filters {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+/* ============================================
+   TABELA
+============================================ */
+
+.receivables-page .transaction-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.receivables-page .transaction-table {
+  width: 100%;
+  min-width: 1080px;
+}
+
+.receivables-page .transaction-table th {
+  white-space: nowrap;
+}
+
+.receivables-page .transaction-table td {
+  vertical-align: middle;
+}
+
+/* Data de emissão e vencimento */
+
+.receivables-page .transaction-table th:nth-child(1),
+.receivables-page .transaction-table th:nth-child(2) {
+  min-width: 110px;
+}
+
+/* Descrição */
+
+.receivables-page .transaction-table th:nth-child(3) {
+  min-width: 190px;
+}
+
+.receivables-page .receivable-description {
+  display: block;
+  color: var(--finity-text, #252238);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* Categoria */
+
+.receivables-page .transaction-table th:nth-child(4) {
+  min-width: 120px;
+}
+
+.receivables-page .table-category {
+  white-space: nowrap;
+}
+
+/* ============================================
+   VALORES FINANCEIROS
+============================================ */
+
+.receivables-page .receivable-amount {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+
+.receivables-page .receivable-amount strong {
+  font-weight: 600;
+  color: var(--finity-text, #252238);
+}
+
+.receivables-page .receivable-amount.type-income {
+  color: var(--finity-success, #219653);
+  font-weight: 600;
+}
+
+.receivables-page td.type-expense {
+  color: var(--finity-error, #eb5757);
+}
+
+/* ============================================
+   STATUS DAS CONTAS
+============================================ */
+
+.receivables-page .table-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 5px 10px;
+  border-radius: 6px;
+
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Recebida */
+
+.receivables-page .table-status.received {
+  color: var(--finity-success, #219653);
+  background: var(--finity-success-soft, #e8f7ee);
+}
+
+/* Pendente e parcial */
+
+.receivables-page .table-status.pending {
+  color: var(--finity-warning, #d97706);
+  background: var(--finity-warning-soft, #fff4df);
+}
+
+/* Vencida */
+
+.receivables-page .table-status.overdue {
+  color: var(--finity-error, #eb5757);
+  background: var(--finity-error-soft, #feecec);
+}
+
+/* Cancelada */
+
+.receivables-page .table-status.cancelled {
+  color: #777487;
+  background: #eeedf3;
+}
+
+/* Não apurado */
+
+.receivables-page .table-status.unknown {
+  color: #777487;
+  background: #f3f2f6;
+}
+
+/* ============================================
+   AÇÕES DA TABELA
+============================================ */
+
+.receivables-page .transaction-table th:last-child,
+.receivables-page .transaction-table td:last-child {
+  text-align: center;
+}
+
+.receivables-page .finity-icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 34px;
+  height: 34px;
+
+  color: var(--finity-secondary, #777487);
+  border-radius: 8px;
+  text-decoration: none;
+
+  transition:
+    color 0.2s ease,
+    background 0.2s ease;
+}
+
+.receivables-page .finity-icon-button:hover {
+  color: var(--finity-primary, #4930c8);
+  background: var(--finity-primary-soft, #f3efff);
+}
+
+.receivables-page .finity-icon-button:focus-visible {
+  outline: 2px solid var(--finity-primary, #4930c8);
+  outline-offset: 2px;
+}
+
+/* ============================================
+   ESTADO VAZIO
+============================================ */
+
+.receivables-page .finity-empty-state {
+  padding: 48px 20px;
+}
+
+.receivables-page .finity-empty-state a {
+  text-decoration: none;
+}
+
+/* ============================================
+   RODAPÉ DA TABELA
+============================================ */
+
+.receivables-page .table-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  min-height: 48px;
+  padding: 12px 18px;
+
+  font-size: 12px;
+}
+
+/* ============================================
+   MENSAGENS DE VALIDAÇÃO
+============================================ */
+
+.receivables-page > .finity-form-error {
+  margin-bottom: 16px;
+}
+
+/* ============================================
+   RESPONSIVIDADE
+============================================ */
+
+@container transactions (max-width: 1150px) {
+  .receivables-page .receivables-filters {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .receivables-page .transaction-search {
+    grid-column: 1 / -1;
+  }
+}
+
+@container transactions (max-width: 1000px) {
+  .receivables-page .transaction-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container transactions (max-width: 650px) {
+  .receivables-page .receivables-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .receivables-page .transaction-search,
+  .receivables-page .clear-filters {
+    grid-column: 1 / -1;
+  }
+}
+
+@container transactions (max-width: 400px) {
+  .receivables-page .transaction-summary,
+  .receivables-page .receivables-filters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ============================================
+   COMPATIBILIDADE RESPONSIVA
+============================================ */
+
+@media (max-width: 1100px) {
+  .receivables-page .receivables-filters {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .receivables-page .transaction-search {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 760px) {
+  .receivables-page .transaction-summary,
+  .receivables-page .receivables-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .receivables-page .clear-filters {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 420px) {
+  .receivables-page .transaction-summary,
+  .receivables-page .receivables-filters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ============================================
+   ACESSIBILIDADE
+============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .receivables-page .finity-icon-button {
+    transition: none;
+  }
 }

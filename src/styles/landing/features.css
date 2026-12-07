@@ -1,0 +1,2651 @@
+
+/* ============================================
+   FINITY FUSION — FEATURES
+   ============================================ */
+
+.fusion-features {
+  --feature-primary: #4930c8;
+  --feature-electric: #7955f5;
+  --feature-background: #f7f6fc;
+  --feature-surface: #ffffff;
+  --feature-text: #252238;
+  --feature-muted: #777487;
+  --feature-border: #e5e1ef;
+  --feature-success: #219653;
+  --feature-error: #eb5757;
+
+  position: relative;
+  isolation: isolate;
+
+  padding: 96px 24px 112px;
+
+  background: var(--feature-background);
+  color: var(--feature-text);
+
+  scroll-margin-top: 100px;
+}
+
+.fusion-features,
+.fusion-features *,
+.fusion-features *::before,
+.fusion-features *::after {
+  box-sizing: border-box;
+}
+
+.fusion-features-container {
+  position: relative;
+  z-index: 1;
+
+  width: 100%;
+  max-width: 1320px;
+
+  margin: 0 auto;
+}
+
+/* ============================================
+   ATMOSFERA VISUAL
+   ============================================ */
+
+.fusion-features-atmosphere {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.fusion-features-glow {
+  position: absolute;
+
+  width: 700px;
+  height: 700px;
+
+  border-radius: 50%;
+
+  background: radial-gradient(
+    circle,
+    rgba(121, 85, 245, 0.08),
+    transparent 70%
+  );
+}
+
+.fusion-features-glow--left {
+  top: 12%;
+  left: -400px;
+}
+
+.fusion-features-glow--right {
+  right: -400px;
+  bottom: 10%;
+}
+
+.fusion-features-background-grid {
+  position: absolute;
+  inset: 0;
+
+  background-image:
+    linear-gradient(
+      rgba(73, 48, 200, 0.025) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(73, 48, 200, 0.025) 1px,
+      transparent 1px
+    );
+
+  background-size: 64px 64px;
+
+  mask-image: linear-gradient(
+    transparent,
+    #000 25%,
+    #000 75%,
+    transparent
+  );
+}
+
+/* ============================================
+   CABEÇALHO DA SEÇÃO
+   ============================================ */
+
+.fusion-features-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+
+  max-width: 950px;
+
+  margin: 0 auto 64px;
+
+  text-align: center;
+}
+
+.fusion-features-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 9px 16px;
+
+  border: 1px solid rgba(73, 48, 200, 0.12);
+  border-radius: 100px;
+
+  background: #efebff;
+  color: var(--feature-primary);
+
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.fusion-features-title {
+  margin: 0;
+
+  color: var(--feature-text);
+
+  font-family: var(
+    --fusion-font-heading,
+    "Space Grotesk",
+    sans-serif
+  );
+
+  font-size: clamp(36px, 5vw, 68px);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.055em;
+}
+
+.fusion-features-title span {
+  display: block;
+}
+
+.fusion-features-title-highlight {
+  color: var(--feature-primary);
+}
+
+.fusion-features-description {
+  max-width: 620px;
+  margin: 0;
+
+  color: var(--feature-muted);
+
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+/* ============================================
+   BENTO GRID
+   ============================================ */
+
+.fusion-features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+
+  align-items: stretch;
+}
+
+.fusion-feature-card--default {
+  grid-column: span 1;
+}
+
+.fusion-feature-card--wide {
+  grid-column: span 2;
+}
+
+.fusion-feature-card--full {
+  grid-column: 1 / -1;
+}
+
+/* ============================================
+   FEATURE CARD — BASE
+   ============================================ */
+
+.fusion-feature-card {
+  --card-background: #ffffff;
+  --card-text: #252238;
+  --card-muted: #777487;
+  --card-accent: #4930c8;
+  --card-border: #e5e1ef;
+  --card-icon-background: #f0ecff;
+
+  position: relative;
+  isolation: isolate;
+
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+
+  min-width: 0;
+  padding: clamp(20px, 2.2vw, 32px);
+
+  overflow: hidden;
+
+  border: 1px solid var(--card-border);
+  border-radius: 26px;
+
+  background: var(--card-background);
+  color: var(--card-text);
+
+  box-shadow: 0 4px 24px rgba(37, 34, 56, 0.035);
+
+  transition:
+    border-color 250ms ease,
+    box-shadow 250ms ease;
+}
+
+@media (hover: hover) {
+  .fusion-feature-card:hover {
+    border-color: rgba(121, 85, 245, 0.35);
+
+    box-shadow:
+      0 12px 40px rgba(73, 48, 200, 0.08);
+  }
+}
+
+/* ============================================
+   VARIAÇÕES DOS CARDS
+   ============================================ */
+
+.fusion-feature-card--primary {
+  --card-background: #4930c8;
+  --card-text: #ffffff;
+  --card-muted: #ded5ff;
+  --card-accent: #ded5ff;
+  --card-border: rgba(255, 255, 255, 0.12);
+  --card-icon-background: rgba(255, 255, 255, 0.12);
+
+  background: linear-gradient(
+    145deg,
+    #593cdd,
+    #4930c8 48%,
+    #352094
+  );
+}
+
+.fusion-feature-card--soft {
+  --card-background: #efebff;
+  --card-border: #e0d8fc;
+  --card-icon-background: #ffffff;
+}
+
+.fusion-feature-card--dark {
+  --card-background: #201e2d;
+  --card-text: #ffffff;
+  --card-muted: #b5aec8;
+  --card-accent: #a995ff;
+  --card-border: #343143;
+  --card-icon-background: rgba(169, 149, 255, 0.12);
+
+  background: linear-gradient(
+    135deg,
+    #201e2d,
+    #171322 75%
+  );
+}
+
+/* ============================================
+   ATMOSFERA DOS CARDS
+   ============================================ */
+
+.fusion-feature-atmosphere {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.fusion-feature-glow {
+  position: absolute;
+  top: -180px;
+  right: -180px;
+
+  width: 420px;
+  height: 420px;
+
+  border-radius: 50%;
+
+  background: radial-gradient(
+    circle,
+    rgba(121, 85, 245, 0.08),
+    transparent 70%
+  );
+}
+
+.fusion-feature-card--primary
+.fusion-feature-glow {
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.15),
+    transparent 70%
+  );
+}
+
+.fusion-feature-card--dark
+.fusion-feature-glow {
+  width: 700px;
+  height: 700px;
+
+  background: radial-gradient(
+    circle,
+    rgba(121, 85, 245, 0.18),
+    transparent 70%
+  );
+}
+
+.fusion-feature-grid {
+  position: absolute;
+  inset: 0;
+
+  opacity: 0.4;
+
+  background-image:
+    linear-gradient(
+      rgba(121, 85, 245, 0.06) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(121, 85, 245, 0.06) 1px,
+      transparent 1px
+    );
+
+  background-size: 32px 32px;
+
+  mask-image: linear-gradient(
+    135deg,
+    transparent 30%,
+    #000
+  );
+}
+
+/* ============================================
+   CABEÇALHO DOS CARDS
+   ============================================ */
+
+.fusion-feature-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+.fusion-feature-icon {
+  display: grid;
+  place-items: center;
+
+  width: 48px;
+  height: 48px;
+
+  flex-shrink: 0;
+
+  border-radius: 14px;
+
+  background: var(--card-icon-background);
+  color: var(--card-accent);
+}
+
+.fusion-feature-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+
+  min-width: 0;
+}
+
+.fusion-feature-eyebrow {
+  color: var(--card-accent);
+
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.fusion-feature-title {
+  margin: 0;
+
+  color: var(--card-text);
+
+  font-family: var(
+    --fusion-font-heading,
+    "Space Grotesk",
+    sans-serif
+  );
+
+  font-size: clamp(23px, 2.1vw, 30px);
+  font-weight: 600;
+  line-height: 1.18;
+  letter-spacing: -0.045em;
+
+  overflow-wrap: anywhere;
+}
+
+.fusion-feature-description {
+  margin: 0;
+
+  color: var(--card-muted);
+
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.fusion-feature-visual {
+  display: flex;
+  flex-direction: column;
+
+  flex: 1;
+  min-width: 0;
+}
+
+.fusion-feature-footer {
+  margin-top: auto;
+
+  color: var(--card-muted);
+
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* ============================================
+   ELEMENTOS COMPARTILHADOS
+   ============================================ */
+
+.fusion-features button,
+.fusion-features select {
+  font-family: inherit;
+}
+
+.fusion-features button {
+  cursor: pointer;
+}
+
+.fusion-features button:disabled {
+  cursor: default;
+}
+
+.fusion-features button:focus-visible,
+.fusion-features select:focus-visible {
+  outline: 2px solid #7955f5;
+  outline-offset: 3px;
+}
+
+.fusion-feature-card--primary button:focus-visible,
+.fusion-feature-card--dark button:focus-visible {
+  outline-color: #ffffff;
+}
+
+.fusion-dashboard-footer,
+.fusion-transactions-footer,
+.fusion-payables-footer,
+.fusion-receivables-footer,
+.fusion-organization-footer,
+.fusion-theme-footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.fusion-feature-footer svg {
+  flex-shrink: 0;
+  color: var(--card-accent);
+}
+
+/* ============================================
+   01 — DASHBOARD FEATURE
+   ============================================ */
+
+.fusion-dashboard-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  flex: 1;
+  min-width: 0;
+
+  padding: clamp(16px, 2vw, 24px);
+
+  border: 1px solid #e5e1ef;
+  border-radius: 18px;
+
+  background: #f7f6fc;
+}
+
+.fusion-dashboard-overview {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.fusion-dashboard-balance {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  min-width: 0;
+}
+
+.fusion-dashboard-balance > span {
+  color: #777487;
+  font-size: 12px;
+}
+
+.fusion-dashboard-balance > strong {
+  color: #252238;
+
+  font-size: clamp(24px, 3vw, 38px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums;
+}
+
+.fusion-dashboard-period {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+
+  flex-shrink: 0;
+}
+
+.fusion-dashboard-period select {
+  appearance: none;
+
+  min-height: 34px;
+
+  padding: 8px 30px 8px 12px;
+
+  border: 1px solid #e5e1ef;
+  border-radius: 9px;
+
+  background: #ffffff;
+  color: #252238;
+
+  color-scheme: light;
+
+  font-size: 11px;
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+.fusion-dashboard-period > svg {
+  position: absolute;
+  right: 10px;
+
+  color: #777487;
+  pointer-events: none;
+}
+
+.fusion-dashboard-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.fusion-dashboard-metric {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  min-width: 0;
+  padding: 14px;
+
+  border: 1px solid #e5e1ef;
+  border-radius: 12px;
+
+  background: #ffffff;
+}
+
+.fusion-dashboard-metric-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  color: #777487;
+  font-size: 11px;
+}
+
+.fusion-dashboard-metric > strong {
+  color: #252238;
+
+  font-size: clamp(15px, 1.6vw, 21px);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.fusion-dashboard-metric--income svg,
+.fusion-dashboard-metric--income > strong {
+  color: #219653;
+}
+
+.fusion-dashboard-metric--expense svg {
+  color: #eb5757;
+}
+
+/* Gráfico financeiro */
+
+.fusion-dashboard-chart {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  flex: 1;
+
+  padding-top: 12px;
+}
+
+.fusion-dashboard-chart-area {
+  position: relative;
+
+  min-height: 200px;
+
+  flex: 1;
+}
+
+.fusion-dashboard-chart-grid {
+  position: absolute;
+  inset: 0 0 24px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  pointer-events: none;
+}
+
+.fusion-dashboard-chart-grid span {
+  width: 100%;
+  border-top: 1px dashed #ded9e9;
+}
+
+.fusion-dashboard-chart-bars {
+  position: absolute;
+  inset: 0;
+
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.fusion-dashboard-bar-group {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 8px;
+
+  min-width: 0;
+}
+
+.fusion-dashboard-bar-pair {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 7px;
+
+  height: calc(100% - 24px);
+  min-height: 0;
+}
+
+.fusion-dashboard-bar {
+  width: 30%;
+  max-width: 42px;
+
+  border-radius: 7px 7px 2px 2px;
+}
+
+.fusion-dashboard-bar--income {
+  background: linear-gradient(
+    180deg,
+    #4930c8,
+    #7955f5 65%,
+    #d6c4ff
+  );
+}
+
+.fusion-dashboard-bar--expense {
+  background: linear-gradient(
+    180deg,
+    #a995ff,
+    #e0d6ff
+  );
+}
+
+.fusion-dashboard-bar-label {
+  color: #777487;
+
+  font-size: 10px;
+  line-height: 16px;
+  text-align: center;
+}
+
+.fusion-dashboard-legend {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.fusion-dashboard-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  color: #777487;
+  font-size: 10px;
+}
+
+.fusion-dashboard-legend-dot {
+  width: 8px;
+  height: 8px;
+
+  border-radius: 50%;
+}
+
+.fusion-dashboard-legend-dot--income {
+  background: #4930c8;
+}
+
+.fusion-dashboard-legend-dot--expense {
+  background: #a995ff;
+}
+
+/* ============================================
+   02 — TRANSACTIONS FEATURE
+   ============================================ */
+
+.fusion-transactions-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+  flex: 1;
+  min-width: 0;
+
+  padding: 14px;
+
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 18px;
+
+  background: rgba(25, 15, 73, 0.72);
+}
+
+.fusion-transactions-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  color: #ffffff;
+
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.fusion-transactions-header-icon {
+  display: grid;
+  place-items: center;
+
+  width: 28px;
+  height: 28px;
+
+  border-radius: 8px;
+
+  background: rgba(255, 255, 255, 0.08);
+  color: #c9bbf5;
+}
+
+/* Filtros */
+
+.fusion-transactions-filters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3px;
+
+  padding: 4px;
+
+  border-radius: 10px;
+
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.fusion-transactions-filter {
+  position: relative;
+  isolation: isolate;
+
+  min-width: 0;
+  min-height: 34px;
+
+  padding: 7px 3px;
+
+  border: 0;
+  border-radius: 7px;
+
+  background: transparent;
+  color: #d6c4ff;
+
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.fusion-transactions-filter.is-active {
+  color: #ffffff;
+}
+
+.fusion-transactions-filter-indicator {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  border-radius: inherit;
+
+  background: #7955f5;
+}
+
+.fusion-transactions-filter-label {
+  position: relative;
+}
+
+/* Lista de movimentações */
+
+.fusion-transactions-list-container {
+  min-height: 232px;
+}
+
+.fusion-transactions-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+.fusion-transaction-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  min-width: 0;
+  min-height: 52px;
+
+  padding: 8px;
+
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 10px;
+
+  background: rgba(255, 255, 255, 0.045);
+}
+
+.fusion-transaction-icon {
+  display: grid;
+  place-items: center;
+
+  width: 30px;
+  height: 30px;
+
+  flex-shrink: 0;
+
+  border-radius: 8px;
+}
+
+.fusion-transaction-icon--income {
+  background: rgba(74, 222, 128, 0.12);
+  color: #86efac;
+}
+
+.fusion-transaction-icon--expense {
+  background: rgba(248, 113, 113, 0.12);
+  color: #fca5a5;
+}
+
+.fusion-transaction-information {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  flex: 1;
+  min-width: 0;
+}
+
+.fusion-transaction-description {
+  color: #ffffff;
+
+  font-size: 10px;
+  font-weight: 600;
+
+  overflow-wrap: anywhere;
+}
+
+.fusion-transaction-category {
+  color: #c9bbf5;
+
+  font-size: 9px;
+
+  overflow-wrap: anywhere;
+}
+
+.fusion-transaction-amount {
+  flex-shrink: 0;
+
+  font-size: 10px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+
+  white-space: nowrap;
+}
+
+.fusion-transaction-amount--income {
+  color: #86efac;
+}
+
+.fusion-transaction-amount--expense {
+  color: #fca5a5;
+}
+
+.fusion-transactions-count {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+
+  margin-top: auto;
+
+  color: #d6c4ff;
+
+  font-size: 10px;
+}
+
+.fusion-transactions-count > span {
+  color: #b5a5e4;
+}
+
+/* ============================================
+   03 — PAYABLES FEATURE
+   ============================================ */
+
+.fusion-payable-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+
+  flex: 1;
+  min-width: 0;
+
+  padding: 16px;
+
+  border: 1px solid #e5e1ef;
+  border-radius: 18px;
+
+  background: #f7f6fc;
+}
+
+.fusion-payable-header,
+.fusion-receivable-header {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  min-width: 0;
+}
+
+.fusion-payable-icon,
+.fusion-receivable-icon {
+  display: grid;
+  place-items: center;
+
+  width: 36px;
+  height: 36px;
+
+  flex-shrink: 0;
+
+  border-radius: 10px;
+}
+
+.fusion-payable-icon {
+  background: #efebff;
+  color: #4930c8;
+}
+
+.fusion-payable-information,
+.fusion-receivable-information {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  flex: 1;
+  min-width: 0;
+}
+
+.fusion-payable-information strong,
+.fusion-receivable-information strong {
+  color: #252238;
+
+  font-size: 11px;
+  font-weight: 600;
+
+  overflow-wrap: anywhere;
+}
+
+.fusion-payable-information span,
+.fusion-receivable-information span {
+  color: #777487;
+
+  font-size: 10px;
+}
+
+.fusion-payable-status,
+.fusion-receivable-status {
+  flex-shrink: 0;
+
+  padding: 5px 8px;
+
+  border-radius: 100px;
+
+  font-size: 9px;
+  font-weight: 600;
+
+  white-space: nowrap;
+}
+
+.fusion-payable-status--partial,
+.fusion-receivable-status--pending {
+  background: #fff4df;
+  color: #94620c;
+}
+
+.fusion-payable-status--paid,
+.fusion-receivable-status--received {
+  background: #e8f7ee;
+  color: #176b3c;
+}
+
+.fusion-payable-divider,
+.fusion-receivable-divider {
+  height: 1px;
+
+  background: #e5e1ef;
+}
+
+/* Saldo pendente */
+
+.fusion-payable-balance {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.fusion-payable-balance > span {
+  color: #777487;
+  font-size: 11px;
+}
+
+.fusion-payable-balance > strong {
+  color: #252238;
+
+  font-size: clamp(24px, 2.5vw, 32px);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+
+  transition: color 250ms ease;
+}
+
+.fusion-payable-balance.is-paid > strong {
+  color: #219653;
+}
+
+/* Progresso */
+
+.fusion-payable-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.fusion-payable-progress-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+
+  color: #777487;
+  font-size: 10px;
+}
+
+.fusion-payable-progress-header strong {
+  color: #4930c8;
+
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.fusion-payable-progress-header strong.is-paid {
+  color: #219653;
+}
+
+.fusion-payable-progress-track {
+  height: 7px;
+
+  overflow: hidden;
+
+  border-radius: 100px;
+
+  background: #e5e1ef;
+}
+
+.fusion-payable-progress-fill {
+  height: 100%;
+
+  border-radius: inherit;
+
+  background: linear-gradient(
+    90deg,
+    #4930c8,
+    #7955f5
+  );
+}
+
+.fusion-payable-progress-fill.is-paid {
+  background: linear-gradient(
+    90deg,
+    #219653,
+    #46b978
+  );
+}
+
+/* Resumo financeiro */
+
+.fusion-payable-summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.fusion-payable-summary-item {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.fusion-payable-summary-item > span {
+  color: #777487;
+  font-size: 10px;
+}
+
+.fusion-payable-summary-item > strong {
+  color: #252238;
+
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.fusion-payable-summary-item--paid > strong {
+  color: #219653;
+}
+
+/* Ações compartilhadas */
+
+.fusion-payable-actions,
+.fusion-receivable-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  margin-top: auto;
+}
+
+.fusion-payable-payment-button,
+.fusion-receivable-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+
+  width: 100%;
+  min-height: 42px;
+
+  padding: 10px;
+
+  border: 0;
+  border-radius: 10px;
+
+  color: #ffffff;
+
+  font-size: 11px;
+  font-weight: 600;
+
+  transition:
+    background 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.fusion-payable-payment-button {
+  background: #4930c8;
+}
+
+.fusion-payable-payment-button:hover {
+  background: #3d25b1;
+
+  box-shadow: 0 4px 16px rgba(73, 48, 200, 0.2);
+}
+
+.fusion-payable-reset-button,
+.fusion-receivable-reset-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+
+  min-height: 32px;
+
+  padding: 6px;
+
+  border: 0;
+
+  background: transparent;
+  color: #777487;
+
+  font-size: 10px;
+}
+
+.fusion-payable-reset-button:disabled,
+.fusion-receivable-reset-button:disabled {
+  visibility: hidden;
+}
+
+.fusion-payable-reset-button:not(:disabled):hover,
+.fusion-receivable-reset-button:not(:disabled):hover {
+  color: #4930c8;
+}
+
+/* Confirmações */
+
+.fusion-payable-success,
+.fusion-receivable-success {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+
+  min-height: 42px;
+
+  padding: 10px;
+
+  border: 1px solid rgba(33, 150, 83, 0.12);
+  border-radius: 10px;
+
+  background: #e8f7ee;
+  color: #176b3c;
+
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.fusion-payable-success-icon,
+.fusion-receivable-success-icon {
+  display: flex;
+  align-items: center;
+
+  flex-shrink: 0;
+}
+
+/* ============================================
+   04 — RECEIVABLES FEATURE
+   ============================================ */
+
+.fusion-feature-receivables {
+  --card-accent: #219653;
+  --card-icon-background: #e8f7ee;
+}
+
+.fusion-feature-receivables
+.fusion-feature-glow {
+  background: radial-gradient(
+    circle,
+    rgba(33, 150, 83, 0.07),
+    transparent 70%
+  );
+}
+
+.fusion-receivable-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  flex: 1;
+  min-width: 0;
+}
+
+/* Saldo disponível */
+
+.fusion-receivable-balance-card {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+
+  padding: 16px;
+
+  border: 1px solid #d5ebde;
+  border-radius: 16px;
+
+  background: linear-gradient(
+    135deg,
+    #e8f7ee,
+    #f2fbf5
+  );
+
+  color: #176b3c;
+}
+
+.fusion-receivable-balance-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.fusion-receivable-balance-value {
+  display: block;
+
+  font-size: clamp(23px, 2.2vw, 30px);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  font-variant-numeric: tabular-nums;
+
+  transform-origin: left center;
+}
+
+.fusion-receivable-chart {
+  display: block;
+
+  width: 100%;
+  height: 60px;
+
+  overflow: visible;
+}
+
+.fusion-receivable-growth {
+  min-height: 17px;
+
+  font-size: 10px;
+}
+
+.fusion-receivable-growth-value {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+
+  color: #176b3c;
+  font-weight: 600;
+}
+
+.fusion-receivable-growth-percentage {
+  margin-left: 2px;
+}
+
+.fusion-receivable-growth-pending {
+  color: #47785c;
+}
+
+/* Conta a receber */
+
+.fusion-receivable-account {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+  flex: 1;
+
+  padding: 14px;
+
+  border: 1px solid #e5e1ef;
+  border-radius: 16px;
+
+  background: #ffffff;
+}
+
+.fusion-receivable-icon {
+  background: #e8f7ee;
+  color: #219653;
+}
+
+.fusion-receivable-pending {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.fusion-receivable-pending > span {
+  color: #777487;
+  font-size: 10px;
+}
+
+.fusion-receivable-pending > strong {
+  color: #252238;
+
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  font-variant-numeric: tabular-nums;
+}
+
+.fusion-receivable-button {
+  background: #197c45;
+}
+
+.fusion-receivable-button:hover {
+  background: #176b3c;
+
+  box-shadow: 0 4px 16px rgba(33, 150, 83, 0.18);
+}
+
+/* ============================================
+   05 — ORGANIZATION FEATURE
+   ============================================ */
+
+.fusion-organization-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  flex: 1;
+  min-width: 0;
+
+  padding: 14px;
+
+  border: 1px solid #e0d8fc;
+  border-radius: 18px;
+
+  background: rgba(255, 255, 255, 0.55);
+}
+
+/* Seletor */
+
+.fusion-organization-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+
+  padding: 4px;
+
+  border-radius: 10px;
+
+  background: #e7e0fa;
+}
+
+.fusion-organization-tab {
+  position: relative;
+  isolation: isolate;
+
+  min-height: 36px;
+
+  padding: 7px 4px;
+
+  border: 0;
+  border-radius: 7px;
+
+  background: transparent;
+  color: #665b83;
+
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.fusion-organization-tab.is-active {
+  color: #4930c8;
+}
+
+.fusion-organization-tab-indicator {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  border-radius: inherit;
+
+  background: #ffffff;
+
+  box-shadow: 0 2px 6px rgba(73, 48, 200, 0.08);
+}
+
+/* Estrutura organizacional */
+
+.fusion-organization-tree {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  flex: 1;
+
+  padding: 12px 0;
+}
+
+.fusion-organization-root {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+
+  width: 160px;
+  max-width: 100%;
+
+  padding: 16px 12px;
+
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 14px;
+
+  background: linear-gradient(
+    145deg,
+    #7955f5,
+    #4930c8
+  );
+
+  color: #ffffff;
+
+  box-shadow: 0 8px 24px rgba(73, 48, 200, 0.16);
+}
+
+.fusion-organization-root-icon {
+  display: grid;
+  place-items: center;
+
+  width: 36px;
+  height: 36px;
+
+  border-radius: 10px;
+
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.fusion-organization-root strong {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.fusion-organization-root > span {
+  color: #ded5ff;
+  font-size: 9px;
+}
+
+.fusion-organization-root-port {
+  position: absolute;
+  bottom: -4px;
+  left: 50%;
+
+  width: 8px;
+  height: 8px;
+
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+
+  background: #7955f5;
+
+  transform: translateX(-50%);
+}
+
+.fusion-organization-connections {
+  display: block;
+
+  width: 100%;
+  height: 64px;
+
+  flex-shrink: 0;
+
+  overflow: visible;
+}
+
+.fusion-organization-nodes-container {
+  width: 100%;
+  min-height: 120px;
+}
+
+.fusion-organization-nodes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.fusion-organization-node {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+
+  min-width: 0;
+  min-height: 120px;
+
+  padding: 12px 5px;
+
+  border: 1px solid #e0d8fc;
+  border-radius: 10px;
+
+  background: #ffffff;
+
+  text-align: center;
+}
+
+.fusion-organization-node-port {
+  position: absolute;
+  top: -4px;
+  left: 50%;
+
+  width: 7px;
+  height: 7px;
+
+  border: 1px solid #ffffff;
+  border-radius: 50%;
+
+  background: #7955f5;
+
+  transform: translateX(-50%);
+}
+
+.fusion-organization-node-icon {
+  display: grid;
+  place-items: center;
+
+  width: 32px;
+  height: 32px;
+
+  border-radius: 9px;
+
+  background: #f0ecff;
+  color: #4930c8;
+}
+
+.fusion-organization-node--income
+.fusion-organization-node-icon {
+  background: #e8f7ee;
+  color: #219653;
+}
+
+.fusion-organization-node--expense
+.fusion-organization-node-icon {
+  background: #fdecec;
+  color: #c43e3e;
+}
+
+.fusion-organization-node-name {
+  color: #252238;
+
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.4;
+
+  overflow-wrap: anywhere;
+}
+
+.fusion-organization-node-description {
+  margin-top: auto;
+
+  color: #777487;
+
+  font-size: 9px;
+  line-height: 1.4;
+}
+
+/* Resumo */
+
+.fusion-organization-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+
+  margin-top: auto;
+  padding-top: 14px;
+
+  border-top: 1px solid #e0d8fc;
+
+  font-size: 10px;
+}
+
+.fusion-organization-summary-count,
+.fusion-organization-summary-status {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.fusion-organization-summary-count {
+  color: #665b83;
+}
+
+.fusion-organization-summary-count svg {
+  color: #4930c8;
+}
+
+.fusion-organization-summary-status {
+  color: #176b3c;
+}
+
+/* ============================================
+   06 — THEME FEATURE
+   ============================================ */
+
+.fusion-feature-theme {
+  padding: clamp(24px, 4vw, 48px);
+}
+
+.fusion-feature-theme .fusion-feature-title {
+  font-size: clamp(30px, 4vw, 48px);
+}
+
+.fusion-feature-theme .fusion-feature-description {
+  max-width: 580px;
+}
+
+.fusion-theme-experience {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 0.8fr)
+    minmax(0, 1.5fr);
+
+  align-items: center;
+  gap: clamp(24px, 4vw, 64px);
+
+  padding: 12px 0;
+}
+
+/* Controles */
+
+.fusion-theme-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+
+  min-width: 0;
+}
+
+.fusion-theme-controls-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fusion-theme-controls-heading > strong {
+  color: #ffffff;
+
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.fusion-theme-controls-heading > p {
+  margin: 0;
+
+  color: #b5aec8;
+
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.fusion-theme-selector {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+
+  max-width: 300px;
+
+  padding: 5px;
+
+  border: 1px solid #49405d;
+  border-radius: 13px;
+
+  background: rgba(255, 255, 255, 0.045);
+}
+
+.fusion-theme-option {
+  position: relative;
+  isolation: isolate;
+
+  min-height: 42px;
+
+  padding: 10px;
+
+  border: 0;
+  border-radius: 9px;
+
+  background: transparent;
+  color: #b5aec8;
+
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.fusion-theme-option.is-active {
+  color: #ffffff;
+}
+
+.fusion-theme-option-indicator {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  border-radius: inherit;
+
+  background: linear-gradient(
+    135deg,
+    #7955f5,
+    #4930c8
+  );
+
+  box-shadow: 0 4px 14px rgba(73, 48, 200, 0.25);
+}
+
+.fusion-theme-option-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* Benefícios */
+
+.fusion-theme-benefits {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+.fusion-theme-benefits li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  color: #d6d0e4;
+
+  font-size: 12px;
+}
+
+.fusion-theme-benefits svg {
+  flex-shrink: 0;
+  color: #a995ff;
+}
+
+.fusion-theme-platforms {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.fusion-theme-platform {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  color: #b5aec8;
+  font-size: 11px;
+}
+
+.fusion-theme-platform svg {
+  color: #a995ff;
+}
+
+.fusion-theme-platform-divider {
+  width: 1px;
+  height: 18px;
+
+  background: #49405d;
+}
+
+/* ============================================
+   MINI DASHBOARD — TOKENS LOCAIS
+   ============================================ */
+
+.fusion-theme-preview-container {
+  position: relative;
+  isolation: isolate;
+
+  min-width: 0;
+}
+
+.fusion-theme-preview-glow {
+  position: absolute;
+  inset: -30px;
+  z-index: -1;
+
+  background: radial-gradient(
+    ellipse,
+    rgba(121, 85, 245, 0.22),
+    transparent 70%
+  );
+
+  pointer-events: none;
+}
+
+.fusion-theme-preview {
+  --preview-background: #f7f6fc;
+  --preview-surface: #ffffff;
+  --preview-text: #252238;
+  --preview-muted: #777487;
+  --preview-border: #e5e1ef;
+  --preview-primary: #4930c8;
+  --preview-primary-soft: #f0ecff;
+  --preview-success: #219653;
+  --preview-error: #eb5757;
+  --preview-balance: #4930c8;
+  --preview-bar-secondary: #c9bbf5;
+
+  display: grid;
+  grid-template-columns: 145px minmax(0, 1fr);
+
+  min-width: 0;
+
+  overflow: hidden;
+
+  border: 1px solid var(--preview-border);
+  border-radius: 18px;
+
+  background: var(--preview-background);
+  color: var(--preview-text);
+
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.22);
+
+  transition:
+    background-color 350ms ease,
+    border-color 350ms ease,
+    color 350ms ease;
+}
+
+.fusion-theme-preview--dark {
+  --preview-background: #12111c;
+  --preview-surface: #201e2d;
+  --preview-text: #f1eff8;
+  --preview-muted: #a5a1b5;
+  --preview-border: #343143;
+  --preview-primary: #a995ff;
+  --preview-primary-soft: #30264d;
+  --preview-success: #4ade80;
+  --preview-error: #f87171;
+  --preview-balance: #30264d;
+  --preview-bar-secondary: #514477;
+}
+
+/* Sidebar demonstrativa */
+
+.fusion-theme-preview-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+
+  padding: 18px 10px;
+
+  border-right: 1px solid var(--preview-border);
+
+  background: var(--preview-surface);
+
+  transition:
+    background-color 350ms ease,
+    border-color 350ms ease;
+}
+
+.fusion-theme-preview-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 0 4px;
+}
+
+.fusion-theme-preview-brand-icon {
+  display: grid;
+  place-items: center;
+
+  width: 30px;
+  height: 30px;
+
+  flex-shrink: 0;
+
+  border-radius: 8px;
+
+  background: #4930c8;
+  color: #ffffff;
+}
+
+.fusion-theme-preview-brand > strong {
+  color: var(--preview-text);
+
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.fusion-theme-preview-navigation {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.fusion-theme-preview-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  padding: 9px 7px;
+
+  border-radius: 7px;
+
+  color: var(--preview-muted);
+
+  font-size: 9px;
+  font-weight: 500;
+}
+
+.fusion-theme-preview-nav-item svg {
+  flex-shrink: 0;
+}
+
+.fusion-theme-preview-nav-item.is-active {
+  background: var(--preview-primary-soft);
+  color: var(--preview-primary);
+}
+
+/* Conteúdo */
+
+.fusion-theme-preview-content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  min-width: 0;
+
+  padding: 16px;
+}
+
+.fusion-theme-preview-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.fusion-theme-preview-header > div:first-child {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.fusion-theme-preview-header > div:first-child > span {
+  color: var(--preview-muted);
+  font-size: 9px;
+}
+
+.fusion-theme-preview-header strong {
+  color: var(--preview-text);
+
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.fusion-theme-preview-mode {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+
+  padding: 6px 8px;
+
+  border: 1px solid var(--preview-border);
+  border-radius: 7px;
+
+  color: var(--preview-primary);
+
+  font-size: 9px;
+
+  white-space: nowrap;
+}
+
+/* Saldo */
+
+.fusion-theme-preview-balance {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  padding: 16px;
+
+  border-radius: 12px;
+
+  background: var(--preview-balance);
+  color: #ffffff;
+
+  transition: background-color 350ms ease;
+}
+
+.fusion-theme-preview-balance-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  color: #ded5ff;
+
+  font-size: 11px;
+}
+
+.fusion-theme-preview-balance > strong {
+  font-size: clamp(24px, 2.8vw, 34px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.fusion-theme-preview-balance-caption {
+  color: #ded5ff;
+  font-size: 9px;
+}
+
+/* Métricas */
+
+.fusion-theme-preview-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.fusion-theme-preview-metric {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+
+  min-width: 0;
+
+  padding: 12px;
+
+  border: 1px solid var(--preview-border);
+  border-radius: 10px;
+
+  background: var(--preview-surface);
+
+  transition:
+    background-color 350ms ease,
+    border-color 350ms ease;
+}
+
+.fusion-theme-preview-metric-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  color: var(--preview-muted);
+
+  font-size: 10px;
+}
+
+.fusion-theme-preview-metric > strong {
+  color: var(--preview-text);
+
+  font-size: clamp(12px, 1.3vw, 17px);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.fusion-theme-preview-metric--income svg {
+  color: var(--preview-success);
+}
+
+.fusion-theme-preview-metric--expense svg {
+  color: var(--preview-error);
+}
+
+/* Gráfico */
+
+.fusion-theme-preview-chart {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+  padding: 14px;
+
+  border: 1px solid var(--preview-border);
+  border-radius: 12px;
+
+  background: var(--preview-surface);
+
+  transition:
+    background-color 350ms ease,
+    border-color 350ms ease;
+}
+
+.fusion-theme-preview-chart-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.fusion-theme-preview-chart-header > strong {
+  color: var(--preview-text);
+
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.fusion-theme-preview-chart-header > span {
+  color: var(--preview-muted);
+  font-size: 9px;
+}
+
+.fusion-theme-preview-chart-area {
+  position: relative;
+
+  height: 112px;
+}
+
+.fusion-theme-preview-chart-grid {
+  position: absolute;
+  inset: 0 0 20px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.fusion-theme-preview-chart-grid span {
+  border-top: 1px dashed var(--preview-border);
+}
+
+.fusion-theme-preview-chart-bars {
+  position: absolute;
+  inset: 0;
+
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.fusion-theme-preview-chart-group {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 6px;
+
+  min-width: 0;
+}
+
+.fusion-theme-preview-chart-pair {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 4px;
+
+  height: calc(100% - 20px);
+}
+
+.fusion-theme-preview-chart-bar {
+  width: 34%;
+  max-width: 20px;
+
+  border-radius: 4px 4px 1px 1px;
+
+  transition: background-color 350ms ease;
+}
+
+.fusion-theme-preview-chart-bar--income {
+  background: var(--preview-primary);
+}
+
+.fusion-theme-preview-chart-bar--expense {
+  background: var(--preview-bar-secondary);
+}
+
+.fusion-theme-preview-chart-group > span {
+  color: var(--preview-muted);
+
+  font-size: 9px;
+  line-height: 14px;
+  text-align: center;
+}
+
+/* ============================================
+   RODAPÉ DA SEÇÃO
+   ============================================ */
+
+.fusion-features-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  max-width: 680px;
+
+  margin: 36px auto 0;
+  padding: 16px 20px;
+
+  border: 1px solid #e5e1ef;
+  border-radius: 14px;
+
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.fusion-features-footer-icon {
+  display: grid;
+  place-items: center;
+
+  width: 36px;
+  height: 36px;
+
+  flex-shrink: 0;
+
+  border-radius: 10px;
+
+  background: #efebff;
+  color: #4930c8;
+}
+
+.fusion-features-footer p {
+  margin: 0;
+
+  color: #777487;
+
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.fusion-features-footer strong {
+  color: #4930c8;
+  font-weight: 600;
+}
+
+/* ============================================
+   RESPONSIVIDADE — DESKTOP COMPACTO
+   ============================================ */
+
+@media (max-width: 1200px) {
+  .fusion-features-grid {
+    gap: 16px;
+  }
+
+  .fusion-feature-card {
+    padding: 22px;
+  }
+
+  .fusion-feature-theme {
+    padding: 32px;
+  }
+
+  .fusion-theme-preview {
+    grid-template-columns: 115px minmax(0, 1fr);
+  }
+
+  .fusion-theme-preview-sidebar {
+    padding: 16px 7px;
+  }
+
+  .fusion-theme-preview-nav-item {
+    font-size: 8px;
+    gap: 5px;
+  }
+}
+
+/* ============================================
+   RESPONSIVIDADE — TABLET
+   ============================================ */
+
+@media (max-width: 1050px) {
+  .fusion-features {
+    padding: 80px 24px 96px;
+  }
+
+  .fusion-features-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .fusion-feature-card--wide {
+    grid-column: 1 / -1;
+  }
+
+  .fusion-feature-card {
+    padding: 26px;
+  }
+
+  .fusion-feature-theme {
+    padding: 32px;
+  }
+
+  .fusion-dashboard-chart-area {
+    min-height: 240px;
+  }
+
+  .fusion-theme-experience {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+
+  .fusion-theme-controls {
+    gap: 20px;
+  }
+
+  .fusion-theme-preview {
+    grid-template-columns: 145px minmax(0, 1fr);
+  }
+
+  .fusion-theme-preview-nav-item {
+    font-size: 10px;
+  }
+}
+
+/* ============================================
+   RESPONSIVIDADE — MOBILE
+   ============================================ */
+
+@media (max-width: 680px) {
+  .fusion-features {
+    padding: 64px 16px 80px;
+  }
+
+  .fusion-features-header {
+    gap: 18px;
+    margin-bottom: 36px;
+  }
+
+  .fusion-features-title {
+    font-size: clamp(34px, 8vw, 46px);
+  }
+
+  .fusion-features-description {
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .fusion-features-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .fusion-feature-card--default,
+  .fusion-feature-card--wide,
+  .fusion-feature-card--full {
+    grid-column: 1 / -1;
+  }
+
+  .fusion-feature-card {
+    gap: 20px;
+
+    padding: 22px;
+
+    border-radius: 22px;
+  }
+
+  .fusion-feature-title {
+    font-size: 27px;
+  }
+
+  .fusion-feature-header {
+    gap: 14px;
+  }
+
+  .fusion-feature-icon {
+    width: 44px;
+    height: 44px;
+  }
+
+  .fusion-dashboard-chart-area {
+    min-height: 180px;
+  }
+
+  .fusion-dashboard-balance > strong {
+    font-size: 28px;
+  }
+
+  .fusion-transaction-description {
+    font-size: 11px;
+  }
+
+  .fusion-transaction-amount {
+    font-size: 11px;
+  }
+
+  .fusion-organization-tree {
+    padding: 16px 0;
+  }
+
+  .fusion-theme-preview {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .fusion-theme-preview-sidebar {
+    display: none;
+  }
+
+  .fusion-theme-preview-content {
+    padding: 14px;
+  }
+
+  .fusion-theme-selector {
+    max-width: none;
+  }
+
+  .fusion-features-footer {
+    align-items: flex-start;
+
+    margin-top: 24px;
+    padding: 14px;
+  }
+
+  .fusion-features-footer p {
+    font-size: 11px;
+  }
+}
+
+/* ============================================
+   RESPONSIVIDADE — MOBILE COMPACTO
+   ============================================ */
+
+@media (max-width: 400px) {
+  .fusion-features {
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+
+  .fusion-feature-card {
+    padding: 16px;
+  }
+
+  .fusion-feature-title {
+    font-size: 24px;
+  }
+
+  .fusion-dashboard-preview,
+  .fusion-transactions-preview,
+  .fusion-payable-preview,
+  .fusion-organization-preview {
+    padding: 12px;
+  }
+
+  .fusion-dashboard-balance > strong {
+    font-size: 23px;
+  }
+
+  .fusion-dashboard-period select {
+    padding-left: 8px;
+    font-size: 10px;
+  }
+
+  .fusion-dashboard-metric {
+    padding: 10px;
+  }
+
+  .fusion-dashboard-metric > strong {
+    font-size: 14px;
+  }
+
+  .fusion-transaction-item {
+    gap: 6px;
+    padding: 7px;
+  }
+
+  .fusion-transaction-icon {
+    width: 26px;
+    height: 26px;
+  }
+
+  .fusion-transaction-description,
+  .fusion-transaction-amount {
+    font-size: 10px;
+  }
+
+  .fusion-payable-header,
+  .fusion-receivable-header {
+    flex-wrap: wrap;
+  }
+
+  .fusion-payable-information,
+  .fusion-receivable-information {
+    flex-basis: calc(100% - 45px);
+  }
+
+  .fusion-organization-node-name {
+    font-size: 9px;
+  }
+
+  .fusion-organization-node-description {
+    font-size: 8px;
+  }
+
+  .fusion-theme-preview-content {
+    padding: 10px;
+  }
+
+  .fusion-theme-preview-mode > span {
+    display: none;
+  }
+
+  .fusion-theme-preview-metric {
+    padding: 9px;
+  }
+}
+
+/* ============================================
+   ACESSIBILIDADE — MOVIMENTO REDUZIDO
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .fusion-features *,
+  .fusion-features *::before,
+  .fusion-features *::after {
+    scroll-behavior: auto !important;
+
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+
+    transition-duration: 0.01ms !important;
+  }
+}

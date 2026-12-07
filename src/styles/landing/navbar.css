@@ -1,0 +1,463 @@
+
+/* ============================================
+   FINITY FUSION — FLOATING NAVBAR
+============================================ */
+
+/* ============================================
+   POSICIONAMENTO
+============================================ */
+
+.fusion-navbar {
+  position: fixed;
+
+  top: 24px;
+  left: 0;
+  right: 0;
+
+  z-index: var(--fusion-z-navbar);
+
+  width: calc(100% - 48px);
+  max-width: 1120px;
+
+  margin-inline: auto;
+
+  color: var(--fusion-text-light);
+
+  transition:
+    top var(--fusion-duration-normal)
+      var(--fusion-ease-smooth),
+    max-width var(--fusion-duration-slow)
+      var(--fusion-ease-smooth);
+}
+
+/* ============================================
+   SUPERFÍCIE FLUTUANTE
+============================================ */
+
+.fusion-navbar-shell {
+  position: relative;
+
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+
+  gap: var(--fusion-space-6);
+
+  min-height: var(--fusion-navbar-height);
+
+  padding: 10px 16px 10px 24px;
+
+  border: 1px solid var(--fusion-glass-border);
+  border-radius: var(--fusion-radius-full);
+
+  background: rgba(25, 21, 38, 0.65);
+
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
+
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+
+  transition:
+    background var(--fusion-duration-normal),
+    border-color var(--fusion-duration-normal),
+    box-shadow var(--fusion-duration-normal),
+    min-height var(--fusion-duration-normal);
+}
+
+/* ============================================
+   ESTADO DURANTE A ROLAGEM
+============================================ */
+
+.fusion-navbar.is-scrolled {
+  top: 12px;
+
+  max-width: 1040px;
+}
+
+.fusion-navbar.is-scrolled .fusion-navbar-shell {
+  min-height: 64px;
+
+  background: rgba(25, 21, 38, 0.95);
+
+  border-color: rgba(169, 149, 255, 0.18);
+
+  box-shadow:
+    0 12px 40px rgba(0, 0, 0, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+/* ============================================
+   IDENTIDADE VISUAL
+============================================ */
+
+.fusion-navbar-brand {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+
+  gap: 9px;
+
+  width: fit-content;
+
+  white-space: nowrap;
+}
+
+.fusion-navbar-logo {
+  position: relative;
+
+  display: grid;
+  place-items: center;
+
+  flex-shrink: 0;
+
+  width: 36px;
+  height: 36px;
+
+  overflow: hidden;
+
+  transition:
+    transform var(--fusion-duration-normal)
+    var(--fusion-ease-smooth);
+}
+
+.fusion-navbar-logo img {
+  width: 196%;
+  max-width: none;
+
+  height: 196%;
+
+  object-fit: contain;
+
+  position: absolute;
+  inset: 50% auto auto 50%;
+
+  transform: translate(-50%, -50%);
+}
+
+.fusion-navbar-brand-name {
+  font-family: var(--fusion-font-heading);
+  font-size: 28px;
+  font-weight: 700;
+
+  line-height: 1;
+  letter-spacing: -0.065em;
+
+  color: var(--fusion-white);
+}
+
+.fusion-navbar-brand-name span {
+  color: var(--fusion-lavender);
+}
+
+/* ============================================
+   NAVEGAÇÃO DESKTOP
+============================================ */
+
+.fusion-navbar-navigation {
+  display: flex;
+  align-items: center;
+
+  gap: 6px;
+}
+
+.finity-landing .fusion-navbar-link {
+  position: relative;
+
+  display: inline-flex;
+  align-items: center;
+
+  padding: 10px 16px;
+
+  border-radius: var(--fusion-radius-full);
+
+  color: var(--fusion-text-light-muted);
+
+  font-size: 14px;
+  font-weight: 500;
+
+  white-space: nowrap;
+
+  transition:
+    color var(--fusion-duration-normal),
+    background var(--fusion-duration-normal);
+}
+
+/* ============================================
+   INDICADOR DOS LINKS
+============================================ */
+
+.fusion-navbar-link::after {
+  content: "";
+
+  position: absolute;
+
+  left: 50%;
+  bottom: 4px;
+
+  width: 4px;
+  height: 4px;
+
+  border-radius: 50%;
+
+  background: var(--fusion-lavender);
+
+  opacity: 0;
+
+  transform: translate(-50%, 4px);
+
+  transition:
+    opacity var(--fusion-duration-normal),
+    transform var(--fusion-duration-normal);
+}
+
+/* ============================================
+   AÇÕES
+============================================ */
+
+.fusion-navbar-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.finity-landing .fusion-navbar-access {
+  min-height: 44px;
+
+  padding: 10px 22px;
+
+  gap: 12px;
+
+  border-radius: var(--fusion-radius-full);
+
+  white-space: nowrap;
+
+  box-shadow:
+    0 4px 20px rgba(121, 85, 245, 0.22);
+}
+
+/* ============================================
+   MICROINTERAÇÕES
+============================================ */
+
+@media (hover: hover) and (pointer: fine) {
+  .fusion-navbar-brand:hover .fusion-navbar-logo {
+    transform: rotate(-8deg) scale(1.06);
+  }
+
+  .finity-landing .fusion-navbar-link:hover {
+    color: var(--fusion-white);
+
+    background: rgba(255, 255, 255, 0.05);
+  }
+
+  .fusion-navbar-link:hover::after {
+    opacity: 1;
+
+    transform: translate(-50%, 0);
+  }
+
+  .finity-landing .fusion-navbar-access:hover {
+    transform: translateY(-1px);
+
+    box-shadow:
+      0 6px 24px rgba(121, 85, 245, 0.4);
+  }
+}
+
+/* ============================================
+   BOTÃO DO MENU MOBILE
+============================================ */
+
+.finity-landing .fusion-navbar-toggle {
+  display: none;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 44px;
+  height: 44px;
+
+  padding: 0;
+
+  border: 1px solid var(--fusion-glass-border);
+  border-radius: 50%;
+
+  background: var(--fusion-glass);
+  color: var(--fusion-white);
+
+  transition:
+    background var(--fusion-duration-normal),
+    border-color var(--fusion-duration-normal);
+}
+
+.fusion-navbar-toggle:active {
+  background: var(--fusion-glass-hover);
+}
+
+/* ============================================
+   MENU MOBILE
+============================================ */
+
+.fusion-mobile-navigation {
+  display: none;
+
+  position: absolute;
+
+  top: calc(100% + 10px);
+  left: 0;
+  right: 0;
+
+  padding: var(--fusion-space-4);
+
+  border: 1px solid var(--fusion-glass-border);
+  border-radius: var(--fusion-radius-xl);
+
+  background: rgba(25, 21, 38, 0.98);
+
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
+
+  box-shadow: var(--fusion-shadow-lg);
+}
+
+.fusion-mobile-links {
+  display: flex;
+  flex-direction: column;
+
+  gap: var(--fusion-space-1);
+}
+
+.finity-landing .fusion-mobile-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  min-height: 52px;
+
+  padding: 12px 16px;
+
+  border-radius: var(--fusion-radius-md);
+
+  color: var(--fusion-text-light);
+
+  font-size: 16px;
+  font-weight: 500;
+
+  transition:
+    background var(--fusion-duration-normal);
+}
+
+.fusion-mobile-link svg {
+  color: var(--fusion-lavender);
+}
+
+.fusion-mobile-link:hover,
+.fusion-mobile-link:active {
+  background: var(--fusion-glass);
+}
+
+.fusion-mobile-footer {
+  margin-top: var(--fusion-space-3);
+
+  padding-top: var(--fusion-space-4);
+
+  border-top: 1px solid var(--fusion-glass-border);
+}
+
+.fusion-mobile-footer .fusion-navbar-access {
+  width: 100%;
+
+  min-height: 50px;
+
+  border-radius: var(--fusion-radius-md);
+}
+
+/* ============================================
+   RESPONSIVIDADE — TABLETS
+============================================ */
+
+@media (max-width: 960px) {
+  .fusion-navbar-shell {
+    gap: var(--fusion-space-3);
+
+    padding-left: 20px;
+  }
+
+  .finity-landing .fusion-navbar-link {
+    padding-inline: 12px;
+  }
+}
+
+/* ============================================
+   RESPONSIVIDADE — MOBILE
+============================================ */
+
+@media (max-width: 768px) {
+  .fusion-navbar {
+    top: 16px;
+
+    width: calc(100% - 32px);
+  }
+
+  .fusion-navbar.is-scrolled {
+    top: 10px;
+  }
+
+  .fusion-navbar-shell {
+    display: flex;
+    justify-content: space-between;
+
+    min-height: 64px;
+
+    padding: 8px 10px 8px 16px;
+  }
+
+  .fusion-navbar-navigation,
+  .fusion-navbar-actions {
+    display: none;
+  }
+
+  .finity-landing .fusion-navbar-toggle {
+    display: inline-flex;
+  }
+
+  .fusion-mobile-navigation {
+    display: block;
+  }
+
+  .fusion-navbar-brand-name {
+    font-size: 26px;
+  }
+
+  .fusion-navbar-logo {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+/* ============================================
+   RESPONSIVIDADE — TELAS PEQUENAS
+============================================ */
+
+@media (max-width: 380px) {
+  .fusion-navbar {
+    width: calc(100% - 24px);
+  }
+
+  .fusion-navbar-brand-name {
+    font-size: 24px;
+  }
+}
+
+/* ============================================
+   MOVIMENTO REDUZIDO
+============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .fusion-navbar-brand:hover .fusion-navbar-logo,
+  .finity-landing .fusion-navbar-access:hover {
+    transform: none;
+  }
+}

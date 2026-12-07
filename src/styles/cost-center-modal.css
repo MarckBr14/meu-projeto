@@ -1,0 +1,1094 @@
+
+/* ============================================
+   FINITY STRUCTURE
+   Modal de centros de custo
+   ============================================ */
+
+.structure-modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+
+  min-width: 0;
+
+  color: var(--finity-text);
+}
+
+.structure-modal-form *,
+.structure-modal-form *::before,
+.structure-modal-form *::after {
+  box-sizing: border-box;
+}
+
+/* ============================================
+   DIMENSÕES DO MODAL
+   ============================================ */
+
+.finity-modal:has(.structure-modal-form) {
+  width: min(600px, calc(100% - 32px));
+  max-height: calc(100dvh - 32px);
+
+  padding: 0;
+  overflow: hidden;
+}
+
+.finity-modal:has(.structure-modal-form)
+.finity-modal-container {
+  display: flex;
+  flex-direction: column;
+
+  max-height: calc(100dvh - 34px);
+  min-height: 0;
+}
+
+.finity-modal:has(.structure-modal-form)
+.finity-modal-header {
+  flex-shrink: 0;
+}
+
+.finity-modal:has(.structure-modal-form)
+.finity-modal-body {
+  flex: 1;
+  min-height: 0;
+
+  padding: 22px 24px;
+
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  scrollbar-width: thin;
+  scrollbar-color:
+    var(--finity-border-hover)
+    transparent;
+}
+
+.finity-modal:has(.structure-modal-form)
+.finity-modal-footer {
+  flex-shrink: 0;
+
+  padding: 16px 24px;
+
+  border-top: 1px solid var(--finity-border);
+
+  background: var(--finity-surface);
+}
+
+/* ============================================
+   IDENTIDADE VISUAL DINÂMICA
+   ============================================ */
+
+.structure-modal-preview {
+  --preview-accent: var(--finity-primary);
+  --preview-soft: var(--finity-primary-soft);
+}
+
+.structure-modal-preview.preview-purple {
+  --preview-accent: var(--finity-primary);
+  --preview-soft: var(--finity-primary-soft);
+}
+
+.structure-modal-preview.preview-blue {
+  --preview-accent: var(--finity-info-text);
+  --preview-soft: var(--finity-info-soft);
+}
+
+.structure-modal-preview.preview-green {
+  --preview-accent: var(--finity-success-text);
+  --preview-soft: var(--finity-success-soft);
+}
+
+.structure-modal-preview.preview-yellow {
+  --preview-accent: var(--finity-warning-text);
+  --preview-soft: var(--finity-warning-soft);
+}
+
+.structure-modal-preview.preview-pink {
+  --preview-accent: var(--finity-error-text);
+  --preview-soft: var(--finity-error-soft);
+}
+
+.structure-modal-preview.is-inactive {
+  --preview-accent: var(--finity-cancelled);
+  --preview-soft: var(--finity-cancelled-soft);
+}
+
+/* ============================================
+   CARD DE PRÉVIA
+   ============================================ */
+
+.structure-modal-preview {
+  position: relative;
+  isolation: isolate;
+
+  overflow: hidden;
+
+  border: 1px solid var(--finity-border);
+  border-radius: var(--finity-radius-xl);
+
+  background: var(--finity-background);
+
+  animation: structure-modal-enter 350ms
+    var(--finity-ease-smooth) both;
+
+  transition:
+    background var(--finity-transition),
+    border-color var(--finity-transition);
+}
+
+.structure-modal-preview::before,
+.structure-modal-preview::after {
+  content: "";
+
+  position: absolute;
+  z-index: -1;
+
+  border: 1px solid var(--preview-accent);
+  border-radius: 50%;
+
+  opacity: 0.07;
+
+  pointer-events: none;
+}
+
+.structure-modal-preview::before {
+  top: -110px;
+  right: -90px;
+
+  width: 250px;
+  height: 250px;
+}
+
+.structure-modal-preview::after {
+  top: -130px;
+  right: -110px;
+
+  width: 290px;
+  height: 290px;
+}
+
+.structure-preview-accent {
+  height: 4px;
+
+  background: linear-gradient(
+    90deg,
+    var(--preview-accent),
+    var(--preview-soft)
+  );
+
+  transition: background var(--finity-transition);
+}
+
+.structure-preview-content {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+
+  padding: 20px;
+}
+
+/* ============================================
+   CABEÇALHO DA PRÉVIA
+   ============================================ */
+
+.structure-preview-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.structure-preview-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+
+  color: var(--finity-secondary-text);
+
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+}
+
+.structure-preview-eyebrow svg {
+  flex-shrink: 0;
+  color: var(--preview-accent);
+}
+
+.structure-preview-brand {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  flex-shrink: 0;
+
+  white-space: nowrap;
+}
+
+.structure-preview-brand strong {
+  color: var(--finity-primary);
+
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -1.4px;
+}
+
+.structure-preview-brand > span {
+  color: var(--finity-secondary-text);
+
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 1.3px;
+}
+
+/* ============================================
+   IDENTIFICAÇÃO DA ÁREA
+   ============================================ */
+
+.structure-preview-identity {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  min-width: 0;
+}
+
+.structure-preview-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 58px;
+  height: 58px;
+  flex-shrink: 0;
+
+  border-radius: var(--finity-radius-xl);
+
+  background: var(--preview-soft);
+  color: var(--preview-accent);
+
+  animation: structure-preview-icon-enter 300ms
+    var(--finity-ease-smooth) both;
+
+  transition:
+    color var(--finity-transition),
+    background var(--finity-transition);
+}
+
+.structure-preview-icon svg {
+  animation: structure-preview-icon-enter 250ms
+    var(--finity-ease-smooth) both;
+}
+
+.structure-preview-name {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 5px;
+
+  min-width: 0;
+}
+
+.structure-preview-name > span {
+  color: var(--finity-secondary-text);
+
+  font-size: var(--finity-font-xs);
+  font-weight: 500;
+}
+
+.structure-preview-name h3 {
+  margin: 0;
+
+  color: var(--finity-text);
+
+  font-size: clamp(17px, 2vw, 21px);
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.5px;
+
+  overflow-wrap: anywhere;
+}
+
+/* ============================================
+   STATUS DA PRÉVIA
+   ============================================ */
+
+.structure-preview-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+
+  flex-shrink: 0;
+
+  min-height: 26px;
+  padding: 5px 10px;
+
+  border: 1px solid transparent;
+  border-radius: var(--finity-radius-full);
+
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+
+  transition:
+    color var(--finity-transition),
+    background var(--finity-transition),
+    border-color var(--finity-transition);
+}
+
+.structure-preview-status > span {
+  width: 6px;
+  height: 6px;
+
+  border-radius: 50%;
+
+  background: currentColor;
+}
+
+.structure-preview-status.is-active {
+  border-color: var(--finity-success-border);
+
+  background: var(--finity-success-soft);
+  color: var(--finity-success-text);
+}
+
+.structure-preview-status.is-inactive {
+  background: var(--finity-cancelled-soft);
+  color: var(--finity-cancelled);
+}
+
+/* ============================================
+   DESCRIÇÃO DA PRÉVIA
+   ============================================ */
+
+.structure-preview-description {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+
+  min-height: 22px;
+  margin: 0;
+
+  overflow: hidden;
+  overflow-wrap: anywhere;
+
+  color: var(--finity-secondary-text);
+
+  font-size: var(--finity-font-sm);
+  line-height: 1.7;
+
+  white-space: pre-wrap;
+}
+
+.structure-preview-description.is-placeholder {
+  color: var(--finity-placeholder);
+  font-style: italic;
+}
+
+/* ============================================
+   RODAPÉ DA PRÉVIA
+   ============================================ */
+
+.structure-preview-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  padding-top: 14px;
+
+  border-top: 1px solid var(--finity-border);
+}
+
+.structure-preview-automatic {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  color: var(--finity-secondary-text);
+
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.structure-preview-automatic svg {
+  flex-shrink: 0;
+  color: var(--preview-accent);
+}
+
+.structure-preview-live {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  flex-shrink: 0;
+
+  color: var(--preview-accent);
+
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.structure-preview-live > span {
+  width: 6px;
+  height: 6px;
+
+  border-radius: 50%;
+
+  background: currentColor;
+
+  box-shadow: 0 0 0 3px var(--preview-soft);
+}
+
+/* ============================================
+   SEÇÕES DO FORMULÁRIO
+   ============================================ */
+
+.structure-modal-fields,
+.structure-modal-status-section {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+
+  min-width: 0;
+}
+
+.structure-modal-status-section {
+  padding-top: 20px;
+
+  border-top: 1px solid var(--finity-divider);
+}
+
+.structure-modal-section-heading {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.structure-modal-section-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+
+  border-radius: var(--finity-radius-lg);
+
+  background: var(--finity-primary-soft);
+  color: var(--finity-primary);
+}
+
+.structure-modal-section-heading h3 {
+  margin: 0 0 4px;
+
+  color: var(--finity-text);
+
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.structure-modal-section-heading p {
+  margin: 0;
+
+  color: var(--finity-secondary-text);
+
+  font-size: var(--finity-font-xs);
+  line-height: 1.5;
+}
+
+/* ============================================
+   CAMPOS DO FORMULÁRIO
+   ============================================ */
+
+.structure-modal-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  min-width: 0;
+}
+
+.structure-modal-field > label {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+
+  color: var(--finity-text);
+
+  font-size: var(--finity-font-sm);
+  font-weight: 600;
+}
+
+.structure-modal-field > label > small {
+  color: var(--finity-secondary-text);
+
+  font-size: var(--finity-font-xs);
+  font-weight: 400;
+}
+
+.structure-required {
+  color: var(--finity-error-text);
+}
+
+/* ============================================
+   CONTROLES COM ÍCONES
+   ============================================ */
+
+.structure-modal-input-control,
+.structure-modal-textarea-control {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+
+  min-width: 0;
+  padding: 0 14px;
+
+  border: 1px solid var(--finity-border);
+  border-radius: var(--finity-radius-lg);
+
+  background: var(--finity-surface);
+
+  transition:
+    border-color var(--finity-transition),
+    box-shadow var(--finity-transition),
+    background var(--finity-transition);
+}
+
+.structure-modal-input-control {
+  min-height: 46px;
+}
+
+.structure-modal-input-control > svg,
+.structure-modal-textarea-control > svg {
+  flex-shrink: 0;
+
+  color: var(--finity-secondary-text);
+
+  transition: color var(--finity-transition);
+}
+
+.structure-modal-input-control:hover,
+.structure-modal-textarea-control:hover {
+  border-color: var(--finity-border-hover);
+}
+
+.structure-modal-input-control:focus-within,
+.structure-modal-textarea-control:focus-within {
+  border-color: var(--finity-primary);
+
+  box-shadow: 0 0 0 3px var(--finity-focus-ring);
+}
+
+.structure-modal-input-control:focus-within > svg,
+.structure-modal-textarea-control:focus-within > svg {
+  color: var(--finity-primary);
+}
+
+.structure-modal-input-control input,
+.structure-modal-textarea-control textarea {
+  width: 100%;
+  min-width: 0;
+
+  padding: 0;
+
+  border: 0;
+  outline: none;
+  box-shadow: none;
+
+  background: transparent;
+  color: var(--finity-text);
+
+  font-family: inherit;
+  font-size: var(--finity-font-sm);
+  line-height: 1.6;
+}
+
+.structure-modal-input-control input {
+  min-height: 44px;
+}
+
+.structure-modal-input-control input:focus-visible,
+.structure-modal-textarea-control textarea:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+.structure-modal-input-control input::placeholder,
+.structure-modal-textarea-control textarea::placeholder {
+  color: var(--finity-placeholder);
+}
+
+/* ============================================
+   TEXTAREA
+   ============================================ */
+
+.structure-modal-textarea-control {
+  align-items: flex-start;
+
+  padding: 13px 14px;
+}
+
+.structure-modal-textarea-control > svg {
+  margin-top: 2px;
+}
+
+.structure-modal-textarea-control textarea {
+  display: block;
+
+  min-height: 78px;
+  max-height: 180px;
+
+  resize: vertical;
+}
+
+.structure-modal-input-control:has(input:disabled),
+.structure-modal-textarea-control:has(textarea:disabled) {
+  background: var(--finity-surface-disabled);
+
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.structure-modal-field input:disabled,
+.structure-modal-field textarea:disabled {
+  cursor: not-allowed;
+}
+
+/* ============================================
+   TEXTOS AUXILIARES
+   ============================================ */
+
+.structure-modal-hint {
+  color: var(--finity-secondary-text);
+
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.structure-description-footer {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.structure-character-count {
+  flex-shrink: 0;
+
+  color: var(--finity-secondary-text);
+
+  font-size: 11px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+
+  transition: color var(--finity-transition);
+}
+
+.structure-character-count.near-limit {
+  color: var(--finity-warning-text);
+  font-weight: 600;
+}
+
+/* ============================================
+   VALIDAÇÃO DOS CAMPOS
+   ============================================ */
+
+.structure-modal-field.has-error
+.structure-modal-input-control,
+.structure-modal-field.has-error
+.structure-modal-textarea-control {
+  border-color: var(--finity-error);
+}
+
+.structure-modal-field.has-error
+.structure-modal-input-control:focus-within,
+.structure-modal-field.has-error
+.structure-modal-textarea-control:focus-within {
+  box-shadow: 0 0 0 3px var(--finity-error-soft);
+}
+
+.structure-modal-field.has-error
+.structure-modal-input-control > svg,
+.structure-modal-field.has-error
+.structure-modal-textarea-control > svg {
+  color: var(--finity-error-text);
+}
+
+.structure-modal-field-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+
+  color: var(--finity-error-text);
+
+  font-size: var(--finity-font-xs);
+  line-height: 1.5;
+
+  animation: structure-modal-feedback 200ms
+    var(--finity-ease-out) both;
+}
+
+.structure-modal-field-error svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* ============================================
+   SWITCH DE DISPONIBILIDADE
+   ============================================ */
+
+.structure-modal-switch {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+
+  min-height: 78px;
+  padding: 16px;
+
+  border: 1px solid var(--finity-border);
+  border-radius: var(--finity-radius-lg);
+
+  background: var(--finity-background);
+
+  cursor: pointer;
+
+  transition:
+    border-color var(--finity-transition),
+    background var(--finity-transition);
+}
+
+.structure-modal-switch.is-active {
+  border-color: var(--finity-success-border);
+  background: var(--finity-success-soft);
+}
+
+.structure-switch-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 5px;
+
+  min-width: 0;
+}
+
+.structure-switch-content strong {
+  color: var(--finity-text);
+
+  font-size: var(--finity-font-sm);
+  font-weight: 600;
+}
+
+.structure-switch-content small {
+  color: var(--finity-secondary-text);
+
+  font-size: var(--finity-font-xs);
+  line-height: 1.6;
+}
+
+.structure-modal-switch
+input:checked + .finity-switch-track {
+  background: var(--finity-success);
+}
+
+.structure-modal-switch
+input:focus-visible + .finity-switch-track {
+  outline: 2px solid var(--finity-primary);
+  outline-offset: 3px;
+}
+
+.structure-modal-switch:has(input:disabled) {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* ============================================
+   AVISO DE INATIVAÇÃO
+   ============================================ */
+
+.structure-modal-inactive-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+
+  padding: 12px 14px;
+
+  border: 1px solid var(--finity-warning-border);
+  border-radius: var(--finity-radius-md);
+
+  background: var(--finity-warning-soft);
+  color: var(--finity-warning-text);
+
+  animation: structure-modal-feedback 250ms
+    var(--finity-ease-smooth) both;
+}
+
+.structure-modal-inactive-notice svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.structure-modal-inactive-notice p {
+  margin: 0;
+
+  font-size: var(--finity-font-xs);
+  line-height: 1.6;
+}
+
+/* ============================================
+   ORIENTAÇÃO AO USUÁRIO
+   ============================================ */
+
+.structure-modal-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+
+  padding: 14px 16px;
+
+  border: 1px solid var(--finity-info-border);
+  border-radius: var(--finity-radius-lg);
+
+  background: var(--finity-info-soft);
+  color: var(--finity-info-text);
+}
+
+.structure-modal-notice > svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.structure-modal-notice p {
+  margin: 0;
+
+  font-size: var(--finity-font-xs);
+  line-height: 1.7;
+}
+
+/* ============================================
+   ERRO AO SALVAR
+   ============================================ */
+
+.structure-modal-save-error {
+  animation: structure-modal-feedback 250ms
+    var(--finity-ease-out) both;
+}
+
+.structure-modal-save-error > svg {
+  flex-shrink: 0;
+}
+
+/* ============================================
+   BOTÃO DE CONFIRMAÇÃO
+   ============================================ */
+
+.structure-modal-submit {
+  min-height: 42px;
+
+  padding: 0 18px;
+
+  border-radius: var(--finity-radius-lg);
+
+  box-shadow: 0 4px 10px rgba(73, 48, 200, 0.13);
+
+  transition:
+    background var(--finity-transition),
+    box-shadow var(--finity-transition),
+    transform var(--finity-transition);
+}
+
+.structure-modal-submit:hover:not(:disabled) {
+  transform: translateY(-1px);
+
+  box-shadow: 0 6px 15px rgba(73, 48, 200, 0.2);
+}
+
+.structure-modal-submit:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.structure-modal-submit:disabled {
+  box-shadow: none;
+}
+
+/* ============================================
+   ANIMAÇÕES
+   ============================================ */
+
+@keyframes structure-modal-enter {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes structure-preview-icon-enter {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes structure-modal-feedback {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============================================
+   RESPONSIVIDADE
+   ============================================ */
+
+@media (max-width: 600px) {
+  .finity-modal:has(.structure-modal-form)
+  .finity-modal-body {
+    padding: 18px;
+  }
+
+  .finity-modal:has(.structure-modal-form)
+  .finity-modal-footer {
+    padding: 14px 18px;
+  }
+
+  .structure-modal-form {
+    gap: 20px;
+  }
+
+  .structure-preview-content {
+    padding: 16px;
+    gap: 16px;
+  }
+
+  .structure-preview-icon {
+    width: 50px;
+    height: 50px;
+  }
+
+  .structure-preview-icon svg {
+    width: 25px;
+    height: 25px;
+  }
+
+  .structure-preview-name h3 {
+    font-size: 17px;
+  }
+
+  .structure-preview-brand strong {
+    font-size: 19px;
+  }
+
+  .structure-preview-brand > span {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+}
+
+@media (max-width: 420px) {
+  .finity-modal:has(.structure-modal-form) {
+    width: calc(100% - 20px);
+    max-height: calc(100dvh - 20px);
+  }
+
+  .finity-modal:has(.structure-modal-form)
+  .finity-modal-container {
+    max-height: calc(100dvh - 22px);
+  }
+
+  .finity-modal:has(.structure-modal-form)
+  .finity-modal-body {
+    padding: 16px;
+  }
+
+  .structure-preview-header {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .structure-preview-identity {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .structure-preview-name {
+    flex-basis: 140px;
+  }
+
+  .structure-preview-status {
+    margin-left: auto;
+  }
+
+  .structure-preview-footer {
+    flex-wrap: wrap;
+    gap: 9px;
+  }
+
+  .structure-preview-live {
+    margin-left: auto;
+  }
+
+  .structure-modal-notice {
+    padding: 12px;
+  }
+
+  .structure-modal-switch {
+    padding: 13px;
+    gap: 12px;
+  }
+
+  .structure-description-footer {
+    gap: 8px;
+  }
+}
+
+@media (max-width: 360px) {
+  .finity-modal:has(.structure-modal-form)
+  .finity-modal-footer {
+    flex-direction: column-reverse;
+    gap: 8px;
+  }
+
+  .finity-modal:has(.structure-modal-form)
+  .finity-modal-footer button {
+    width: 100%;
+  }
+}
+
+/* ============================================
+   ACESSIBILIDADE — MOVIMENTO REDUZIDO
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .structure-modal-form *,
+  .structure-modal-form *::before,
+  .structure-modal-form *::after,
+  .structure-modal-submit {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .structure-modal-submit:hover:not(:disabled) {
+    transform: none;
+  }
+}

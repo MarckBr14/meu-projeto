@@ -1,0 +1,1496 @@
+/* ============================================
+   FINITY — CONTAS A PAGAR
+   ============================================ */
+
+.payables-modern-page {
+  --payables-control-height: 42px;
+  --payables-card-padding: 22px;
+  --payables-section-gap: 24px;
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--payables-section-gap);
+
+  width: 100%;
+  max-width: var(--finity-content-max-width);
+  min-width: 0;
+
+  margin: 0 auto;
+
+  container-name: payables;
+  container-type: inline-size;
+}
+
+/* ============================================
+   CABEÇALHO
+   ============================================ */
+
+.payables-modern-page .payables-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.payables-modern-page .payables-heading h1 {
+  margin: 0 0 6px;
+
+  color: var(--finity-text);
+
+  font-size: var(--finity-font-3xl);
+  font-weight: 700;
+  letter-spacing: -0.8px;
+  line-height: 1.25;
+}
+
+.payables-modern-page .payables-heading p {
+  margin: 0;
+
+  color: var(--finity-secondary-text);
+
+  font-size: var(--finity-font-sm);
+  line-height: 1.6;
+}
+
+/* ============================================
+   BOTÃO DE CRIAÇÃO
+   ============================================ */
+
+.payables-modern-page .payables-create-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  flex-shrink: 0;
+
+  min-height: 44px;
+  padding: 0 18px;
+
+  border: 1px solid transparent;
+  border-radius: var(--finity-radius-lg);
+
+  background: var(--finity-primary);
+  color: var(--finity-on-primary);
+
+  font-size: var(--finity-font-sm);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+
+  box-shadow: var(--finity-shadow-xs);
+
+  transition:
+    background var(--finity-transition),
+    box-shadow var(--finity-transition),
+    transform var(--finity-transition);
+}
+
+.payables-modern-page .payables-create-button:hover {
+  background: var(--finity-primary-hover);
+
+  box-shadow: var(--finity-shadow-sm);
+
+  transform: translateY(-2px);
+}
+
+.payables-modern-page .payables-create-button:active {
+  transform: translateY(0);
+}
+
+/* ============================================
+   RESUMO FINANCEIRO
+   ============================================ */
+
+.payables-modern-page .payables-summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.payables-modern-page .payables-metric-card {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+
+  min-width: 0;
+  min-height: 158px;
+
+  padding: var(--payables-card-padding);
+
+  overflow: hidden;
+
+  border: 1px solid var(--finity-border);
+  border-radius: var(--finity-radius-xl);
+
+  background: var(--finity-surface);
+
+  box-shadow: var(--finity-shadow-xs);
+
+  transition:
+    border-color var(--finity-transition),
+    box-shadow var(--finity-transition);
+}
+
+.payables-modern-page .payables-metric-card:hover {
+  border-color: var(--finity-border-hover);
+
+  box-shadow: var(--finity-shadow-sm);
+}
+
+/* ============================================
+   CABEÇALHO DOS INDICADORES
+   ============================================ */
+
+.payables-modern-page .payables-metric-header {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.payables-modern-page .payables-metric-header h2 {
+  margin: 0;
+
+  color: var(--finity-secondary-text);
+
+  font-size: var(--finity-font-sm);
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.payables-modern-page .payables-metric-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  width: 42px;
+  height: 42px;
+
+  border-radius: var(--finity-radius-lg);
+
+  background: var(--finity-primary-soft);
+  color: var(--finity-primary);
+}
+
+/* ============================================
+   CONTEÚDO DOS INDICADORES
+   ============================================ */
+
+.payables-modern-page .payables-metric-content {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  min-width: 0;
+}
+
+.payables-modern-page .payables-metric-content strong {
+  display: block;
+
+  color: var(--finity-text);
+
+  font-size: clamp(22px, 2vw, 30px);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+
+  letter-spacing: -1px;
+  line-height: 1.2;
+
+  overflow-wrap: anywhere;
+}
+
+.payables-modern-page .payables-metric-content p {
+  margin: 0;
+
+  color: var(--finity-secondary-text);
+
+  font-size: var(--finity-font-xs);
+  line-height: 1.5;
+}
+
+/* ============================================
+   INDICADOR PRINCIPAL
+   ============================================ */
+
+.payables-modern-page .payables-metric-card.metric-primary {
+  border-color: transparent;
+
+  background:
+    radial-gradient(
+      circle at 100% 0%,
+      rgba(255, 255, 255, 0.14),
+      transparent 55%
+    ),
+    linear-gradient(
+      135deg,
+      #4930c8 0%,
+      #39249f 100%
+    );
+
+  box-shadow: 0 6px 18px rgba(73, 48, 200, 0.16);
+}
+
+.payables-modern-page
+  .payables-metric-card.metric-primary:hover {
+  border-color: transparent;
+
+  box-shadow: 0 8px 24px rgba(73, 48, 200, 0.22);
+}
+
+/* Elementos decorativos da identidade Finity */
+
+.payables-modern-page
+  .payables-metric-card.metric-primary::before,
+.payables-modern-page
+  .payables-metric-card.metric-primary::after {
+  position: absolute;
+
+  content: "";
+
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 50%;
+
+  pointer-events: none;
+}
+
+.payables-modern-page
+  .payables-metric-card.metric-primary::before {
+  top: -76px;
+  right: -68px;
+
+  width: 210px;
+  height: 210px;
+}
+
+.payables-modern-page
+  .payables-metric-card.metric-primary::after {
+  top: -105px;
+  right: -95px;
+
+  width: 270px;
+  height: 270px;
+}
+
+.payables-modern-page
+  .metric-primary
+  .payables-metric-header h2 {
+  color: #e9e2ff;
+}
+
+.payables-modern-page
+  .metric-primary
+  .payables-metric-content strong {
+  color: #ffffff;
+}
+
+.payables-modern-page
+  .metric-primary
+  .payables-metric-content p {
+  color: #e0d7ff;
+}
+
+.payables-modern-page
+  .metric-primary
+  .payables-metric-icon {
+  background: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+}
+
+/* ============================================
+   VARIAÇÕES DOS INDICADORES
+   ============================================ */
+
+.payables-modern-page
+  .metric-overdue
+  .payables-metric-icon {
+  background: var(--finity-error-soft);
+  color: var(--finity-error);
+}
+
+.payables-modern-page
+  .metric-overdue
+  .payables-metric-content p {
+  color: var(--finity-error-text);
+}
+
+.payables-modern-page
+  .metric-warning
+  .payables-metric-icon {
+  background: var(--finity-warning-soft);
+  color: var(--finity-warning-text);
+}
+
+.payables-modern-page
+  .metric-success
+  .payables-metric-icon {
+  background: var(--finity-success-soft);
+  color: var(--finity-success);
+}
+
+/* ============================================
+   SKELETON DOS INDICADORES
+   ============================================ */
+
+.payables-modern-page .payables-metric-skeleton {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.payables-modern-page
+  .metric-primary
+  .finity-skeleton {
+  --finity-skeleton-base: rgba(255, 255, 255, 0.15);
+  --finity-skeleton-highlight: rgba(255, 255, 255, 0.28);
+}
+
+/* ============================================
+   PAINEL DE FILTROS
+   ============================================ */
+
+.payables-modern-page .payables-filter-panel {
+  position: relative;
+  z-index: 3;
+
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  padding: 20px;
+
+  overflow: visible;
+
+  border: 1px solid var(--finity-border);
+  border-radius: var(--finity-radius-xl);
+
+  background: var(--finity-surface);
+
+  box-shadow: var(--finity-shadow-xs);
+}
+
+.payables-modern-page .payables-filter-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.payables-modern-page .payables-filter-title {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  color: var(--finity-secondary-text);
+}
+
+.payables-modern-page .payables-filter-title h2 {
+  margin: 0;
+
+  color: var(--finity-text);
+
+  font-size: var(--finity-font-md);
+  font-weight: 600;
+}
+
+.payables-modern-page .payables-filter-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  color: var(--finity-primary);
+
+  font-size: var(--finity-font-xs);
+  font-weight: 500;
+}
+
+.payables-modern-page
+  .payables-filter-indicator::before {
+  width: 6px;
+  height: 6px;
+
+  content: "";
+
+  border-radius: 50%;
+
+  background: var(--finity-primary);
+}
+
+/* ============================================
+   GRID DE FILTROS
+   ============================================ */
+
+.payables-modern-page .payables-filter-grid {
+  display: grid;
+
+  grid-template-columns:
+    minmax(190px, 1.6fr)
+    minmax(130px, 1fr)
+    minmax(150px, 1.1fr)
+    minmax(125px, 0.9fr)
+    minmax(125px, 0.9fr)
+    auto;
+
+  align-items: end;
+  gap: 12px;
+}
+
+.payables-modern-page .payables-filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+
+  min-width: 0;
+
+  color: var(--finity-secondary-text);
+
+  font-size: var(--finity-font-xs);
+  font-weight: 500;
+}
+
+/* ============================================
+   CAMPO DE BUSCA
+   ============================================ */
+
+.payables-modern-page .payables-search-control {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  width: 100%;
+  min-width: 0;
+  height: var(--payables-control-height);
+
+  padding: 0 12px;
+
+  border: 1px solid var(--finity-border);
+  border-radius: var(--finity-radius-md);
+
+  background: var(--finity-surface);
+  color: var(--finity-secondary-text);
+
+  transition:
+    border-color var(--finity-transition),
+    box-shadow var(--finity-transition);
+}
+
+.payables-modern-page .payables-search-control svg {
+  flex-shrink: 0;
+}
+
+.payables-modern-page
+  .payables-search-control:focus-within {
+  border-color: var(--finity-primary);
+
+  box-shadow: 0 0 0 3px var(--finity-focus-ring);
+}
+
+.payables-modern-page
+  .payables-search-control input {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+
+  padding: 0;
+
+  border: none;
+  outline: none;
+
+  background: transparent;
+  color: var(--finity-text);
+
+  font: inherit;
+  font-size: var(--finity-font-sm);
+}
+
+.payables-modern-page
+  .payables-search-control input::placeholder {
+  color: var(--finity-placeholder);
+
+  font-size: var(--finity-font-xs);
+}
+
+.payables-modern-page
+  .payables-search-control input:focus-visible {
+  outline: none;
+}
+
+/* ============================================
+   CAMPOS DE DATA
+   ============================================ */
+
+.payables-modern-page
+  .payables-filter-field input[type="date"] {
+  width: 100%;
+  min-width: 0;
+  height: var(--payables-control-height);
+
+  padding: 0 11px;
+
+  border: 1px solid var(--finity-border);
+  border-radius: var(--finity-radius-md);
+
+  background: var(--finity-surface);
+  color: var(--finity-text);
+
+  font-family: inherit;
+  font-size: var(--finity-font-xs);
+
+  transition:
+    border-color var(--finity-transition),
+    box-shadow var(--finity-transition);
+}
+
+.payables-modern-page
+  .payables-filter-field input[type="date"]:hover {
+  border-color: var(--finity-border-hover);
+}
+
+.payables-modern-page
+  .payables-filter-field input[type="date"]:focus {
+  border-color: var(--finity-primary);
+  outline: none;
+
+  box-shadow: 0 0 0 3px var(--finity-focus-ring);
+}
+
+.payables-modern-page
+  .payables-filter-field
+  input[type="date"]::-webkit-calendar-picker-indicator {
+  opacity: 0.6;
+
+  cursor: pointer;
+}
+
+.payables-modern-page
+  .payables-filter-field input:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* ============================================
+   SELECT PERSONALIZADO
+   ============================================ */
+
+.payables-modern-page
+  .payables-filter-grid
+  .finity-select {
+  width: 100%;
+  min-width: 0;
+}
+
+.payables-modern-page
+  .payables-filter-grid
+  .finity-select-trigger {
+  min-height: var(--payables-control-height);
+}
+
+/* ============================================
+   BOTÃO LIMPAR FILTROS
+   ============================================ */
+
+.payables-modern-page .payables-clear-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+
+  height: var(--payables-control-height);
+
+  padding: 0 13px;
+
+  border: 1px solid var(--finity-border);
+  border-radius: var(--finity-radius-md);
+
+  background: var(--finity-surface);
+  color: var(--finity-primary);
+
+  font-family: inherit;
+  font-size: var(--finity-font-xs);
+  font-weight: 600;
+
+  white-space: nowrap;
+
+  cursor: pointer;
+
+  transition:
+    background var(--finity-transition),
+    border-color var(--finity-transition),
+    color var(--finity-transition);
+}
+
+.payables-modern-page
+  .payables-clear-button:hover:not(:disabled) {
+  border-color: var(--finity-primary);
+
+  background: var(--finity-primary-soft);
+}
+
+.payables-modern-page .payables-clear-button:disabled {
+  color: var(--finity-secondary-text);
+
+  opacity: 0.55;
+
+  cursor: not-allowed;
+}
+
+/* ============================================
+   AVISO FINANCEIRO
+   ============================================ */
+
+.payables-modern-page .payables-financial-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+
+  padding: 14px 16px;
+
+  border: 1px solid var(--finity-warning-border);
+  border-radius: var(--finity-radius-lg);
+
+  background: var(--finity-warning-soft);
+  color: var(--finity-warning-text);
+}
+
+.payables-modern-page .payables-financial-notice svg {
+  flex-shrink: 0;
+
+  margin-top: 1px;
+}
+
+.payables-modern-page .payables-financial-notice p {
+  margin: 0;
+
+  font-size: var(--finity-font-sm);
+  line-height: 1.6;
+}
+
+/* ============================================
+   PAINEL DA TABELA
+   ============================================ */
+
+.payables-modern-page .payables-table-panel {
+  position: relative;
+  z-index: 1;
+
+  min-width: 0;
+
+  overflow: hidden;
+
+  border: 1px solid var(--finity-border);
+  border-radius: var(--finity-radius-xl);
+
+  background: var(--finity-surface);
+
+  box-shadow: var(--finity-shadow-xs);
+}
+
+.payables-modern-page .payables-table-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+
+  padding: 22px 24px;
+}
+
+.payables-modern-page .payables-table-heading h2 {
+  margin: 0 0 5px;
+
+  color: var(--finity-text);
+
+  font-size: var(--finity-font-lg);
+  font-weight: 600;
+  letter-spacing: -0.3px;
+}
+
+.payables-modern-page .payables-table-heading p {
+  margin: 0;
+
+  color: var(--finity-secondary-text);
+
+  font-size: var(--finity-font-xs);
+  line-height: 1.6;
+}
+
+.payables-modern-page .payables-record-count {
+  flex-shrink: 0;
+
+  padding: 6px 11px;
+
+  border: 1px solid var(--finity-border);
+  border-radius: var(--finity-radius-full);
+
+  background: var(--finity-background);
+  color: var(--finity-secondary-text);
+
+  font-size: var(--finity-font-xs);
+  font-weight: 500;
+}
+
+/* ============================================
+   ESTRUTURA DA TABELA
+   ============================================ */
+
+.payables-modern-page .payables-table-scroll {
+  width: 100%;
+
+  overflow-x: auto;
+
+  scrollbar-width: thin;
+  scrollbar-color:
+    var(--finity-border-hover)
+    transparent;
+}
+
+.payables-modern-page .payables-data-table {
+  width: 100%;
+  min-width: 820px;
+
+  border-collapse: collapse;
+  table-layout: fixed;
+
+  text-align: left;
+}
+
+.payables-modern-page .payables-data-table thead {
+  background: var(--finity-background);
+}
+
+.payables-modern-page .payables-data-table th {
+  padding: 14px 22px;
+
+  border-top: 1px solid var(--finity-divider);
+  border-bottom: 1px solid var(--finity-divider);
+
+  color: var(--finity-secondary-text);
+
+  font-size: var(--finity-font-xs);
+  font-weight: 600;
+
+  white-space: nowrap;
+}
+
+.payables-modern-page .payables-data-table th:nth-child(1) {
+  width: 32%;
+}
+
+.payables-modern-page .payables-data-table th:nth-child(2) {
+  width: 21%;
+}
+
+.payables-modern-page .payables-data-table th:nth-child(3) {
+  width: 27%;
+}
+
+.payables-modern-page .payables-data-table th:nth-child(4) {
+  width: 13%;
+}
+
+.payables-modern-page .payables-data-table th:nth-child(5) {
+  width: 7%;
+
+  padding-right: 16px;
+  padding-left: 8px;
+
+  text-align: center;
+}
+
+/* ============================================
+   LINHAS DA TABELA
+   ============================================ */
+
+.payables-modern-page .payables-data-table td {
+  padding: 20px 22px;
+
+  border-bottom: 1px solid var(--finity-divider);
+
+  color: var(--finity-text);
+
+  font-size: var(--finity-font-sm);
+
+  vertical-align: middle;
+}
+
+.payables-modern-page
+  .payables-data-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.payables-modern-page
+  .payables-data-table tbody tr {
+  transition: background var(--finity-transition);
+}
+
+.payables-modern-page
+  .payables-data-table tbody tr:hover {
+  background: var(--finity-surface-hover);
+}
+
+.payables-modern-page
+  .payables-data-table td:last-child {
+  padding-right: 16px;
+  padding-left: 8px;
+
+  text-align: center;
+}
+
+/* ============================================
+   IDENTIFICAÇÃO DO COMPROMISSO
+   ============================================ */
+
+.payables-modern-page .payables-identity {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+
+  min-width: 0;
+}
+
+.payables-modern-page .payables-account-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  width: 44px;
+  height: 44px;
+
+  border-radius: var(--finity-radius-lg);
+
+  background: var(--finity-primary-soft);
+  color: var(--finity-primary);
+
+  transition: transform var(--finity-transition);
+}
+
+.payables-modern-page
+  .payables-data-table tr:hover
+  .payables-account-icon {
+  transform: translateY(-2px);
+}
+
+.payables-modern-page .payables-account-icon.overdue {
+  background: var(--finity-error-soft);
+  color: var(--finity-error);
+}
+
+.payables-modern-page .payables-account-icon.partial,
+.payables-modern-page .payables-account-icon.due-today {
+  background: var(--finity-warning-soft);
+  color: var(--finity-warning-text);
+}
+
+.payables-modern-page .payables-account-icon.complete {
+  background: var(--finity-success-soft);
+  color: var(--finity-success);
+}
+
+.payables-modern-page .payables-account-icon.cancelled,
+.payables-modern-page .payables-account-icon.unknown {
+  background: var(--finity-cancelled-soft);
+  color: var(--finity-cancelled);
+}
+
+.payables-modern-page .payables-identity-content {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  flex: 1;
+
+  min-width: 0;
+}
+
+.payables-modern-page .payables-account-name {
+  color: var(--finity-text);
+
+  font-size: var(--finity-font-md);
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: none;
+
+  overflow-wrap: anywhere;
+
+  transition: color var(--finity-transition);
+}
+
+.payables-modern-page .payables-account-name:hover {
+  color: var(--finity-primary);
+
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.payables-modern-page .payables-account-category {
+  color: var(--finity-secondary-text);
+
+  font-size: var(--finity-font-xs);
+  line-height: 1.4;
+
+  overflow-wrap: anywhere;
+}
+
+.payables-modern-page .payables-account-issued {
+  color: var(--finity-secondary-text);
+
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+/* ============================================
+   VENCIMENTOS
+   ============================================ */
+
+.payables-modern-page .payables-due-date {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.payables-modern-page .payables-due-date strong {
+  color: var(--finity-text);
+
+  font-size: var(--finity-font-sm);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.payables-modern-page .payables-due-label {
+  color: var(--finity-secondary-text);
+
+  font-size: var(--finity-font-xs);
+  line-height: 1.5;
+}
+
+.payables-modern-page .payables-due-label.overdue {
+  color: var(--finity-error-text);
+
+  font-weight: 500;
+}
+
+.payables-modern-page .payables-due-label.warning {
+  color: var(--finity-warning-text);
+
+  font-weight: 500;
+}
+
+.payables-modern-page .payables-due-label.complete {
+  color: var(--finity-success-text);
+}
+
+/* ============================================
+   ACOMPANHAMENTO DO PAGAMENTO
+   ============================================ */
+
+.payables-modern-page .payables-payment {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  width: 100%;
+  max-width: 320px;
+  min-width: 0;
+}
+
+.payables-modern-page .payables-payment-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.payables-modern-page .payables-payment-value {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+
+  min-width: 0;
+}
+
+.payables-modern-page .payables-payment-value small {
+  color: var(--finity-secondary-text);
+
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.payables-modern-page .payables-payment strong {
+  color: var(--finity-text);
+
+  font-size: var(--finity-font-md);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+
+  overflow-wrap: anywhere;
+}
+
+.payables-modern-page .payables-payment-percent {
+  flex-shrink: 0;
+
+  color: var(--finity-secondary-text);
+
+  font-size: var(--finity-font-xs);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ============================================
+   BARRA DE PROGRESSO
+   ============================================ */
+
+.payables-modern-page .payables-progress-track {
+  width: 100%;
+  height: 6px;
+
+  overflow: hidden;
+
+  border-radius: var(--finity-radius-full);
+
+  background: var(--finity-divider);
+}
+
+.payables-modern-page .payables-progress-fill {
+  display: block;
+
+  height: 100%;
+
+  border-radius: inherit;
+
+  background: var(--finity-primary);
+
+  transform-origin: left center;
+
+  animation:
+    payables-progress-enter
+    750ms
+    var(--finity-ease-smooth)
+    both;
+
+  transition:
+    width 450ms var(--finity-ease-smooth),
+    background var(--finity-transition);
+}
+
+.payables-modern-page
+  .payables-progress-track.overdue
+  .payables-progress-fill {
+  background: var(--finity-error);
+}
+
+.payables-modern-page
+  .payables-progress-track.partial
+  .payables-progress-fill {
+  background: var(--finity-warning);
+}
+
+.payables-modern-page
+  .payables-progress-track.complete
+  .payables-progress-fill {
+  background: var(--finity-success);
+}
+
+@keyframes payables-progress-enter {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.payables-modern-page .payables-original-value,
+.payables-modern-page .payables-progress-unavailable,
+.payables-modern-page .payables-payment > small {
+  color: var(--finity-secondary-text);
+
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* ============================================
+   STATUS DAS CONTAS
+   ============================================ */
+
+.payables-modern-page .payables-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+
+  padding: 6px 10px;
+
+  border: 1px solid transparent;
+  border-radius: var(--finity-radius-full);
+
+  background: var(--finity-primary-soft);
+  color: var(--finity-primary);
+
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.3;
+
+  white-space: nowrap;
+}
+
+.payables-modern-page .payables-status-dot {
+  flex-shrink: 0;
+
+  width: 6px;
+  height: 6px;
+
+  border-radius: 50%;
+
+  background: currentColor;
+}
+
+/* Vencida */
+
+.payables-modern-page .payables-status.overdue {
+  border-color: var(--finity-error-border);
+
+  background: var(--finity-error-soft);
+  color: var(--finity-error-text);
+}
+
+/* Parcial / vence hoje */
+
+.payables-modern-page .payables-status.partial,
+.payables-modern-page .payables-status.due-today {
+  border-color: var(--finity-warning-border);
+
+  background: var(--finity-warning-soft);
+  color: var(--finity-warning-text);
+}
+
+/* A vencer */
+
+.payables-modern-page .payables-status.upcoming {
+  border-color: var(--finity-info-border);
+
+  background: var(--finity-info-soft);
+  color: var(--finity-info-text);
+}
+
+/* Paga */
+
+.payables-modern-page .payables-status.complete {
+  border-color: var(--finity-success-border);
+
+  background: var(--finity-success-soft);
+  color: var(--finity-success-text);
+}
+
+/* Cancelada / não apurada */
+
+.payables-modern-page .payables-status.cancelled,
+.payables-modern-page .payables-status.unknown {
+  border-color: var(--finity-border);
+
+  background: var(--finity-cancelled-soft);
+  color: var(--finity-cancelled);
+}
+
+/* ============================================
+   BOTÃO DE DETALHES
+   ============================================ */
+
+.payables-modern-page .payables-details-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 36px;
+  height: 36px;
+
+  border: 1px solid var(--finity-border);
+  border-radius: var(--finity-radius-md);
+
+  background: var(--finity-surface);
+  color: var(--finity-secondary-text);
+
+  text-decoration: none;
+
+  transition:
+    background var(--finity-transition),
+    color var(--finity-transition),
+    border-color var(--finity-transition),
+    transform var(--finity-transition);
+}
+
+.payables-modern-page .payables-details-button:hover {
+  border-color: var(--finity-primary);
+
+  background: var(--finity-primary-soft);
+  color: var(--finity-primary);
+
+  transform: translateY(-2px);
+}
+
+.payables-modern-page .payables-details-button:active {
+  transform: translateY(0);
+}
+
+/* ============================================
+   SKELETON DA TABELA
+   ============================================ */
+
+.payables-modern-page .payables-skeleton-group {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+
+  flex: 1;
+
+  min-width: 0;
+}
+
+/* ============================================
+   RODAPÉ DA TABELA
+   ============================================ */
+
+.payables-modern-page .payables-table-footer {
+  display: flex;
+  align-items: center;
+
+  min-height: 54px;
+
+  padding: 14px 24px;
+
+  border-top: 1px solid var(--finity-divider);
+
+  color: var(--finity-secondary-text);
+
+  font-size: var(--finity-font-xs);
+  line-height: 1.5;
+}
+
+/* ============================================
+   ESTADOS VAZIOS
+   ============================================ */
+
+.payables-modern-page
+  .payables-data-table td[colspan] {
+  padding: 0;
+
+  text-align: center;
+}
+
+.payables-modern-page
+  .payables-table-panel
+  .finity-empty-state {
+  min-height: 280px;
+
+  padding: 40px 24px;
+}
+
+/* ============================================
+   RESPONSIVIDADE
+   ============================================ */
+
+@container payables (max-width: 1250px) {
+  .payables-modern-page .payables-filter-grid {
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
+  }
+
+  .payables-modern-page .payables-clear-button {
+    justify-self: end;
+  }
+
+  .payables-modern-page .payables-metric-card {
+    padding: 18px;
+  }
+}
+
+@container payables (max-width: 1050px) {
+  .payables-modern-page .payables-summary {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .payables-modern-page .payables-metric-card {
+    min-height: 150px;
+  }
+
+  .payables-modern-page .payables-metric-content strong {
+    font-size: 28px;
+  }
+}
+
+@container payables (max-width: 750px) {
+  .payables-modern-page .payables-heading {
+    align-items: flex-start;
+  }
+
+  .payables-modern-page .payables-heading h1 {
+    font-size: var(--finity-font-2xl);
+  }
+
+  .payables-modern-page .payables-filter-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .payables-modern-page
+    .payables-filter-grid
+    > :first-child {
+    grid-column: 1 / -1;
+  }
+
+  .payables-modern-page .payables-clear-button {
+    grid-column: 1 / -1;
+
+    justify-self: stretch;
+  }
+
+  .payables-modern-page .payables-table-heading {
+    padding: 18px;
+  }
+
+  .payables-modern-page .payables-table-footer {
+    padding: 14px 18px;
+  }
+}
+
+@container payables (max-width: 520px) {
+  .payables-modern-page .payables-heading {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .payables-modern-page .payables-create-button {
+    width: 100%;
+  }
+
+  .payables-modern-page .payables-summary {
+    gap: 12px;
+  }
+
+  .payables-modern-page .payables-metric-card {
+    min-height: 145px;
+
+    padding: 15px;
+  }
+
+  .payables-modern-page .payables-metric-header {
+    gap: 8px;
+  }
+
+  .payables-modern-page .payables-metric-header h2 {
+    font-size: var(--finity-font-xs);
+  }
+
+  .payables-modern-page .payables-metric-icon {
+    width: 34px;
+    height: 34px;
+  }
+
+  .payables-modern-page .payables-metric-icon svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .payables-modern-page .payables-metric-content strong {
+    font-size: 22px;
+  }
+
+  .payables-modern-page .payables-metric-content p {
+    font-size: 11px;
+  }
+
+  .payables-modern-page .payables-filter-panel {
+    padding: 16px;
+  }
+
+  .payables-modern-page .payables-table-heading {
+    align-items: flex-start;
+  }
+}
+
+@container payables (max-width: 360px) {
+  .payables-modern-page .payables-summary,
+  .payables-modern-page .payables-filter-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .payables-modern-page .payables-metric-card {
+    min-height: 135px;
+  }
+
+  .payables-modern-page .payables-metric-content strong {
+    font-size: 26px;
+  }
+
+  .payables-modern-page .payables-table-heading {
+    flex-direction: column;
+  }
+}
+
+/* ============================================
+   ACESSIBILIDADE — MOVIMENTO REDUZIDO
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .payables-modern-page *,
+  .payables-modern-page *::before,
+  .payables-modern-page *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .payables-modern-page .payables-create-button:hover,
+  .payables-modern-page .payables-details-button:hover,
+  .payables-modern-page
+    .payables-data-table tr:hover
+    .payables-account-icon {
+    transform: none;
+  }
+}
+
+/* ============================================
+   REFINAMENTO DE ESPAÇAMENTOS
+   ============================================ */
+
+.payables-modern-page {
+  --payables-section-gap: 20px;
+}
+
+.payables-modern-page .payables-metric-card {
+  min-height: 148px;
+  gap: 14px;
+}
+
+.payables-modern-page .payables-filter-panel {
+  gap: 16px;
+  padding: 18px 20px;
+}
+
+.payables-modern-page .payables-table-heading {
+  padding: 18px 22px;
+}
+
+.payables-modern-page .payables-data-table td {
+  padding-top: 15px;
+  padding-bottom: 15px;
+}
+
+.payables-modern-page .payables-payment {
+  gap: 6px;
+}

@@ -1,0 +1,1355 @@
+
+/* ============================================
+   FINITY TEAM — MODAL DE USUÁRIOS
+   ============================================ */
+
+.user-modal-form {
+  --user-gradient-start: #4930c8;
+  --user-gradient-end: #251b69;
+  --user-gradient-text: #ffffff;
+  --user-gradient-muted: #ded5ff;
+
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+
+  width: 100%;
+  min-width: 0;
+}
+
+
+/* ============================================
+   ESTRUTURA DO MODAL
+   ============================================ */
+
+.finity-modal:has(.user-modal-form) {
+  width: min(640px, calc(100% - 32px));
+  max-height: calc(100dvh - 32px);
+
+  padding: 0;
+  overflow: hidden;
+
+  background: var(--finity-surface);
+  border-radius: var(--finity-radius-2xl);
+}
+
+.finity-modal:has(.user-modal-form)
+.finity-modal-container {
+  display: flex;
+  flex-direction: column;
+
+  max-height: calc(100dvh - 34px);
+  min-height: 0;
+}
+
+.finity-modal:has(.user-modal-form)
+.finity-modal-header {
+  flex-shrink: 0;
+
+  padding: 20px 24px;
+
+  border-bottom: 1px solid var(--finity-border);
+}
+
+.finity-modal:has(.user-modal-form)
+.finity-modal-body {
+  flex: 1;
+  min-height: 0;
+
+  padding: 24px;
+
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  scrollbar-width: thin;
+  scrollbar-color:
+    var(--finity-border-hover)
+    transparent;
+}
+
+.finity-modal:has(.user-modal-form)
+.finity-modal-footer {
+  flex-shrink: 0;
+
+  padding: 16px 24px;
+
+  background: var(--finity-surface);
+  border-top: 1px solid var(--finity-border);
+}
+
+
+/* ============================================
+   CARD DE IDENTIFICAÇÃO — FINITY TEAM
+   ============================================ */
+
+.user-modal-preview {
+  position: relative;
+  isolation: isolate;
+
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+
+  min-width: 0;
+
+  padding: 22px;
+
+  overflow: hidden;
+
+  color: var(--user-gradient-text);
+
+  background:
+    radial-gradient(
+      ellipse at 100% 0%,
+      rgba(255, 255, 255, 0.14),
+      transparent 65%
+    ),
+    linear-gradient(
+      135deg,
+      var(--user-gradient-start),
+      var(--user-gradient-end)
+    );
+
+  border-radius: var(--finity-radius-xl);
+
+  box-shadow: 0 8px 24px rgba(73, 48, 200, 0.18);
+
+  animation:
+    user-modal-enter
+    350ms
+    var(--finity-ease-smooth)
+    both;
+}
+
+
+/* ============================================
+   DECORAÇÃO DO CARD
+   ============================================ */
+
+.user-modal-preview-decoration {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  overflow: hidden;
+
+  pointer-events: none;
+}
+
+.user-modal-preview-decoration > span {
+  position: absolute;
+
+  right: -100px;
+  bottom: -165px;
+
+  width: 320px;
+  height: 320px;
+
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 50%;
+}
+
+.user-modal-preview-decoration > span:nth-child(2) {
+  right: -70px;
+  bottom: -135px;
+
+  width: 260px;
+  height: 260px;
+}
+
+
+/* ============================================
+   MARCA FINITY TEAM
+   ============================================ */
+
+.user-modal-preview-brand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.user-modal-preview-brand > strong {
+  color: var(--user-gradient-text);
+
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -1.5px;
+}
+
+.user-modal-preview-brand > span {
+  padding: 5px 9px;
+
+  color: var(--user-gradient-muted);
+  background: rgba(255, 255, 255, 0.08);
+
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: var(--finity-radius-sm);
+
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+
+/* ============================================
+   IDENTIDADE DO MEMBRO
+   ============================================ */
+
+.user-modal-preview-content {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+
+  min-width: 0;
+}
+
+.user-modal-preview-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 68px;
+  height: 68px;
+
+  flex-shrink: 0;
+
+  color: var(--user-gradient-text);
+  background: rgba(255, 255, 255, 0.15);
+
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 20px;
+
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.7px;
+
+  user-select: none;
+
+  transition:
+    background var(--finity-transition),
+    transform var(--finity-transition);
+}
+
+.user-modal-preview-avatar:hover {
+  background: rgba(255, 255, 255, 0.22);
+
+  transform: translateY(-2px);
+}
+
+.user-modal-preview-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+
+  flex: 1;
+  min-width: 0;
+}
+
+.user-modal-preview-name {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  min-width: 0;
+}
+
+.user-modal-preview-name > strong {
+  color: var(--user-gradient-text);
+
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.4px;
+
+  overflow-wrap: anywhere;
+}
+
+.user-modal-preview-info > span {
+  max-width: 100%;
+
+  color: var(--user-gradient-muted);
+
+  font-size: 12px;
+  line-height: 1.5;
+
+  overflow-wrap: anywhere;
+}
+
+.user-modal-preview-current {
+  padding: 3px 7px;
+
+  color: var(--user-gradient-text);
+  background: rgba(255, 255, 255, 0.16);
+
+  border-radius: var(--finity-radius-sm);
+
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.user-modal-preview-role {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  max-width: 100%;
+
+  margin-top: 2px;
+  padding: 5px 9px;
+
+  color: var(--user-gradient-text);
+  background: rgba(255, 255, 255, 0.12);
+
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--finity-radius-md);
+
+  font-size: 11px;
+  font-weight: 500;
+
+  overflow-wrap: anywhere;
+}
+
+.user-modal-preview-role > svg {
+  flex-shrink: 0;
+}
+
+.user-modal-preview-icon {
+  flex-shrink: 0;
+
+  color: var(--user-gradient-muted);
+
+  opacity: 0.55;
+}
+
+
+/* ============================================
+   RODAPÉ DA PRÉVIA
+   ============================================ */
+
+.user-modal-preview-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+
+  padding-top: 14px;
+
+  color: var(--user-gradient-muted);
+
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+
+  font-size: 10px;
+  font-weight: 500;
+}
+
+.user-modal-preview-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.user-modal-preview-live > span {
+  width: 7px;
+  height: 7px;
+
+  flex-shrink: 0;
+
+  background: #b7a5ff;
+  border-radius: 50%;
+
+  box-shadow: 0 0 0 3px rgba(183, 165, 255, 0.14);
+}
+
+
+/* ============================================
+   SEÇÕES DO FORMULÁRIO
+   ============================================ */
+
+.user-modal-section {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+
+  min-width: 0;
+
+  animation:
+    user-modal-enter
+    350ms
+    var(--finity-ease-smooth)
+    both;
+}
+
+.user-modal-section + .user-modal-section {
+  padding-top: 22px;
+
+  border-top: 1px solid var(--finity-border);
+
+  animation-delay: 70ms;
+}
+
+.user-modal-section-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.user-modal-section-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 36px;
+  height: 36px;
+
+  flex-shrink: 0;
+
+  color: var(--finity-primary);
+  background: var(--finity-primary-soft);
+
+  border-radius: var(--finity-radius-md);
+
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.user-modal-section-heading > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  min-width: 0;
+}
+
+.user-modal-section-heading h3 {
+  margin: 0;
+
+  color: var(--finity-text);
+
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.2px;
+}
+
+.user-modal-section-heading p {
+  margin: 0;
+
+  color: var(--finity-secondary-text);
+
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.user-modal-section-content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  min-width: 0;
+}
+
+
+/* ============================================
+   CAMPOS DO FORMULÁRIO
+   ============================================ */
+
+.user-modal-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  min-width: 0;
+}
+
+.user-modal-field > label {
+  color: var(--finity-text);
+
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.user-modal-field > label > span {
+  color: var(--finity-primary);
+}
+
+
+/* ============================================
+   INPUT COM ÍCONE
+   ============================================ */
+
+.user-modal-input-control {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+
+  min-width: 0;
+  min-height: 46px;
+
+  padding: 0 13px;
+
+  color: var(--finity-secondary-text);
+  background: var(--finity-surface);
+
+  border: 1px solid var(--finity-border);
+  border-radius: var(--finity-radius-lg);
+
+  transition:
+    border-color var(--finity-transition),
+    box-shadow var(--finity-transition),
+    color var(--finity-transition),
+    background var(--finity-transition);
+}
+
+.user-modal-input-control > svg {
+  flex-shrink: 0;
+}
+
+.user-modal-input-control:hover {
+  border-color: var(--finity-border-hover);
+}
+
+.user-modal-input-control:focus-within {
+  color: var(--finity-primary);
+
+  border-color: var(--finity-primary);
+
+  box-shadow: 0 0 0 3px var(--finity-focus-ring);
+}
+
+.user-modal-input-control > input {
+  flex: 1;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+
+  margin: 0;
+  padding: 0;
+
+  color: var(--finity-text);
+  background: transparent;
+
+  border: none;
+  border-radius: 0;
+  outline: none;
+  box-shadow: none;
+
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.user-modal-input-control > input::placeholder {
+  color: var(--finity-placeholder);
+}
+
+.user-modal-input-control > input:focus,
+.user-modal-input-control > input:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+.user-modal-input-control:has(input:disabled) {
+  opacity: 0.65;
+
+  background: var(--finity-surface-disabled);
+
+  cursor: not-allowed;
+}
+
+.user-modal-input-control > input:disabled {
+  cursor: not-allowed;
+}
+
+
+/* ============================================
+   ESTADO DE ERRO DOS CAMPOS
+   ============================================ */
+
+.user-modal-input-control.has-error {
+  color: var(--finity-error-text);
+
+  border-color: var(--finity-error);
+}
+
+.user-modal-input-control.has-error:focus-within {
+  box-shadow: 0 0 0 3px rgba(235, 87, 87, 0.12);
+}
+
+
+/* ============================================
+   SELECT DE PERFIL
+   ============================================ */
+
+.user-modal-profile-field {
+  position: relative;
+  z-index: 3;
+
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+
+  min-width: 0;
+}
+
+.user-modal-profile-select {
+  width: 100%;
+  min-width: 0;
+}
+
+.user-modal-profile-select .finity-select-trigger {
+  min-height: 46px;
+
+  border-radius: var(--finity-radius-lg);
+}
+
+.user-modal-profile-select .finity-select-menu {
+  z-index: var(--finity-z-dropdown);
+}
+
+
+/* ============================================
+   AVISOS DOS CAMPOS
+   ============================================ */
+
+.user-modal-field-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+
+  padding: 10px 12px;
+
+  color: var(--finity-secondary-text);
+  background: var(--finity-background);
+
+  border-radius: var(--finity-radius-md);
+
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.user-modal-field-notice > svg {
+  flex-shrink: 0;
+
+  margin-top: 1px;
+
+  color: var(--finity-primary);
+}
+
+
+/* ============================================
+   CAMPOS DE SENHA
+   ============================================ */
+
+.user-modal-password-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+  min-width: 0;
+}
+
+.user-modal-password-control {
+  padding-right: 7px;
+}
+
+.user-modal-password-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 34px;
+  height: 34px;
+
+  flex-shrink: 0;
+
+  padding: 0;
+
+  color: var(--finity-secondary-text);
+  background: transparent;
+
+  border: none;
+  border-radius: var(--finity-radius-md);
+
+  cursor: pointer;
+
+  transition:
+    color var(--finity-transition),
+    background var(--finity-transition),
+    transform var(--finity-transition-fast);
+}
+
+.user-modal-password-toggle:hover:not(:disabled) {
+  color: var(--finity-primary);
+  background: var(--finity-primary-soft);
+}
+
+.user-modal-password-toggle:active:not(:disabled) {
+  transform: scale(0.92);
+}
+
+.user-modal-password-toggle:disabled {
+  opacity: 0.5;
+
+  cursor: not-allowed;
+}
+
+
+/* ============================================
+   PAINEL DE SEGURANÇA DA SENHA
+   ============================================ */
+
+.user-modal-password-strength {
+  --password-strength-color: var(--finity-secondary-text);
+
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+
+  min-width: 0;
+
+  padding: 16px;
+
+  background: var(--finity-background);
+
+  border: 1px solid var(--finity-border);
+  border-radius: var(--finity-radius-lg);
+
+  transition:
+    border-color var(--finity-transition),
+    background var(--finity-transition);
+}
+
+
+/* ============================================
+   NÍVEIS DE SEGURANÇA
+   ============================================ */
+
+.user-modal-password-strength.empty {
+  --password-strength-color: var(--finity-secondary-text);
+}
+
+.user-modal-password-strength.weak {
+  --password-strength-color: var(--finity-error-text);
+}
+
+.user-modal-password-strength.medium {
+  --password-strength-color: var(--finity-warning-text);
+}
+
+.user-modal-password-strength.good {
+  --password-strength-color: var(--finity-success);
+}
+
+.user-modal-password-strength.strong {
+  --password-strength-color: var(--finity-success-text);
+
+  border-color: var(--finity-success-border);
+}
+
+
+/* ============================================
+   CABEÇALHO DO INDICADOR
+   ============================================ */
+
+.user-modal-strength-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.user-modal-strength-heading > span {
+  color: var(--finity-text);
+
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.user-modal-strength-heading > strong {
+  color: var(--password-strength-color);
+
+  font-size: 11px;
+  font-weight: 700;
+
+  transition: color var(--finity-transition);
+}
+
+
+/* ============================================
+   BARRAS DE SEGURANÇA
+   ============================================ */
+
+.user-modal-strength-bars {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.user-modal-strength-bars > span {
+  position: relative;
+
+  height: 5px;
+
+  overflow: hidden;
+
+  background: var(--finity-border);
+  border-radius: var(--finity-radius-full);
+}
+
+.user-modal-strength-bars > span::after {
+  position: absolute;
+  inset: 0;
+
+  content: "";
+
+  background: var(--password-strength-color);
+  border-radius: inherit;
+
+  transform: scaleX(0);
+  transform-origin: left center;
+
+  transition:
+    transform 350ms var(--finity-ease-smooth),
+    background var(--finity-transition);
+}
+
+.user-modal-strength-bars > span.is-filled::after {
+  transform: scaleX(1);
+}
+
+
+/* ============================================
+   REQUISITOS DA SENHA
+   ============================================ */
+
+.user-modal-password-rules {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  min-width: 0;
+}
+
+.user-modal-password-rules h4 {
+  margin: 0;
+
+  color: var(--finity-text);
+
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.user-modal-password-rules ul {
+  display: grid;
+  gap: 9px;
+
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+.user-modal-password-rule {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  min-width: 0;
+
+  color: var(--finity-secondary-text);
+
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.5;
+
+  transition: color var(--finity-transition);
+}
+
+.user-modal-password-rule > svg {
+  flex-shrink: 0;
+
+  color: var(--finity-placeholder);
+}
+
+.user-modal-password-rule.is-valid {
+  color: var(--finity-success-text);
+}
+
+.user-modal-password-rule.is-valid > svg {
+  color: var(--finity-success);
+
+  animation:
+    user-modal-check-enter
+    220ms
+    var(--finity-ease-smooth)
+    both;
+}
+
+.user-modal-rules-divider {
+  height: 1px;
+
+  margin: 3px 0;
+
+  background: var(--finity-border);
+}
+
+
+/* ============================================
+   RECOMENDAÇÕES ADICIONAIS
+   ============================================ */
+
+.user-modal-password-rules
+.user-modal-recommendations {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  column-gap: 12px;
+  row-gap: 10px;
+}
+
+
+/* ============================================
+   CONTADOR DE CARACTERES
+   ============================================ */
+
+.user-modal-password-length {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  padding-top: 12px;
+
+  color: var(--finity-secondary-text);
+
+  border-top: 1px solid var(--finity-border);
+
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.user-modal-password-length > span:last-child {
+  flex-shrink: 0;
+
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+
+/* ============================================
+   CONFIRMAÇÃO DE SENHA
+   ============================================ */
+
+.user-modal-password-confirmation {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  margin-top: -5px;
+
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.5;
+
+  animation:
+    user-modal-enter
+    220ms
+    var(--finity-ease-smooth)
+    both;
+}
+
+.user-modal-password-confirmation > svg {
+  flex-shrink: 0;
+}
+
+.user-modal-password-confirmation.success {
+  color: var(--finity-success-text);
+}
+
+.user-modal-password-confirmation.error {
+  color: var(--finity-error-text);
+}
+
+
+/* ============================================
+   AVISO DE SEGURANÇA
+   ============================================ */
+
+.user-modal-security-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+
+  padding: 12px 14px;
+
+  color: var(--finity-info-text);
+  background: var(--finity-info-soft);
+
+  border: 1px solid var(--finity-info-border);
+  border-radius: var(--finity-radius-lg);
+}
+
+.user-modal-security-notice > svg {
+  flex-shrink: 0;
+
+  margin-top: 1px;
+}
+
+.user-modal-security-notice > p {
+  margin: 0;
+
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+
+/* ============================================
+   STATUS DO USUÁRIO — EDIÇÃO
+   ============================================ */
+
+.user-modal-status-card {
+  padding: 16px;
+
+  background: var(--finity-background);
+
+  border: 1px solid var(--finity-border);
+  border-radius: var(--finity-radius-lg);
+}
+
+.user-modal-status-card .finity-switch-field {
+  width: 100%;
+
+  margin: 0;
+  padding: 0;
+
+  background: transparent;
+  border: none;
+}
+
+.user-modal-status-card
+.finity-switch-field > div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+
+  min-width: 0;
+}
+
+.user-modal-status-card
+.finity-switch-field strong {
+  color: var(--finity-text);
+
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.user-modal-status-card
+.finity-switch-field small {
+  color: var(--finity-secondary-text);
+
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.user-modal-status-card
+.finity-switch-track {
+  flex-shrink: 0;
+}
+
+
+/* ============================================
+   MENSAGEM DE ERRO
+   ============================================ */
+
+.user-modal-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+
+  padding: 13px 15px;
+
+  color: var(--finity-error-text);
+  background: var(--finity-error-soft);
+
+  border: 1px solid var(--finity-error-border);
+  border-radius: var(--finity-radius-lg);
+
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.6;
+
+  animation:
+    user-modal-enter
+    250ms
+    var(--finity-ease-smooth)
+    both;
+}
+
+.user-modal-error > svg {
+  flex-shrink: 0;
+
+  margin-top: 1px;
+}
+
+.user-modal-error > span {
+  min-width: 0;
+
+  overflow-wrap: anywhere;
+}
+
+
+/* ============================================
+   BOTÃO PRINCIPAL
+   ============================================ */
+
+.user-modal-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  min-height: 42px;
+
+  padding: 11px 17px;
+
+  color: var(--finity-on-primary);
+  background: var(--finity-primary);
+
+  border-radius: var(--finity-radius-lg);
+
+  font-size: 12px;
+  font-weight: 600;
+
+  box-shadow: 0 4px 12px rgba(73, 48, 200, 0.15);
+
+  transition:
+    background var(--finity-transition),
+    box-shadow var(--finity-transition),
+    transform var(--finity-transition-fast);
+}
+
+.user-modal-submit:hover:not(:disabled) {
+  background: var(--finity-primary-hover);
+
+  box-shadow: 0 6px 18px rgba(73, 48, 200, 0.22);
+
+  transform: translateY(-1px);
+}
+
+.user-modal-submit:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.user-modal-submit:disabled {
+  opacity: 0.65;
+
+  cursor: not-allowed;
+}
+
+
+/* ============================================
+   ACESSIBILIDADE
+   ============================================ */
+
+.user-modal-sr-only {
+  position: absolute;
+
+  width: 1px;
+  height: 1px;
+
+  margin: -1px;
+  padding: 0;
+
+  overflow: hidden;
+
+  clip: rect(0, 0, 0, 0);
+
+  white-space: nowrap;
+
+  border: 0;
+}
+
+.user-modal-password-toggle:focus-visible,
+.user-modal-submit:focus-visible {
+  outline: 2px solid var(--finity-primary);
+  outline-offset: 3px;
+}
+
+
+/* ============================================
+   ANIMAÇÕES
+   ============================================ */
+
+@keyframes user-modal-enter {
+  from {
+    opacity: 0;
+
+    transform: translateY(7px);
+  }
+
+  to {
+    opacity: 1;
+
+    transform: translateY(0);
+  }
+}
+
+@keyframes user-modal-check-enter {
+  from {
+    opacity: 0.5;
+
+    transform: scale(0.75);
+  }
+
+  to {
+    opacity: 1;
+
+    transform: scale(1);
+  }
+}
+
+
+/* ============================================
+   RESPONSIVIDADE
+   ============================================ */
+
+@media (max-width: 600px) {
+  .finity-modal:has(.user-modal-form)
+  .finity-modal-header {
+    padding: 18px 20px;
+  }
+
+  .finity-modal:has(.user-modal-form)
+  .finity-modal-body {
+    padding: 20px;
+  }
+
+  .finity-modal:has(.user-modal-form)
+  .finity-modal-footer {
+    padding: 14px 20px;
+  }
+
+  .user-modal-form {
+    gap: 20px;
+  }
+
+  .user-modal-preview {
+    gap: 18px;
+
+    padding: 18px;
+  }
+
+  .user-modal-preview-avatar {
+    width: 58px;
+    height: 58px;
+
+    border-radius: 16px;
+
+    font-size: 21px;
+  }
+
+  .user-modal-preview-name > strong {
+    font-size: 16px;
+  }
+
+  .user-modal-preview-icon {
+    display: none;
+  }
+}
+
+@media (max-width: 420px) {
+  .finity-modal:has(.user-modal-form) {
+    width: calc(100% - 20px);
+    max-height: calc(100dvh - 20px);
+  }
+
+  .finity-modal:has(.user-modal-form)
+  .finity-modal-container {
+    max-height: calc(100dvh - 22px);
+  }
+
+  .finity-modal:has(.user-modal-form)
+  .finity-modal-header,
+  .finity-modal:has(.user-modal-form)
+  .finity-modal-body,
+  .finity-modal:has(.user-modal-form)
+  .finity-modal-footer {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  .user-modal-preview-content {
+    gap: 12px;
+  }
+
+  .user-modal-preview-brand > strong {
+    font-size: 24px;
+  }
+
+  .user-modal-password-strength {
+    padding: 13px;
+  }
+
+  .user-modal-password-rules
+  .user-modal-recommendations {
+    grid-template-columns: 1fr;
+  }
+
+  .user-modal-password-length {
+    align-items: flex-start;
+  }
+
+  .user-modal-section-heading p {
+    font-size: 11px;
+  }
+
+  .user-modal-section-number {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+@media (max-width: 360px) {
+  .finity-modal:has(.user-modal-form)
+  .finity-modal-footer {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 8px;
+  }
+
+  .finity-modal:has(.user-modal-form)
+  .finity-modal-footer > button {
+    width: 100%;
+  }
+}
+
+
+/* ============================================
+   REDUÇÃO DE MOVIMENTO
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .user-modal-form *,
+  .user-modal-form *::before,
+  .user-modal-form *::after,
+  .user-modal-submit {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .user-modal-preview-avatar:hover,
+  .user-modal-password-toggle:active,
+  .user-modal-submit:hover,
+  .user-modal-submit:active {
+    transform: none;
+  }
+}

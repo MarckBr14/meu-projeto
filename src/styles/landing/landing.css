@@ -1,0 +1,628 @@
+
+/* ============================================
+   FINITY FUSION — FOUNDATION
+   Estilos fundamentais da Landing Page
+============================================ */
+
+@import "./landing-tokens.css";
+
+/* ============================================
+   ESTRUTURA PRINCIPAL
+============================================ */
+
+.finity-landing {
+  position: relative;
+  isolation: isolate;
+
+  width: 100%;
+  min-height: 100vh;
+
+  overflow-x: clip;
+
+  background: var(--fusion-obsidian);
+  color: var(--fusion-text-light);
+
+  font-family: var(--fusion-font-body);
+  font-size: var(--fusion-text-base);
+  line-height: var(--fusion-leading-body);
+
+  color-scheme: dark;
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ============================================
+   RESET LOCAL
+============================================ */
+
+.finity-landing,
+.finity-landing *,
+.finity-landing *::before,
+.finity-landing *::after {
+  box-sizing: border-box;
+}
+
+.finity-landing h1,
+.finity-landing h2,
+.finity-landing h3,
+.finity-landing h4,
+.finity-landing p {
+  margin: 0;
+}
+
+.finity-landing h1,
+.finity-landing h2,
+.finity-landing h3,
+.finity-landing h4 {
+  font-family: var(--fusion-font-heading);
+  line-height: var(--fusion-leading-heading);
+  letter-spacing: var(--fusion-tracking-heading);
+}
+
+.finity-landing a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.finity-landing button,
+.finity-landing input,
+.finity-landing textarea {
+  font: inherit;
+}
+
+.finity-landing button {
+  cursor: pointer;
+}
+
+.finity-landing img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.finity-landing ::selection {
+  background: var(--fusion-electric);
+  color: var(--fusion-white);
+}
+
+/* ============================================
+   CONTAINERS
+============================================ */
+
+.fusion-container {
+  width: 100%;
+  max-width: var(--fusion-container);
+
+  margin-inline: auto;
+  padding-inline: var(--fusion-gutter);
+}
+
+.fusion-container-wide {
+  width: 100%;
+  max-width: var(--fusion-container-wide);
+
+  margin-inline: auto;
+  padding-inline: var(--fusion-gutter);
+}
+
+/* ============================================
+   SEÇÕES
+============================================ */
+
+.fusion-section {
+  position: relative;
+
+  padding-block: var(--fusion-section-spacing);
+
+  scroll-margin-top:
+    calc(var(--fusion-navbar-height) + 32px);
+}
+
+.fusion-section-dark {
+  background: var(--fusion-obsidian);
+  color: var(--fusion-text-light);
+
+  --fusion-section-muted:
+    var(--fusion-text-light-muted);
+
+  color-scheme: dark;
+}
+
+.fusion-section-light {
+  background: var(--fusion-cloud);
+  color: var(--fusion-text-dark);
+
+  --fusion-section-muted:
+    var(--fusion-text-dark-muted);
+
+  color-scheme: light;
+}
+
+.fusion-section-white {
+  background: var(--fusion-white);
+  color: var(--fusion-text-dark);
+
+  --fusion-section-muted:
+    var(--fusion-text-dark-muted);
+
+  color-scheme: light;
+}
+
+/* ============================================
+   CABEÇALHOS DAS SEÇÕES
+============================================ */
+
+.fusion-section-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  gap: var(--fusion-space-5);
+
+  max-width: 760px;
+  margin-bottom: var(--fusion-space-12);
+}
+
+.fusion-section-heading-centered {
+  align-items: center;
+
+  margin-inline: auto;
+
+  text-align: center;
+}
+
+.fusion-section-title {
+  font-size: var(--fusion-heading-lg);
+  font-weight: 600;
+
+  text-wrap: balance;
+}
+
+.fusion-section-description {
+  max-width: 620px;
+
+  color: var(
+    --fusion-section-muted,
+    var(--fusion-text-light-muted)
+  );
+
+  font-size: var(--fusion-text-lg);
+  line-height: 1.75;
+
+  text-wrap: pretty;
+}
+
+/* ============================================
+   TEXTO COM GRADIENTE
+============================================ */
+
+.fusion-gradient-text {
+  color: var(--fusion-lavender);
+
+  background: var(--fusion-gradient-text);
+
+  -webkit-background-clip: text;
+  background-clip: text;
+
+  -webkit-text-fill-color: transparent;
+}
+
+.fusion-section-light .fusion-gradient-text,
+.fusion-section-white .fusion-gradient-text {
+  background-image: var(--fusion-gradient-primary);
+}
+
+/* ============================================
+   EYEBROW — IDENTIFICAÇÃO DAS SEÇÕES
+============================================ */
+
+.fusion-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: var(--fusion-space-2);
+
+  width: fit-content;
+
+  padding: 8px 14px;
+
+  border: 1px solid rgba(169, 149, 255, 0.22);
+  border-radius: var(--fusion-radius-full);
+
+  background: rgba(121, 85, 245, 0.08);
+  color: var(--fusion-lavender);
+
+  font-size: var(--fusion-text-xs);
+  font-weight: 600;
+
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.fusion-eyebrow-dot {
+  flex-shrink: 0;
+
+  width: 7px;
+  height: 7px;
+
+  border-radius: 50%;
+
+  background: currentColor;
+
+  box-shadow: 0 0 12px currentColor;
+}
+
+.fusion-section-light .fusion-eyebrow,
+.fusion-section-white .fusion-eyebrow {
+  background: var(--fusion-light-elevated);
+  color: var(--fusion-primary);
+
+  border-color: rgba(73, 48, 200, 0.12);
+}
+
+/* ============================================
+   BOTÕES — BASE
+============================================ */
+
+.finity-landing .fusion-button {
+  position: relative;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: var(--fusion-space-3);
+
+  min-height: var(--fusion-button-height);
+  padding: 14px 24px;
+
+  border: 1px solid transparent;
+  border-radius: var(--fusion-radius-md);
+
+  font-family: var(--fusion-font-body);
+  font-size: var(--fusion-text-sm);
+  font-weight: 600;
+  line-height: 1.4;
+
+  text-align: center;
+  text-decoration: none;
+
+  cursor: pointer;
+
+  transition:
+    transform var(--fusion-duration-normal)
+      var(--fusion-ease-smooth),
+    background var(--fusion-duration-normal)
+      var(--fusion-ease-smooth),
+    border-color var(--fusion-duration-normal)
+      var(--fusion-ease-smooth),
+    box-shadow var(--fusion-duration-normal)
+      var(--fusion-ease-smooth);
+}
+
+.fusion-button svg {
+  flex-shrink: 0;
+
+  width: 18px;
+  height: 18px;
+
+  transition:
+    transform var(--fusion-duration-normal)
+    var(--fusion-ease-smooth);
+}
+
+/* ============================================
+   BOTÃO PRIMÁRIO
+============================================ */
+
+.finity-landing .fusion-button-primary {
+  background: var(--fusion-gradient-primary);
+  color: var(--fusion-white);
+
+  border-color: rgba(255, 255, 255, 0.15);
+
+  box-shadow:
+    0 8px 24px rgba(121, 85, 245, 0.22);
+}
+
+/* ============================================
+   BOTÃO SECUNDÁRIO
+============================================ */
+
+.finity-landing .fusion-button-secondary {
+  background: var(--fusion-glass);
+  color: var(--fusion-text-light);
+
+  border-color: var(--fusion-glass-border);
+
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+.fusion-section-light .fusion-button-secondary,
+.fusion-section-white .fusion-button-secondary {
+  background: var(--fusion-white);
+  color: var(--fusion-text-dark);
+
+  border-color: var(--fusion-border-light);
+}
+
+/* ============================================
+   BOTÃO GHOST
+============================================ */
+
+.finity-landing .fusion-button-ghost {
+  background: transparent;
+  color: inherit;
+
+  border-color: transparent;
+}
+
+/* ============================================
+   TAMANHOS DOS BOTÕES
+============================================ */
+
+.finity-landing .fusion-button-sm {
+  min-height: 40px;
+  padding: 10px 18px;
+
+  font-size: var(--fusion-text-sm);
+}
+
+.finity-landing .fusion-button-lg {
+  min-height: 58px;
+  padding: 16px 28px;
+
+  font-size: var(--fusion-text-base);
+}
+
+/* ============================================
+   INTERAÇÕES DOS BOTÕES
+============================================ */
+
+@media (hover: hover) and (pointer: fine) {
+  .fusion-button:not(:disabled):hover {
+    transform: translateY(-3px);
+  }
+
+  .fusion-button-primary:not(:disabled):hover {
+    box-shadow: var(--fusion-shadow-button);
+  }
+
+  .fusion-button-secondary:not(:disabled):hover {
+    background: var(--fusion-glass-hover);
+
+    border-color:
+      var(--fusion-glass-border-hover);
+  }
+
+  .fusion-section-light
+    .fusion-button-secondary:not(:disabled):hover,
+  .fusion-section-white
+    .fusion-button-secondary:not(:disabled):hover {
+    background: var(--fusion-light-elevated);
+    border-color: var(--fusion-lavender);
+  }
+
+  .fusion-button-ghost:not(:disabled):hover {
+    background: rgba(121, 85, 245, 0.08);
+  }
+
+  .fusion-button:not(:disabled):hover svg {
+    transform: translateX(3px);
+  }
+}
+
+.fusion-button:not(:disabled):active {
+  transform: translateY(0) scale(0.98);
+}
+
+.fusion-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ============================================
+   GRUPOS DE BOTÕES
+============================================ */
+
+.fusion-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: var(--fusion-space-3);
+}
+
+.fusion-actions-centered {
+  justify-content: center;
+}
+
+/* ============================================
+   SUPERFÍCIES GLASS
+============================================ */
+
+.fusion-glass {
+  background: var(--fusion-glass);
+
+  border: 1px solid var(--fusion-glass-border);
+  border-radius: var(--fusion-radius-xl);
+
+  -webkit-backdrop-filter:
+    blur(var(--fusion-glass-blur));
+
+  backdrop-filter:
+    blur(var(--fusion-glass-blur));
+
+  box-shadow: var(--fusion-shadow-lg);
+}
+
+/* ============================================
+   CARDS CLAROS
+============================================ */
+
+.fusion-card {
+  background: var(--fusion-white);
+  color: var(--fusion-text-dark);
+
+  border: 1px solid var(--fusion-border-light);
+  border-radius: var(--fusion-radius-xl);
+
+  padding: var(--fusion-space-8);
+
+  box-shadow: var(--fusion-shadow-sm);
+}
+
+/* ============================================
+   ÍCONES DECORATIVOS
+============================================ */
+
+.fusion-icon-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  width: 48px;
+  height: 48px;
+
+  border-radius: var(--fusion-radius-md);
+
+  background: rgba(121, 85, 245, 0.12);
+  color: var(--fusion-lavender);
+
+  border: 1px solid rgba(169, 149, 255, 0.12);
+}
+
+.fusion-section-light .fusion-icon-box,
+.fusion-section-white .fusion-icon-box {
+  background: var(--fusion-light-elevated);
+  color: var(--fusion-primary);
+}
+
+/* ============================================
+   ILUMINAÇÃO DECORATIVA
+============================================ */
+
+.fusion-glow {
+  position: absolute;
+
+  width: min(700px, 100%);
+  aspect-ratio: 1;
+
+  border-radius: 50%;
+
+  background: var(--fusion-gradient-glow);
+
+  pointer-events: none;
+  user-select: none;
+}
+
+/* ============================================
+   ACESSIBILIDADE
+============================================ */
+
+.finity-landing :focus-visible {
+  outline: 2px solid var(--fusion-lavender);
+  outline-offset: 4px;
+}
+
+.fusion-section-light :focus-visible,
+.fusion-section-white :focus-visible {
+  outline-color: var(--fusion-primary);
+}
+
+.fusion-sr-only {
+  position: absolute;
+
+  width: 1px;
+  height: 1px;
+
+  padding: 0;
+  margin: -1px;
+
+  overflow: hidden;
+
+  clip-path: inset(50%);
+
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ============================================
+   RESPONSIVIDADE — TABLETS
+============================================ */
+
+@media (max-width: 768px) {
+  .fusion-section-heading {
+    gap: var(--fusion-space-4);
+
+    margin-bottom: var(--fusion-space-8);
+  }
+
+  .fusion-section-description {
+    font-size: var(--fusion-text-base);
+  }
+
+  .fusion-card {
+    padding: var(--fusion-space-6);
+  }
+}
+
+/* ============================================
+   RESPONSIVIDADE — MOBILE
+============================================ */
+
+@media (max-width: 480px) {
+  .fusion-actions {
+    flex-direction: column;
+    align-items: stretch;
+
+    width: 100%;
+  }
+
+  .fusion-actions .fusion-button {
+    width: 100%;
+  }
+
+  .finity-landing .fusion-button-lg {
+    min-height: 54px;
+    padding: 14px 20px;
+  }
+
+  .fusion-card {
+    padding: var(--fusion-space-5);
+  }
+
+  .fusion-eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.04em;
+  }
+}
+
+/* ============================================
+   ACESSIBILIDADE — MOVIMENTO REDUZIDO
+============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .finity-landing *,
+  .finity-landing *::before,
+  .finity-landing *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+
+    transition-duration: 0.01ms !important;
+
+    scroll-behavior: auto !important;
+  }
+
+  .fusion-button:not(:disabled):hover,
+  .fusion-button:not(:disabled):active,
+  .fusion-button:not(:disabled):hover svg {
+    transform: none;
+  }
+}
+

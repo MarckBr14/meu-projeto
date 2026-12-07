@@ -1,0 +1,604 @@
+
+/* ============================================
+   FINITY FUSION — VISION SECTION
+============================================ */
+
+.fusion-vision {
+  position: relative;
+
+  padding: 72px 24px 112px;
+
+  background: #f7f6fc;
+  color: #252238;
+
+  scroll-margin-top: 100px;
+
+  --vision-primary: #4930c8;
+  --vision-text: #252238;
+  --vision-muted: #777487;
+  --vision-border: #e5e1ef;
+}
+
+.fusion-vision-container {
+  width: 100%;
+  max-width: 1160px;
+
+  margin-inline: auto;
+}
+
+/* ============================================
+   INTRODUÇÃO
+============================================ */
+
+.fusion-vision-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 24px;
+
+  max-width: 850px;
+
+  margin: 0 auto 64px;
+
+  text-align: center;
+}
+
+.fusion-vision-eyebrow {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 8px;
+
+  color: var(--vision-primary);
+
+  font-size: 11px;
+  font-weight: 700;
+
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.fusion-vision-eyebrow > span {
+  width: 7px;
+  height: 7px;
+
+  border-radius: 50%;
+
+  background: var(--vision-primary);
+
+  box-shadow: 0 0 0 4px rgba(73, 48, 200, 0.08);
+}
+
+.fusion-vision-title {
+  margin: 0;
+
+  font-family: var(--fusion-font-heading, inherit);
+  font-size: clamp(36px, 5.5vw, 72px);
+  font-weight: 600;
+
+  line-height: 1.08;
+  letter-spacing: -0.055em;
+}
+
+.fusion-vision-title span {
+  display: block;
+}
+
+.fusion-vision-title span:last-child {
+  color: var(--vision-primary);
+}
+
+.fusion-vision-description {
+  max-width: 650px;
+
+  margin: 0;
+
+  color: var(--vision-muted);
+
+  font-size: clamp(15px, 1.5vw, 18px);
+  line-height: 1.8;
+}
+
+.fusion-vision-description span {
+  display: block;
+}
+
+/* ============================================
+   COMPARAÇÃO
+============================================ */
+
+.fusion-vision-comparison {
+  position: relative;
+
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  gap: 24px;
+}
+
+/* ============================================
+   PAINÉIS
+============================================ */
+
+.fusion-vision-panel {
+  position: relative;
+  isolation: isolate;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 28px;
+
+  overflow: hidden;
+
+  padding: clamp(24px, 3.5vw, 40px);
+
+  border: 1px solid transparent;
+  border-radius: 28px;
+}
+
+.fusion-vision-panel--challenge {
+  border-color: var(--vision-border);
+
+  background: #efedf5;
+  color: var(--vision-text);
+}
+
+.fusion-vision-panel--solution {
+  background: linear-gradient(
+    145deg,
+    #4930c8 0%,
+    #3822a6 60%,
+    #291c78 100%
+  );
+
+  color: #ffffff;
+
+  box-shadow:
+    0 20px 48px rgba(73, 48, 200, 0.16);
+}
+
+/* Iluminação do painel roxo */
+
+.fusion-vision-panel-glow {
+  position: absolute;
+
+  top: -120px;
+  right: -120px;
+
+  z-index: -1;
+
+  width: 320px;
+  height: 320px;
+
+  border-radius: 50%;
+
+  background: radial-gradient(
+    circle,
+    rgba(169, 149, 255, 0.3),
+    transparent 70%
+  );
+
+  pointer-events: none;
+}
+
+.fusion-vision-panel--challenge
+.fusion-vision-panel-glow {
+  display: none;
+}
+
+/* ============================================
+   CABEÇALHO DOS PAINÉIS
+============================================ */
+
+.fusion-vision-panel-header {
+  display: flex;
+  flex-direction: column;
+
+  gap: 12px;
+}
+
+.fusion-vision-panel-eyebrow {
+  font-size: 10px;
+  font-weight: 700;
+
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.fusion-vision-panel--challenge
+.fusion-vision-panel-eyebrow {
+  color: #777487;
+}
+
+.fusion-vision-panel--solution
+.fusion-vision-panel-eyebrow {
+  color: #d6c4ff;
+}
+
+.fusion-vision-panel-header h3 {
+  margin: 0;
+
+  font-family: var(--fusion-font-heading, inherit);
+  font-size: clamp(24px, 3vw, 34px);
+  font-weight: 600;
+
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+}
+
+.fusion-vision-panel-header p {
+  margin: 0;
+
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.fusion-vision-panel--challenge
+.fusion-vision-panel-header p {
+  color: var(--vision-muted);
+}
+
+.fusion-vision-panel--solution
+.fusion-vision-panel-header p {
+  color: #e0d8ff;
+}
+
+/* ============================================
+   LISTA DE COMPARAÇÃO
+============================================ */
+
+.fusion-vision-panel-items {
+  display: flex;
+  flex-direction: column;
+
+  gap: 12px;
+
+  margin-top: auto;
+}
+
+.fusion-vision-item {
+  display: flex;
+  align-items: center;
+
+  gap: 14px;
+
+  min-height: 82px;
+
+  padding: 16px;
+
+  border: 1px solid transparent;
+  border-radius: 14px;
+
+  transition:
+    transform 220ms ease,
+    background 220ms ease,
+    border-color 220ms ease;
+}
+
+.fusion-vision-panel--challenge
+.fusion-vision-item {
+  border-color: rgba(229, 225, 239, 0.8);
+
+  background: rgba(255, 255, 255, 0.85);
+}
+
+.fusion-vision-panel--solution
+.fusion-vision-item {
+  border-color: rgba(255, 255, 255, 0.12);
+
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.fusion-vision-item-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  width: 44px;
+  height: 44px;
+
+  border-radius: 12px;
+}
+
+.fusion-vision-panel--challenge
+.fusion-vision-item-icon {
+  background: #f0edf5;
+  color: #777487;
+}
+
+.fusion-vision-panel--solution
+.fusion-vision-item-icon {
+  background: rgba(255, 255, 255, 0.12);
+  color: #e5dfff;
+}
+
+.fusion-vision-item-content {
+  flex: 1;
+
+  min-width: 0;
+}
+
+.fusion-vision-item-content h4 {
+  margin: 0 0 4px;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  line-height: 1.4;
+}
+
+.fusion-vision-item-content p {
+  margin: 0;
+
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.fusion-vision-panel--challenge
+.fusion-vision-item-content p {
+  color: var(--vision-muted);
+}
+
+.fusion-vision-panel--solution
+.fusion-vision-item-content p {
+  color: #e0d8ff;
+}
+
+.fusion-vision-item-check {
+  flex-shrink: 0;
+
+  color: #d6c4ff;
+}
+
+/* ============================================
+   INTERAÇÃO DOS ITENS
+============================================ */
+
+@media (hover: hover) and (pointer: fine) {
+  .fusion-vision-item:hover {
+    transform: translateX(3px);
+  }
+
+  .fusion-vision-panel--challenge
+  .fusion-vision-item:hover {
+    border-color: #d6ccef;
+
+    background: #ffffff;
+  }
+
+  .fusion-vision-panel--solution
+  .fusion-vision-item:hover {
+    border-color: rgba(255, 255, 255, 0.25);
+
+    background: rgba(255, 255, 255, 0.15);
+  }
+}
+
+/* ============================================
+   CONECTOR CENTRAL
+============================================ */
+
+.fusion-vision-connector {
+  position: absolute;
+
+  top: 50%;
+  left: 50%;
+
+  z-index: 5;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 48px;
+  height: 48px;
+
+  transform: translate(-50%, -50%);
+
+  border: 5px solid #f7f6fc;
+  border-radius: 50%;
+
+  background: var(--vision-primary);
+  color: #ffffff;
+
+  box-shadow:
+    0 6px 20px rgba(73, 48, 200, 0.15);
+
+  pointer-events: none;
+}
+
+/* ============================================
+   PRINCÍPIOS DA PLATAFORMA
+============================================ */
+
+.fusion-vision-principles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  gap: 32px;
+
+  margin-top: 64px;
+  padding-top: 48px;
+
+  border-top: 1px solid var(--vision-border);
+}
+
+.fusion-vision-principle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 12px;
+
+  text-align: center;
+}
+
+.fusion-vision-principle-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 56px;
+  height: 56px;
+
+  margin-bottom: 4px;
+
+  border: 1px solid #e5dff7;
+  border-radius: 17px;
+
+  background: #f0ecff;
+  color: var(--vision-primary);
+}
+
+.fusion-vision-principle h3 {
+  margin: 0;
+
+  font-size: 18px;
+  font-weight: 600;
+
+  letter-spacing: -0.02em;
+}
+
+.fusion-vision-principle p {
+  max-width: 240px;
+
+  margin: 0;
+
+  color: var(--vision-muted);
+
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* ============================================
+   RESPONSIVIDADE
+============================================ */
+
+@media (max-width: 900px) {
+  .fusion-vision {
+    padding: 56px 24px 80px;
+  }
+
+  .fusion-vision-comparison {
+    gap: 18px;
+  }
+
+  .fusion-vision-panel {
+    padding: 24px;
+  }
+
+  .fusion-vision-item {
+    gap: 10px;
+
+    padding: 12px;
+  }
+
+  .fusion-vision-item-icon {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+@media (max-width: 768px) {
+  .fusion-vision {
+    padding: 40px 20px 72px;
+  }
+
+  .fusion-vision-header {
+    gap: 18px;
+
+    margin-bottom: 40px;
+  }
+
+  .fusion-vision-comparison {
+    grid-template-columns: 1fr;
+
+    gap: 24px;
+  }
+
+  .fusion-vision-panel {
+    border-radius: 22px;
+  }
+
+  .fusion-vision-connector {
+    display: none;
+  }
+
+  .fusion-vision-principles {
+    gap: 18px;
+
+    margin-top: 40px;
+    padding-top: 32px;
+  }
+
+  .fusion-vision-principle p {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .fusion-vision {
+    padding-inline: 16px;
+  }
+
+  .fusion-vision-title {
+    font-size: clamp(30px, 8vw, 38px);
+  }
+
+  .fusion-vision-panel {
+    padding: 20px;
+  }
+
+  .fusion-vision-principles {
+    grid-template-columns: 1fr;
+
+    gap: 24px;
+  }
+
+  .fusion-vision-principle {
+    padding: 16px;
+  }
+
+  .fusion-vision-principle p {
+    max-width: 260px;
+  }
+}
+
+/* ============================================
+   ACESSIBILIDADE
+============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .fusion-vision-item {
+    transition: none;
+  }
+
+  .fusion-vision-item:hover {
+    transform: none;
+  }
+}
+
+
+/* ============================================
+   INTEGRAÇÃO COM O FINITY FLOW
+============================================ */
+
+.fusion-flow + .fusion-vision {
+  padding-top: 24px;
+}
+
+@media (max-width: 768px) {
+  .fusion-flow + .fusion-vision {
+    padding-top: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .fusion-flow + .fusion-vision {
+    padding-top: 16px;
+  }
+}

@@ -1,0 +1,1450 @@
+
+/* ============================================
+   FINITY — CONTAS A RECEBER
+   ============================================ */
+
+.receivables-page {
+  --receivable-gradient-start: #219653;
+  --receivable-gradient-end: #125b37;
+  --receivable-gradient-text: #ffffff;
+  --receivable-gradient-muted: #d1fae5;
+
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+
+  width: 100%;
+  min-width: 0;
+
+  container-type: inline-size;
+}
+
+/* ============================================
+   CABEÇALHO
+   ============================================ */
+
+.receivables-page .receivables-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.receivables-heading-content {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  min-width: 0;
+}
+
+.receivables-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  color: var(--finity-success-text);
+
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+.receivables-heading-content h1 {
+  margin: 0;
+
+  color: var(--finity-text);
+
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.8px;
+}
+
+.receivables-heading-content p {
+  margin: 0;
+
+  color: var(--finity-secondary-text);
+
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.receivables-page .receivables-create-button {
+  min-height: 44px;
+  padding-inline: 18px;
+
+  flex-shrink: 0;
+
+  white-space: nowrap;
+}
+
+/* ============================================
+   INDICADORES FINANCEIROS
+   ============================================ */
+
+.receivables-summary {
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+
+  gap: 16px;
+}
+
+.receivable-metric-card {
+  position: relative;
+  isolation: isolate;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+
+  min-width: 0;
+  min-height: 156px;
+  padding: 20px;
+
+  overflow: hidden;
+
+  border: 1px solid var(--finity-border);
+  border-radius: var(--finity-radius-xl);
+
+  background: var(--finity-surface);
+
+  box-shadow: var(--finity-shadow-xs);
+
+  transition:
+    transform var(--finity-transition),
+    box-shadow var(--finity-transition),
+    border-color var(--finity-transition);
+}
+
+.receivable-metric-card:hover {
+  transform: translateY(-3px);
+
+  border-color: var(--finity-border-hover);
+
+  box-shadow: var(--finity-shadow-md);
+}
+
+/* ============================================
+   CABEÇALHO DOS INDICADORES
+   ============================================ */
+
+.receivable-metric-header {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.receivable-metric-header h2 {
+  margin: 0;
+
+  color: var(--finity-secondary-text);
+
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.receivable-metric-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 42px;
+  height: 42px;
+
+  flex-shrink: 0;
+
+  border-radius: var(--finity-radius-lg);
+
+  background: var(--finity-primary-soft);
+  color: var(--finity-primary);
+}
+
+/* ============================================
+   VALORES DOS INDICADORES
+   ============================================ */
+
+.receivable-metric-content {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+
+  min-width: 0;
+}
+
+.receivable-metric-content > strong {
+  color: var(--finity-text);
+
+  font-size: clamp(22px, 2vw, 30px);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.25;
+  letter-spacing: -1px;
+
+  overflow-wrap: anywhere;
+}
+
+.receivable-metric-content > p {
+  margin: 0;
+
+  color: var(--finity-secondary-text);
+
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* ============================================
+   INDICADOR PRINCIPAL — TOTAL A RECEBER
+   ============================================ */
+
+.receivable-metric-card.primary {
+  border-color: transparent;
+
+  background:
+    radial-gradient(
+      circle at 100% 0%,
+      rgba(255, 255, 255, 0.15),
+      transparent 55%
+    ),
+    linear-gradient(
+      135deg,
+      var(--receivable-gradient-start),
+      var(--receivable-gradient-end)
+    );
+
+  box-shadow:
+    0 6px 20px rgba(18, 91, 55, 0.14);
+}
+
+.receivable-metric-card.primary::before,
+.receivable-metric-card.primary::after {
+  position: absolute;
+  z-index: 0;
+
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 50%;
+
+  pointer-events: none;
+
+  content: "";
+}
+
+.receivable-metric-card.primary::before {
+  top: -90px;
+  right: -70px;
+
+  width: 220px;
+  height: 220px;
+}
+
+.receivable-metric-card.primary::after {
+  top: -65px;
+  right: -45px;
+
+  width: 170px;
+  height: 170px;
+}
+
+.receivable-metric-card.primary
+.receivable-metric-header h2 {
+  color: var(--receivable-gradient-muted);
+}
+
+.receivable-metric-card.primary
+.receivable-metric-icon {
+  border: 1px solid rgba(255, 255, 255, 0.15);
+
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--receivable-gradient-text);
+}
+
+.receivable-metric-card.primary
+.receivable-metric-content > strong {
+  color: var(--receivable-gradient-text);
+}
+
+.receivable-metric-card.primary
+.receivable-metric-content > p {
+  color: var(--receivable-gradient-muted);
+}
+
+.receivable-metric-card.primary:hover {
+  border-color: transparent;
+
+  box-shadow:
+    0 10px 28px rgba(18, 91, 55, 0.2);
+}
+
+/* ============================================
+   VARIAÇÕES DOS INDICADORES
+   ============================================ */
+
+.receivable-metric-card.received
+.receivable-metric-icon {
+  background: var(--finity-success-soft);
+  color: var(--finity-success-text);
+}
+
+.receivable-metric-card.received
+.receivable-metric-content > strong {
+  color: var(--finity-success-text);
+}
+
+.receivable-metric-card.overdue
+.receivable-metric-icon {
+  background: var(--finity-error-soft);
+  color: var(--finity-error-text);
+}
+
+.receivable-metric-card.upcoming
+.receivable-metric-icon {
+  background: var(--finity-warning-soft);
+  color: var(--finity-warning-text);
+}
+
+/* ============================================
+   SKELETON DOS INDICADORES
+   ============================================ */
+
+.receivable-metric-skeleton {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  min-width: 0;
+}
+
+.receivable-metric-card.primary
+.receivable-metric-skeleton .finity-skeleton {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* ============================================
+   PAINEL DE FILTROS
+   ============================================ */
+
+.receivables-filter-panel {
+  position: relative;
+  z-index: 2;
+
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+
+  min-width: 0;
+  padding: 20px;
+
+  overflow: visible;
+
+  border: 1px solid var(--finity-border);
+  border-radius: var(--finity-radius-xl);
+
+  background: var(--finity-surface);
+
+  box-shadow: var(--finity-shadow-xs);
+}
+
+.receivables-filter-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.receivables-filter-heading > div {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.receivables-filter-heading > div > svg {
+  color: var(--finity-primary);
+}
+
+.receivables-filter-heading h2 {
+  margin: 0;
+
+  color: var(--finity-text);
+
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.receivables-filter-heading > span {
+  color: var(--finity-secondary-text);
+
+  font-size: 12px;
+}
+
+/* ============================================
+   GRID DOS FILTROS
+   ============================================ */
+
+.receivables-filter-grid {
+  display: grid;
+
+  grid-template-columns:
+    minmax(180px, 1.6fr)
+    minmax(125px, 1fr)
+    minmax(150px, 1.2fr)
+    minmax(135px, 1fr)
+    minmax(135px, 1fr)
+    auto;
+
+  align-items: end;
+  gap: 12px;
+
+  min-width: 0;
+}
+
+.receivables-filter-grid > * {
+  min-width: 0;
+}
+
+/* ============================================
+   LABELS DOS CAMPOS
+   ============================================ */
+
+.receivables-search-field,
+.receivables-date-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+
+  min-width: 0;
+}
+
+.receivables-search-field > span,
+.receivables-date-field > span {
+  color: var(--finity-secondary-text);
+
+  font-size: 12px;
+  font-weight: 500;
+  line-height: var(--finity-line-normal);
+}
+
+/* ============================================
+   CAMPO DE PESQUISA
+   ============================================ */
+
+.receivables-search-control {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  min-width: 0;
+  min-height: 40px;
+  padding: 0 12px;
+
+  border: 1px solid var(--finity-border);
+  border-radius: var(--finity-radius-md);
+
+  background: var(--finity-surface);
+
+  transition:
+    border-color var(--finity-transition),
+    box-shadow var(--finity-transition);
+}
+
+.receivables-search-control > svg {
+  flex-shrink: 0;
+
+  color: var(--finity-secondary-text);
+}
+
+.receivables-search-control:hover {
+  border-color: var(--finity-border-hover);
+}
+
+.receivables-search-control:focus-within {
+  border-color: var(--finity-primary);
+
+  box-shadow:
+    0 0 0 3px var(--finity-focus-ring);
+}
+
+.receivables-search-control input {
+  flex: 1;
+
+  width: 100%;
+  min-width: 0;
+  height: 38px;
+  padding: 0;
+
+  border: 0;
+  outline: none;
+
+  background: transparent;
+  color: var(--finity-text);
+
+  font-family: inherit;
+  font-size: 12px;
+}
+
+.receivables-search-control input:focus-visible {
+  outline: none;
+}
+
+.receivables-search-control input::placeholder {
+  color: var(--finity-placeholder);
+}
+
+/* ============================================
+   SELECT PERSONALIZADO
+   ============================================ */
+
+.receivables-filter-grid .finity-select {
+  width: 100%;
+  min-width: 0;
+}
+
+.receivables-filter-grid .finity-select-trigger {
+  min-height: 40px;
+}
+
+.receivables-filter-grid .finity-select-label {
+  line-height: var(--finity-line-normal);
+}
+
+/* ============================================
+   CAMPOS DE DATA
+   ============================================ */
+
+.receivables-date-field input {
+  width: 100%;
+  min-width: 0;
+  min-height: 40px;
+  padding: 0 10px;
+
+  border: 1px solid var(--finity-border);
+  border-radius: var(--finity-radius-md);
+
+  outline: none;
+
+  background: var(--finity-surface);
+  color: var(--finity-text);
+
+  font-family: inherit;
+  font-size: 12px;
+
+  transition:
+    border-color var(--finity-transition),
+    box-shadow var(--finity-transition);
+}
+
+.receivables-date-field input:hover {
+  border-color: var(--finity-border-hover);
+}
+
+.receivables-date-field input:focus {
+  border-color: var(--finity-primary);
+
+  box-shadow:
+    0 0 0 3px var(--finity-focus-ring);
+}
+
+.receivables-date-field
+input::-webkit-calendar-picker-indicator {
+  opacity: 0.65;
+
+  cursor: pointer;
+}
+
+.receivables-date-field
+input[aria-invalid="true"] {
+  border-color: var(--finity-error);
+}
+
+/* ============================================
+   BOTÃO LIMPAR FILTROS
+   ============================================ */
+
+.receivables-clear-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+
+  min-height: 40px;
+  padding: 0 12px;
+
+  border: 1px solid var(--finity-border);
+  border-radius: var(--finity-radius-md);
+
+  background: var(--finity-surface);
+  color: var(--finity-primary);
+
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+
+  cursor: pointer;
+
+  transition:
+    background var(--finity-transition),
+    border-color var(--finity-transition),
+    color var(--finity-transition);
+}
+
+.receivables-clear-button:hover:not(:disabled) {
+  border-color: var(--finity-primary);
+
+  background: var(--finity-primary-soft);
+}
+
+.receivables-clear-button > svg {
+  flex-shrink: 0;
+
+  transition:
+    transform var(--finity-transition-slow);
+}
+
+.receivables-clear-button:hover:not(:disabled) > svg {
+  transform: rotate(-45deg);
+}
+
+.receivables-clear-button:disabled {
+  background: var(--finity-surface-disabled);
+  color: var(--finity-secondary-text);
+
+  opacity: 0.65;
+
+  cursor: not-allowed;
+}
+
+/* ============================================
+   ERRO DOS FILTROS
+   ============================================ */
+
+.receivables-filter-error {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 12px 14px;
+
+  border: 1px solid var(--finity-error-border);
+  border-radius: var(--finity-radius-md);
+
+  background: var(--finity-error-soft);
+  color: var(--finity-error-text);
+
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.receivables-filter-error > svg {
+  flex-shrink: 0;
+}
+
+/* ============================================
+   PAINEL DA TABELA
+   ============================================ */
+
+.receivables-table-panel {
+  position: relative;
+  z-index: 1;
+
+  min-width: 0;
+
+  overflow: hidden;
+
+  border: 1px solid var(--finity-border);
+  border-radius: var(--finity-radius-xl);
+
+  background: var(--finity-surface);
+
+  box-shadow: var(--finity-shadow-xs);
+}
+
+.receivables-table-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+
+  padding: 20px 24px;
+
+  border-bottom: 1px solid var(--finity-divider);
+}
+
+.receivables-table-heading > div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.receivables-table-heading h2 {
+  margin: 0;
+
+  color: var(--finity-text);
+
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.receivables-table-heading p {
+  margin: 0;
+
+  color: var(--finity-secondary-text);
+
+  font-size: 12px;
+}
+
+.receivables-table-count {
+  display: inline-flex;
+  align-items: center;
+
+  padding: 6px 12px;
+
+  border-radius: var(--finity-radius-full);
+
+  background: var(--finity-success-soft);
+  color: var(--finity-success-text);
+
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* ============================================
+   ESTRUTURA DA TABELA
+   ============================================ */
+
+.receivables-table-scroll {
+  width: 100%;
+
+  overflow-x: auto;
+
+  scrollbar-width: thin;
+  scrollbar-color:
+    var(--finity-border-hover)
+    transparent;
+}
+
+.receivables-table {
+  width: 100%;
+  min-width: 850px;
+
+  border-collapse: collapse;
+  table-layout: fixed;
+
+  text-align: left;
+}
+
+.receivables-table th {
+  padding: 14px 20px;
+
+  border-bottom: 1px solid var(--finity-divider);
+
+  background: var(--finity-background);
+  color: var(--finity-secondary-text);
+
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.receivables-table th:nth-child(1) {
+  width: 33%;
+}
+
+.receivables-table th:nth-child(2) {
+  width: 19%;
+}
+
+.receivables-table th:nth-child(3) {
+  width: 27%;
+}
+
+.receivables-table th:nth-child(4) {
+  width: 13%;
+}
+
+.receivables-table th:nth-child(5) {
+  width: 8%;
+  text-align: center;
+}
+
+.receivables-table td {
+  padding: 20px;
+
+  border-bottom: 1px solid var(--finity-divider);
+
+  color: var(--finity-text);
+
+  font-size: 13px;
+  vertical-align: middle;
+}
+
+.receivables-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.receivables-table td:last-child {
+  text-align: center;
+}
+
+.receivables-table-row {
+  transition:
+    background var(--finity-transition);
+}
+
+.receivables-table-row:hover {
+  background: var(--finity-surface-hover);
+}
+
+/* ============================================
+   IDENTIFICAÇÃO DO RECEBÍVEL
+   ============================================ */
+
+.receivable-identity {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  min-width: 0;
+}
+
+.receivable-identity-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 44px;
+  height: 44px;
+
+  flex-shrink: 0;
+
+  border: 1px solid var(--finity-success-border);
+  border-radius: var(--finity-radius-lg);
+
+  background: var(--finity-success-soft);
+  color: var(--finity-success-text);
+
+  transition:
+    transform var(--finity-transition);
+}
+
+.receivable-table-row:hover
+.receivable-identity-icon {
+  transform: scale(1.05);
+}
+
+.receivable-identity-icon.cancelled {
+  border-color: var(--finity-border);
+
+  background: var(--finity-cancelled-soft);
+  color: var(--finity-cancelled);
+}
+
+.receivable-identity-content {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+
+  min-width: 0;
+}
+
+.receivable-description-link {
+  display: block;
+
+  color: var(--finity-text);
+
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+  text-decoration: none;
+
+  overflow-wrap: anywhere;
+
+  transition:
+    color var(--finity-transition);
+}
+
+.receivable-description-link:hover {
+  color: var(--finity-primary);
+
+  text-decoration: underline;
+}
+
+.receivable-category {
+  color: var(--finity-secondary-text);
+
+  font-size: 12px;
+  line-height: 1.4;
+
+  overflow-wrap: anywhere;
+}
+
+.receivable-identity-content > small {
+  color: var(--finity-secondary-text);
+
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* ============================================
+   VENCIMENTO
+   ============================================ */
+
+.receivable-due-date {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+
+  min-width: 0;
+}
+
+.receivable-due-date > strong {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  color: var(--finity-text);
+
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.receivable-due-date > strong > svg {
+  flex-shrink: 0;
+
+  color: var(--finity-secondary-text);
+}
+
+.receivable-due-date > small {
+  color: var(--finity-secondary-text);
+
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.receivable-due-date.overdue > strong,
+.receivable-due-date.overdue > strong > svg,
+.receivable-due-date.overdue > small {
+  color: var(--finity-error-text);
+}
+
+/* ============================================
+   PROGRESSO FINANCEIRO
+   ============================================ */
+
+.receivable-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  min-width: 0;
+}
+
+.receivable-progress-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.receivable-progress-header > strong {
+  color: var(--finity-text);
+
+  font-size: 16px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.4px;
+
+  overflow-wrap: anywhere;
+}
+
+.receivable-progress-header > span {
+  color: var(--finity-secondary-text);
+
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+/* ============================================
+   BARRA DE PROGRESSO
+   ============================================ */
+
+.receivable-progress-track {
+  width: 100%;
+  height: 6px;
+
+  overflow: hidden;
+
+  border-radius: var(--finity-radius-full);
+
+  background: var(--finity-border);
+}
+
+.receivable-progress-fill {
+  height: 100%;
+
+  border-radius: inherit;
+
+  background: var(--finity-success);
+
+  transform-origin: left center;
+
+  animation:
+    receivable-progress-enter
+    700ms
+    var(--finity-ease-smooth)
+    both;
+
+  transition:
+    width 400ms var(--finity-ease-smooth),
+    background var(--finity-transition);
+}
+
+.receivable-progress.partial
+.receivable-progress-fill {
+  background:
+    linear-gradient(
+      90deg,
+      var(--finity-warning),
+      #f2c36b
+    );
+}
+
+.receivable-progress.completed
+.receivable-progress-fill {
+  background:
+    linear-gradient(
+      90deg,
+      #219653,
+      #4ade80
+    );
+}
+
+.receivable-progress.overdue
+.receivable-progress-fill {
+  background: var(--finity-error);
+}
+
+.receivable-progress.cancelled
+.receivable-progress-fill {
+  background: var(--finity-cancelled);
+}
+
+/* ============================================
+   DETALHES DO PROGRESSO
+   ============================================ */
+
+.receivable-progress-details {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 5px 10px;
+
+  color: var(--finity-secondary-text);
+
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.receivable-progress-details > span:first-child {
+  font-weight: 600;
+}
+
+.receivable-progress.completed
+.receivable-progress-details > span:first-child {
+  color: var(--finity-success-text);
+}
+
+.receivable-progress.partial
+.receivable-progress-details > span:first-child {
+  color: var(--finity-warning-text);
+}
+
+.receivable-progress.overdue
+.receivable-progress-details > span:first-child {
+  color: var(--finity-error-text);
+}
+
+.receivable-received-value {
+  color: var(--finity-success-text);
+
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.receivable-progress.cancelled
+.receivable-received-value {
+  color: var(--finity-cancelled);
+}
+
+/* ============================================
+   STATUS
+   ============================================ */
+
+.receivable-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+
+  max-width: 100%;
+  padding: 6px 10px;
+
+  border: 1px solid var(--finity-border);
+  border-radius: var(--finity-radius-full);
+
+  background: var(--finity-background);
+  color: var(--finity-secondary-text);
+
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.receivable-status-dot {
+  width: 6px;
+  height: 6px;
+
+  flex-shrink: 0;
+
+  border-radius: var(--finity-radius-full);
+
+  background: currentColor;
+}
+
+.receivable-status.received {
+  border-color: var(--finity-success-border);
+
+  background: var(--finity-success-soft);
+  color: var(--finity-success-text);
+}
+
+.receivable-status.partial {
+  border-color: var(--finity-warning-border);
+
+  background: var(--finity-warning-soft);
+  color: var(--finity-warning-text);
+}
+
+.receivable-status.pending {
+  border-color: var(--finity-info-border);
+
+  background: var(--finity-info-soft);
+  color: var(--finity-info-text);
+}
+
+.receivable-status.overdue {
+  border-color: var(--finity-error-border);
+
+  background: var(--finity-error-soft);
+  color: var(--finity-error-text);
+}
+
+.receivable-status.cancelled {
+  border-color: var(--finity-border);
+
+  background: var(--finity-cancelled-soft);
+  color: var(--finity-cancelled);
+}
+
+.receivable-status.unknown {
+  border-color: var(--finity-border);
+
+  background: var(--finity-background);
+  color: var(--finity-secondary-text);
+}
+
+/* ============================================
+   CONTAS CANCELADAS
+   ============================================ */
+
+.receivable-table-row.is-cancelled
+.receivable-description-link {
+  color: var(--finity-cancelled);
+}
+
+.receivable-table-row.is-cancelled
+.receivable-progress-header > strong {
+  color: var(--finity-cancelled);
+}
+
+/* ============================================
+   BOTÃO DE DETALHES
+   ============================================ */
+
+.receivable-details-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 38px;
+  height: 38px;
+
+  border: 1px solid var(--finity-border);
+  border-radius: var(--finity-radius-md);
+
+  background: var(--finity-surface);
+  color: var(--finity-secondary-text);
+
+  text-decoration: none;
+
+  transition:
+    background var(--finity-transition),
+    color var(--finity-transition),
+    border-color var(--finity-transition),
+    transform var(--finity-transition);
+}
+
+.receivable-details-button:hover {
+  transform: translateY(-2px);
+
+  border-color: var(--finity-primary);
+
+  background: var(--finity-primary-soft);
+  color: var(--finity-primary);
+}
+
+.receivable-details-button:active {
+  transform: scale(0.96);
+}
+
+/* ============================================
+   SKELETON DA TABELA
+   ============================================ */
+
+.receivable-skeleton-row td {
+  height: 110px;
+}
+
+.receivable-skeleton-content {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  flex: 1;
+  min-width: 0;
+}
+
+/* ============================================
+   ESTADO VAZIO
+   ============================================ */
+
+.receivables-page .receivables-empty {
+  min-height: 280px;
+  padding: 40px 24px;
+}
+
+.receivables-empty .finity-empty-icon {
+  background: var(--finity-success-soft);
+  color: var(--finity-success-text);
+}
+
+/* ============================================
+   RODAPÉ DA TABELA
+   ============================================ */
+
+.receivables-table-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  padding: 16px 24px;
+
+  border-top: 1px solid var(--finity-divider);
+
+  color: var(--finity-secondary-text);
+
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* ============================================
+   ANIMAÇÕES
+   ============================================ */
+
+@keyframes receivable-progress-enter {
+  from {
+    opacity: 0.5;
+    transform: scaleX(0);
+  }
+
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+/* ============================================
+   RESPONSIVIDADE — ÁREA DE CONTEÚDO
+   ============================================ */
+
+@container (max-width: 1150px) {
+  .receivables-filter-grid {
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
+  }
+
+  .receivable-metric-card {
+    padding: 16px;
+  }
+
+  .receivable-metric-header {
+    gap: 8px;
+  }
+
+  .receivable-metric-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .receivable-metric-content > strong {
+    font-size: 24px;
+  }
+}
+
+@container (max-width: 900px) {
+  .receivables-summary {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .receivable-metric-card {
+    min-height: 145px;
+    padding: 20px;
+  }
+
+  .receivable-metric-icon {
+    width: 42px;
+    height: 42px;
+  }
+
+  .receivable-metric-content > strong {
+    font-size: 28px;
+  }
+}
+
+@container (max-width: 650px) {
+  .receivables-filter-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .receivables-search-field {
+    grid-column: 1 / -1;
+  }
+
+  .receivables-clear-button {
+    grid-column: 1 / -1;
+  }
+
+  .receivables-filter-panel {
+    padding: 16px;
+  }
+
+  .receivables-table-heading {
+    padding: 16px;
+  }
+
+  .receivables-table-footer {
+    padding: 14px 16px;
+  }
+
+  .receivables-heading-content h1 {
+    font-size: 25px;
+  }
+}
+
+@container (max-width: 420px) {
+  .receivables-summary {
+    grid-template-columns:
+      minmax(0, 1fr);
+
+    gap: 12px;
+  }
+
+  .receivable-metric-card {
+    min-height: 130px;
+    padding: 16px;
+  }
+
+  .receivables-filter-grid {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+
+  .receivables-page
+  .receivables-create-button {
+    width: 100%;
+  }
+
+  .receivables-heading-content h1 {
+    font-size: 23px;
+  }
+
+  .receivables-heading-content p {
+    font-size: 12px;
+  }
+}
+
+/* ============================================
+   ACESSIBILIDADE EM TELAS TOUCH
+   ============================================ */
+
+@media (pointer: coarse) {
+  .receivables-search-control,
+  .receivables-date-field input,
+  .receivables-clear-button,
+  .receivables-filter-grid .finity-select-trigger {
+    min-height: 44px;
+  }
+
+  .receivable-details-button {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+/* ============================================
+   PREFERÊNCIA POR MOVIMENTO REDUZIDO
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .receivables-page,
+  .receivables-page *,
+  .receivables-page *::before,
+  .receivables-page *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .receivable-metric-card:hover,
+  .receivable-details-button:hover,
+  .receivable-table-row:hover
+  .receivable-identity-icon,
+  .receivables-clear-button:hover > svg {
+    transform: none;
+  }
+}
+
+.receivables-page .receivables-create-button,
+.receivables-page .receivables-create-button:hover {
+  text-decoration: none;
+}

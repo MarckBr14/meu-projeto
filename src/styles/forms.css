@@ -1,390 +1,955 @@
+
+/* ============================================
+   NOVA MOVIMENTAÇÃO — PADRONIZAÇÃO VISUAL
+   ============================================ */
+
+/* ============================================
+   01. ESTRUTURA E CABEÇALHO
+   ============================================ */
+
 .form-page {
-  width: 100%;
-  max-width: 1600px;
-  margin: 0 auto;
+  min-width: 0;
+  color: var(--finity-text, #252238);
+
+  container-name: finance-form;
+  container-type: inline-size;
 }
 
 .form-page-heading {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 18px;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 24px;
 }
 
 .form-page-heading h1 {
-  margin: 0 0 4px;
-  color: #20202a;
-  font-size: 22px;
+  margin-bottom: 6px;
+
+  color: var(--finity-text, #252238);
+
+  font-size: 24px;
   font-weight: 600;
+  letter-spacing: -0.5px;
 }
 
 .form-page-heading p {
-  margin: 0;
-  color: #9093a2;
-  font-size: 11px;
+  color: var(--finity-secondary, #777487);
+
+  font-size: 12px;
+  line-height: 1.6;
 }
 
 .form-heading-actions {
-  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* ============================================
+   02. BOTÕES DO CABEÇALHO
+   ============================================ */
+
+.form-heading-actions .secondary-action,
+.form-heading-actions .primary-action {
+  box-sizing: border-box;
+
+  min-height: 38px;
+
   gap: 8px;
+  padding: 0 16px;
+
+  border-radius: 8px;
+
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+
+  white-space: nowrap;
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
-.secondary-action,
+.form-heading-actions .secondary-action {
+  border: 1px solid var(--finity-border, #e5e1ef);
+
+  background: var(--finity-white, #fff);
+  color: var(--finity-text, #252238);
+}
+
+.form-heading-actions .secondary-action:hover {
+  border-color: var(--finity-primary, #4930c8);
+
+  background: var(--finity-primary-soft, #f3efff);
+  color: var(--finity-primary, #4930c8);
+}
+
 .form-heading-actions .primary-action {
-  display: inline-flex;
-  min-height: 33px;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  padding: 0 12px;
-  border-radius: 6px;
-  font-size: 10px;
-  text-decoration: none;
-}
+  border: 1px solid transparent;
 
-.secondary-action {
-  border: 1px solid #e1e3ec;
-  background: #fff;
-  color: #42465a;
-}
-
-.form-heading-actions .primary-action {
-  border: 0;
-  background: linear-gradient(100deg, #6427f5, #4518db);
+  background: var(--finity-primary, #4930c8);
   color: #fff;
 }
 
+.form-heading-actions .primary-action:hover:not(:disabled) {
+  background: var(--finity-primary-hover, #3c25ae);
+
+  box-shadow: 0 3px 10px rgba(73, 48, 200, 0.16);
+}
+
+.form-heading-actions button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.form-heading-actions a:focus-visible,
+.form-heading-actions button:focus-visible {
+  outline: 2px solid var(--finity-primary, #4930c8);
+  outline-offset: 3px;
+}
+
+.form-heading-actions svg {
+  flex-shrink: 0;
+}
+
+/* ============================================
+   03. LAYOUT DO CADASTRO
+   ============================================ */
+
 .new-transaction-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.65fr) minmax(260px, 0.9fr);
+
+  grid-template-columns:
+    minmax(0, 1.7fr)
+    minmax(280px, 1fr);
+
   align-items: start;
-  gap: 12px;
+  gap: 20px;
 }
 
-.form-card {
+.new-transaction-grid .form-card {
+  box-sizing: border-box;
+
   min-width: 0;
-  padding: 14px;
-  border: 1px solid #e7e8ef;
-  border-radius: 8px;
-  background: #fff;
+
+  padding: 20px;
+
+  border: 1px solid var(--finity-border, #e5e1ef);
+  border-radius: 12px;
+
+  background: var(--finity-white, #fff);
 }
 
-.transaction-form {
+.new-transaction-grid .transaction-form {
   padding: 0;
 }
 
-.form-section {
-  padding: 14px;
-  border-bottom: 1px solid #eff0f4;
+.new-transaction-grid .form-aside {
+  min-width: 0;
+
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
 }
 
-.form-section:last-child {
+/* ============================================
+   04. SEÇÕES DO FORMULÁRIO
+   ============================================ */
+
+.transaction-form .form-section {
+  padding: 24px;
+
+  border-bottom: 1px solid
+    var(--finity-divider, #eeedf3);
+}
+
+.transaction-form .form-section:last-child {
   border-bottom: 0;
 }
 
-.form-section h2,
-.form-card h2 {
-  display: flex;
-  align-items: center;
-  gap: 7px;
+.new-transaction-grid .form-card h2,
+.transaction-form .form-section h2 {
   margin: 0;
-  color: #363744;
-  font-size: 12px;
+
+  color: var(--finity-text, #252238);
+
+  font-size: 14px;
   font-weight: 600;
-}
-
-.form-hint {
-  margin: 4px 0 12px;
-  color: #9598a7;
-  font-size: 9px;
-}
-
-.type-choice {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
-
-.type-option {
-  display: flex;
-  min-width: 0;
-  align-items: center;
-  gap: 10px;
-  padding: 10px;
-  border: 1px solid #e4e6ef;
-  border-radius: 7px;
-  background: #fff;
-  text-align: left;
-}
-
-.type-option.selected {
-  border-color: #8055ff;
-  background: #faf8ff;
-  box-shadow: 0 0 0 1px #8055ff;
-}
-
-.type-option-icon {
-  display: grid;
-  width: 34px;
-  height: 34px;
-  flex: 0 0 34px;
-  place-items: center;
-  border-radius: 50%;
-}
-
-.type-option.income .type-option-icon {
-  background: #ddf7ed;
-  color: #0eaa7a;
-}
-
-.type-option.expense .type-option-icon {
-  background: #ffe8e9;
-  color: #e8323d;
-}
-
-.type-option strong,
-.type-option small {
-  display: block;
-}
-
-.type-option strong {
-  color: #383947;
-  font-size: 10px;
-  font-weight: 600;
-}
-
-.type-option small {
-  margin-top: 3px;
-  color: #9698a6;
-  font-size: 8px;
-}
-
-.choice-radio {
-  width: 13px;
-  height: 13px;
-  flex: 0 0 13px;
-  margin-left: auto;
-  border: 1px solid #d4d6e0;
-  border-radius: 50%;
-}
-
-.type-option.selected .choice-radio {
-  border: 4px solid #6937ee;
-}
-
-.form-fields {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 12px;
-}
-
-.form-fields > label {
-  display: grid;
-  grid-column: span 2;
-  gap: 6px;
-  color: #737789;
-  font-size: 9px;
-}
-
-.form-fields > label:nth-child(4),
-.form-fields > label:nth-child(5) {
-  grid-column: span 3;
-}
-
-.form-fields label b {
-  color: #e34b58;
-}
-
-.form-fields input,
-.form-fields select,
-.description-label textarea {
-  width: 100%;
-  min-width: 0;
-  min-height: 32px;
-  padding: 7px 9px;
-  border: 1px solid #e2e4ed;
-  border-radius: 5px;
-  outline-color: #8055ff;
-  background: #fff;
-  color: #444758;
-  font-size: 9px;
-}
-
-.input-with-icon {
-  display: flex;
-  min-width: 0;
-  min-height: 32px;
-  align-items: center;
-  gap: 7px;
-  padding: 0 8px;
-  border: 1px solid #e2e4ed;
-  border-radius: 5px;
-  color: #4a4e68;
-}
-
-.input-with-icon input {
-  min-height: 28px;
-  padding: 0;
-  border: 0;
-  outline: 0;
-}
-
-.description-label {
-  display: grid;
-  gap: 6px;
-  color: #737789;
-  font-size: 9px;
-}
-
-.description-label > span {
-  color: #9698a6;
-  font-size: 8px;
-}
-
-.description-label textarea {
-  min-height: 70px;
-  resize: vertical;
-}
-
-.character-count {
-  justify-self: end;
-  margin-top: -22px;
-  padding-right: 8px;
-  color: #a5a7b1;
-  font-size: 8px;
-}
-
-.upload-area {
-  display: flex;
-  min-height: 62px;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  border: 1px dashed #dfe1eb;
-  border-radius: 6px;
-  color: #6470a0;
-  cursor: pointer;
-}
-
-.upload-area strong {
-  font-size: 8px;
-  font-weight: 500;
-}
-
-.upload-area span {
-  color: #999cab;
-  font-size: 8px;
-}
-
-.upload-area input {
-  display: none;
-}
-
-.form-aside {
-  display: grid;
-  gap: 12px;
-}
-
-.preview-card,
-.tips-card {
-  padding: 14px;
-}
-
-.preview-summary {
-  display: grid;
-  gap: 16px;
-  margin-top: 12px;
-  padding: 14px;
-  border-radius: 7px;
-  background: linear-gradient(135deg, #f6f3ff, #faf9ff);
-}
-
-.preview-summary > div:not(.preview-type) {
-  display: grid;
-  gap: 4px;
-  padding-left: 42px;
-}
-
-.preview-summary small {
-  color: #9295a3;
-  font-size: 8px;
-}
-
-.preview-summary strong {
-  color: #343644;
-  font-size: 10px;
-  font-weight: 600;
-}
-
-.preview-type {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  color: #13aa7e;
-}
-
-.preview-type.expense {
-  color: #e23c46;
-}
-
-.preview-type > svg {
-  box-sizing: content-box;
-  padding: 9px;
-  border-radius: 50%;
-  background: #dcf6ec;
-}
-
-.preview-type.expense > svg {
-  background: #ffe8e9;
-}
-
-.preview-type span,
-.preview-type small,
-.preview-type strong {
-  display: block;
-}
-
-.tips-card h2 {
-  color: #4c3bb0;
-}
-
-.tips-card ul {
-  display: grid;
-  gap: 12px;
-  margin: 14px 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.tips-card li {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  color: #767989;
-  font-size: 9px;
   line-height: 1.5;
 }
 
-.tips-card li svg {
-  flex: 0 0 auto;
-  color: #7750ee;
+.new-transaction-grid .form-hint {
+  margin: 6px 0 18px;
+
+  color: var(--finity-secondary, #777487);
+
+  font-size: 12px;
+  line-height: 1.6;
 }
 
-@media (max-width: 900px) {
+/* ============================================
+   05. SELEÇÃO DO TIPO
+   ============================================ */
+
+.transaction-form .type-choice {
+  display: grid;
+
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  gap: 14px;
+}
+
+.transaction-form .type-option {
+  box-sizing: border-box;
+
+  display: flex;
+
+  min-width: 0;
+  min-height: 84px;
+
+  align-items: center;
+  gap: 12px;
+
+  padding: 14px;
+
+  border: 1px solid var(--finity-border, #e5e1ef);
+  border-radius: 10px;
+
+  background: var(--finity-white, #fff);
+
+  font-family: inherit;
+  text-align: left;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.transaction-form .type-option:hover:not(:disabled) {
+  border-color: #c9c1dd;
+
+  background: #faf9fd;
+}
+
+.transaction-form .type-option > span:nth-child(2) {
+  flex: 1;
+  min-width: 0;
+}
+
+.transaction-form .type-option strong {
+  display: block;
+
+  color: var(--finity-text, #252238);
+
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.transaction-form .type-option small {
+  display: block;
+
+  margin-top: 5px;
+
+  color: var(--finity-secondary, #777487);
+
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* Entrada selecionada */
+
+.transaction-form .type-option.income.selected {
+  border-color: var(--finity-success, #219653);
+
+  background: var(--finity-success-soft, #e8f7ee);
+
+  box-shadow: 0 0 0 1px
+    var(--finity-success, #219653);
+}
+
+/* Saída selecionada */
+
+.transaction-form .type-option.expense.selected {
+  border-color: var(--finity-error, #eb5757);
+
+  background: var(--finity-error-soft, #feecec);
+
+  box-shadow: 0 0 0 1px
+    var(--finity-error, #eb5757);
+}
+
+.transaction-form .type-option:focus-visible {
+  outline: 2px solid var(--finity-primary, #4930c8);
+  outline-offset: 3px;
+}
+
+.transaction-form .type-option:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* ============================================
+   06. ÍCONES E INDICADOR DE SELEÇÃO
+   ============================================ */
+
+.transaction-form .type-option-icon {
+  display: grid;
+
+  width: 42px;
+  height: 42px;
+
+  flex: 0 0 42px;
+
+  place-items: center;
+
+  border-radius: 10px;
+}
+
+.transaction-form .type-option.income .type-option-icon {
+  background: var(--finity-success-soft, #e8f7ee);
+  color: var(--finity-success, #219653);
+}
+
+.transaction-form .type-option.expense .type-option-icon {
+  background: var(--finity-error-soft, #feecec);
+  color: var(--finity-error, #eb5757);
+}
+
+.transaction-form
+  .type-option.income.selected
+  .type-option-icon {
+  background: #d2efdd;
+}
+
+.transaction-form
+  .type-option.expense.selected
+  .type-option-icon {
+  background: #fbd9d9;
+}
+
+.transaction-form .choice-radio {
+  box-sizing: border-box;
+
+  width: 16px;
+  height: 16px;
+
+  flex: 0 0 16px;
+
+  margin-left: auto;
+
+  border: 1.5px solid #cbc6d8;
+  border-radius: 50%;
+
+  background: #fff;
+}
+
+.transaction-form
+  .type-option.income.selected
+  .choice-radio {
+  border: 5px solid var(--finity-success, #219653);
+}
+
+.transaction-form
+  .type-option.expense.selected
+  .choice-radio {
+  border: 5px solid var(--finity-error, #eb5757);
+}
+
+/* ============================================
+   07. GRID DOS CAMPOS
+   ============================================ */
+
+.transaction-form .form-fields {
+  display: grid;
+
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  align-items: start;
+  gap: 20px 16px;
+}
+
+/*
+ * Sobrescreve o grid anterior de seis colunas.
+ * Agora temos quatro campos em duas linhas.
+ */
+
+.transaction-form .form-fields > label,
+.transaction-form .form-fields > label:nth-child(4),
+.transaction-form .form-fields > label:nth-child(5) {
+  display: block;
+
+  min-width: 0;
+
+  grid-column: auto;
+
+  color: var(--finity-text, #252238);
+
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.transaction-form .form-fields > label > select,
+.transaction-form .form-fields > label > .input-with-icon {
+  margin-top: 8px;
+}
+
+.transaction-form .form-fields label b,
+.transaction-form .description-label b {
+  color: var(--finity-error, #eb5757);
+  font-weight: 500;
+}
+
+.transaction-form .form-fields .form-hint {
+  display: block;
+
+  margin: 6px 0 0;
+
+  font-size: 11px;
+  font-weight: 400;
+}
+
+/* ============================================
+   08. INPUTS, SELECTS E TEXTAREA
+   ============================================ */
+
+.transaction-form .form-fields input,
+.transaction-form .form-fields select,
+.transaction-form .description-label textarea {
+  box-sizing: border-box;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+
+  padding: 10px 12px;
+
+  border: 1px solid var(--finity-border, #e5e1ef);
+  border-radius: 8px;
+
+  outline: none;
+
+  background: var(--finity-white, #fff);
+  color: var(--finity-text, #252238);
+
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 400;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.transaction-form .form-fields select {
+  cursor: pointer;
+}
+
+.transaction-form .form-fields select:hover:not(:disabled),
+.transaction-form textarea:hover:not(:disabled) {
+  border-color: #c9c1dd;
+}
+
+.transaction-form .form-fields select:focus,
+.transaction-form .description-label textarea:focus {
+  border-color: var(--finity-primary, #4930c8);
+
+  box-shadow: 0 0 0 3px rgba(73, 48, 200, 0.08);
+}
+
+.transaction-form input::placeholder,
+.transaction-form textarea::placeholder {
+  color: var(--finity-placeholder, #9693a5);
+}
+
+.transaction-form input:disabled,
+.transaction-form select:disabled,
+.transaction-form textarea:disabled {
+  background: #f8f7fb;
+  color: var(--finity-secondary, #777487);
+
+  cursor: not-allowed;
+  opacity: 0.75;
+}
+
+/* ============================================
+   09. CAMPOS COM ÍCONES
+   ============================================ */
+
+.transaction-form .input-with-icon {
+  box-sizing: border-box;
+
+  display: flex;
+
+  min-width: 0;
+  min-height: 42px;
+
+  align-items: center;
+  gap: 9px;
+
+  padding: 0 12px;
+
+  border: 1px solid var(--finity-border, #e5e1ef);
+  border-radius: 8px;
+
+  background: var(--finity-white, #fff);
+  color: var(--finity-secondary, #777487);
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.transaction-form .input-with-icon:hover {
+  border-color: #c9c1dd;
+}
+
+.transaction-form .input-with-icon:focus-within {
+  border-color: var(--finity-primary, #4930c8);
+
+  box-shadow: 0 0 0 3px rgba(73, 48, 200, 0.08);
+}
+
+.transaction-form .input-with-icon svg {
+  flex-shrink: 0;
+}
+
+.transaction-form .input-with-icon > span {
+  flex-shrink: 0;
+
+  color: var(--finity-secondary, #777487);
+
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.transaction-form .input-with-icon input {
+  flex: 1;
+
+  min-width: 0;
+  min-height: 40px;
+
+  padding: 0;
+
+  border: 0;
+  border-radius: 0;
+
+  outline: none;
+  box-shadow: none;
+
+  background: transparent;
+
+  font-variant-numeric: tabular-nums;
+}
+
+.transaction-form .input-with-icon:has(input:disabled) {
+  background: #f8f7fb;
+  opacity: 0.75;
+}
+
+.transaction-form input[type="date"] {
+  color-scheme: light;
+}
+
+.transaction-form
+  input[type="date"]::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  opacity: 0.55;
+}
+
+.transaction-form
+  input[type="date"]::-webkit-calendar-picker-indicator:hover {
+  opacity: 1;
+}
+
+/* ============================================
+   10. DESCRIÇÃO E CONTADOR
+   ============================================ */
+
+.transaction-form .description-label {
+  display: block;
+
+  color: var(--finity-text, #252238);
+
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.transaction-form .description-label > span {
+  display: block;
+
+  margin: 6px 0 12px;
+
+  color: var(--finity-secondary, #777487);
+
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+.transaction-form .description-label textarea {
+  display: block;
+
+  min-height: 110px;
+
+  padding: 12px;
+
+  line-height: 1.6;
+
+  resize: vertical;
+}
+
+.transaction-form .character-count {
+  display: block;
+
+  margin: 8px 0 0;
+  padding: 0;
+
+  color: var(--finity-secondary, #777487);
+
+  font-size: 11px;
+  font-weight: 400;
+  text-align: right;
+}
+
+/* ============================================
+   11. CARD DE RESUMO
+   ============================================ */
+
+.new-transaction-grid .preview-card {
+  padding: 20px;
+}
+
+.new-transaction-grid .preview-card .form-hint {
+  margin-bottom: 16px;
+}
+
+.new-transaction-grid .preview-summary {
+  display: grid;
+
+  gap: 0;
+
+  margin-top: 0;
+  padding: 16px;
+
+  border: 1px solid #ebe6f8;
+  border-radius: 10px;
+
+  background: #faf8ff;
+}
+
+.new-transaction-grid .preview-summary > div {
+  min-width: 0;
+}
+
+.new-transaction-grid
+  .preview-summary > div:not(.preview-type) {
+  display: grid;
+
+  gap: 6px;
+
+  padding: 14px 0;
+
+  border-top: 1px solid #eae5f4;
+}
+
+.new-transaction-grid
+  .preview-summary > div:last-child {
+  padding-bottom: 0;
+}
+
+.new-transaction-grid .preview-summary small {
+  color: var(--finity-secondary, #777487);
+
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.new-transaction-grid .preview-summary strong {
+  color: var(--finity-text, #252238);
+
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+
+  overflow-wrap: anywhere;
+}
+
+/* ============================================
+   12. TIPO NO RESUMO
+   ============================================ */
+
+.new-transaction-grid .preview-type {
+  display: flex;
+
+  align-items: center;
+  gap: 12px;
+
+  padding-bottom: 16px;
+}
+
+.new-transaction-grid .preview-type.income {
+  color: var(--finity-success, #219653);
+}
+
+.new-transaction-grid .preview-type.expense {
+  color: var(--finity-error, #eb5757);
+}
+
+.new-transaction-grid .preview-type > svg {
+  box-sizing: content-box;
+
+  flex-shrink: 0;
+
+  padding: 12px;
+
+  border-radius: 10px;
+}
+
+.new-transaction-grid .preview-type.income > svg {
+  background: var(--finity-success-soft, #e8f7ee);
+}
+
+.new-transaction-grid .preview-type.expense > svg {
+  background: var(--finity-error-soft, #feecec);
+}
+
+.new-transaction-grid .preview-type span {
+  display: grid;
+  gap: 3px;
+}
+
+.new-transaction-grid .preview-type strong {
+  font-size: 14px;
+}
+
+.new-transaction-grid .preview-type.income strong {
+  color: var(--finity-success, #219653);
+}
+
+.new-transaction-grid .preview-type.expense strong {
+  color: var(--finity-error, #eb5757);
+}
+
+/* ============================================
+   13. VALOR E DESCRIÇÃO NO RESUMO
+   ============================================ */
+
+.new-transaction-grid
+  .preview-summary
+  .preview-amount {
+  font-size: clamp(20px, 2vw, 26px);
+  font-weight: 600;
+  letter-spacing: -0.6px;
+
+  font-variant-numeric: tabular-nums;
+}
+
+.new-transaction-grid
+  .preview-summary
+  .preview-amount.income {
+  color: var(--finity-success, #219653);
+}
+
+.new-transaction-grid
+  .preview-summary
+  .preview-amount.expense {
+  color: var(--finity-error, #eb5757);
+}
+
+.new-transaction-grid
+  .preview-summary
+  .preview-description {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.7;
+
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* ============================================
+   14. CARD DE DICAS
+   ============================================ */
+
+.new-transaction-grid .tips-card h2 {
+  color: var(--finity-primary, #4930c8);
+}
+
+.new-transaction-grid .tips-card h2 svg {
+  flex-shrink: 0;
+}
+
+.new-transaction-grid .tips-card .form-hint {
+  margin-bottom: 14px;
+}
+
+.new-transaction-grid .tips-card ul {
+  display: grid;
+
+  gap: 14px;
+
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+.new-transaction-grid .tips-card li {
+  display: flex;
+
+  align-items: flex-start;
+  gap: 10px;
+
+  color: var(--finity-secondary, #777487);
+
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.new-transaction-grid .tips-card li svg {
+  flex-shrink: 0;
+
+  margin-top: 2px;
+
+  color: var(--finity-primary, #4930c8);
+}
+
+/* ============================================
+   15. AVISO TEMPORÁRIO DE INTEGRAÇÃO
+   ============================================ */
+
+.new-transaction-grid .integration-notice {
+  border-color: #d8e5fc;
+
+  background: var(--finity-info-soft, #eaf2ff);
+}
+
+.new-transaction-grid .integration-notice h2 {
+  color: var(--finity-info, #2563eb);
+
+  font-size: 13px;
+}
+
+.new-transaction-grid .integration-notice h2 svg {
+  flex-shrink: 0;
+}
+
+.new-transaction-grid .integration-notice .form-hint {
+  margin: 8px 0 0;
+
+  color: #526785;
+
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* ============================================
+   16. FEEDBACK DE VALIDAÇÃO
+   ============================================ */
+
+.transaction-form > .finity-form-error {
+  margin: 20px 24px 0;
+}
+
+.transaction-validation-feedback {
+  display: flex;
+
+  align-items: flex-start;
+  gap: 10px;
+
+  margin: 20px 24px 0;
+  padding: 12px 14px;
+
+  border: 1px solid #d8e5fc;
+  border-radius: 8px;
+
+  background: var(--finity-info-soft, #eaf2ff);
+  color: var(--finity-info, #2563eb);
+
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.6;
+
+  animation: transaction-feedback-in 0.2s ease-out;
+}
+
+.transaction-validation-feedback svg {
+  flex-shrink: 0;
+
+  margin-top: 1px;
+}
+
+@keyframes transaction-feedback-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============================================
+   17. RESPONSIVIDADE POR CONTAINER
+   ============================================ */
+
+@container finance-form (max-width: 1050px) {
+  .new-transaction-grid {
+    grid-template-columns:
+      minmax(0, 1.5fr)
+      minmax(260px, 1fr);
+
+    gap: 16px;
+  }
+
+  .transaction-form .form-section {
+    padding: 20px;
+  }
+
+  .transaction-form .type-choice {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@container finance-form (max-width: 800px) {
   .new-transaction-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .form-aside {
-    grid-template-columns: 1fr 1fr;
+  .transaction-form .type-choice {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .new-transaction-grid .form-aside {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .form-page-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 16px;
   }
 }
 
-@media (max-width: 600px) {
-  .form-page-heading {
-    flex-direction: column;
+@container finance-form (max-width: 500px) {
+  .transaction-form .type-choice,
+  .transaction-form .form-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .transaction-form .form-section {
+    padding: 18px;
+  }
+
+  .new-transaction-grid .form-card:not(.transaction-form) {
+    padding: 18px;
   }
 
   .form-heading-actions {
@@ -392,283 +957,3115 @@
   }
 
   .form-heading-actions > * {
-    flex: 1;
+    flex: 1 1 auto;
   }
 
-  .form-aside {
-    grid-template-columns: 1fr;
-  }
-
-  .type-choice {
-    grid-template-columns: 1fr;
-  }
-
-  .form-fields > label,
-  .form-fields > label:nth-child(4),
-  .form-fields > label:nth-child(5) {
-    grid-column: 1 / -1;
+  .transaction-form > .finity-form-error,
+  .transaction-validation-feedback {
+    margin: 18px 18px 0;
   }
 }
 
-.detail-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 250px;
-  align-items: start;
-  gap: 12px;
+/* ============================================
+   18. RESPONSIVIDADE COMPLEMENTAR
+   ============================================ */
+
+@media (max-width: 900px) {
+  .new-transaction-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
-.detail-main,
-.detail-aside {
-  display: grid;
+@media (max-width: 600px) {
+  .form-page-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .form-page-heading h1 {
+    font-size: 22px;
+  }
+
+  .transaction-form .type-choice,
+  .transaction-form .form-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .transaction-form .form-section {
+    padding: 18px;
+  }
+
+  .new-transaction-grid .form-aside {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .transaction-form .form-fields input,
+  .transaction-form .form-fields select,
+  .transaction-form .description-label textarea {
+    font-size: 16px;
+  }
+
+  .transaction-form .input-with-icon input {
+    font-size: 16px;
+  }
+}
+
+/* ============================================
+   19. ACESSIBILIDADE
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .form-heading-actions a,
+  .form-heading-actions button,
+  .transaction-form .type-option,
+  .transaction-form input,
+  .transaction-form select,
+  .transaction-form textarea,
+  .transaction-form .input-with-icon {
+    transition: none;
+  }
+
+  .transaction-validation-feedback {
+    animation: none;
+  }
+}
+
+/* ============================================
+   DETALHES DA MOVIMENTAÇÃO
+   ============================================ */
+
+/* 01. ESTRUTURA PRINCIPAL */
+
+.detail-page {
+  width: 100%;
+  max-width: 1600px;
   min-width: 0;
-  gap: 12px;
+  margin: 0 auto;
+
+  color: var(--finity-text, #252238);
+
+  container-name: transaction-details;
+  container-type: inline-size;
 }
 
-.detail-hero {
+.detail-page .detail-grid {
   display: grid;
-  grid-template-columns: auto minmax(140px, 1.3fr) repeat(3, minmax(100px, 1fr));
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(260px, 300px);
+
+  align-items: start;
+  gap: 20px;
+}
+
+.detail-page .detail-main,
+.detail-page .detail-aside {
+  display: grid;
+
+  min-width: 0;
+
+  grid-template-columns: minmax(0, 1fr);
+
+  align-content: start;
+  gap: 20px;
+}
+
+/* 02. PADRONIZAÇÃO DOS CARDS */
+
+.detail-page .form-card {
+  box-sizing: border-box;
+
+  min-width: 0;
+  padding: 24px;
+
+  border: 1px solid var(--finity-border, #e5e1ef);
+  border-radius: 12px;
+
+  background: var(--finity-white, #fff);
+}
+
+.detail-page .form-card h2 {
+  display: flex;
+
   align-items: center;
-  gap: 14px;
-  min-height: 112px;
+  gap: 9px;
+
+  margin: 0 0 16px;
+
+  color: var(--finity-text, #252238);
+
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.5;
 }
 
-.detail-type-icon {
+.detail-page .form-card h2 svg {
+  flex-shrink: 0;
+  color: var(--finity-primary, #4930c8);
+}
+
+.detail-page .form-hint {
+  color: var(--finity-secondary, #777487);
+
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* 03. CARD PRINCIPAL */
+
+.detail-page .detail-hero {
   display: grid;
-  width: 44px;
-  height: 44px;
+
+  grid-template-columns: 56px minmax(0, 1fr);
+
+  align-items: center;
+  gap: 18px;
+
+  min-height: 0;
+}
+
+.detail-page .detail-type-icon {
+  display: grid;
+
+  width: 56px;
+  height: 56px;
+
   place-items: center;
+
   border-radius: 12px;
 }
 
-.detail-type-icon.income { background: #def7ed; color: #11a77b; }
-.detail-type-icon.expense { background: #ffe8e9; color: #e23a43; }
+.detail-page .detail-type-icon.income {
+  background: var(--finity-success-soft, #e8f7ee);
+  color: var(--finity-success, #219653);
+}
 
-.detail-hero-value > span {
-  font-size: 11px;
+.detail-page .detail-type-icon.expense {
+  background: var(--finity-error-soft, #feecec);
+  color: var(--finity-error, #eb5757);
+}
+
+.detail-page .detail-type-icon.neutral {
+  background: var(--finity-primary-soft, #f3efff);
+  color: var(--finity-primary, #4930c8);
+}
+
+/* 04. VALOR E TIPO */
+
+.detail-page .detail-hero-value {
+  min-width: 0;
+}
+
+.detail-page .detail-hero-value > span {
+  font-size: 13px;
   font-weight: 600;
 }
 
-.detail-hero-value > strong {
+.detail-page .detail-hero-value > strong {
   display: block;
-  margin: 5px 0;
-  font-size: 20px;
+
+  margin: 5px 0 8px;
+
+  color: var(--finity-text, #252238);
+
+  font-size: clamp(24px, 3vw, 30px);
+  font-weight: 600;
+  letter-spacing: -0.8px;
+
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
 }
 
-.detail-date,
-.detail-hero-meta > span,
-.detail-fields strong {
-  display: flex;
+.detail-page .type-income,
+.detail-page .type-expense,
+.detail-page .type-neutral {
+  display: inline-flex;
+
   align-items: center;
   gap: 6px;
 }
 
-.detail-date {
-  color: #6f7484;
-  font-size: 9px;
+.detail-page .type-income {
+  color: var(--finity-success, #219653);
 }
 
-.detail-hero-meta {
-  display: grid;
-  gap: 7px;
-  font-size: 9px;
+.detail-page .type-expense {
+  color: var(--finity-error, #eb5757);
 }
 
-.detail-hero-meta > span,
-.detail-hero-meta small,
-.detail-fields small,
-.detail-note small {
-  color: #8d91a0;
+.detail-page .type-neutral {
+  color: var(--finity-secondary, #777487);
 }
 
-.detail-hero-meta strong {
-  color: #484b5a;
-  font-size: 10px;
-  font-weight: 600;
+/* 05. DATA E STATUS */
+
+.detail-page .detail-date {
+  display: flex;
+
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+
+  color: var(--finity-secondary, #777487);
+
+  font-size: 12px;
 }
 
-.detail-information h2,
-.detail-attachments h2 {
-  padding-bottom: 12px;
-  border-bottom: 1px solid #eff0f4;
-}
+.detail-page .table-status {
+  display: inline-flex;
 
-.detail-fields {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 18px 12px;
-  padding: 14px 0;
-}
+  width: fit-content;
 
-.detail-fields > div {
-  display: grid;
-  align-content: start;
-  gap: 7px;
-  min-width: 0;
-  font-size: 9px;
-}
+  align-items: center;
 
-.detail-fields strong {
-  color: #4e5262;
-  font-size: 9px;
+  padding: 5px 10px;
+
+  border-radius: 20px;
+
+  font-size: 11px;
   font-weight: 500;
+  line-height: 1.4;
+
+  white-space: nowrap;
+}
+
+.detail-page .table-status.complete {
+  background: var(--finity-success-soft, #e8f7ee);
+  color: var(--finity-success, #219653);
+}
+
+.detail-page .table-status.cancelled {
+  background: #eeedf3;
+  color: var(--finity-secondary, #777487);
+}
+
+/* 06. CATEGORIA E CENTRO DE CUSTO */
+
+.detail-page .detail-hero-meta {
+  display: grid;
+
+  min-width: 0;
+
+  gap: 8px;
+
+  padding: 16px 0 0;
+
+  border-top: 1px solid
+    var(--finity-divider, #eeedf3);
+}
+
+.detail-page .detail-hero-meta:nth-child(3) {
+  grid-column: 1 / -1;
+}
+
+.detail-page .detail-hero-meta:nth-child(4) {
+  grid-column: 1 / -1;
+}
+
+.detail-page .detail-hero-meta > span {
+  display: flex;
+
+  align-items: center;
+  gap: 7px;
+
+  color: var(--finity-secondary, #777487);
+
+  font-size: 12px;
+}
+
+.detail-page .detail-hero-meta strong {
+  color: var(--finity-text, #252238);
+
+  font-size: 14px;
+  font-weight: 500;
+
   overflow-wrap: anywhere;
 }
 
-.detail-note {
-  display: flex;
-  gap: 8px;
-  padding: 10px;
-  border: 1px solid #eceef4;
-  border-radius: 6px;
-  color: #6c52df;
-  font-size: 9px;
+/* 07. INFORMAÇÕES DA MOVIMENTAÇÃO */
+
+.detail-page .detail-information h2 {
+  padding-bottom: 16px;
+
+  border-bottom: 1px solid
+    var(--finity-divider, #eeedf3);
 }
 
-.detail-note p {
-  margin: 5px 0 0;
-  color: #727687;
+.detail-page .detail-description {
+  padding: 16px;
+
+  border: 1px solid var(--finity-border, #e5e1ef);
+  border-radius: 8px;
+
+  background: #faf9fd;
 }
 
-.attachment-empty {
+.detail-page .detail-description small {
+  display: block;
+
+  margin-bottom: 8px;
+
+  color: var(--finity-secondary, #777487);
+
+  font-size: 12px;
+}
+
+.detail-page .detail-description p {
+  margin: 0;
+
+  color: var(--finity-text, #252238);
+
+  font-size: 14px;
+  line-height: 1.7;
+
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* 08. GRID DE INFORMAÇÕES */
+
+.detail-page .detail-fields {
   display: grid;
-  min-height: 52px;
-  justify-items: center;
-  gap: 4px;
-  padding: 10px;
-  border: 1px dashed #e0e2eb;
-  border-radius: 6px;
-  color: #6270a2;
-  font-size: 8px;
+
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  gap: 24px 20px;
+
+  padding: 24px 0 0;
 }
 
-.attachment-empty small {
-  color: #999cab;
+.detail-page .detail-fields > .detail-field {
+  display: grid;
+
+  min-width: 0;
+
+  align-content: start;
+  gap: 8px;
 }
 
-.detail-info-banner {
+.detail-page .detail-field > small {
+  color: var(--finity-secondary, #777487);
+
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.detail-page .detail-field > strong {
   display: flex;
+
+  min-width: 0;
+
+  flex-wrap: wrap;
   align-items: center;
   gap: 7px;
-  margin-top: 12px;
-  padding: 9px;
-  border-radius: 6px;
-  background: #f2efff;
-  color: #6450c7;
-  font-size: 8px;
+
+  color: var(--finity-text, #252238);
+
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.6;
+
+  overflow-wrap: anywhere;
 }
 
-.quick-actions h2,
-.history-card h2 {
-  margin-bottom: 12px;
+.detail-page .detail-field svg {
+  flex-shrink: 0;
 }
 
-.quick-actions > button {
+/* 09. MOVIMENTAÇÃO VINCULADA */
+
+.detail-page .detail-note {
   display: flex;
-  width: 100%;
-  align-items: center;
-  gap: 10px;
-  margin-top: 7px;
-  padding: 10px;
-  border: 1px solid #ececf2;
-  border-radius: 6px;
-  background: #fff;
-  color: #6947e6;
-  text-align: left;
+
+  align-items: flex-start;
+  gap: 12px;
+
+  margin-top: 24px;
+  padding: 16px;
+
+  border: 1px solid #e6dff8;
+  border-radius: 8px;
+
+  background: var(--finity-primary-soft, #f3efff);
+  color: var(--finity-primary, #4930c8);
+
+  font-size: 12px;
 }
 
-.quick-actions button span,
-.quick-actions button strong,
-.quick-actions button small {
-  display: block;
+.detail-page .detail-note > svg {
+  flex-shrink: 0;
+  margin-top: 2px;
 }
 
-.quick-actions button strong {
-  color: #55596a;
-  font-size: 9px;
+.detail-page .detail-note small {
+  color: var(--finity-primary, #4930c8);
+
+  font-size: 12px;
+  font-weight: 600;
 }
 
-.quick-actions button small {
-  margin-top: 4px;
-  color: #9699a7;
-  font-size: 8px;
-}
+.detail-page .detail-note p {
+  margin: 6px 0 10px;
 
-.history-item {
-  position: relative;
-  display: flex;
-  gap: 10px;
-  padding-bottom: 18px;
-}
+  color: var(--finity-secondary, #777487);
 
-.history-item:not(:last-child)::after {
-  position: absolute;
-  top: 24px;
-  bottom: 0;
-  left: 11px;
-  width: 1px;
-  background: #e7e4f6;
-  content: "";
-}
-
-.history-item > span {
-  z-index: 1;
-  display: grid;
-  width: 23px;
-  height: 23px;
-  flex: 0 0 23px;
-  place-items: center;
-  border-radius: 50%;
-  background: #e0f6ee;
-  color: #13a67a;
-}
-
-.history-item:nth-of-type(3) > span {
-  background: #eee9ff;
-  color: #6947e6;
-}
-
-.history-item strong,
-.history-item small {
-  display: block;
-  color: #5b5e6b;
-  font-size: 8px;
-}
-
-.history-item small {
-  margin-top: 4px;
-  color: #9699a7;
+  font-size: 12px;
   line-height: 1.6;
 }
 
-.detail-more {
-  min-width: 34px;
-  padding: 0;
+.detail-page .detail-related-link {
+  color: var(--finity-primary, #4930c8);
+
+  font-size: 12px;
+  font-weight: 500;
+  text-decoration: none;
 }
 
-@media (max-width: 1000px) {
-  .detail-grid {
-    grid-template-columns: 1fr;
+.detail-page .detail-related-link:hover {
+  text-decoration: underline;
+}
+
+/* 10. INFORMAÇÕES DE CANCELAMENTO */
+
+.detail-page .cancellation-card {
+  border-color: #f0d5d5;
+}
+
+.detail-page .cancellation-card h2,
+.detail-page .cancellation-card h2 svg {
+  color: var(--finity-error, #eb5757);
+}
+
+.detail-page .cancellation-card .form-hint {
+  margin-bottom: 0;
+}
+
+.detail-page .cancellation-reason {
+  margin-top: 24px;
+  padding: 16px;
+
+  border: 1px solid #f0d5d5;
+  border-radius: 8px;
+
+  background: #fff8f8;
+}
+
+.detail-page .cancellation-reason small {
+  color: var(--finity-secondary, #777487);
+
+  font-size: 12px;
+}
+
+.detail-page .cancellation-reason p {
+  margin: 8px 0 0;
+
+  color: var(--finity-text, #252238);
+
+  font-size: 13px;
+  line-height: 1.7;
+
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* 11. AÇÕES RÁPIDAS */
+
+.detail-page .quick-actions > button {
+  box-sizing: border-box;
+
+  display: flex;
+
+  width: 100%;
+  min-height: 68px;
+
+  align-items: center;
+  gap: 12px;
+
+  margin-top: 10px;
+  padding: 14px;
+
+  border: 1px solid var(--finity-border, #e5e1ef);
+  border-radius: 8px;
+
+  background: #fff;
+  color: var(--finity-primary, #4930c8);
+
+  font-family: inherit;
+  text-align: left;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.detail-page .quick-actions > button svg {
+  flex-shrink: 0;
+}
+
+.detail-page .quick-actions button strong {
+  color: var(--finity-text, #252238);
+
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.detail-page .quick-actions button small {
+  display: block;
+
+  margin-top: 5px;
+
+  color: var(--finity-secondary, #777487);
+
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.detail-page .quick-actions > button:hover:not(:disabled) {
+  border-color: var(--finity-primary, #4930c8);
+  background: var(--finity-primary-soft, #f3efff);
+}
+
+.detail-page .quick-actions > button:focus-visible {
+  outline: 2px solid var(--finity-primary, #4930c8);
+  outline-offset: 3px;
+}
+
+.detail-page .quick-actions > button:disabled {
+  background: #f8f7fb;
+  color: var(--finity-secondary, #777487);
+
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.detail-page .quick-actions .quick-action-danger {
+  color: var(--finity-error, #eb5757);
+}
+
+.detail-page .quick-actions .quick-action-print {
+  border-color: #ded6f7;
+
+  background: var(--finity-primary-soft, #f3efff);
+  color: var(--finity-primary, #4930c8);
+}
+
+/* 12. HISTÓRICO */
+
+.detail-page .history-item {
+  position: relative;
+
+  display: flex;
+
+  align-items: flex-start;
+  gap: 12px;
+
+  padding-bottom: 24px;
+}
+
+.detail-page .history-item::after {
+  display: none;
+}
+
+.detail-page .history-item:has(+ .history-item)::after {
+  position: absolute;
+
+  display: block;
+
+  top: 32px;
+  bottom: 0;
+  left: 15px;
+
+  width: 1px;
+
+  background: var(--finity-border, #e5e1ef);
+
+  content: "";
+}
+
+.detail-page .history-item > span {
+  display: grid;
+
+  width: 32px;
+  height: 32px;
+
+  flex: 0 0 32px;
+
+  place-items: center;
+
+  border-radius: 50%;
+}
+
+.detail-page .history-success > span {
+  background: var(--finity-success-soft, #e8f7ee);
+  color: var(--finity-success, #219653);
+}
+
+.detail-page .history-error > span {
+  background: var(--finity-error-soft, #feecec);
+  color: var(--finity-error, #eb5757);
+}
+
+.detail-page .history-item > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.detail-page .history-item strong {
+  display: block;
+
+  color: var(--finity-text, #252238);
+
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.detail-page .history-item small {
+  display: block;
+
+  margin-top: 5px;
+
+  color: var(--finity-secondary, #777487);
+
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.detail-page .history-description {
+  margin: 10px 0 0;
+  padding: 10px;
+
+  border-radius: 6px;
+
+  background: #f8f7fb;
+  color: var(--finity-secondary, #777487);
+
+  font-size: 11px;
+  line-height: 1.6;
+
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.detail-page .history-footer {
+  margin: 0;
+  padding-top: 14px;
+
+  border-top: 1px solid
+    var(--finity-divider, #eeedf3);
+}
+
+/* 13. AVISO DE CARREGAMENTO PARCIAL */
+
+.detail-page .detail-info-banner {
+  display: flex;
+
+  align-items: flex-start;
+  gap: 10px;
+
+  margin: 0 0 20px;
+  padding: 14px 16px;
+
+  border: 1px solid #d8e5fc;
+  border-radius: 8px;
+
+  background: var(--finity-info-soft, #eaf2ff);
+  color: var(--finity-info, #2563eb);
+
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.detail-page .detail-info-banner svg {
+  flex-shrink: 0;
+}
+
+/* ============================================
+   14. RESPONSIVIDADE
+   ============================================ */
+
+@container transaction-details (min-width: 1050px) {
+  .detail-page .detail-hero {
+    grid-template-columns:
+      56px
+      minmax(0, 1.4fr)
+      minmax(0, 1fr)
+      minmax(0, 1fr);
   }
 
-  .detail-aside {
-    grid-template-columns: 1fr 1fr;
+  .detail-page .detail-hero-meta:nth-child(3),
+  .detail-page .detail-hero-meta:nth-child(4) {
+    grid-column: auto;
+
+    padding: 8px 0 8px 16px;
+
+    border-top: 0;
+    border-left: 1px solid
+      var(--finity-divider, #eeedf3);
+  }
+
+  .detail-page .detail-fields {
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
   }
 }
 
-@media (max-width: 700px) {
-  .detail-hero {
-    grid-template-columns: auto 1fr;
+@container transaction-details (max-width: 800px) {
+  .detail-page .detail-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .detail-hero-meta {
-    padding-left: 54px;
+  .detail-page .detail-aside {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container transaction-details (max-width: 500px) {
+  .detail-page .detail-aside,
+  .detail-page .detail-fields {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .detail-fields {
+  .detail-page .form-card {
+    padding: 18px;
+  }
+
+  .detail-page .detail-hero {
+    gap: 14px;
+  }
+
+  .detail-page .detail-main,
+  .detail-page .detail-aside {
+    gap: 14px;
+  }
+
+  .detail-page .detail-fields {
+    gap: 18px;
+  }
+}
+
+@media (max-width: 900px) {
+  .detail-page .detail-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .detail-page .detail-aside,
+  .detail-page .detail-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .detail-page .form-card {
+    padding: 18px;
+  }
+}
+
+/* ============================================
+   15. IMPRESSÃO
+   ============================================ */
+
+@media print {
+  .detail-page {
+    width: 100%;
+    max-width: none;
+
+    color: #000;
+  }
+
+  .detail-page .form-heading-actions,
+  .detail-page .quick-actions,
+  .detail-page .detail-info-banner {
+    display: none !important;
+  }
+
+  .detail-page .detail-grid,
+  .detail-page .detail-aside {
+    display: block;
+  }
+
+  .detail-page .form-card {
+    margin-bottom: 16px;
+
+    border: 1px solid #ddd;
+
+    box-shadow: none;
+
+    break-inside: avoid;
+  }
+
+  .detail-page .detail-main {
+    display: block;
+  }
+
+  .detail-page .detail-related-link {
+    color: #000;
+  }
+}
+
+/* ============================================
+   16. ACESSIBILIDADE
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .detail-page .quick-actions > button {
+    transition: none;
+  }
+}
+
+/* ============================================
+   CADASTRO DE CONTAS A PAGAR
+   ============================================ */
+
+/* 01. IDENTIFICAÇÃO DA CONTA */
+
+.new-payable-page .payable-identification {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.new-payable-page .payable-identification-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  width: 52px;
+  height: 52px;
+
+  border-radius: 12px;
+
+  background: var(--finity-error-soft, #feecec);
+  color: var(--finity-error, #eb5757);
+}
+
+.new-payable-page .payable-identification h2 {
+  margin: 0 0 6px;
+
+  font-size: 15px;
+  font-weight: 600;
+
+  color: var(--finity-text, #252238);
+}
+
+.new-payable-page .payable-identification .form-hint {
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* 02. CAMPOS DO FORMULÁRIO */
+
+.new-payable-page .payable-fields {
+  display: grid;
+
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  gap: 20px 16px;
+}
+
+.new-payable-page .payable-fields > label {
+  grid-column: auto;
+  min-width: 0;
+}
+
+.new-payable-page .payable-fields > .payable-amount-field {
+  grid-column: 1 / -1;
+}
+
+/* 03. CAMPO MONETÁRIO */
+
+.new-payable-page .payable-amount-field .input-with-icon {
+  min-height: 54px;
+  padding: 0 14px;
+
+  gap: 10px;
+}
+
+.new-payable-page .payable-amount-field input {
+  min-width: 0;
+
+  font-size: 20px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+
+  color: var(--finity-text, #252238);
+}
+
+.new-payable-page .payable-amount-field .input-with-icon > span {
+  font-size: 14px;
+  font-weight: 500;
+
+  color: var(--finity-secondary, #777487);
+}
+
+.new-payable-page .payable-amount-field svg {
+  color: var(--finity-error, #eb5757);
+}
+
+/* 04. RESUMO FINANCEIRO */
+
+.new-payable-page .preview-summary .preview-amount {
+  color: var(--finity-error, #eb5757);
+
+  font-variant-numeric: tabular-nums;
+}
+
+.new-payable-page .preview-summary .preview-description {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* 05. FEEDBACK DE CADASTRO */
+
+.new-payable-page .transaction-validation-feedback {
+  background: var(--finity-success-soft, #e8f7ee);
+  color: var(--finity-success, #219653);
+
+  border: 1px solid #bce4cb;
+}
+
+/* 06. RESPONSIVIDADE */
+
+@container finance-form (max-width: 500px) {
+  .new-payable-page .payable-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .new-payable-page .payable-identification {
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .new-payable-page .payable-identification-icon {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+@media (max-width: 600px) {
+  .new-payable-page .payable-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+
+/* ============================================
+   DETALHES DE CONTAS A PAGAR
+   ============================================ */
+
+/* 01. VARIÁVEIS DO COMPONENTE */
+
+.payable-details-page {
+  --payable-card-padding: 24px;
+  --payable-card-gap: 16px;
+}
+
+/* 02. RESUMO PRINCIPAL */
+
+.payable-details-page .payable-hero .detail-type-icon {
+  background: var(--finity-error-soft, #feecec);
+  color: var(--finity-error, #eb5757);
+}
+
+.payable-details-page .payable-hero .detail-hero-value > strong {
+  color: var(--finity-error, #eb5757);
+  font-variant-numeric: tabular-nums;
+}
+
+.payable-details-page .detail-date {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* 03. CARD DE SITUAÇÃO FINANCEIRA */
+
+.payable-details-page .payable-financial-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  padding: var(--payable-card-padding);
+
+  border: 1px solid var(--finity-border, #e5e1ef);
+  border-radius: 12px;
+
+  background: var(--finity-surface, #ffffff);
+}
+
+.payable-details-page .payable-financial-card h2,
+.payable-details-page .payable-payment-history h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  margin: 0;
+
+  font-size: 15px;
+  font-weight: 600;
+
+  color: var(--finity-text, #252238);
+}
+
+.payable-details-page .payable-financial-card h2 svg,
+.payable-details-page .payable-payment-history h2 svg {
+  color: var(--finity-primary, #4930c8);
+}
+
+.payable-details-page .payable-financial-card > .form-hint,
+.payable-details-page .payable-payment-history > .form-hint {
+  margin: -8px 0 0;
+
+  font-size: 12px;
+  line-height: 1.6;
+
+  color: var(--finity-secondary, #777487);
+}
+
+/* 04. GRID FINANCEIRO */
+
+.payable-details-page .payable-financial-grid {
+  display: grid;
+
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  gap: 12px;
+}
+
+.payable-details-page .payable-financial-item {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  gap: 10px;
+
+  min-width: 0;
+  min-height: 112px;
+
+  padding: 16px;
+
+  border: 1px solid var(--finity-border, #e5e1ef);
+  border-radius: 10px;
+
+  background: var(--finity-background, #f7f6fc);
+}
+
+.payable-details-page .payable-financial-item > span {
+  font-size: 12px;
+  font-weight: 500;
+
+  color: var(--finity-secondary, #777487);
+}
+
+.payable-details-page .payable-financial-item > strong {
+  font-size: clamp(16px, 2vw, 22px);
+  font-weight: 700;
+
+  line-height: 1.3;
+
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.payable-details-page .payable-financial-item > small {
+  font-size: 10px;
+  line-height: 1.5;
+
+  color: var(--finity-secondary, #777487);
+}
+
+/* 05. CORES DOS INDICADORES */
+
+.payable-details-page .payable-financial-item.original {
+  background: var(--finity-primary-soft, #f3efff);
+  border-color: #e5dcff;
+}
+
+.payable-details-page .payable-financial-item.original > strong {
+  color: var(--finity-primary, #4930c8);
+}
+
+.payable-details-page .payable-financial-item.paid {
+  background: var(--finity-success-soft, #e8f7ee);
+  border-color: #d1ebdc;
+}
+
+.payable-details-page .payable-financial-item.paid > strong {
+  color: var(--finity-success, #219653);
+}
+
+.payable-details-page .payable-financial-item.pending {
+  background: var(--finity-warning-soft, #fff4df);
+  border-color: #f4e3bd;
+}
+
+.payable-details-page .payable-financial-item.pending > strong {
+  color: var(--finity-warning, #d97706);
+}
+
+/* 06. STATUS DA CONTA */
+
+.payable-details-page .table-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: fit-content;
+
+  padding: 5px 10px;
+
+  border-radius: 6px;
+
+  font-size: 11px;
+  font-weight: 500;
+
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.payable-details-page .table-status.complete {
+  background: var(--finity-success-soft, #e8f7ee);
+  color: var(--finity-success, #219653);
+}
+
+.payable-details-page .table-status.pending {
+  background: var(--finity-warning-soft, #fff4df);
+  color: var(--finity-warning, #d97706);
+}
+
+.payable-details-page .table-status.overdue {
+  background: var(--finity-error-soft, #feecec);
+  color: var(--finity-error, #eb5757);
+}
+
+.payable-details-page .table-status.unknown,
+.payable-details-page .table-status.cancelled {
+  background: #f0eff4;
+  color: var(--finity-secondary, #777487);
+}
+
+/* 07. AVISOS FINANCEIROS */
+
+.payable-details-page .payable-financial-card .detail-info-banner {
+  display: flex;
+  align-items: flex-start;
+
+  gap: 10px;
+
+  margin: 0;
+  padding: 12px 14px;
+
+  border: 1px solid #d5e3fa;
+  border-radius: 8px;
+
+  background: var(--finity-info-soft, #eaf2ff);
+  color: var(--finity-info, #2563eb);
+
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.payable-details-page .detail-info-banner svg {
+  flex-shrink: 0;
+}
+
+/* 08. HISTÓRICO DE PAGAMENTOS */
+
+.payable-details-page .payable-payment-history {
+  display: flex;
+  flex-direction: column;
+
+  gap: 16px;
+
+  padding: var(--payable-card-padding);
+
+  border: 1px solid var(--finity-border, #e5e1ef);
+  border-radius: 12px;
+
+  background: var(--finity-surface, #ffffff);
+}
+
+.payable-details-page .payable-payment-history .finity-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 12px;
+
+  min-height: 200px;
+
+  padding: 28px 16px;
+
+  border: 1px dashed var(--finity-border, #e5e1ef);
+  border-radius: 10px;
+
+  background: var(--finity-background, #f7f6fc);
+
+  text-align: center;
+}
+
+.payable-details-page .payable-payment-history .finity-empty-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 58px;
+  height: 58px;
+
+  border-radius: 16px;
+
+  background: var(--finity-primary-soft, #f3efff);
+  color: var(--finity-primary, #4930c8);
+}
+
+.payable-details-page .payable-payment-history .finity-empty-state h3 {
+  margin: 0;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  color: var(--finity-text, #252238);
+}
+
+.payable-details-page .payable-payment-history .finity-empty-state p {
+  max-width: 320px;
+
+  margin: 0;
+
+  font-size: 12px;
+  line-height: 1.7;
+
+  color: var(--finity-secondary, #777487);
+}
+
+/* 09. AÇÕES INDISPONÍVEIS */
+
+.payable-details-page .quick-actions button:disabled {
+  opacity: 0.55;
+
+  cursor: not-allowed;
+
+  transform: none;
+  box-shadow: none;
+}
+
+/* 10. RESPONSIVIDADE */
+
+@container transaction-details (max-width: 1050px) {
+  .payable-details-page .payable-financial-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .detail-aside {
+  .payable-details-page .payable-financial-item.original {
+    grid-column: 1 / -1;
+  }
+}
+
+@container transaction-details (max-width: 500px) {
+  .payable-details-page .payable-financial-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .payable-details-page .payable-financial-card,
+  .payable-details-page .payable-payment-history {
+    padding: 16px;
+  }
+
+  .payable-details-page .payable-financial-item {
+    min-height: 96px;
+  }
+}
+
+/* FALLBACK PARA TELAS MENORES */
+
+@media (max-width: 1100px) {
+  .payable-details-page .payable-financial-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .payable-details-page .payable-financial-item.original {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 600px) {
+  .payable-details-page .payable-financial-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .payable-details-page .payable-financial-card,
+  .payable-details-page .payable-payment-history {
+    padding: 16px;
+  }
+}
+
+/* 11. IMPRESSÃO */
+
+@media print {
+  .payable-details-page .payable-financial-card,
+  .payable-details-page .payable-payment-history {
+    break-inside: avoid;
+    box-shadow: none;
+  }
+
+  .payable-details-page .quick-actions,
+  .payable-details-page .form-heading-actions {
+    display: none !important;
+  }
+
+  .payable-details-page .payable-financial-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .payable-details-page .payable-financial-item.original {
+    grid-column: auto;
+  }
+}
+
+/* ============================================
+   HISTÓRICO DE PAGAMENTOS
+   ============================================ */
+
+.payment-history {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+/* ============================================
+   01. CABEÇALHO
+   ============================================ */
+
+.payment-history .payment-history-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.payment-history .payment-history-heading h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 6px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--finity-text, #252238);
+}
+
+.payment-history .payment-history-heading h2 svg {
+  flex-shrink: 0;
+  color: var(--finity-primary, #4930c8);
+}
+
+.payment-history .payment-history-heading .form-hint {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--finity-secondary, #777487);
+}
+
+.payment-history .payment-history-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: 6px 10px;
+  border: 1px solid var(--finity-border, #e5e1ef);
+  border-radius: 6px;
+  background: var(--finity-bg, #f7f6fc);
+  color: var(--finity-secondary, #777487);
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* ============================================
+   02. RESUMO FINANCEIRO
+   ============================================ */
+
+.payment-history .payment-history-summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.payment-history .payment-history-metric {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  min-width: 0;
+  min-height: 108px;
+  padding: 16px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+}
+
+.payment-history .payment-history-metric > span {
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.payment-history .payment-history-metric > strong {
+  font-size: clamp(16px, 2vw, 22px);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.5px;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.payment-history .payment-history-metric > small {
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--finity-secondary, #777487);
+}
+
+/* Total pago */
+
+.payment-history .payment-history-metric.paid {
+  background: var(--finity-success-soft, #e8f7ee);
+  border-color: #d4eddf;
+}
+
+.payment-history .payment-history-metric.paid > span,
+.payment-history .payment-history-metric.paid > strong {
+  color: var(--finity-success, #219653);
+}
+
+/* Saldo pendente */
+
+.payment-history .payment-history-metric.pending {
+  background: var(--finity-warning-soft, #fff4df);
+  border-color: #f4e5c6;
+}
+
+.payment-history .payment-history-metric.pending > span,
+.payment-history .payment-history-metric.pending > strong {
+  color: var(--finity-warning, #d97706);
+}
+
+/* ============================================
+   03. LISTA DE PAGAMENTOS
+   ============================================ */
+
+.payment-history .payment-history-list {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--finity-border, #e5e1ef);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.payment-history .payment-history-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  padding: 18px 16px;
+  background: var(--finity-card, #ffffff);
+  transition: background-color 0.2s ease;
+}
+
+.payment-history .payment-history-item
+  + .payment-history-item {
+  border-top: 1px solid var(--finity-divider, #eeedf3);
+}
+
+.payment-history .payment-history-item:hover {
+  background: #faf9fd;
+}
+
+/* ============================================
+   04. ÍCONE DO PAGAMENTO
+   ============================================ */
+
+.payment-history .payment-history-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: var(--finity-success-soft, #e8f7ee);
+  color: var(--finity-success, #219653);
+}
+
+/* ============================================
+   05. INFORMAÇÕES DO PAGAMENTO
+   ============================================ */
+
+.payment-history .payment-history-information {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  min-width: 0;
+}
+
+.payment-history .payment-history-information > strong {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--finity-text, #252238);
+  overflow-wrap: anywhere;
+}
+
+.payment-history .payment-history-date {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: var(--finity-secondary, #777487);
+}
+
+.payment-history .payment-history-date svg {
+  flex-shrink: 0;
+}
+
+/* ============================================
+   06. STATUS DO PAGAMENTO
+   ============================================ */
+
+.payment-history .payment-history-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px;
+  border-radius: 5px;
+  background: var(--finity-success-soft, #e8f7ee);
+  color: var(--finity-success, #219653);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.payment-history .payment-history-status::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* ============================================
+   07. VALOR DO PAGAMENTO
+   ============================================ */
+
+.payment-history .payment-history-details {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  min-width: 0;
+  text-align: right;
+}
+
+.payment-history .payment-history-amount {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--finity-success, #219653);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+/* ============================================
+   08. LINK DA MOVIMENTAÇÃO
+   ============================================ */
+
+.payment-history .payment-history-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--finity-primary, #4930c8);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.5;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.payment-history .payment-history-link svg {
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.payment-history .payment-history-link:hover {
+  color: var(--finity-primary-hover, #3c25ae);
+  text-decoration: underline;
+}
+
+.payment-history .payment-history-link:hover svg {
+  transform: translate(2px, -2px);
+}
+
+.payment-history .payment-history-link:focus-visible {
+  outline: 2px solid var(--finity-primary, #4930c8);
+  outline-offset: 4px;
+  border-radius: 3px;
+}
+
+.payment-history .payment-history-unlinked {
+  font-size: 10px;
+  line-height: 1.5;
+  color: var(--finity-secondary, #777487);
+}
+
+/* ============================================
+   09. ESTADO VAZIO
+   ============================================ */
+
+.payment-history .payment-history-empty {
+  min-height: 210px;
+  padding: 28px 20px;
+  border: 1px dashed var(--finity-border, #e5e1ef);
+  border-radius: 10px;
+  background: #fcfbfe;
+}
+
+.payment-history .payment-history-empty .finity-empty-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  background: var(--finity-primary-soft, #f3efff);
+  color: var(--finity-primary, #4930c8);
+}
+
+.payment-history .payment-history-empty h3 {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.payment-history .payment-history-empty p {
+  max-width: 300px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.payment-history .payment-history-empty button {
+  margin-top: 8px;
+}
+
+/* ============================================
+   10. ESTADO DE CARREGAMENTO
+   ============================================ */
+
+.payment-history .payment-history-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 200px;
+  padding: 24px;
+  border: 1px dashed var(--finity-border, #e5e1ef);
+  border-radius: 10px;
+  text-align: center;
+}
+
+.payment-history .payment-history-loading > svg {
+  color: var(--finity-primary, #4930c8);
+}
+
+.payment-history .payment-history-loading > strong {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--finity-text, #252238);
+}
+
+.payment-history .payment-history-loading > small {
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--finity-secondary, #777487);
+}
+
+/* ============================================
+   11. ESTADO DE ERRO
+   ============================================ */
+
+.payment-history .payment-history-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 210px;
+  padding: 24px;
+  border: 1px solid #f4dada;
+  border-radius: 10px;
+  background: #fffafa;
+  text-align: center;
+}
+
+.payment-history .payment-history-error-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  background: var(--finity-error-soft, #feecec);
+  color: var(--finity-error, #eb5757);
+}
+
+.payment-history .payment-history-error > strong {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--finity-text, #252238);
+}
+
+.payment-history .payment-history-error > p {
+  max-width: 320px;
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--finity-secondary, #777487);
+  overflow-wrap: anywhere;
+}
+
+.payment-history .payment-history-error > button {
+  margin-top: 6px;
+}
+
+/* ============================================
+   12. AVISO DE DEMONSTRAÇÃO
+   ============================================ */
+
+.payment-history .payment-history-demo-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid #d6e4ff;
+  border-radius: 8px;
+  background: var(--finity-info-soft, #eaf2ff);
+  color: var(--finity-info, #2563eb);
+}
+
+.payment-history .payment-history-demo-notice svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.payment-history .payment-history-demo-notice span {
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+/* ============================================
+   13. RESPONSIVIDADE DO COMPONENTE
+   ============================================ */
+
+.payment-history {
+  container-name: payment-history;
+  container-type: inline-size;
+}
+
+@container payment-history (max-width: 420px) {
+  .payment-history .payment-history-heading {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .payment-history .payment-history-summary {
     grid-template-columns: 1fr;
+  }
+
+  .payment-history .payment-history-metric {
+    min-height: 94px;
+    padding: 14px;
+  }
+
+  .payment-history .payment-history-item {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr);
+    gap: 12px;
+    padding: 14px;
+  }
+
+  .payment-history .payment-history-icon {
+    width: 40px;
+    height: 40px;
+    align-self: start;
+  }
+
+  .payment-history .payment-history-details {
+    grid-column: 2;
+    align-items: flex-start;
+    text-align: left;
+    gap: 6px;
+  }
+
+  .payment-history .payment-history-amount {
+    font-size: 16px;
+  }
+}
+
+/* Compatibilidade com telas menores */
+
+@media (max-width: 480px) {
+  .payment-history {
+    gap: 16px;
+  }
+
+  .payment-history .payment-history-heading {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .payment-history .payment-history-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .payment-history .payment-history-item {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr);
+    gap: 12px;
+    padding: 14px;
+  }
+
+  .payment-history .payment-history-details {
+    grid-column: 2;
+    align-items: flex-start;
+    text-align: left;
+  }
+}
+
+/* ============================================
+   14. IMPRESSÃO
+   ============================================ */
+
+@media print {
+  .payment-history {
+    break-inside: avoid;
+  }
+
+  .payment-history .payment-history-item {
+    break-inside: avoid;
+  }
+
+  .payment-history .payment-history-link,
+  .payment-history .payment-history-empty button,
+  .payment-history .payment-history-error button {
+    display: none;
+  }
+}
+
+/* ============================================
+   15. ACESSIBILIDADE
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .payment-history *,
+  .payment-history *::before,
+  .payment-history *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* ============================================
+   NOVA CONTA A RECEBER
+============================================ */
+
+.new-receivable-page {
+  min-width: 0;
+
+  --receivable-color: #219653;
+  --receivable-soft: #e8f7ee;
+  --receivable-border: #cce8d6;
+}
+
+/* ============================================
+   IDENTIFICAÇÃO DA OPERAÇÃO
+============================================ */
+
+.new-receivable-page .receivable-identification {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  padding: 18px;
+
+  background: var(--receivable-soft);
+  border: 1px solid var(--receivable-border);
+  border-radius: 12px;
+}
+
+.new-receivable-page .receivable-identification-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+
+  color: var(--receivable-color);
+  background: #ffffff;
+  border-radius: 12px;
+}
+
+.new-receivable-page .receivable-identification > div:nth-child(2) {
+  flex: 1;
+  min-width: 0;
+}
+
+.new-receivable-page .receivable-identification strong {
+  display: block;
+
+  margin-bottom: 5px;
+
+  color: var(--receivable-color);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.new-receivable-page .receivable-identification p {
+  margin: 0;
+
+  color: #527760;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* ============================================
+   BADGE DE RECEITA
+============================================ */
+
+.new-receivable-page .receivable-type-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 6px 12px;
+
+  color: var(--receivable-color);
+  background: #ffffff;
+
+  border: 1px solid var(--receivable-border);
+  border-radius: 6px;
+
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ============================================
+   CAMPOS DO FORMULÁRIO
+============================================ */
+
+.new-receivable-page .receivable-fields {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 18px;
+}
+
+.new-receivable-page .receivable-fields label {
+  min-width: 0;
+}
+
+.new-receivable-page .receivable-fields input,
+.new-receivable-page .receivable-fields select {
+  width: 100%;
+  min-width: 0;
+}
+
+/* ============================================
+   CAMPO DE VALOR
+============================================ */
+
+.new-receivable-page .receivable-amount-field {
+  grid-column: 1 / -1;
+}
+
+.new-receivable-page .receivable-currency-input {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  min-height: 54px;
+  height: auto;
+
+  padding: 0 15px;
+
+  background: #ffffff;
+  border: 1px solid var(--finity-border, #e5e1ef);
+  border-radius: 8px;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.new-receivable-page .receivable-currency-input > span {
+  color: var(--receivable-color);
+
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.new-receivable-page .receivable-currency-input input {
+  flex: 1;
+
+  width: 100%;
+  min-width: 0;
+  height: 52px;
+
+  padding: 0;
+
+  color: var(--receivable-color);
+  background: transparent;
+
+  border: none;
+  outline: none;
+  box-shadow: none;
+
+  font-size: 22px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.new-receivable-page .receivable-currency-input input:focus {
+  border: none;
+  outline: none;
+  box-shadow: none;
+}
+
+.new-receivable-page .receivable-currency-input:focus-within {
+  border-color: var(--receivable-color);
+
+  box-shadow:
+    0 0 0 3px rgba(33, 150, 83, 0.1);
+}
+
+.new-receivable-page .receivable-currency-input:has(input:disabled) {
+  background: #f7f6fc;
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* ============================================
+   DESCRIÇÃO
+============================================ */
+
+.new-receivable-page .description-label {
+  grid-column: 1 / -1;
+}
+
+.new-receivable-page .description-label textarea {
+  width: 100%;
+  min-height: 110px;
+  resize: vertical;
+
+  line-height: 1.6;
+}
+
+.new-receivable-page .character-count {
+  display: block;
+
+  margin-top: 6px;
+
+  color: #9693a5;
+  font-size: 11px;
+  text-align: right;
+}
+
+/* ============================================
+   PRÉVIA FINANCEIRA
+============================================ */
+
+.new-receivable-page .receivable-preview {
+  padding: 16px;
+
+  background: #f1f9f4;
+
+  border: 1px solid var(--receivable-border);
+  border-radius: 10px;
+}
+
+.new-receivable-page .receivable-preview > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  padding: 12px 0;
+
+  border-bottom: 1px solid #deeee3;
+}
+
+.new-receivable-page .receivable-preview > div:first-child {
+  padding-top: 0;
+}
+
+.new-receivable-page .receivable-preview > div:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.new-receivable-page .receivable-preview > div > span {
+  color: #777487;
+
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.new-receivable-page .receivable-preview > div > strong {
+  min-width: 0;
+
+  color: var(--finity-text, #252238);
+
+  font-size: 12px;
+  font-weight: 600;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.new-receivable-page .receivable-preview .preview-type {
+  color: var(--receivable-color);
+}
+
+.new-receivable-page .receivable-preview .preview-amount {
+  color: var(--receivable-color);
+
+  font-size: clamp(18px, 2vw, 24px);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ============================================
+   PRÉVIA DA DESCRIÇÃO
+============================================ */
+
+.new-receivable-page .preview-description {
+  margin-top: 18px;
+}
+
+.new-receivable-page .preview-description > span {
+  display: block;
+
+  margin-bottom: 8px;
+
+  color: var(--finity-text, #252238);
+
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.new-receivable-page .preview-description p {
+  margin: 0;
+
+  color: #777487;
+
+  font-size: 12px;
+  line-height: 1.6;
+
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* ============================================
+   AVISO FINANCEIRO
+============================================ */
+
+.new-receivable-page .receivable-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+
+  padding: 16px;
+
+  color: #2563eb;
+  background: #eaf2ff;
+
+  border: 1px solid #d6e4ff;
+  border-radius: 10px;
+}
+
+.new-receivable-page .receivable-notice > svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.new-receivable-page .receivable-notice strong {
+  display: block;
+
+  margin-bottom: 6px;
+
+  color: #2563eb;
+
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.new-receivable-page .receivable-notice p {
+  margin: 0;
+
+  color: #46618a;
+
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* ============================================
+   DICAS ÚTEIS
+============================================ */
+
+.new-receivable-page .tips-card h2 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  margin-bottom: 18px;
+}
+
+.new-receivable-page .tips-card h2 svg {
+  color: #d97706;
+}
+
+.new-receivable-page .receivable-tip {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+
+  padding: 14px 0;
+
+  border-bottom: 1px solid #eeedf3;
+}
+
+.new-receivable-page .receivable-tip:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.new-receivable-page .receivable-tip > svg {
+  flex-shrink: 0;
+
+  margin-top: 2px;
+
+  color: var(--finity-primary, #4930c8);
+}
+
+.new-receivable-page .receivable-tip strong {
+  display: block;
+
+  margin-bottom: 5px;
+
+  color: var(--finity-text, #252238);
+
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.new-receivable-page .receivable-tip p {
+  margin: 0;
+
+  color: #777487;
+
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* ============================================
+   MENSAGENS DE VALIDAÇÃO
+============================================ */
+
+.new-receivable-page .transaction-form > .finity-form-error {
+  margin: 20px 24px 0;
+}
+
+.new-receivable-page .finity-form-error a {
+  color: inherit;
+
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+/* ============================================
+   RESPONSIVIDADE
+============================================ */
+
+@container finance-form (max-width: 800px) {
+  .new-receivable-page .new-transaction-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@container finance-form (max-width: 500px) {
+  .new-receivable-page .receivable-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .new-receivable-page .receivable-identification {
+    flex-wrap: wrap;
+    padding: 14px;
+    gap: 12px;
+  }
+
+  .new-receivable-page .receivable-identification-icon {
+    width: 44px;
+    height: 44px;
+  }
+
+  .new-receivable-page .receivable-type-badge {
+    margin-left: 56px;
+  }
+
+  .new-receivable-page .receivable-preview .preview-amount {
+    font-size: 19px;
+  }
+
+  .new-receivable-page .transaction-form > .finity-form-error {
+    margin: 16px 16px 0;
+  }
+}
+
+/* ============================================
+   COMPATIBILIDADE RESPONSIVA
+============================================ */
+
+@media (max-width: 900px) {
+  .new-receivable-page .new-transaction-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .new-receivable-page .receivable-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .new-receivable-page .receivable-identification {
+    flex-wrap: wrap;
+  }
+
+  .new-receivable-page .receivable-type-badge {
+    margin-left: auto;
+  }
+
+  .new-receivable-page .receivable-currency-input input {
+    font-size: 20px;
+  }
+}
+
+/* ============================================
+   ACESSIBILIDADE
+============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .new-receivable-page .receivable-currency-input {
+    transition: none;
+  }
+}
+
+/* ============================================
+   DETALHES DA CONTA A RECEBER
+============================================ */
+
+.receivable-details-page {
+  min-width: 0;
+
+  --receipt-color: #219653;
+  --receipt-soft: #e8f7ee;
+  --receipt-border: #cce8d6;
+}
+
+/* ============================================
+   RESUMO PRINCIPAL DA CONTA
+============================================ */
+
+.receivable-details-page .receivable-hero-icon {
+  color: var(--receipt-color);
+  background: var(--receipt-soft);
+}
+
+.receivable-details-page .detail-hero-value .receivable-hero-amount {
+  color: var(--receipt-color);
+  font-variant-numeric: tabular-nums;
+}
+
+.receivable-details-page .detail-hero-value > div:last-child {
+  min-width: 0;
+}
+
+.receivable-details-page .detail-hero-value p {
+  overflow-wrap: anywhere;
+}
+
+.receivable-details-page .detail-date {
+  min-width: 0;
+}
+
+.receivable-details-page .detail-date > div {
+  min-width: 0;
+}
+
+.receivable-details-page .detail-date strong {
+  overflow-wrap: anywhere;
+}
+
+/* ============================================
+   STATUS DA CONTA
+============================================ */
+
+.receivable-details-page .receivable-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  width: fit-content;
+
+  padding: 6px 10px;
+
+  border-radius: 6px;
+
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.receivable-details-page .receivable-status svg {
+  flex-shrink: 0;
+}
+
+/* RECEBIDA */
+
+.receivable-details-page .receivable-status.complete {
+  color: #219653;
+  background: #e8f7ee;
+}
+
+/* PENDENTE OU PARCIAL */
+
+.receivable-details-page .receivable-status.pending {
+  color: #b7791f;
+  background: #fff4df;
+}
+
+/* VENCIDA */
+
+.receivable-details-page .receivable-status.overdue {
+  color: #d64545;
+  background: #feecec;
+}
+
+/* CANCELADA OU INDISPONÍVEL */
+
+.receivable-details-page .receivable-status.cancelled,
+.receivable-details-page .receivable-status.unknown {
+  color: #777487;
+  background: #f0eff4;
+}
+
+/* ============================================
+   CARDS DE INFORMAÇÕES FINANCEIRAS
+============================================ */
+
+.receivable-details-page .receivable-financial-card,
+.receivable-details-page .receivable-receipt-history {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  min-width: 0;
+
+  padding: 24px;
+
+  background: #ffffff;
+
+  border: 1px solid var(--finity-border, #e5e1ef);
+  border-radius: 12px;
+}
+
+/* ============================================
+   CABEÇALHO DOS CARDS
+============================================ */
+
+.receivable-details-page .receivable-card-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+
+  min-width: 0;
+}
+
+.receivable-details-page .receivable-card-heading > svg {
+  flex-shrink: 0;
+
+  margin-top: 2px;
+
+  color: var(--finity-primary, #4930c8);
+}
+
+.receivable-details-page .receivable-card-heading > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.receivable-details-page .receivable-card-heading h2 {
+  margin: 0 0 5px;
+
+  color: var(--finity-text, #252238);
+
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.receivable-details-page .receivable-card-heading .form-hint {
+  margin: 0;
+
+  color: #777487;
+
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* ============================================
+   GRID FINANCEIRO
+============================================ */
+
+.receivable-details-page .receivable-financial-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 12px;
+}
+
+.receivable-details-page .receivable-financial-item {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+
+  min-width: 0;
+  min-height: 112px;
+
+  padding: 16px;
+
+  border: 1px solid transparent;
+  border-radius: 10px;
+}
+
+.receivable-details-page .receivable-financial-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.receivable-details-page .receivable-financial-label svg {
+  flex-shrink: 0;
+}
+
+.receivable-details-page .receivable-financial-item > strong {
+  display: block;
+
+  font-size: clamp(16px, 1.5vw, 22px);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+
+  overflow-wrap: anywhere;
+}
+
+/* VALOR ORIGINAL */
+
+.receivable-details-page .receivable-financial-item.original {
+  color: #4930c8;
+  background: #f3efff;
+  border-color: #e5ddff;
+}
+
+/* TOTAL RECEBIDO */
+
+.receivable-details-page .receivable-financial-item.received {
+  color: #219653;
+  background: #e8f7ee;
+  border-color: #cce8d6;
+}
+
+/* SALDO PENDENTE */
+
+.receivable-details-page .receivable-financial-item.pending {
+  color: #b7791f;
+  background: #fff4df;
+  border-color: #f3e2bb;
+}
+
+/* ============================================
+   HISTÓRICO DE RECEBIMENTOS
+============================================ */
+
+.receivable-details-page .receipt-history-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 28px;
+  height: 28px;
+
+  padding: 0 8px;
+
+  color: var(--finity-primary, #4930c8);
+  background: #f3efff;
+
+  border-radius: 7px;
+
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.receivable-details-page .receipt-history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ============================================
+   ITEM DO HISTÓRICO
+============================================ */
+
+.receivable-details-page .receipt-history-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  min-width: 0;
+
+  padding: 16px;
+
+  background: #ffffff;
+
+  border: 1px solid var(--finity-border, #e5e1ef);
+  border-radius: 10px;
+
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.receivable-details-page .receipt-history-item:hover {
+  background: #faf9fd;
+  border-color: #d9d2ef;
+}
+
+/* ============================================
+   ÍCONE DO RECEBIMENTO
+============================================ */
+
+.receivable-details-page .receipt-history-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 44px;
+  height: 44px;
+
+  flex-shrink: 0;
+
+  color: var(--receipt-color);
+  background: var(--receipt-soft);
+
+  border-radius: 10px;
+}
+
+/* ============================================
+   INFORMAÇÕES DO RECEBIMENTO
+============================================ */
+
+.receivable-details-page .receipt-history-information {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+
+  flex: 1;
+  min-width: 0;
+}
+
+.receivable-details-page .receipt-history-information > strong {
+  color: var(--finity-text, #252238);
+
+  font-size: 12px;
+  font-weight: 600;
+
+  overflow-wrap: anywhere;
+}
+
+.receivable-details-page .receipt-history-information > span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  color: #777487;
+
+  font-size: 11px;
+}
+
+.receivable-details-page .receipt-history-information > small {
+  display: inline-flex;
+  align-items: center;
+
+  padding: 4px 8px;
+
+  color: var(--receipt-color);
+  background: var(--receipt-soft);
+
+  border-radius: 5px;
+
+  font-size: 10px;
+  font-weight: 500;
+}
+
+/* ============================================
+   VALOR DO RECEBIMENTO
+============================================ */
+
+.receivable-details-page .receipt-history-value {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+
+  min-width: 0;
+}
+
+.receivable-details-page .receipt-history-value > strong {
+  color: var(--receipt-color);
+
+  font-size: 16px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.receivable-details-page .receipt-history-value > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+
+  color: var(--finity-primary, #4930c8);
+
+  font-size: 11px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.receivable-details-page .receipt-history-value > a:hover {
+  text-decoration: underline;
+}
+
+.receivable-details-page .receipt-history-value > a:focus-visible {
+  outline: 2px solid #4930c8;
+  outline-offset: 4px;
+  border-radius: 3px;
+}
+
+/* ============================================
+   HISTÓRICO VAZIO
+============================================ */
+
+.receivable-details-page .receipt-history-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  min-height: 210px;
+
+  padding: 28px 20px;
+
+  color: #777487;
+  background: #faf9fd;
+
+  border: 1px dashed #ddd8eb;
+  border-radius: 10px;
+
+  text-align: center;
+}
+
+.receivable-details-page .receipt-empty-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 58px;
+  height: 58px;
+
+  color: var(--receipt-color);
+  background: var(--receipt-soft);
+
+  border-radius: 50%;
+}
+
+.receivable-details-page .receipt-history-empty h3 {
+  margin: 0;
+
+  color: var(--finity-text, #252238);
+
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.receivable-details-page .receipt-history-empty p {
+  max-width: 280px;
+  margin: 0;
+
+  color: #777487;
+
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* ============================================
+   ERRO NO HISTÓRICO
+============================================ */
+
+.receivable-details-page .receipt-history-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+
+  min-height: 180px;
+
+  padding: 24px;
+
+  color: #d64545;
+  background: #fff8f8;
+
+  border: 1px solid #f4d6d6;
+  border-radius: 10px;
+
+  text-align: center;
+}
+
+.receivable-details-page .receipt-history-error p {
+  margin: 0;
+
+  font-size: 12px;
+  line-height: 1.6;
+
+  overflow-wrap: anywhere;
+}
+
+/* ============================================
+   AÇÕES RÁPIDAS
+============================================ */
+
+.receivable-details-page .quick-actions button.quick-action-receipt:not(:disabled) {
+  color: var(--receipt-color);
+  background: var(--receipt-soft);
+  border-color: var(--receipt-border);
+}
+
+.receivable-details-page .quick-actions button.quick-action-receipt:not(:disabled) strong {
+  color: var(--receipt-color);
+}
+
+.receivable-details-page .quick-actions button.quick-action-receipt:not(:disabled):hover {
+  background: #d9f1e2;
+  border-color: #b8dfc5;
+}
+
+.receivable-details-page .quick-actions button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* ============================================
+   AVISOS INFORMATIVOS
+============================================ */
+
+.receivable-details-page .detail-info-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+
+  padding: 14px 16px;
+
+  color: #2563eb;
+  background: #eaf2ff;
+
+  border: 1px solid #d6e4ff;
+  border-radius: 8px;
+}
+
+.receivable-details-page .detail-info-banner svg {
+  flex-shrink: 0;
+}
+
+.receivable-details-page .detail-info-banner p {
+  margin: 0;
+
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* ============================================
+   RESPONSIVIDADE POR CONTAINER
+============================================ */
+
+@container transaction-details (max-width: 1050px) {
+  .receivable-details-page .receivable-financial-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .receivable-details-page .receivable-financial-item.original {
+    grid-column: 1 / -1;
+  }
+}
+
+@container transaction-details (max-width: 500px) {
+  .receivable-details-page .receivable-financial-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .receivable-details-page .receivable-financial-card,
+  .receivable-details-page .receivable-receipt-history {
+    padding: 16px;
+  }
+
+  .receivable-details-page .receipt-history-item {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .receivable-details-page .receipt-history-value {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    width: 100%;
+
+    padding-top: 12px;
+
+    border-top: 1px solid #eeedf3;
+  }
+
+  .receivable-details-page .receivable-financial-item {
+    min-height: 96px;
+  }
+}
+
+/* ============================================
+   COMPATIBILIDADE RESPONSIVA
+============================================ */
+
+@media (max-width: 1100px) {
+  .receivable-details-page .receivable-financial-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .receivable-details-page .receivable-financial-item.original {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 600px) {
+  .receivable-details-page .receivable-financial-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .receivable-details-page .receivable-financial-card,
+  .receivable-details-page .receivable-receipt-history {
+    padding: 16px;
+  }
+
+  .receivable-details-page .receipt-history-item {
+    flex-wrap: wrap;
+  }
+
+  .receivable-details-page .receipt-history-value {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    width: 100%;
+
+    padding-top: 12px;
+
+    border-top: 1px solid #eeedf3;
+  }
+}
+
+/* ============================================
+   IMPRESSÃO
+============================================ */
+
+@media print {
+  .receivable-details-page .quick-actions,
+  .receivable-details-page .form-heading-actions,
+  .receivable-details-page .receipt-history-value > a,
+  .receivable-details-page .receipt-history-error button {
+    display: none !important;
+  }
+
+  .receivable-details-page .detail-grid {
+    display: block;
+  }
+
+  .receivable-details-page .detail-aside {
+    display: block;
+    margin-top: 16px;
+  }
+
+  .receivable-details-page .receivable-financial-grid {
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
+  }
+
+  .receivable-details-page .receivable-financial-item.original {
+    grid-column: auto;
+  }
+
+  .receivable-details-page .receipt-history-item,
+  .receivable-details-page .receivable-financial-card,
+  .receivable-details-page .history-card {
+    break-inside: avoid;
+  }
+
+  .receivable-details-page {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}
+
+/* ============================================
+   ACESSIBILIDADE
+============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .receivable-details-page .receipt-history-item,
+  .receivable-details-page .quick-actions button {
+    transition: none;
   }
 }

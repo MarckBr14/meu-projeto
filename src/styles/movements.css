@@ -1,0 +1,1451 @@
+/* ============================================
+   01. ESTRUTURA DA PÁGINA
+   ============================================ */
+
+.movements-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--finity-space-5);
+
+  width: 100%;
+  min-width: 0;
+
+  color: var(--finity-text);
+}
+
+/* ============================================
+   02. CABEÇALHO
+   ============================================ */
+
+.movements-page .transactions-heading {
+  margin: 0;
+  gap: var(--finity-space-4);
+}
+
+.movements-page .transactions-heading h1 {
+  margin: 0 0 6px;
+
+  font-size: var(--finity-font-3xl);
+  font-weight: var(--finity-weight-bold);
+  letter-spacing: -0.8px;
+  line-height: 1.3;
+
+  color: var(--finity-text);
+}
+
+.movements-page .transactions-heading p {
+  margin: 0;
+
+  font-size: var(--finity-font-sm);
+  line-height: var(--finity-line-normal);
+
+  color: var(--finity-secondary-text);
+}
+
+/* ============================================
+   03. AÇÃO PRINCIPAL
+   ============================================ */
+
+.movements-page .primary-action {
+  min-height: var(--finity-control-md);
+  padding: 0 var(--finity-space-4);
+
+  gap: var(--finity-space-2);
+
+  border-radius: var(--finity-radius-md);
+
+  background: var(--finity-primary);
+  color: var(--finity-on-primary);
+
+  font-size: var(--finity-font-sm);
+  font-weight: var(--finity-weight-semibold);
+
+  transition:
+    background var(--finity-transition),
+    box-shadow var(--finity-transition),
+    transform var(--finity-transition);
+}
+
+.movements-page .primary-action:hover {
+  background: var(--finity-primary-hover);
+  box-shadow: var(--finity-shadow-md);
+
+  transform: translateY(-1px);
+}
+
+.movements-page .primary-action:active {
+  transform: scale(0.98);
+}
+
+/* ============================================
+   04. GRID DOS INDICADORES
+   ============================================ */
+
+.movements-page .transaction-summary {
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+
+  gap: var(--finity-space-4);
+
+  margin: 0;
+}
+
+/* ============================================
+   05. CARTÃO FINANCEIRO
+   ============================================ */
+
+.movements-page .transaction-metric-card {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+  min-height: 156px;
+
+  padding: var(--finity-space-5);
+
+  overflow: hidden;
+  isolation: isolate;
+
+  border: 1px solid var(--finity-border);
+  border-radius: var(--finity-radius-lg);
+
+  background: var(--finity-surface);
+
+  box-shadow: var(--finity-shadow-xs);
+
+  transition:
+    border-color var(--finity-transition),
+    box-shadow var(--finity-transition),
+    transform var(--finity-transition);
+}
+
+.movements-page
+  .transaction-metric-card:hover:not(.is-loading) {
+  transform: translateY(-2px);
+
+  border-color: var(--finity-border-hover);
+  box-shadow: var(--finity-shadow-md);
+}
+
+.movements-page .transaction-metric-inner {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+
+  width: 100%;
+  min-width: 0;
+
+  gap: var(--finity-space-4);
+}
+
+/* ============================================
+   06. CABEÇALHO DO CARTÃO
+   ============================================ */
+
+.movements-page .transaction-metric-header {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  min-width: 0;
+  min-height: 42px;
+
+  gap: var(--finity-space-3);
+}
+
+.movements-page .transaction-metric-header h2 {
+  margin: 0;
+
+  color: var(--finity-secondary-text);
+
+  font-size: var(--finity-font-sm);
+  font-weight: var(--finity-weight-medium);
+  line-height: 1.5;
+}
+
+/* ============================================
+   07. CONTEÚDO DO CARTÃO
+   ============================================ */
+
+.movements-page .transaction-metric-content {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+
+  gap: var(--finity-space-2);
+}
+
+.movements-page .transaction-metric-content strong {
+  display: block;
+
+  color: var(--finity-text);
+
+  font-size: clamp(20px, 2cqi, 28px);
+  font-weight: var(--finity-weight-bold);
+
+  line-height: 1.25;
+  letter-spacing: -0.8px;
+
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.movements-page .transaction-metric-content p {
+  margin: 0;
+
+  color: var(--finity-secondary-text);
+
+  font-size: var(--finity-font-xs);
+  line-height: var(--finity-line-normal);
+}
+
+/* ============================================
+   08. ÍCONES DOS INDICADORES
+   ============================================ */
+
+.movements-page .summary-icon {
+  display: inline-flex;
+
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+
+  align-items: center;
+  justify-content: center;
+
+  border-radius: var(--finity-radius-lg);
+
+  transition: transform var(--finity-transition);
+}
+
+.movements-page
+  .transaction-metric-card:hover
+  .summary-icon {
+  transform: scale(1.06);
+}
+
+.movements-page .summary-icon svg {
+  flex-shrink: 0;
+}
+
+.movements-page .summary-icon.green {
+  background: var(--finity-success-soft);
+  color: var(--finity-success-text);
+}
+
+.movements-page .summary-icon.red {
+  background: var(--finity-error-soft);
+  color: var(--finity-error-text);
+}
+
+.movements-page .summary-icon.purple {
+  background: var(--finity-primary-soft);
+  color: var(--finity-primary);
+}
+
+.movements-page .summary-icon.blue {
+  background: var(--finity-info-soft);
+  color: var(--finity-info-text);
+}
+
+/* ============================================
+   09. CARTÃO DE SALDO
+   ============================================ */
+
+.movements-page .transaction-metric-card.metric-balance {
+  border-color: transparent;
+
+  background: linear-gradient(
+    120deg,
+    #4930c8 0%,
+    #3926a7 55%,
+    #302580 100%
+  );
+
+  color: #fff;
+
+  box-shadow:
+    0 5px 16px rgba(73, 48, 200, 0.14);
+}
+
+/* Elementos decorativos */
+
+.movements-page .metric-balance::before,
+.movements-page .metric-balance::after {
+  position: absolute;
+  z-index: 0;
+
+  content: "";
+
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  border-radius: 50%;
+
+  pointer-events: none;
+}
+
+.movements-page .metric-balance::before {
+  width: 180px;
+  height: 180px;
+
+  top: -90px;
+  right: -55px;
+}
+
+.movements-page .metric-balance::after {
+  width: 225px;
+  height: 225px;
+
+  top: -112px;
+  right: -77px;
+}
+
+.movements-page .metric-balance
+  .transaction-metric-header h2 {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.movements-page .metric-balance
+  .transaction-metric-content strong {
+  color: #fff;
+}
+
+.movements-page .metric-balance
+  .transaction-metric-content p {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.movements-page .metric-balance .summary-icon {
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+}
+
+.movements-page
+  .transaction-metric-card.metric-balance:hover {
+  border-color: transparent;
+
+  box-shadow:
+    0 8px 24px rgba(73, 48, 200, 0.22);
+}
+
+/* ============================================
+   10. SKELETON DOS INDICADORES
+   ============================================ */
+
+.movements-page .transaction-metric-card.is-loading {
+  cursor: default;
+}
+
+.movements-page .is-loading
+  .transaction-metric-content {
+  gap: var(--finity-space-3);
+}
+
+.movements-page .metric-balance.is-loading {
+  background: var(--finity-surface);
+  border-color: var(--finity-border);
+
+  box-shadow: var(--finity-shadow-xs);
+}
+
+.movements-page .metric-balance.is-loading::before,
+.movements-page .metric-balance.is-loading::after {
+  display: none;
+}
+
+/* ============================================
+   11. PAINEL DE FILTROS
+   ============================================ */
+
+.movements-page .transaction-filters-panel {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+
+  gap: var(--finity-space-4);
+  padding: var(--finity-space-5);
+
+  border: 1px solid var(--finity-border);
+  border-radius: var(--finity-radius-lg);
+
+  background: var(--finity-surface);
+
+  box-shadow: var(--finity-shadow-xs);
+}
+
+/* ============================================
+   12. CABEÇALHO DOS FILTROS
+   ============================================ */
+
+.movements-page .transaction-filters-heading {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: var(--finity-space-3);
+}
+
+.movements-page .transaction-filters-title {
+  display: flex;
+
+  align-items: center;
+  gap: var(--finity-space-2);
+
+  min-width: 0;
+
+  color: var(--finity-primary);
+}
+
+.movements-page .transaction-filters-title h2 {
+  margin: 0;
+
+  color: var(--finity-text);
+
+  font-size: var(--finity-font-md);
+  font-weight: var(--finity-weight-semibold);
+}
+
+.movements-page .transaction-filter-count {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  min-width: 22px;
+  height: 22px;
+
+  padding: 0 6px;
+
+  border-radius: var(--finity-radius-full);
+
+  background: var(--finity-primary-soft);
+  color: var(--finity-primary);
+
+  font-size: 11px;
+  font-weight: var(--finity-weight-semibold);
+
+  font-variant-numeric: tabular-nums;
+}
+
+/* ============================================
+   13. GRID DOS FILTROS
+   ============================================ */
+
+.movements-page .transaction-filters {
+  display: grid;
+
+  grid-template-columns:
+    minmax(180px, 1.6fr)
+    repeat(3, minmax(100px, 1fr))
+    repeat(2, minmax(125px, 1fr));
+
+  align-items: end;
+
+  gap: var(--finity-space-3);
+
+  margin: 0;
+  padding: 0;
+
+  border: 0;
+  border-radius: 0;
+
+  background: transparent;
+}
+
+.movements-page .transaction-filters > label {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+
+  gap: 7px;
+
+  color: var(--finity-secondary-text);
+
+  font-size: var(--finity-font-xs);
+  font-weight: var(--finity-weight-medium);
+}
+
+.movements-page .transaction-search-field {
+  min-width: 0;
+  grid-column: auto;
+}
+
+/* ============================================
+   14. CONTROLES DOS FILTROS
+   ============================================ */
+
+.movements-page .transaction-filters select,
+.movements-page .transaction-filters
+  .period-filter input,
+.movements-page .transaction-search {
+  width: 100%;
+  min-width: 0;
+  height: var(--finity-control-md);
+
+  border: 1px solid var(--finity-border);
+  border-radius: var(--finity-radius-md);
+
+  background: var(--finity-surface);
+  color: var(--finity-text);
+
+  font-family: inherit;
+  font-size: var(--finity-font-sm);
+
+  transition:
+    border-color var(--finity-transition),
+    box-shadow var(--finity-transition),
+    background var(--finity-transition);
+}
+
+.movements-page .transaction-filters select,
+.movements-page .transaction-filters
+  .period-filter input {
+  padding: 0 var(--finity-space-3);
+
+  text-overflow: ellipsis;
+}
+
+.movements-page .transaction-filters select:hover,
+.movements-page .transaction-filters
+  .period-filter input:hover,
+.movements-page .transaction-search:hover {
+  border-color: var(--finity-border-hover);
+}
+
+.movements-page .transaction-filters select:focus,
+.movements-page .transaction-filters
+  .period-filter input:focus,
+.movements-page .transaction-search:focus-within {
+  border-color: var(--finity-primary);
+
+  outline: none;
+
+  box-shadow:
+    0 0 0 3px var(--finity-focus-ring);
+}
+
+.movements-page .transaction-filters select:disabled {
+  background: var(--finity-surface-disabled);
+  color: var(--finity-secondary-text);
+
+  cursor: not-allowed;
+}
+
+.movements-page .transaction-filters
+  input[aria-invalid="true"] {
+  border-color: var(--finity-error);
+}
+
+.movements-page .transaction-filters
+  input[type="date"] {
+  color-scheme: inherit;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ============================================
+   15. CAMPO DE PESQUISA
+   ============================================ */
+
+.movements-page .transaction-search {
+  display: flex;
+
+  align-items: center;
+
+  gap: var(--finity-space-2);
+  padding: 0 var(--finity-space-3);
+
+  grid-column: auto;
+
+  color: var(--finity-secondary-text);
+}
+
+.movements-page .transaction-search svg {
+  flex-shrink: 0;
+
+  transition: color var(--finity-transition);
+}
+
+.movements-page
+  .transaction-search:focus-within svg {
+  color: var(--finity-primary);
+}
+
+.movements-page .transaction-search input {
+  width: 100%;
+  min-width: 0;
+
+  padding: 0;
+
+  border: 0;
+  outline: none;
+
+  background: transparent;
+  color: var(--finity-text);
+
+  font-size: var(--finity-font-sm);
+
+  text-overflow: ellipsis;
+}
+
+.movements-page
+  .transaction-search input::placeholder {
+  color: var(--finity-placeholder);
+}
+
+/* ============================================
+   16. LIMPAR FILTROS
+   ============================================ */
+
+.movements-page .clear-filters {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  min-height: 32px;
+  height: auto;
+
+  gap: 7px;
+  padding: 6px 10px;
+
+  border: 1px solid transparent;
+  border-radius: var(--finity-radius-md);
+
+  background: transparent;
+  color: var(--finity-primary);
+
+  font-size: var(--finity-font-xs);
+  font-weight: var(--finity-weight-medium);
+
+  transition:
+    background var(--finity-transition),
+    color var(--finity-transition);
+}
+
+.movements-page
+  .clear-filters:hover:not(:disabled) {
+  border-color: transparent;
+  background: var(--finity-primary-soft);
+}
+
+.movements-page .clear-filters:disabled {
+  color: var(--finity-placeholder);
+
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.movements-page .clear-filters svg {
+  flex-shrink: 0;
+
+  transition: transform var(--finity-transition-slow);
+}
+
+.movements-page
+  .clear-filters:hover:not(:disabled) svg {
+  transform: rotate(-35deg);
+}
+
+/* ============================================
+   17. VALIDAÇÃO DOS FILTROS
+   ============================================ */
+
+.movements-page
+  .transaction-filters-panel
+  .finity-form-error {
+  margin: 0;
+}
+
+/* ============================================
+   18. PAINEL DA TABELA
+   ============================================ */
+
+.movements-page .movement-table-panel {
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  min-width: 0;
+
+  overflow: hidden;
+
+  border: 1px solid var(--finity-border);
+  border-radius: var(--finity-radius-lg);
+
+  background: var(--finity-surface);
+
+  box-shadow: var(--finity-shadow-xs);
+}
+
+/* ============================================
+   19. CABEÇALHO DA TABELA
+   ============================================ */
+
+.movements-page .movement-table-heading {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: var(--finity-space-4);
+  padding: var(--finity-space-5);
+}
+
+.movements-page .movement-table-heading h2 {
+  margin: 0 0 5px;
+
+  color: var(--finity-text);
+
+  font-size: var(--finity-font-lg);
+  font-weight: var(--finity-weight-semibold);
+}
+
+.movements-page .movement-table-heading p {
+  margin: 0;
+
+  color: var(--finity-secondary-text);
+
+  font-size: var(--finity-font-xs);
+  line-height: var(--finity-line-normal);
+}
+
+.movements-page .movement-table-heading-icon {
+  display: inline-flex;
+
+  width: 38px;
+  height: 38px;
+
+  flex-shrink: 0;
+
+  align-items: center;
+  justify-content: center;
+
+  border-radius: var(--finity-radius-md);
+
+  background: var(--finity-primary-soft);
+  color: var(--finity-primary);
+}
+
+/* ============================================
+   20. ROLAGEM HORIZONTAL
+   ============================================ */
+
+.movements-page .movement-table-scroll {
+  width: 100%;
+  min-width: 0;
+
+  overflow-x: auto;
+
+  scrollbar-width: thin;
+  scrollbar-color:
+    var(--finity-border-hover)
+    transparent;
+}
+
+.movements-page
+  .movement-table-scroll::-webkit-scrollbar {
+  height: 6px;
+}
+
+.movements-page
+  .movement-table-scroll::-webkit-scrollbar-thumb {
+  border-radius: var(--finity-radius-full);
+  background: var(--finity-border-hover);
+}
+
+/* ============================================
+   21. ESTRUTURA DA TABELA
+   ============================================ */
+
+.movements-page .movement-table {
+  width: 100%;
+  min-width: 850px;
+
+  border-collapse: collapse;
+  table-layout: fixed;
+
+  font-size: var(--finity-font-sm);
+}
+
+.movements-page .movement-table thead {
+  background: var(--finity-background);
+  color: var(--finity-secondary-text);
+}
+
+.movements-page .movement-table th {
+  height: 44px;
+
+  padding: 0 var(--finity-space-4);
+
+  border-top: 1px solid var(--finity-divider);
+  border-bottom: 1px solid var(--finity-divider);
+
+  font-size: var(--finity-font-xs);
+  font-weight: var(--finity-weight-medium);
+
+  text-align: left;
+  white-space: nowrap;
+}
+
+.movements-page .movement-table td {
+  height: 70px;
+
+  padding:
+    var(--finity-space-3)
+    var(--finity-space-4);
+
+  border-top: 1px solid var(--finity-divider);
+
+  color: var(--finity-text);
+
+  vertical-align: middle;
+  white-space: normal;
+}
+
+.movements-page
+  .movement-table tbody tr:first-child td {
+  border-top: 0;
+}
+
+/* ============================================
+   22. DISTRIBUIÇÃO DAS COLUNAS
+   ============================================ */
+
+.movements-page .movement-table th:nth-child(1) {
+  width: 33%;
+}
+
+.movements-page .movement-table th:nth-child(2) {
+  width: 19%;
+  min-width: 0;
+}
+
+.movements-page .movement-table th:nth-child(3) {
+  width: 18%;
+}
+
+.movements-page .movement-table th:nth-child(4) {
+  width: 15%;
+}
+
+.movements-page .movement-table th:nth-child(5) {
+  width: 105px;
+}
+
+.movements-page .movement-table th:nth-child(6) {
+  width: 72px;
+}
+
+.movements-page .movement-table th:first-child,
+.movements-page .movement-table td:first-child {
+  padding-left: var(--finity-space-5);
+}
+
+.movements-page .movement-table th:last-child,
+.movements-page .movement-table td:last-child {
+  padding-right: var(--finity-space-5);
+}
+
+/* ============================================
+   23. INTERAÇÕES DAS LINHAS
+   ============================================ */
+
+.movements-page .movement-row {
+  transition: background var(--finity-transition-fast);
+
+  animation-delay: var(--animation-delay, 0ms);
+}
+
+.movements-page .movement-table .movement-row:hover {
+  background: var(--finity-surface-hover);
+}
+
+.movements-page
+  .movement-table .movement-row:focus-within {
+  background: var(--finity-surface-hover);
+}
+
+/* ============================================
+   24. IDENTIFICAÇÃO DA MOVIMENTAÇÃO
+   ============================================ */
+
+.movements-page .movement-description {
+  display: flex;
+
+  align-items: center;
+
+  min-width: 0;
+
+  gap: var(--finity-space-3);
+}
+
+.movements-page .movement-icon {
+  display: inline-flex;
+
+  width: 40px;
+  height: 40px;
+
+  flex: 0 0 40px;
+
+  align-items: center;
+  justify-content: center;
+
+  border-radius: var(--finity-radius-lg);
+
+  transition: transform var(--finity-transition);
+}
+
+.movements-page .movement-icon svg {
+  flex-shrink: 0;
+}
+
+.movements-page
+  .movement-row:hover .movement-icon {
+  transform: scale(1.05);
+}
+
+/* Entrada */
+
+.movements-page .movement-icon.income {
+  background: var(--finity-success-soft);
+  color: var(--finity-success-text);
+}
+
+/* Saída */
+
+.movements-page .movement-icon.expense {
+  background: var(--finity-error-soft);
+  color: var(--finity-error-text);
+}
+
+/* Cancelada */
+
+.movements-page .movement-icon.cancelled {
+  background: var(--finity-cancelled-soft);
+  color: var(--finity-cancelled);
+}
+
+/* Tipo não identificado */
+
+.movements-page .movement-icon.neutral {
+  background: var(--finity-primary-soft);
+  color: var(--finity-primary);
+}
+
+/* ============================================
+   25. DESCRIÇÃO E INFORMAÇÕES SECUNDÁRIAS
+   ============================================ */
+
+.movements-page .movement-information {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+
+  min-width: 0;
+
+  gap: 5px;
+}
+
+.movements-page .movement-table .movement-name {
+  display: block;
+
+  min-width: 0;
+
+  overflow: hidden;
+
+  color: var(--finity-text);
+
+  font-size: var(--finity-font-sm);
+  font-weight: var(--finity-weight-semibold);
+
+  line-height: 1.4;
+  text-decoration: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  transition: color var(--finity-transition);
+}
+
+.movements-page
+  .movement-table .movement-name:hover {
+  color: var(--finity-primary);
+}
+
+.movements-page .movement-meta {
+  display: flex;
+  flex-wrap: wrap;
+
+  align-items: center;
+
+  gap: 5px;
+
+  color: var(--finity-secondary-text);
+
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.movements-page .movement-meta > span {
+  white-space: nowrap;
+}
+
+/* ============================================
+   26. IDENTIFICAÇÃO DE ESTORNO
+   ============================================ */
+
+.movements-page .movement-reversal {
+  display: inline-flex;
+
+  align-items: center;
+
+  padding: 2px 6px;
+
+  border-radius: var(--finity-radius-xs);
+
+  background: var(--finity-info-soft);
+  color: var(--finity-info-text);
+
+  font-size: 10px;
+  font-weight: var(--finity-weight-medium);
+}
+
+/* ============================================
+   27. CATEGORIA E CENTRO DE CUSTO
+   ============================================ */
+
+.movements-page .table-category {
+  display: flex;
+
+  align-items: center;
+
+  min-width: 0;
+
+  gap: var(--finity-space-2);
+
+  color: var(--finity-secondary-text);
+}
+
+.movements-page .table-category i {
+  width: 6px;
+  height: 6px;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+
+  background: var(--finity-primary);
+}
+
+.movements-page .table-category > span,
+.movements-page .movement-cost-center {
+  display: block;
+
+  min-width: 0;
+
+  overflow: hidden;
+
+  color: var(--finity-secondary-text);
+
+  font-size: var(--finity-font-xs);
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ============================================
+   28. VALORES FINANCEIROS
+   ============================================ */
+
+.movements-page .movement-amount {
+  display: inline-block;
+
+  max-width: 100%;
+
+  font-size: var(--finity-font-sm);
+  font-weight: var(--finity-weight-semibold);
+
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+
+  overflow-wrap: anywhere;
+}
+
+.movements-page .movement-amount.income {
+  color: var(--finity-success-text);
+}
+
+.movements-page .movement-amount.expense {
+  color: var(--finity-error-text);
+}
+
+.movements-page .movement-amount.neutral {
+  color: var(--finity-text);
+}
+
+.movements-page .movement-amount.cancelled {
+  color: var(--finity-cancelled);
+
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+}
+
+/* ============================================
+   29. STATUS DAS MOVIMENTAÇÕES
+   ============================================ */
+
+.movements-page .movement-status {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  min-height: 24px;
+
+  gap: 6px;
+  padding: 4px 9px;
+
+  border-radius: var(--finity-radius-full);
+
+  font-size: 11px;
+  font-weight: var(--finity-weight-medium);
+
+  white-space: nowrap;
+}
+
+.movements-page .movement-status-indicator {
+  display: block;
+
+  width: 6px;
+  height: 6px;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+
+  background: currentColor;
+}
+
+.movements-page .movement-status.completed {
+  background: var(--finity-success-soft);
+  color: var(--finity-success-text);
+}
+
+.movements-page .movement-status.cancelled {
+  background: var(--finity-cancelled-soft);
+  color: var(--finity-cancelled);
+}
+
+/* ============================================
+   30. MOVIMENTAÇÕES CANCELADAS
+   ============================================ */
+
+.movements-page
+  .movement-row-cancelled .movement-name {
+  color: var(--finity-secondary-text);
+}
+
+.movements-page
+  .movement-row-cancelled .table-category i {
+  background: var(--finity-cancelled);
+}
+
+/* ============================================
+   31. AÇÕES DA TABELA
+   ============================================ */
+
+.movements-page .movement-table .movement-action-cell {
+  text-align: center;
+}
+
+.movements-page .movement-table .movement-action {
+  display: inline-flex;
+
+  width: 34px;
+  height: 34px;
+
+  align-items: center;
+  justify-content: center;
+
+  padding: 0;
+
+  border: 1px solid var(--finity-border);
+  border-radius: var(--finity-radius-md);
+
+  background: var(--finity-surface);
+  color: var(--finity-secondary-text);
+
+  transition:
+    background var(--finity-transition),
+    border-color var(--finity-transition),
+    color var(--finity-transition),
+    transform var(--finity-transition);
+}
+
+.movements-page
+  .movement-table .movement-action:hover {
+  border-color: var(--finity-primary);
+  background: var(--finity-primary-soft);
+  color: var(--finity-primary);
+
+  transform: translateY(-1px);
+}
+
+.movements-page
+  .movement-table .movement-action:active {
+  transform: scale(0.94);
+}
+
+/* ============================================
+   32. SKELETON DA TABELA
+   ============================================ */
+
+.movements-page .movement-skeleton-row {
+  pointer-events: none;
+}
+
+.movements-page
+  .movement-table .movement-skeleton-row:hover {
+  background: transparent;
+}
+
+.movements-page
+  .movement-skeleton-row .movement-information {
+  gap: var(--finity-space-2);
+}
+
+.movements-page .movement-status-skeleton {
+  border-radius: var(--finity-radius-full);
+}
+
+.movements-page .movement-action-skeleton {
+  margin: 0 auto;
+
+  border-radius: var(--finity-radius-md);
+}
+
+/* ============================================
+   33. ESTADOS VAZIOS E INDISPONÍVEIS
+   ============================================ */
+
+.movements-page
+  .movement-table-panel .finity-empty-state {
+  min-height: 280px;
+
+  padding:
+    var(--finity-space-10)
+    var(--finity-space-5);
+}
+
+.movements-page .movement-table-unavailable {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  min-height: 200px;
+
+  padding: var(--finity-space-6);
+
+  border-top: 1px solid var(--finity-divider);
+
+  color: var(--finity-secondary-text);
+
+  font-size: var(--finity-font-sm);
+  line-height: var(--finity-line-relaxed);
+
+  text-align: center;
+}
+
+/* ============================================
+   34. RODAPÉ DA TABELA
+   ============================================ */
+
+.movements-page .movement-table-footer {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  min-height: 48px;
+
+  gap: var(--finity-space-3);
+
+  padding:
+    var(--finity-space-3)
+    var(--finity-space-5);
+
+  border-top: 1px solid var(--finity-divider);
+
+  background: var(--finity-surface);
+  color: var(--finity-secondary-text);
+
+  font-size: var(--finity-font-xs);
+}
+
+/* ============================================
+   35. RESPONSIVIDADE — DESKTOP COMPACTO
+   ============================================ */
+
+@container transactions (max-width: 1150px) {
+  .movements-page .transaction-filters {
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
+  }
+
+  .movements-page .transaction-metric-card {
+    padding: var(--finity-space-4);
+  }
+
+  .movements-page .transaction-metric-header {
+    gap: var(--finity-space-2);
+  }
+}
+
+/* ============================================
+   36. RESPONSIVIDADE — TABLET
+   ============================================ */
+
+@container transactions (max-width: 950px) {
+  .movements-page .transaction-summary {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .movements-page .transaction-metric-content strong {
+    font-size: 26px;
+  }
+}
+
+/* ============================================
+   37. RESPONSIVIDADE — TELAS MENORES
+   ============================================ */
+
+@container transactions (max-width: 650px) {
+  .movements-page .transaction-filters {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .movements-page .transaction-search-field {
+    grid-column: 1 / -1;
+  }
+
+  .movements-page .transaction-filters-panel,
+  .movements-page .movement-table-heading {
+    padding: var(--finity-space-4);
+  }
+
+  .movements-page .transaction-metric-card {
+    min-height: 145px;
+  }
+
+  .movements-page .transaction-metric-content strong {
+    font-size: 22px;
+  }
+
+  .movements-page .transactions-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+/* ============================================
+   38. RESPONSIVIDADE — MOBILE
+   ============================================ */
+
+@container transactions (max-width: 420px) {
+  .movements-page .transaction-summary,
+  .movements-page .transaction-filters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .movements-page .transaction-metric-card {
+    min-height: 140px;
+  }
+
+  .movements-page .transaction-metric-content strong {
+    font-size: 26px;
+  }
+
+  .movements-page .transactions-heading .primary-action {
+    width: 100%;
+  }
+
+  .movements-page .transaction-filters-heading {
+    flex-wrap: wrap;
+  }
+
+  .movements-page .movement-table-heading-icon {
+    display: none;
+  }
+}
+
+/* ============================================
+   39. ACESSIBILIDADE
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .movements-page .primary-action,
+  .movements-page .transaction-metric-card,
+  .movements-page .summary-icon,
+  .movements-page .movement-icon,
+  .movements-page .movement-action,
+  .movements-page .movement-row,
+  .movements-page .clear-filters svg {
+    animation: none;
+    transition: none;
+  }
+
+  .movements-page .primary-action:hover,
+  .movements-page .primary-action:active,
+  .movements-page .transaction-metric-card:hover,
+  .movements-page .movement-row:hover .movement-icon,
+  .movements-page
+    .transaction-metric-card:hover .summary-icon,
+  .movements-page .movement-action:hover,
+  .movements-page .movement-action:active,
+  .movements-page .clear-filters:hover svg {
+    transform: none;
+  }
+}
+
+/* ============================================
+   SELECT PERSONALIZADO — FILTROS
+   ============================================ */
+
+.movements-page .transaction-filter-select {
+  width: 100%;
+  min-width: 0;
+}
+
+.movements-page .transaction-filter-select
+  .finity-select-trigger {
+  height: var(--finity-control-md);
+}
+
+.movements-page .transaction-filter-select
+  .finity-select-label {
+  line-height: var(--finity-line-normal);
+}
+
+.movements-page .transaction-filters-panel {
+  position: relative;
+  z-index: 2;
+  overflow: visible;
+}
+
+.movements-page .movement-table-panel {
+  position: relative;
+  z-index: 1;
+}

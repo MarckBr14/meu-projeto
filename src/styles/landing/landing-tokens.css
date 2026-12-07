@@ -1,0 +1,221 @@
+
+/* ============================================
+   FINITY FUSION — DESIGN TOKENS
+   Identidade visual da Landing Page
+============================================ */
+
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap");
+
+.finity-landing {
+
+  /* ==========================================
+     CORES PRINCIPAIS
+  ========================================== */
+
+  --fusion-obsidian: #100D1B;
+  --fusion-primary: #4930C8;
+  --fusion-electric: #7955F5;
+  --fusion-lavender: #A995FF;
+  --fusion-cloud: #F7F6FC;
+  --fusion-white: #FFFFFF;
+
+  /* ==========================================
+     SUPERFÍCIES
+  ========================================== */
+
+  --fusion-dark: #0B0912;
+  --fusion-dark-surface: #191526;
+  --fusion-dark-elevated: #211B32;
+
+  --fusion-light-surface: #FFFFFF;
+  --fusion-light-elevated: #F0ECFF;
+
+  /* ==========================================
+     TEXTOS
+  ========================================== */
+
+  --fusion-text-dark: #252238;
+  --fusion-text-dark-muted: #777487;
+
+  --fusion-text-light: #F7F6FC;
+  --fusion-text-light-muted: #B5AEC8;
+
+  /* ==========================================
+     CORES SEMÂNTICAS
+  ========================================== */
+
+  --fusion-success: #4ADE80;
+  --fusion-error: #F87171;
+  --fusion-warning: #FBBF24;
+  --fusion-info: #60A5FA;
+
+  /* ==========================================
+     GLASSMORPHISM
+  ========================================== */
+
+  --fusion-glass: rgba(255, 255, 255, 0.05);
+  --fusion-glass-hover: rgba(255, 255, 255, 0.09);
+
+  --fusion-glass-border: rgba(255, 255, 255, 0.12);
+  --fusion-glass-border-hover: rgba(169, 149, 255, 0.35);
+
+  --fusion-glass-blur: 20px;
+
+  /* ==========================================
+     GRADIENTES
+  ========================================== */
+
+  --fusion-gradient-primary: linear-gradient(
+    135deg,
+    #4930C8 0%,
+    #7955F5 100%
+  );
+
+  --fusion-gradient-text: linear-gradient(
+    110deg,
+    #FFFFFF 0%,
+    #A995FF 55%,
+    #7955F5 100%
+  );
+
+  --fusion-gradient-hero: radial-gradient(
+    ellipse at 50% 45%,
+    #261A49 0%,
+    #100D1B 55%,
+    #0B0912 100%
+  );
+
+  --fusion-gradient-glow: radial-gradient(
+    circle,
+    rgba(121, 85, 245, 0.35) 0%,
+    transparent 70%
+  );
+
+  /* ==========================================
+     TIPOGRAFIA
+  ========================================== */
+
+  --fusion-font-heading:
+    "Space Grotesk", sans-serif;
+
+  --fusion-font-body:
+    "DM Sans", sans-serif;
+
+  --fusion-text-xs: 0.75rem;
+  --fusion-text-sm: 0.875rem;
+  --fusion-text-base: 1rem;
+  --fusion-text-lg: 1.125rem;
+  --fusion-text-xl: 1.25rem;
+
+  --fusion-heading-sm: clamp(1.5rem, 3vw, 2rem);
+  --fusion-heading-md: clamp(2rem, 4vw, 3rem);
+  --fusion-heading-lg: clamp(2.5rem, 5vw, 4rem);
+  --fusion-heading-hero: clamp(2.75rem, 6vw, 5.5rem);
+
+  --fusion-leading-heading: 1.08;
+  --fusion-leading-body: 1.65;
+
+  --fusion-tracking-heading: -0.045em;
+
+  /* ==========================================
+     ESPAÇAMENTOS
+  ========================================== */
+
+  --fusion-space-1: 4px;
+  --fusion-space-2: 8px;
+  --fusion-space-3: 12px;
+  --fusion-space-4: 16px;
+  --fusion-space-5: 20px;
+  --fusion-space-6: 24px;
+  --fusion-space-8: 32px;
+  --fusion-space-10: 40px;
+  --fusion-space-12: 48px;
+  --fusion-space-16: 64px;
+  --fusion-space-20: 80px;
+  --fusion-space-24: 96px;
+  --fusion-space-32: 128px;
+
+  /* ==========================================
+     BORDAS E ARREDONDAMENTOS
+  ========================================== */
+
+  --fusion-radius-sm: 8px;
+  --fusion-radius-md: 12px;
+  --fusion-radius-lg: 16px;
+  --fusion-radius-xl: 24px;
+  --fusion-radius-2xl: 32px;
+  --fusion-radius-full: 999px;
+
+  --fusion-border-light: #E5E1EF;
+
+  /* ==========================================
+     SOMBRAS E ILUMINAÇÃO
+  ========================================== */
+
+  --fusion-shadow-sm:
+    0 4px 12px rgba(16, 13, 27, 0.08);
+
+  --fusion-shadow-md:
+    0 12px 32px rgba(16, 13, 27, 0.15);
+
+  --fusion-shadow-lg:
+    0 24px 64px rgba(0, 0, 0, 0.30);
+
+  --fusion-shadow-glow:
+    0 0 40px rgba(121, 85, 245, 0.25);
+
+  --fusion-shadow-button:
+    0 8px 32px rgba(121, 85, 245, 0.35);
+
+  /* ==========================================
+     DIMENSÕES
+  ========================================== */
+
+  --fusion-container: 1280px;
+  --fusion-container-wide: 1440px;
+
+  --fusion-gutter: clamp(20px, 5vw, 64px);
+  --fusion-section-spacing: clamp(64px, 10vw, 144px);
+
+  --fusion-navbar-height: 72px;
+  --fusion-button-height: 52px;
+
+  /* ==========================================
+     ANIMAÇÕES E TRANSIÇÕES
+  ========================================== */
+
+  --fusion-duration-fast: 150ms;
+  --fusion-duration-normal: 250ms;
+  --fusion-duration-slow: 500ms;
+  --fusion-duration-reveal: 800ms;
+
+  --fusion-ease-smooth:
+    cubic-bezier(0.22, 1, 0.36, 1);
+
+  --fusion-ease-emphasized:
+    cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* ==========================================
+     CAMADAS
+  ========================================== */
+
+  --fusion-z-background: 0;
+  --fusion-z-content: 1;
+  --fusion-z-floating: 10;
+  --fusion-z-navbar: 100;
+  --fusion-z-overlay: 200;
+  --fusion-z-modal: 300;
+}
+
+/* ============================================
+   ACESSIBILIDADE — MOVIMENTO REDUZIDO
+============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .finity-landing {
+    --fusion-duration-fast: 0ms;
+    --fusion-duration-normal: 0ms;
+    --fusion-duration-slow: 0ms;
+    --fusion-duration-reveal: 0ms;
+  }
+}
